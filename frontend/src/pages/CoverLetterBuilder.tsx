@@ -1052,7 +1052,10 @@ export default function CoverLetterBuilder() {
               <Typography
                 variant="caption"
                 color="text.secondary"
-                sx={{ whiteSpace: "nowrap" }}
+                sx={{
+                  whiteSpace: "nowrap",
+                  display: { xs: "none", sm: "block" },
+                }}
               >
                 {new Date(entry.updatedAt).toLocaleDateString()}
               </Typography>
@@ -1256,7 +1259,10 @@ export default function CoverLetterBuilder() {
   const gridSx = {
     display: "grid",
     gap: 2,
-    gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+    gridTemplateColumns: {
+      xs: "minmax(0, 1fr)",
+      sm: "repeat(2, minmax(0, 1fr))",
+    },
   } as const;
 
   /* ── step 1: choose a template ── */
@@ -1323,7 +1329,7 @@ export default function CoverLetterBuilder() {
             display: "grid",
             gap: 2,
             gridTemplateColumns: {
-              xs: "1fr",
+              xs: "minmax(0, 1fr)",
               md: "minmax(0, 1fr) minmax(0, 1fr)",
             },
             alignItems: "start",
@@ -1339,7 +1345,10 @@ export default function CoverLetterBuilder() {
                 sx={{
                   display: "grid",
                   gap: 1.5,
-                  gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+                  gridTemplateColumns: {
+                    xs: "minmax(0, 1fr)",
+                    sm: "repeat(2, minmax(0, 1fr))",
+                  },
                 }}
               >
                 {JOB_FIELDS.map((field) => (
@@ -1412,7 +1421,7 @@ export default function CoverLetterBuilder() {
                     <Box key={option.key}>
                       <Stack direction="row" alignItems="center" spacing={1}>
                         <FormControlLabel
-                          sx={{ flex: 1, mr: 0 }}
+                          sx={{ flex: 1, mr: 0, minWidth: 0 }}
                           control={
                             <Checkbox
                               checked={isChecked}
@@ -1432,7 +1441,11 @@ export default function CoverLetterBuilder() {
                             variant="outlined"
                             label={`{{${option.key}}}`}
                             onClick={() => insertPlaceholder(option.key)}
-                            sx={{ fontFamily: "monospace", fontSize: 11 }}
+                            sx={{
+                              fontFamily: "monospace",
+                              fontSize: 11,
+                              maxWidth: { xs: 120, sm: 200 },
+                            }}
                           />
                         </Tooltip>
                         {option.custom && (
@@ -1515,11 +1528,18 @@ export default function CoverLetterBuilder() {
             </Box>
 
             <Box sx={panelSx}>
-              <Stack direction="row" alignItems="center" spacing={1} mb={1}>
+              <Stack
+                direction="row"
+                alignItems="center"
+                spacing={1}
+                mb={1}
+                flexWrap="wrap"
+                useFlexGap
+              >
                 <Typography
                   variant="subtitle2"
                   fontWeight={700}
-                  sx={{ flex: 1 }}
+                  sx={{ flex: 1, minWidth: 120 }}
                 >
                   Template text
                 </Typography>
