@@ -452,6 +452,9 @@ class CoverLetterTemplate(models.Model):
     name = models.CharField(max_length=100)
     # Template text with {{placeholders}}.
     body = models.TextField()
+    # The user's own options ({"key", "label", "text"}) whose placeholders the
+    # template uses, so the template works on any device.
+    options = models.JSONField(default=list, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

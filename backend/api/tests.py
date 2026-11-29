@@ -210,6 +210,17 @@ class CoverLetterApiTests(TestCase):
             "patch", f"/api/cover-letter-templates/{template_id}/", {"body": "Hi {{hiringManager}},"}, token
         )
         self.assertEqual(updated.json()["body"], "Hi {{hiringManager}},")
+        self.assertEqual(updated.json()["options"], [])
+
+        option = {"key": "customStudy", "label": "Study", "text": "I am studying an MSc."}
+        with_option = self._send(
+            "patch", f"/api/cover-letter-templates/{template_id}/", {"options": [option]}, token
+        )
+        self.assertEqual(with_option.json()["options"], [option])
+        bad = self._send(
+            "patch", f"/api/cover-letter-templates/{template_id}/", {"options": [{"key": "a b", "label": "x"}]}, token
+        )
+        self.assertEqual(bad.status_code, 400)
         self.assertEqual(
             [(t["name"], t["body"]) for t in self.client.get("/api/cover-letter-templates/").json()],
             [(".NET roles", "Hi {{hiringManager}},")],
