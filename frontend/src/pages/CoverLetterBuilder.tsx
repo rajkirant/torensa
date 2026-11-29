@@ -318,6 +318,8 @@ type MyTemplate = {
   body: string;
   source: "account" | "browser";
   serverId?: number;
+  /** The user's own options the template uses, so it works on any device. */
+  options?: LetterOption[];
 };
 
 const LOCAL_TEMPLATES_KEY = "torensa_cover_letter_templates_v1";
@@ -331,7 +333,12 @@ function loadBrowserTemplates(): MyTemplate[] {
   }
 }
 
-type ServerTemplate = { id: number; name: string; body: string };
+type ServerTemplate = {
+  id: number;
+  name: string;
+  body: string;
+  options?: { key: string; label: string; text: string }[];
+};
 
 const fromServer = (entry: ServerTemplate): MyTemplate => ({
   id: `acct-${entry.id}`,
@@ -339,7 +346,15 @@ const fromServer = (entry: ServerTemplate): MyTemplate => ({
   body: entry.body,
   source: "account",
   serverId: entry.id,
+  options: (entry.options ?? []).map((option) => ({ ...option, custom: true })),
 });
+
+/** Keys of all {{placeholders}} in a text, in order, without repeats. */
+function placeholderKeys(text: string) {
+  return [...new Set([...text.matchAll(PLACEHOLDER_KEYS)].map((m) => m[1]))];
+}
+
+const PLACEHOLDER_KEYS = /\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g;
 
 /* ── letter rendering ─────────────────────────────────── */
 
@@ -362,7 +377,9 @@ function renderLetter(
       if (optionByKey.has(key)) return match;
       const value = values[key]?.trim();
       if (value) return value;
-      return labels[key] ? `[${labels[key]}]` : match;
+      // A placeholder nothing fills (such as an option from another device)
+      // is left out rather than shown as {{text}}.
+      return labels[key] ? `[${labels[key]}]` : "";
     });
 
   const withOptions = body.replace(PLACEHOLDER, (match, key: string) => {
@@ -605,6 +622,32 @@ export default function CoverLetterBuilder() {
     myTemplates.find((entry) => entry.id === templateId) ?? null;
   const body = template ? (bodies[template.id] ?? template.body) : "";
 
+  // When one of the user's templates opens (on any device), add the custom
+  // options it uses that this browser does not have yet, ticked. Each
+  // template is merged once, so an option removed afterwards stays removed.
+  const mergedTemplatesRef = useRef(new Set<string>());
+  useEffect(() => {
+    if (!myTemplate?.options?.length) return;
+    if (mergedTemplatesRef.current.has(myTemplate.id)) return;
+    mergedTemplatesRef.current.add(myTemplate.id);
+    const known = new Set([
+      ...DEFAULT_OPTIONS.map((option) => option.key),
+      ...customOptions.map((option) => option.key),
+    ]);
+    const missing = myTemplate.options.filter(
+      (option) => !known.has(option.key),
+    );
+    if (!missing.length) return;
+    setCustomOptions((current) => [
+      ...current,
+      ...missing.map((option) => ({ ...option, custom: true })),
+    ]);
+    setChecked((current) => ({
+      ...current,
+      ...Object.fromEntries(missing.map((option) => [option.key, true])),
+    }));
+  }, [myTemplate, customOptions]);
+
   const options: LetterOption[] = useMemo(
     () => [
       ...DEFAULT_OPTIONS.map((option) => ({
@@ -618,7 +661,9 @@ export default function CoverLetterBuilder() {
 
   const labels = useMemo(() => {
     const result: Record<string, string> = {};
-    for (const field of DETAIL_FIELDS) result[field.key] = field.label;
+    for (const field of [...JOB_FIELDS, ...DETAIL_FIELDS]) {
+      result[field.key] = field.label.replace(" (optional)", "");
+    }
     for (const option of DEFAULT_OPTIONS) {
       for (const field of option.fields ?? []) result[field.key] = field.label;
     }
@@ -748,6 +793,11 @@ export default function CoverLetterBuilder() {
 
   const missingPlaceholders = options.filter(
     (option) => checked[option.key] && !body.includes(`{{${option.key}}}`),
+  );
+
+  // Placeholders in the template that no detail or option fills.
+  const unknownPlaceholders = placeholderKeys(body).filter(
+    (key) => !labels[key] && !options.some((option) => option.key === key),
   );
 
   // The version the preview shows, which copy, download, print and save use.
@@ -1098,6 +1148,9 @@ export default function CoverLetterBuilder() {
       return;
     }
     const target = update ? myTemplate : null;
+    const usedOptions = customOptions
+      .filter((option) => body.includes(`{{${option.key}}}`))
+      .map(({ key, label, text }) => ({ key, label, text }));
     const name =
       templateName.trim() ||
       target?.name ||
@@ -1111,6 +1164,7 @@ export default function CoverLetterBuilder() {
           name,
           body,
           source: "browser",
+          options: usedOptions.map((option) => ({ ...option, custom: true })),
         };
         setBrowserTemplates((current) =>
           target
@@ -1125,7 +1179,7 @@ export default function CoverLetterBuilder() {
           {
             method: target ? "PATCH" : "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name, body }),
+            body: JSON.stringify({ name, body, options: usedOptions }),
           },
         );
         if (!response.ok)
@@ -1597,6 +1651,19 @@ export default function CoverLetterBuilder() {
                 details, or the sentence of a ticked option. Your changes are
                 saved in this browser.
               </Typography>
+              {unknownPlaceholders.length > 0 && (
+                <Typography
+                  variant="caption"
+                  color="warning.main"
+                  component="p"
+                  mt={0.5}
+                >
+                  Left out of the letter because nothing fills them:{" "}
+                  {unknownPlaceholders.map((key) => `{{${key}}}`).join(", ")}.
+                  Add an option with that placeholder below, or delete it from
+                  the template.
+                </Typography>
+              )}
               {missingPlaceholders.length > 0 && (
                 <Typography
                   variant="caption"

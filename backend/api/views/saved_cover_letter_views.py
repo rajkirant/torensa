@@ -98,6 +98,8 @@ def saved_cover_letter_detail_view(request, letter_id):
 
 MAX_TEMPLATE_NAME_CHARS = 100
 MAX_TEMPLATES_PER_USER = 50
+MAX_TEMPLATE_OPTIONS = 50
+MAX_OPTION_TEXT_CHARS = 2000
 
 
 def _template_json(template):
@@ -105,6 +107,7 @@ def _template_json(template):
         "id": template.id,
         "name": template.name,
         "body": template.body,
+        "options": template.options,
         "updatedAt": template.updated_at.isoformat(),
     }
 
@@ -125,6 +128,27 @@ def _validated_template(data, partial):
         if len(body) > MAX_CONTENT_CHARS:
             return None, f"The template must be at most {MAX_CONTENT_CHARS} characters."
         fields["body"] = body
+    if "options" in data:
+        options = data.get("options")
+        if not isinstance(options, list) or len(options) > MAX_TEMPLATE_OPTIONS:
+            return None, "Options must be a list of at most 50 options."
+        cleaned = []
+        for option in options:
+            if not isinstance(option, dict):
+                return None, "Each option must be an object."
+            key, label, text = option.get("key"), option.get("label"), option.get("text", "")
+            if not (
+                isinstance(key, str)
+                and key.isidentifier()
+                and len(key) <= 64
+                and isinstance(label, str)
+                and 0 < len(label.strip()) <= 100
+                and isinstance(text, str)
+                and len(text) <= MAX_OPTION_TEXT_CHARS
+            ):
+                return None, "An option is not valid."
+            cleaned.append({"key": key, "label": label.strip(), "text": text})
+        fields["options"] = cleaned
     return fields, None
 
 
