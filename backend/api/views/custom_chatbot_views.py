@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import os
 
 from django.conf import settings
@@ -41,6 +42,30 @@ ANON_FREE_METADATA_CHARS = 2_000
 # Session keys
 SESSION_BOTS_KEY = "anon_chatbots"          # list of bot dicts
 SESSION_MSGS_KEY = "anon_msg_count"         # int
+
+
+logger = logging.getLogger(__name__)
+
+
+def _bedrock_error_response(exc: Exception, where: str) -> Response:
+    """Logs a failed Bedrock call and returns a 502 that says what failed.
+
+    The full error goes to the logs (CloudWatch). The response carries only
+    Bedrock's error code (such as AccessDeniedException or
+    ResourceNotFoundException) and the model id, which are safe to show and
+    are usually enough to see why the call failed.
+    """
+    error = getattr(exc, "response", None)
+    code = error.get("Error", {}).get("Code") if isinstance(error, dict) else None
+    logger.exception("Bedrock call failed in %s (model %s, code %s)", where, _model_id(), code or type(exc).__name__)
+    payload = {
+        "error": "Assistant request failed. Please try again.",
+        "code": code or type(exc).__name__,
+        "model": _model_id(),
+    }
+    if settings.DEBUG:
+        payload["details"] = str(exc)
+    return Response(payload, status=status.HTTP_502_BAD_GATEWAY)
 
 
 def _bedrock_client():
@@ -404,9 +429,7 @@ def chatbot_chat(request, chatbot_id: int):
         result = json.loads(response["body"].read())
         answer = (result.get("content", [{}])[0].get("text", "") or "").strip()
     except Exception as exc:
-        if settings.DEBUG:
-            return Response({"error": "Bedrock call failed.", "details": str(exc)}, status=status.HTTP_502_BAD_GATEWAY)
-        return Response({"error": "Assistant request failed. Please try again."}, status=status.HTTP_502_BAD_GATEWAY)
+        return _bedrock_error_response(exc, "chat")
 
     if not answer:
         answer = "I'm sorry, I couldn't generate a response. Please try again."
@@ -560,9 +583,7 @@ def chatbot_public_chat(request, public_id: str):
         result = json.loads(response["body"].read())
         answer = (result.get("content", [{}])[0].get("text", "") or "").strip()
     except Exception as exc:
-        if settings.DEBUG:
-            return Response({"error": "Bedrock call failed.", "details": str(exc)}, status=status.HTTP_502_BAD_GATEWAY)
-        return Response({"error": "Assistant request failed. Please try again."}, status=status.HTTP_502_BAD_GATEWAY)
+        return _bedrock_error_response(exc, "public chat")
 
     if not answer:
         answer = "I'm sorry, I couldn't generate a response. Please try again."

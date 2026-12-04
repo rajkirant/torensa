@@ -274,6 +274,37 @@ class CoverLetterApiTests(TestCase):
         self.assertEqual(opened.json()["coverLetter"], "Raj Kiran\nraj@example.com\n\nDear team,")
 
 
+class PublicChatbotErrorTests(TestCase):
+    def test_bedrock_failure_reports_its_code(self):
+        from unittest import mock
+
+        from botocore.exceptions import ClientError
+
+        from .models import CustomChatbot
+
+        owner = User.objects.create_user(username="bot-owner", password="StrongPass123!")
+        bot = CustomChatbot.objects.create(user=owner, name="Shop", metadata_text="We sell shoes.", public_id="pubTest123")
+        error = ClientError(
+            {"Error": {"Code": "ResourceNotFoundException", "Message": "Model is end of life"}},
+            "InvokeModel",
+        )
+        client = mock.Mock()
+        client.invoke_model.side_effect = error
+        with mock.patch("api.views.custom_chatbot_views._bedrock_client", return_value=client), self.assertLogs(
+            "api.views.custom_chatbot_views", level="ERROR"
+        ) as logs:
+            response = Client().post(
+                f"/api/chatbots/{bot.public_id}/public/chat/",
+                data=json.dumps({"message": "hi"}),
+                content_type="application/json",
+            )
+        self.assertEqual(response.status_code, 502)
+        self.assertEqual(response.json()["code"], "ResourceNotFoundException")
+        self.assertIn("model", response.json())
+        self.assertNotIn("details", response.json())
+        self.assertIn("ResourceNotFoundException", logs.output[0])
+
+
 class AuthCsrfTests(TestCase):
     def setUp(self):
         self.client = Client(enforce_csrf_checks=True)
