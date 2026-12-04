@@ -16,6 +16,7 @@ from .tool_chat_static import (
     ERROR_CHAT_NOT_CONFIGURED,
     ERROR_ASSISTANT_REQUEST_FAILED,
 )
+from ..bedrock import invoke_claude
 
 CRON_SYSTEM_PROMPT_5 = (
     "You are a cron expression generator.\n"
@@ -69,7 +70,7 @@ def cron_ai_view(request):
             "system": CRON_SYSTEM_PROMPT_6 if fields == 6 else CRON_SYSTEM_PROMPT_5,
             "messages": [{"role": "user", "content": prompt}],
         })
-        response = bedrock.invoke_model(modelId=model_id, body=body)
+        response = invoke_claude(bedrock, model_id, body)
         result = json.loads(response["body"].read())
         expression = (result.get("content", [{}])[0].get("text", "") or "").strip()
 

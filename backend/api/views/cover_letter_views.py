@@ -24,6 +24,7 @@ from .tool_chat_static import (
     ERROR_BEDROCK_SDK_MISSING,
     ERROR_CHAT_NOT_CONFIGURED,
 )
+from ..bedrock import invoke_claude
 
 DOCX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 MAX_JOB_DESCRIPTION_CHARS = 12000
@@ -80,7 +81,7 @@ def _call_cover_letter_model(cover_letter: str, job_description: str) -> tuple[s
                 "messages": [{"role": "user", "content": user_prompt}],
             }
         )
-        response = bedrock.invoke_model(modelId=model_id, body=body)
+        response = invoke_claude(bedrock, model_id, body)
         result = json.loads(response["body"].read())
         rewritten = (result.get("content", [{}])[0].get("text", "") or "").strip()
     except Exception as exc:

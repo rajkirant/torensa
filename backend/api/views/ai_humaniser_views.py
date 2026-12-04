@@ -17,6 +17,7 @@ from .tool_chat_static import (
     ERROR_CHAT_NOT_CONFIGURED,
     ERROR_ASSISTANT_REQUEST_FAILED,
 )
+from ..bedrock import invoke_claude
 
 ERROR_TEXT_REQUIRED = "text is required"
 ERROR_INVALID_TONE = "invalid tone"
@@ -137,7 +138,7 @@ def ai_humaniser_view(request):
             "system": SYSTEM_PROMPT,
             "messages": [{"role": "user", "content": user_prompt}],
         })
-        response = bedrock.invoke_model(modelId=model_id, body=body)
+        response = invoke_claude(bedrock, model_id, body)
         result = json.loads(response["body"].read())
         humanised = (result.get("content", [{}])[0].get("text", "") or "").strip()
 

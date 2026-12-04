@@ -57,6 +57,7 @@ from .tool_chat_static import (
     USER_PROMPT_TEMPLATE,
     YES_TEXT,
 )
+from ..bedrock import invoke_claude
 
 
 def _metadata_paths():
@@ -469,7 +470,7 @@ def tool_chat_view(request):
             "system": SYSTEM_PROMPT,
             "messages": [{"role": "user", "content": user_prompt}],
         })
-        response = bedrock.invoke_model(modelId=model_id, body=body)
+        response = invoke_claude(bedrock, model_id, body)
         result = json.loads(response["body"].read())
         answer = (result.get("content", [{}])[0].get("text", "") or "").strip()
         if not answer or len(answer.split()) < 3:

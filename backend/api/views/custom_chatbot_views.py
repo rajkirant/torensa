@@ -27,6 +27,7 @@ from .tool_chat_static import (
     ENV_AWS_REGION,
     ENV_BEDROCK_MODEL_ID,
 )
+from ..bedrock import invoke_claude
 
 # ── constants ────────────────────────────────────────────────────────────────
 
@@ -425,7 +426,7 @@ def chatbot_chat(request, chatbot_id: int):
             "system": system_prompt,
             "messages": bedrock_messages,
         })
-        response = bedrock.invoke_model(modelId=_model_id(), body=body)
+        response = invoke_claude(bedrock, _model_id(), body)
         result = json.loads(response["body"].read())
         answer = (result.get("content", [{}])[0].get("text", "") or "").strip()
     except Exception as exc:
@@ -579,7 +580,7 @@ def chatbot_public_chat(request, public_id: str):
             "system": system_prompt,
             "messages": bedrock_messages,
         })
-        response = bedrock.invoke_model(modelId=_model_id(), body=body)
+        response = invoke_claude(bedrock, _model_id(), body)
         result = json.loads(response["body"].read())
         answer = (result.get("content", [{}])[0].get("text", "") or "").strip()
     except Exception as exc:

@@ -64,7 +64,9 @@ ENV_TOOL_METADATA_DIR = "TOOL_METADATA_DIR"
 ENV_AWS_REGION = "AWS_REGION"
 ENV_BEDROCK_MODEL_ID = "BEDROCK_MODEL_ID"
 DEFAULT_AWS_REGION = "us-east-1"
-DEFAULT_BEDROCK_MODEL_ID = "anthropic.claude-3-haiku-20240307-v1:0"
+# Claude Haiku 4.5 through the US cross-region inference profile. Claude 3
+# Haiku (anthropic.claude-3-haiku-20240307-v1:0) is no longer served.
+DEFAULT_BEDROCK_MODEL_ID = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
 BEDROCK_ANTHROPIC_VERSION = "bedrock-2023-05-31"
 BEDROCK_MAX_TOKENS = 1024
 
