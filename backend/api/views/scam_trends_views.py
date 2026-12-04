@@ -49,6 +49,7 @@ from .tool_chat_static import (
     ERROR_CHAT_NOT_CONFIGURED,
     ERROR_ASSISTANT_REQUEST_FAILED,
 )
+from ..bedrock import invoke_claude
 
 
 ENV_TAVILY_API_KEY = "TAVILY_API_KEY"
@@ -252,7 +253,7 @@ def _bedrock_call(bedrock, model_id: str, system_prompt: str, user_prompt: str, 
         "messages": [{"role": "user", "content": user_prompt}],
     })
     try:
-        resp = bedrock.invoke_model(modelId=model_id, body=body)
+        resp = invoke_claude(bedrock, model_id, body)
         result = json.loads(resp["body"].read())
         raw = (result.get("content", [{}])[0].get("text", "") or "").strip()
         raw = _strip_code_fence(raw)

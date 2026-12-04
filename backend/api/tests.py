@@ -291,7 +291,7 @@ class PublicChatbotErrorTests(TestCase):
         client = mock.Mock()
         client.invoke_model.side_effect = error
         with mock.patch("api.views.custom_chatbot_views._bedrock_client", return_value=client), self.assertLogs(
-            "api.views.custom_chatbot_views", level="ERROR"
+            "api", level="WARNING"
         ) as logs:
             response = Client().post(
                 f"/api/chatbots/{bot.public_id}/public/chat/",
@@ -302,7 +302,85 @@ class PublicChatbotErrorTests(TestCase):
         self.assertEqual(response.json()["code"], "ResourceNotFoundException")
         self.assertIn("model", response.json())
         self.assertNotIn("details", response.json())
-        self.assertIn("ResourceNotFoundException", logs.output[0])
+        self.assertTrue(any("ResourceNotFoundException" in line for line in logs.output))
+
+
+class BedrockFallbackTests(TestCase):
+    def _error(self, code, message=""):
+        from botocore.exceptions import ClientError
+
+        return ClientError({"Error": {"Code": code, "Message": message}}, "InvokeModel")
+
+    def test_unavailable_model_falls_back_in_order(self):
+        from unittest import mock
+
+        from .bedrock import FALLBACK_MODEL_IDS, invoke_claude
+
+        client = mock.Mock()
+        client.invoke_model.side_effect = [self._error("ResourceNotFoundException"), "ok"]
+        with self.assertLogs("api.bedrock", level="WARNING"):
+            self.assertEqual(invoke_claude(client, "anthropic.claude-3-haiku-20240307-v1:0", "{}"), "ok")
+        self.assertEqual(
+            [call.kwargs["modelId"] for call in client.invoke_model.call_args_list],
+            ["anthropic.claude-3-haiku-20240307-v1:0", FALLBACK_MODEL_IDS[0]],
+        )
+
+    def test_end_of_life_validation_error_falls_back(self):
+        from unittest import mock
+
+        from .bedrock import invoke_claude
+
+        client = mock.Mock()
+        client.invoke_model.side_effect = [
+            self._error("ValidationException", "This model version has reached the end of its life."),
+            "ok",
+        ]
+        with self.assertLogs("api.bedrock", level="WARNING"):
+            self.assertEqual(invoke_claude(client, "old-model", "{}"), "ok")
+
+    def test_other_errors_are_not_retried(self):
+        from unittest import mock
+
+        from .bedrock import invoke_claude
+
+        client = mock.Mock()
+        client.invoke_model.side_effect = self._error("ThrottlingException")
+        with self.assertRaises(Exception):
+            invoke_claude(client, "old-model", "{}")
+        self.assertEqual(client.invoke_model.call_count, 1)
+
+    def test_last_error_raised_when_every_model_fails(self):
+        from unittest import mock
+
+        from .bedrock import FALLBACK_MODEL_IDS, invoke_claude
+
+        client = mock.Mock()
+        client.invoke_model.side_effect = self._error("AccessDeniedException")
+        with self.assertLogs("api.bedrock", level="WARNING"), self.assertRaises(Exception):
+            invoke_claude(client, "old-model", "{}")
+        self.assertEqual(client.invoke_model.call_count, 1 + len(FALLBACK_MODEL_IDS))
+
+    def test_public_chatbot_answers_through_fallback(self):
+        import io
+        from unittest import mock
+
+        from .models import CustomChatbot
+
+        owner = User.objects.create_user(username="bot-owner2", password="StrongPass123!")
+        bot = CustomChatbot.objects.create(user=owner, name="Shop", metadata_text="We sell shoes.", public_id="pubFallback1")
+        answer = {"body": io.BytesIO(json.dumps({"content": [{"text": "Hello! We sell shoes."}]}).encode())}
+        client = mock.Mock()
+        client.invoke_model.side_effect = [self._error("ResourceNotFoundException"), answer]
+        with mock.patch("api.views.custom_chatbot_views._bedrock_client", return_value=client), self.assertLogs(
+            "api.bedrock", level="WARNING"
+        ):
+            response = Client().post(
+                f"/api/chatbots/{bot.public_id}/public/chat/",
+                data=json.dumps({"message": "hi"}),
+                content_type="application/json",
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], "Hello! We sell shoes.")
 
 
 class AuthCsrfTests(TestCase):
