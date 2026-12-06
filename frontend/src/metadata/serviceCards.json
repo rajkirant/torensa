@@ -2491,10 +2491,10 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Open the tool — the latest cached trend report loads automatically.",
+      "Open the tool. The latest trend report loads straight away.",
       "Read each trend card: the pattern name, how victims are hooked, what the scammer wants, and the typical target.",
       "Expand 'Sources' on any card to see the cited news or government articles with publish dates.",
-      "Click 'Refresh' to force a fresh fetch from the web (otherwise the report is cached for 6 hours).",
+      "The report updates automatically every 6 hours. Click 'Refresh' to load the newest results.",
       "Cross-check any suspicious message you received with Scam Message Detector for a per-message score."
     ],
     "faqs": [
@@ -2508,7 +2508,7 @@
       },
       {
         "q": "How fresh is the data?",
-        "a": "Results are cached for 6 hours to keep API costs low. Click Refresh to force a new fetch from the web at any time."
+        "a": "The tracker checks the web for new reports every 6 hours, so the page always opens on a recent report without waiting. Click Refresh to load the newest results."
       },
       {
         "q": "Is this advice tailored to my country?",

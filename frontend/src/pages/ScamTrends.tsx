@@ -139,11 +139,11 @@ export default function ScamTrends() {
       }
       setData(payload as TrendsResponse);
       setStatusMessage({
-        success: refresh
+        success: !payload.cached
           ? "Refreshed from the web."
-          : payload.cached
-          ? "Loaded from cache (refreshes every 6 hours)."
-          : "Loaded.",
+          : refresh
+          ? "Already up to date. Trends update automatically every 6 hours."
+          : "Latest trends loaded. They update automatically every 6 hours.",
       });
     } catch {
       setStatusMessage({ error: "Network error. Please try again." });
@@ -210,7 +210,7 @@ export default function ScamTrends() {
                 </Typography>
               )}
             </Box>
-            <Tooltip title="Force a fresh fetch from the web (bypasses 6h cache)">
+            <Tooltip title="Trends update automatically every 6 hours. Refresh fetches the newest results.">
               <span>
                 <Button
                   variant="contained"
