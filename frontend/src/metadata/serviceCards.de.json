@@ -1523,7 +1523,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Senden Sie in Sekunden einen wunderschönen animierten Gruß zu jedem Fest. Wählen Sie eine Festvorlage (Diwali zum Start, weitere folgen), eine Nachricht, einen Empfängernamen, und wir erstellen ein animiertes GIF mit funkelnden Sternen und Ihrem Wunsch.",
+    "detailedDescription": "Senden Sie in Sekunden einen wunderschönen animierten Gruß zu jedem Fest. Wählen Sie eine Festvorlage (Weihnachten, Neujahr oder Diwali), eine Nachricht, einen Empfängernamen, und wir erstellen ein animiertes GIF mit funkelnden Sternen und Ihrem Wunsch.",
     "categoryId": "entertainment",
     "keywords": [
       "Festtagsgruß",
@@ -1548,7 +1548,7 @@
       },
       {
         "q": "Welche Feste werden unterstützt?",
-        "a": "Diwali ist verfügbar. Weitere Feste werden bald hinzugefügt."
+        "a": "Weihnachten, Neujahr und Diwali. Das nächste Fest steht oben in der Liste, weitere folgen."
       },
       {
         "q": "Spielt das GIF in WhatsApp ab?",

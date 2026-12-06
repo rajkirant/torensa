@@ -1469,7 +1469,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Send a beautiful animated greeting for any festival in seconds. Choose a festival template (Diwali to start, more coming), pick or write a personalised message, add the recipient's name, and we'll generate an animated GIF with twinkling sparkles and your custom greeting. Perfect for sharing in WhatsApp groups, family chats, or social media.",
+    "detailedDescription": "Send a beautiful animated greeting for any festival in seconds. Choose a festival template (Christmas, New Year or Diwali), pick or write a personalised message, add the recipient's name, and we'll generate an animated GIF with twinkling sparkles and your custom greeting. Perfect for sharing in WhatsApp groups, family chats, or social media.",
     "categoryId": "entertainment",
     "keywords": [
       "festival greeting",
@@ -1498,7 +1498,7 @@
       },
       {
         "q": "What festivals are supported?",
-        "a": "Diwali is available now. More festivals will be added soon."
+        "a": "Christmas, New Year and Diwali. The next festival comes first in the list, and more will be added."
       },
       {
         "q": "Will the GIF play in WhatsApp?",

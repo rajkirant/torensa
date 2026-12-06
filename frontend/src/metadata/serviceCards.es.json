@@ -1506,7 +1506,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Envía un hermoso saludo animado para cualquier festividad en segundos. Elige una plantilla de festividad (Diwali para empezar, más por venir), selecciona o escribe un mensaje personalizado, añade el nombre del destinatario y generaremos un GIF animado con destellos parpadeantes y tu saludo a medida. Perfecto para compartir en grupos de WhatsApp, chats familiares o redes sociales.",
+    "detailedDescription": "Envía un hermoso saludo animado para cualquier festividad en segundos. Elige una plantilla de festividad (Navidad, Año Nuevo o Diwali), selecciona o escribe un mensaje personalizado, añade el nombre del destinatario y generaremos un GIF animado con destellos parpadeantes y tu saludo a medida. Perfecto para compartir en grupos de WhatsApp, chats familiares o redes sociales.",
     "categoryId": "entertainment",
     "keywords": [
       "saludo festivo",
@@ -1535,7 +1535,7 @@
       },
       {
         "q": "¿Qué festividades se admiten?",
-        "a": "Diwali está disponible ahora. Pronto se añadirán más festividades."
+        "a": "Navidad, Año Nuevo y Diwali. La próxima festividad aparece primero en la lista y se añadirán más."
       },
       {
         "q": "¿El GIF se reproducirá en WhatsApp?",
