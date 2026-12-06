@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from "react";
+import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
@@ -64,22 +64,15 @@ function languagesWithPage(path: string) {
   return LANGUAGES.filter((language) => findPublicTool(language, path));
 }
 
-declare function gtag(...args: unknown[]): void;
-
+// Page views are not sent from here. The Google tag in index.html records the
+// first page view itself, and GA4's enhanced measurement records page changes
+// inside the app (with the right title). Sending page_view here as well
+// counted every page twice.
 export default function SeoManager() {
   const location = useLocation();
   const { t } = useTranslation();
   const { language } = useLanguage();
   const serviceCards = useServiceCards();
-
-  useEffect(() => {
-    if (typeof gtag !== "undefined") {
-      gtag("event", "page_view", {
-        page_path: location.pathname,
-        page_search: location.search,
-      });
-    }
-  }, [location.pathname, location.search]);
 
   const activeCards = useMemo(
     () => getActiveServiceCards(serviceCards as ServiceCardConfig[]),
