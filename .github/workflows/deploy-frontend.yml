@@ -65,7 +65,11 @@ jobs:
           while IFS= read -r -d '' page; do
             EXCLUDES+=(--exclude "${page%.html}")
           done < <(cd frontend/dist/_prerender && find . -name '*.html' -printf '%P\0')
-          aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --exclude "assets/*" --exclude "_prerender/*" "${EXCLUDES[@]}"
+          # Sitemaps and build-info.json are written by Post Frontend Deploy, not
+          # the build, so the sync must not delete them. Deleting them left the
+          # site without a sitemap for a few minutes after every deploy, and made
+          # Post Frontend Deploy treat every URL as new and send it to IndexNow.
+          aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --exclude "assets/*" --exclude "_prerender/*" --exclude "sitemap*.xml" --exclude "metadata/*" "${EXCLUDES[@]}"
           aws s3 sync frontend/dist/assets/ s3://${{ secrets.S3_BUCKET_NAME }}/assets/ --cache-control "public,max-age=31536000,immutable"
           for file in frontend/dist/*.html; do
             if [ -f "$file" ]; then
