@@ -149,26 +149,36 @@ jobs:
 
           NS = {"ns": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
-          def parse_urls(xml_path: Path) -> set[str]:
+          def parse_urls(xml_path: Path) -> dict[str, str]:
+              """Map each URL in a sitemap to its <lastmod> ("" when absent)."""
               try:
                   root = ET.parse(xml_path).getroot()
-                  return {loc.text.strip() for loc in root.findall(".//ns:loc", NS) if loc.text}
               except Exception:
-                  return set()
+                  return {}
+              urls = {}
+              for url in root.findall("ns:url", NS):
+                  loc = url.findtext("ns:loc", default="", namespaces=NS).strip()
+                  if loc:
+                      urls[loc] = url.findtext("ns:lastmod", default="", namespaces=NS).strip()
+              return urls
 
           new_dir = Path("frontend/public")
           old_dir = Path("/tmp/current-sitemaps")
 
-          new_urls = set()
-          old_urls = set()
+          new_urls = {}
+          old_urls = {}
           for lang_file in ["sitemap-en.xml", "sitemap-de.xml", "sitemap-nl.xml", "sitemap-es.xml", "sitemap-ru.xml"]:
-              new_urls |= parse_urls(new_dir / lang_file)
-              old_urls |= parse_urls(old_dir / lang_file)
+              new_urls.update(parse_urls(new_dir / lang_file))
+              old_urls.update(parse_urls(old_dir / lang_file))
 
           if os.environ.get("INDEXNOW_ALL") == "true":
               changed_urls = sorted(new_urls)
           else:
-              changed_urls = sorted(new_urls.symmetric_difference(old_urls))
+              # Added or updated pages (a new <lastmod>), plus removed ones, which
+              # IndexNow also accepts so search engines can drop them sooner.
+              added_or_updated = {url for url, lastmod in new_urls.items() if old_urls.get(url) != lastmod}
+              removed = set(old_urls) - set(new_urls)
+              changed_urls = sorted(added_or_updated | removed)
 
           if not changed_urls:
               print("No URL changes detected; skipping IndexNow.")
