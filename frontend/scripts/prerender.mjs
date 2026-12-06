@@ -244,6 +244,7 @@ function pageFrame(lang, path, main, { listAllTools = true } = {}) {
     `<footer>${allTools}`,
     `<p>${otherLanguages}</p>`,
     `<p>${link(withLanguagePrefix("/about", lang), t(lang, "footer.about"))} · ${link(withLanguagePrefix("/privacy", lang), t(lang, "footer.privacy"))} · ${link(withLanguagePrefix("/terms", lang), t(lang, "footer.terms"))} · ${link(REPO_URL, "GitHub")}</p>`,
+    `<p><a href="https://twelve.tools" rel="noopener"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" loading="lazy"></a></p>`,
     `<p>© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</p>`,
     `</footer></div>`,
   ].join("\n");

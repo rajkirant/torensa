@@ -1,24 +1,13 @@
-import { useEffect, useState } from "react";
 import { Theme } from "@mui/material/styles";
 
 import { footerBadgesRow, footerLinkStyle } from "../../styles/appStyles";
-
-const VISIBLE_MS = 5000;
 
 type FooterBadgesProps = {
   theme: Theme;
 };
 
+// Stays visible: directories that list Torensa can check for their badge.
 export default function FooterBadges({ theme }: FooterBadgesProps) {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), VISIBLE_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  if (!visible) return null;
-
   return (
     <div style={footerBadgesRow}>
       <a
