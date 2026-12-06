@@ -1900,7 +1900,7 @@
     "ctaLabel": "Rastrear hábitos",
     "offlineEnabled": false,
     "authRequired": true,
-    "detailedDescription": "Crea una lista de hábitos que quieras realizar cada día, cada uno con un valor de puntos personalizado. Marca los hábitos completados diariamente para ganar puntos. Un gráfico de barras muestra tus puntos de los últimos 14 días para que puedas medir tu constancia. Todos los datos se almacenan localmente en tu navegador.",
+    "detailedDescription": "Crea una lista de hábitos que quieras realizar cada día, cada uno con un valor de puntos personalizado. Marca los hábitos completados diariamente para ganar puntos. Un gráfico de barras muestra tus puntos de los últimos 14 días para que puedas medir tu constancia. Tus hábitos y tu historial se guardan en tu cuenta de Torensa, así que necesitas iniciar sesión.",
     "categoryId": "health-wellbeing",
     "keywords": [
       "hábito",
@@ -1926,11 +1926,11 @@
     "faqs": [
       {
         "q": "¿Dónde se almacenan mis datos?",
-        "a": "Todos los hábitos y datos de finalización se guardan en el almacenamiento local de tu navegador. Nada se envía a un servidor."
+        "a": "En tu cuenta de Torensa. Necesitas iniciar sesión para usar el seguimiento, y tus hábitos e historial están disponibles en cualquier dispositivo donde inicies sesión."
       },
       {
         "q": "¿Puedo usarlo sin conexión?",
-        "a": "Sí, el seguimiento de hábitos funciona totalmente sin conexión, ya que todo el procesamiento ocurre en tu navegador."
+        "a": "No. Cada hábito marcado se guarda en tu cuenta, así que necesitas conexión a internet."
       },
       {
         "q": "¿El gráfico se reinicia?",

@@ -1849,7 +1849,7 @@
     "ctaLabel": "Track Habits",
     "offlineEnabled": false,
     "authRequired": true,
-    "detailedDescription": "Build a list of habits you want to do every day, each with a custom point value. Check off completed habits daily to earn points. A bar chart shows your points over the last 14 days so you can track your consistency. All data is stored locally in your browser.",
+    "detailedDescription": "Build a list of habits you want to do every day, each with a custom point value. Check off completed habits daily to earn points. A bar chart shows your points over the last 14 days so you can track your consistency. Your habits and history are saved to your Torensa account, so you need to log in.",
     "categoryId": "health-wellbeing",
     "keywords": [
       "habit",
@@ -1875,11 +1875,11 @@
     "faqs": [
       {
         "q": "Where is my data stored?",
-        "a": "All habits and completion data are stored in your browser's local storage. Nothing is sent to a server."
+        "a": "In your Torensa account. You need to log in to use the tracker, and your habits and history are available on any device you log in from."
       },
       {
         "q": "Can I use this offline?",
-        "a": "Yes, the habit tracker works fully offline since all processing happens in your browser."
+        "a": "No. Each check-off is saved to your account, so the tracker needs an internet connection."
       },
       {
         "q": "Does the chart reset?",

@@ -1828,7 +1828,7 @@
     "ctaLabel": "Gewoonten bijhouden",
     "offlineEnabled": false,
     "authRequired": true,
-    "detailedDescription": "Maak een lijst met gewoonten die je elke dag wilt doen, elk met een aangepaste puntwaarde. Vink voltooide gewoonten af om punten te verdienen. Een staafdiagram toont je punten gedurende de afgelopen 14 dagen zodat je je consistentie kunt volgen. Alle gegevens worden lokaal in je browser opgeslagen.",
+    "detailedDescription": "Maak een lijst met gewoonten die je elke dag wilt doen, elk met een aangepaste puntwaarde. Vink voltooide gewoonten af om punten te verdienen. Een staafdiagram toont je punten gedurende de afgelopen 14 dagen zodat je je consistentie kunt volgen. Je gewoonten en geschiedenis worden opgeslagen in je Torensa-account, dus je moet ingelogd zijn.",
     "categoryId": "health-wellbeing",
     "keywords": [
       "gewoonte",
@@ -1854,11 +1854,11 @@
     "faqs": [
       {
         "q": "Waar worden mijn gegevens opgeslagen?",
-        "a": "Alle gewoonten en voltooiingsgegevens worden opgeslagen in de lokale opslag van je browser. Niets wordt naar een server verzonden."
+        "a": "In je Torensa-account. Je moet ingelogd zijn om de tracker te gebruiken, en je gewoonten en geschiedenis zijn beschikbaar op elk apparaat waarop je inlogt."
       },
       {
         "q": "Kan ik dit offline gebruiken?",
-        "a": "Ja, de habittracker werkt volledig offline omdat alle verwerking in je browser plaatsvindt."
+        "a": "Nee. Elke afvinking wordt in je account opgeslagen, dus de tracker heeft een internetverbinding nodig."
       },
       {
         "q": "Stelt het diagram in?",

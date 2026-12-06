@@ -1932,7 +1932,7 @@
     "ctaLabel": "Gewohnheiten verfolgen",
     "offlineEnabled": false,
     "authRequired": true,
-    "detailedDescription": "Erstellen Sie eine Liste täglicher Gewohnheiten mit individuellen Punktwerten. Haken Sie erledigte Gewohnheiten ab, sammeln Sie Punkte und sehen Sie Ihren Verlauf der letzten 14 Tage in einem Balkendiagramm. Alle Daten werden lokal im Browser gespeichert.",
+    "detailedDescription": "Erstellen Sie eine Liste täglicher Gewohnheiten mit individuellen Punktwerten. Haken Sie erledigte Gewohnheiten ab, sammeln Sie Punkte und sehen Sie Ihren Verlauf der letzten 14 Tage in einem Balkendiagramm. Gewohnheiten und Verlauf werden in Ihrem Torensa-Konto gespeichert, daher ist eine Anmeldung nötig.",
     "categoryId": "health-wellbeing",
     "keywords": [
       "habit",
@@ -1959,11 +1959,11 @@
     "faqs": [
       {
         "q": "Wo werden meine Daten gespeichert?",
-        "a": "Alle Gewohnheiten und Erledigungsdaten werden im lokalen Speicher Ihres Browsers abgelegt. Es wird nichts an einen Server gesendet."
+        "a": "In Ihrem Torensa-Konto. Für den Tracker müssen Sie angemeldet sein, und Ihre Gewohnheiten und Ihr Verlauf sind auf jedem Gerät verfügbar, auf dem Sie sich anmelden."
       },
       {
         "q": "Kann ich das Tool offline nutzen?",
-        "a": "Ja, der Gewohnheiten‑Tracker funktioniert vollständig offline, da alles im Browser läuft."
+        "a": "Nein. Jedes Abhaken wird in Ihrem Konto gespeichert, daher braucht der Tracker eine Internetverbindung."
       },
       {
         "q": "Setzt sich das Diagramm zurück?",
