@@ -584,7 +584,7 @@ export default function ChatbotPlans() {
             },
             {
               q: "Can I switch plans mid-month?",
-              a: "Yes. Choose another plan and complete Razorpay checkout. Your new limits apply after verification.",
+              a: "Yes. Choose another plan and complete the PayPal checkout. Your new limits apply after verification.",
             },
             {
               q: "Is there a free trial?",
