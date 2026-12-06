@@ -2,6 +2,7 @@ import React, {
   createContext,
   useContext,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 import Card from "@mui/material/Card";
@@ -27,6 +28,7 @@ import BackButton from "./buttons/BackButton";
 import {
   type ServiceCardConfig,
   findServiceCardByPath,
+  getRelatedServiceCards,
 } from "../utils/serviceCards";
 import { useTranslation } from "react-i18next";
 import ReviewSection from "./ReviewSection";
@@ -115,6 +117,13 @@ export default function PageContainer({
 
   const title = meta?.name;
   const advancedOptionsEnabled = Boolean(meta?.advancedOptionsEnabled);
+  const relatedTools = useMemo(
+    () =>
+      meta
+        ? getRelatedServiceCards(serviceCards as ServiceCardConfig[], meta)
+        : [],
+    [meta, serviceCards],
+  );
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
 
   useEffect(() => {
@@ -300,6 +309,68 @@ export default function PageContainer({
                     ))}
                   </Box>
                 )}
+              </Box>
+            )}
+            {relatedTools.length > 0 && (
+              <Box component="nav" aria-label={t("tool.relatedTools")}>
+                <Typography
+                  variant="h6"
+                  component="h2"
+                  fontWeight={700}
+                  gutterBottom
+                  sx={{ fontSize: "1rem", letterSpacing: 0.3, mb: 1.5 }}
+                >
+                  {t("tool.relatedTools")}
+                </Typography>
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: {
+                      xs: "1fr",
+                      sm: "1fr 1fr",
+                      md: "1fr 1fr 1fr",
+                    },
+                    gap: 1.5,
+                  }}
+                >
+                  {relatedTools.map((tool) => (
+                    <Box
+                      key={tool.id}
+                      component={RouterLink}
+                      to={withLanguagePrefix(tool.path, language)}
+                      sx={{
+                        display: "block",
+                        p: 1.5,
+                        borderRadius: 2,
+                        border: "1px solid",
+                        borderColor: "divider",
+                        color: "inherit",
+                        textDecoration: "none",
+                        transition: "border-color 0.2s ease, background 0.2s ease",
+                        "&:hover": {
+                          borderColor: "primary.main",
+                          background: alpha(muiTheme.palette.primary.main, 0.06),
+                        },
+                      }}
+                    >
+                      <Typography variant="body2" fontWeight={700}>
+                        {tool.name}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{
+                          display: "-webkit-box",
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: "vertical",
+                          overflow: "hidden",
+                        }}
+                      >
+                        {tool.description}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
               </Box>
             )}
             {meta && (

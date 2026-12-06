@@ -1,0 +1,149 @@
+{
+  "siteUrl": "https://torensa.com",
+  "siteName": "Torensa",
+  "ogImage": "/og-image.png",
+  "ogImageWidth": 1200,
+  "ogImageHeight": 630,
+  "defaultLanguage": "en",
+  "languages": ["en", "de", "nl", "es", "ru"],
+  "languageNames": {
+    "en": "English",
+    "de": "Deutsch",
+    "nl": "Nederlands",
+    "es": "Español",
+    "ru": "Русский"
+  },
+  "ogLocales": {
+    "en": "en_US",
+    "de": "de_DE",
+    "nl": "nl_NL",
+    "es": "es_ES",
+    "ru": "ru_RU"
+  },
+  "publicStaticRoutes": ["/", "/about", "/privacy", "/terms"],
+  "noIndexRoutes": ["/login", "/signup", "/verify-email"],
+  "routes": {
+    "/": {
+      "en": {
+        "title": "Torensa: Free Video, PDF & Image Tools Online, No Signup Needed",
+        "description": "Free AI image generator, QR code generator, PDF merger, image compressor, video tools & more. No account needed, works instantly in your browser."
+      },
+      "de": {
+        "title": "Torensa: Kostenlose Video-, PDF- & Bild-Tools online, ohne Anmeldung",
+        "description": "Kostenloser KI-Bildgenerator, QR-Code-Generator, PDF zusammenfügen, Bildkompressor, Video-Tools und mehr. Kein Konto nötig, läuft sofort im Browser."
+      },
+      "nl": {
+        "title": "Torensa: Gratis video-, pdf- en afbeeldingstools online, zonder account",
+        "description": "Gratis AI-afbeeldingsgenerator, QR-codegenerator, pdf samenvoegen, afbeeldingen comprimeren, videotools en meer. Geen account nodig, werkt direct in je browser."
+      },
+      "es": {
+        "title": "Torensa: Herramientas gratis de vídeo, PDF e imagen online, sin registro",
+        "description": "Generador de imágenes con IA, generador de códigos QR, unir PDF, compresor de imágenes, herramientas de vídeo y más. Sin cuenta, funciona al instante en tu navegador."
+      },
+      "ru": {
+        "title": "Torensa: бесплатные онлайн-инструменты для видео, PDF и изображений без регистрации",
+        "description": "Бесплатный ИИ-генератор изображений, генератор QR-кодов, объединение PDF, сжатие изображений, видеоинструменты и многое другое. Без аккаунта, работает прямо в браузере."
+      }
+    },
+    "/about": {
+      "en": {
+        "title": "About Torensa | Free Open-Source Productivity Tools",
+        "description": "Learn about Torensa, our mission to build free open-source productivity tools for everyone, the team behind the project, and how to get in touch with us."
+      },
+      "de": {
+        "title": "Über Torensa | Kostenlose Open-Source-Tools",
+        "description": "Erfahren Sie mehr über Torensa: die Mission, kostenlose Open-Source-Tools für alle zu bauen, wer hinter dem Projekt steht und wie Sie Kontakt aufnehmen."
+      },
+      "nl": {
+        "title": "Over Torensa | Gratis open-source tools",
+        "description": "Lees meer over Torensa: de missie om gratis open-source tools voor iedereen te bouwen, wie erachter zit en hoe je contact opneemt."
+      },
+      "es": {
+        "title": "Acerca de Torensa | Herramientas gratuitas de código abierto",
+        "description": "Conoce Torensa: la misión de crear herramientas gratuitas y de código abierto para todos, quién está detrás del proyecto y cómo contactar."
+      },
+      "ru": {
+        "title": "О Torensa | Бесплатные инструменты с открытым кодом",
+        "description": "Узнайте о Torensa: миссия проекта, бесплатные инструменты с открытым исходным кодом для всех, кто стоит за проектом и как с нами связаться."
+      }
+    },
+    "/privacy": {
+      "en": {
+        "title": "Privacy Policy | Torensa",
+        "description": "Learn how Torensa collects, uses, and protects your information. Covers cookies, analytics, advertising, and your data rights."
+      },
+      "de": {
+        "title": "Datenschutzerklärung | Torensa",
+        "description": "Wie Torensa Informationen erfasst, verwendet und schützt: Cookies, Analyse, Werbung und Ihre Rechte an Ihren Daten."
+      },
+      "nl": {
+        "title": "Privacybeleid | Torensa",
+        "description": "Hoe Torensa informatie verzamelt, gebruikt en beschermt: cookies, analytics, advertenties en je rechten over je gegevens."
+      },
+      "es": {
+        "title": "Política de privacidad | Torensa",
+        "description": "Cómo Torensa recopila, usa y protege la información: cookies, analítica, publicidad y tus derechos sobre tus datos."
+      },
+      "ru": {
+        "title": "Политика конфиденциальности | Torensa",
+        "description": "Как Torensa собирает, использует и защищает информацию: файлы cookie, аналитика, реклама и ваши права на данные."
+      }
+    },
+    "/terms": {
+      "en": {
+        "title": "Terms of Service | Torensa",
+        "description": "Read the Terms of Service for using Torensa tools, including acceptable use, intellectual property, and liability."
+      },
+      "de": {
+        "title": "Nutzungsbedingungen | Torensa",
+        "description": "Die Nutzungsbedingungen für Torensa-Tools: zulässige Nutzung, geistiges Eigentum und Haftung."
+      },
+      "nl": {
+        "title": "Gebruiksvoorwaarden | Torensa",
+        "description": "De gebruiksvoorwaarden voor Torensa-tools: toegestaan gebruik, intellectueel eigendom en aansprakelijkheid."
+      },
+      "es": {
+        "title": "Términos del servicio | Torensa",
+        "description": "Los términos del servicio para usar las herramientas de Torensa: uso aceptable, propiedad intelectual y responsabilidad."
+      },
+      "ru": {
+        "title": "Условия обслуживания | Torensa",
+        "description": "Условия использования инструментов Torensa: допустимое использование, интеллектуальная собственность и ответственность."
+      }
+    },
+    "/login": {
+      "en": {
+        "title": "Login to Torensa | Access Your Free Online Tools",
+        "description": "Sign in to your Torensa account to access protected tools, save your preferences, manage your custom AI chatbots, and continue where you left off."
+      }
+    },
+    "/signup": {
+      "en": {
+        "title": "Sign Up for Torensa | Create a Free Account Today",
+        "description": "Create your free Torensa account to get started with all available tools, build custom AI chatbots, save preferences, and unlock additional features."
+      }
+    },
+    "/verify-email": {
+      "en": {
+        "title": "Verify Your Email | Torensa",
+        "description": "Confirm your email address to finish setting up your Torensa account."
+      }
+    },
+    "/chatbot-plans": {
+      "en": {
+        "title": "Chatbot Plans & Pricing | Torensa",
+        "description": "Choose a plan for your custom AI chatbot. Free, Starter, Pro, and Business tiers. Scale your knowledge base, message limits, and number of bots."
+      }
+    },
+    "/donate": {
+      "en": {
+        "title": "Donate to Torensa | Keep These Tools Free",
+        "description": "Support Torensa with a one-time donation to keep these privacy-friendly online tools free, open source, and ad-light for everyone."
+      }
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found | Torensa",
+    "description": "The requested page could not be found. Explore Torensa tools from the homepage."
+  }
+}

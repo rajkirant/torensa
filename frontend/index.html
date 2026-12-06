@@ -4,6 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" />
+    <!-- scripts/prerender.mjs writes each page's content into #root for
+         crawlers and link previews. The app replaces it, so hide it as soon as
+         JavaScript runs to avoid a flash. data-cfasync stops Cloudflare
+         Rocket Loader from deferring this script. -->
+    <script data-cfasync="false">
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      .js #root > [data-prerendered] {
+        display: none;
+      }
+    </style>
     <!-- Non-blocking global CSS (requires public/styles.css) -->
     <link
       rel="preload"
@@ -50,8 +62,6 @@
     </script>
   </head>
   <body>
-    <!-- <script src="https://pl29269084.profitablecpmratenetwork.com/bf/f4/76/bff476bfc7b9a32acb92357721381ad4.js"></script> -->
-
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

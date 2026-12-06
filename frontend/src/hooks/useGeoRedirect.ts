@@ -38,7 +38,8 @@ const COUNTRY_TO_LANGUAGE: Record<string, LanguageCode> = {
   TJ: "ru", // Tajikistan
   TM: "ru", // Turkmenistan
   UZ: "ru", // Uzbekistan
-  UA: "ru", // Ukraine
+  // Ukraine is left out on purpose: sending Ukrainian visitors to a Russian
+  // page by default is likely to offend, so they stay on English.
   MD: "ru", // Moldova
 };
 

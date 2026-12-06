@@ -8,6 +8,11 @@ on:
     workflows: ["Deploy Frontend"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: "Send every sitemap URL to IndexNow (Bing, Yandex), not only added or removed ones"
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
@@ -68,28 +73,6 @@ jobs:
         run: |
           echo "VITE_API_URL=${{ secrets.VITE_API_URL }}" > .env.production
 
-      # - name: Install Chromium for prerender
-      #   working-directory: frontend
-      #   run: npx puppeteer browsers install chrome
-
-      # - name: Build and prerender
-      #   working-directory: frontend
-      #   run: |
-      #     pnpm run build
-      #     pnpm run prerender
-
-      # - name: Deploy prerendered HTML to S3
-      #   run: |
-      #     for file in $(find frontend/dist -name "index.html"); do
-      #       key="${file#frontend/dist/}"
-      #       aws s3 cp "$file" "s3://${{ secrets.S3_BUCKET_NAME }}/$key" \
-      #         --content-type "text/html; charset=utf-8" \
-      #         --cache-control "public,max-age=0,must-revalidate"
-      #     done
-      #     aws s3 cp frontend/dist/llms.txt "s3://${{ secrets.S3_BUCKET_NAME }}/llms.txt" \
-      #       --content-type "text/plain; charset=utf-8" \
-      #       --cache-control "public,max-age=3600" || true
-
       - name: Generate sitemaps
         working-directory: frontend
         run: pnpm run sitemap:generate
@@ -102,13 +85,14 @@ jobs:
           aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-de.xml /tmp/current-sitemaps/sitemap-de.xml || true
           aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-nl.xml /tmp/current-sitemaps/sitemap-nl.xml || true
           aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-es.xml /tmp/current-sitemaps/sitemap-es.xml || true
+          aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-ru.xml /tmp/current-sitemaps/sitemap-ru.xml || true
 
       - name: Check for sitemap changes
         id: sitemap_diff
         shell: bash
         run: |
           changed=false
-          for file in frontend/public/sitemap.xml frontend/public/sitemap-en.xml frontend/public/sitemap-de.xml frontend/public/sitemap-nl.xml frontend/public/sitemap-es.xml; do
+          for file in frontend/public/sitemap.xml frontend/public/sitemap-en.xml frontend/public/sitemap-de.xml frontend/public/sitemap-nl.xml frontend/public/sitemap-es.xml frontend/public/sitemap-ru.xml; do
             filename=$(basename "$file")
             current="/tmp/current-sitemaps/$filename"
             if [ ! -f "$current" ]; then
@@ -137,7 +121,7 @@ jobs:
       - name: Deploy sitemaps to S3
         if: steps.sitemap_diff.outputs.changed == 'true'
         run: |
-          for file in sitemap.xml sitemap-en.xml sitemap-de.xml sitemap-nl.xml sitemap-es.xml; do
+          for file in sitemap.xml sitemap-en.xml sitemap-de.xml sitemap-nl.xml sitemap-es.xml sitemap-ru.xml; do
             aws s3 cp "frontend/public/$file" "s3://${{ secrets.S3_BUCKET_NAME }}/$file" \
               --content-type "application/xml" \
               --cache-control "public,max-age=3600"
@@ -148,14 +132,17 @@ jobs:
         run: |
           aws cloudfront create-invalidation \
             --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
-            --paths "/sitemap.xml" "/sitemap-en.xml" "/sitemap-de.xml" "/sitemap-nl.xml" "/sitemap-es.xml"
+            --paths "/sitemap.xml" "/sitemap-en.xml" "/sitemap-de.xml" "/sitemap-nl.xml" "/sitemap-es.xml" "/sitemap-ru.xml"
 
       - name: Submit IndexNow for changed URLs
-        if: steps.sitemap_diff.outputs.changed == 'true'
+        if: steps.sitemap_diff.outputs.changed == 'true' || inputs.indexnow_all
         shell: bash
+        env:
+          INDEXNOW_ALL: ${{ inputs.indexnow_all }}
         run: |
           python3 - <<'PY'
           import json
+          import os
           import sys
           import xml.etree.ElementTree as ET
           from pathlib import Path
@@ -174,11 +161,14 @@ jobs:
 
           new_urls = set()
           old_urls = set()
-          for lang_file in ["sitemap-en.xml", "sitemap-de.xml", "sitemap-nl.xml", "sitemap-es.xml"]:
+          for lang_file in ["sitemap-en.xml", "sitemap-de.xml", "sitemap-nl.xml", "sitemap-es.xml", "sitemap-ru.xml"]:
               new_urls |= parse_urls(new_dir / lang_file)
               old_urls |= parse_urls(old_dir / lang_file)
 
-          changed_urls = sorted(new_urls.symmetric_difference(old_urls))
+          if os.environ.get("INDEXNOW_ALL") == "true":
+              changed_urls = sorted(new_urls)
+          else:
+              changed_urls = sorted(new_urls.symmetric_difference(old_urls))
 
           if not changed_urls:
               print("No URL changes detected; skipping IndexNow.")

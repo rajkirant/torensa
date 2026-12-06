@@ -12,7 +12,8 @@
     "about": "Acerca de",
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "allTools": "Todas las herramientas"
   },
   "home": {
     "heroTitle": "Herramientas online gratuitas,",
@@ -36,7 +37,8 @@
     "showAdvanced": "Mostrar opciones avanzadas",
     "howToUse": "Cómo usarlo",
     "faqs": "Preguntas frecuentes",
-    "back": "Volver"
+    "back": "Volver",
+    "relatedTools": "Herramientas relacionadas"
   },
   "notFound": {
     "title": "Página no encontrada",

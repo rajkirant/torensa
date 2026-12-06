@@ -70,7 +70,7 @@ function routeUrl(route, lang) {
 
 // ── Sitemap XML builders ────────────────────────────────────────────
 
-function buildLanguageSitemapXml(routes, lang, lastmodMap) {
+function buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang) {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -85,18 +85,23 @@ function buildLanguageSitemapXml(routes, lang, lastmodMap) {
     lines.push(`    <loc>${xmlEscape(loc)}</loc>`);
     if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
 
-    // hreflang alternates pointing to every language variant
-    for (const altLang of LANGUAGES) {
+    // hreflang alternates pointing to every language that has this page
+    const altLangs = LANGUAGES.filter((altLang) =>
+      routesByLang.get(altLang.code).has(route),
+    );
+    for (const altLang of altLangs) {
       const href = routeUrl(route, altLang);
       lines.push(
         `    <xhtml:link rel="alternate" hreflang="${altLang.code}" href="${xmlEscape(href)}"/>`,
       );
     }
     // x-default points to the default language
-    const defaultHref = routeUrl(route, DEFAULT_LANG);
-    lines.push(
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(defaultHref)}"/>`,
-    );
+    if (altLangs.includes(DEFAULT_LANG)) {
+      const defaultHref = routeUrl(route, DEFAULT_LANG);
+      lines.push(
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(defaultHref)}"/>`,
+      );
+    }
 
     lines.push("  </url>");
   }
@@ -288,6 +293,18 @@ async function resolveLastmod(
   return existingDate ?? fallbackLastmod;
 }
 
+async function readLanguageCards(lang) {
+  const fileName = lang.isDefault
+    ? "serviceCards.json"
+    : `serviceCards.${lang.code}.json`;
+  const raw = await readFile(
+    path.join(projectRoot, "src", "metadata", fileName),
+    "utf-8",
+  );
+  const cards = JSON.parse(raw.replace(/^\uFEFF/, ""));
+  return Array.isArray(cards) ? cards : [];
+}
+
 // ── Main ────────────────────────────────────────────────────────────
 
 async function main() {
@@ -334,15 +351,30 @@ async function main() {
     }),
   );
 
+  // A tool is listed for a language only when that language has it: the app
+  // shows a 404 page for tools missing from serviceCards.<lang>.json.
+  const routesByLang = new Map();
+  for (const lang of LANGUAGES) {
+    const available = new Set(Object.keys(staticRouteComponents));
+    for (const item of await readLanguageCards(lang)) {
+      if (!item || typeof item !== "object") continue;
+      if (item.authRequired === true || item.isActive === false) continue;
+      const normalized = normalizePath(item.path);
+      if (normalized && routeToComponent.has(normalized)) available.add(normalized);
+    }
+    routesByLang.set(lang.code, available);
+  }
+
   // Generate per-language sitemaps
   const writes = [];
   for (const lang of LANGUAGES) {
-    const xml = buildLanguageSitemapXml(sortedRoutes, lang, lastmodMap);
+    const routes = sortedRoutes.filter((route) =>
+      routesByLang.get(lang.code).has(route),
+    );
+    const xml = buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang);
     const filePath = path.join(publicDir, `sitemap-${lang.code}.xml`);
     writes.push(writeFile(filePath, xml, "utf-8"));
-    console.log(
-      `Generated sitemap-${lang.code}.xml with ${sortedRoutes.length} URLs`,
-    );
+    console.log(`Generated sitemap-${lang.code}.xml with ${routes.length} URLs`);
   }
 
   // Generate sitemap index
