@@ -51,9 +51,21 @@ jobs:
         working-directory: frontend
         run: pnpm run build
 
+      # Writes real HTML for every public page and language (no browser needed),
+      # so crawlers and link previews see each page's own title and content.
+      - name: Prerender static HTML
+        working-directory: frontend
+        run: pnpm run prerender
+
       - name: Deploy dist to S3
         run: |
-          aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --exclude "assets/*"
+          # Keep the current prerendered pages during the sync; they are uploaded
+          # in the next step. Keys of pages that no longer exist are deleted.
+          EXCLUDES=()
+          while IFS= read -r -d '' page; do
+            EXCLUDES+=(--exclude "${page%.html}")
+          done < <(cd frontend/dist/_prerender && find . -name '*.html' -printf '%P\0')
+          aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --exclude "assets/*" --exclude "_prerender/*" "${EXCLUDES[@]}"
           aws s3 sync frontend/dist/assets/ s3://${{ secrets.S3_BUCKET_NAME }}/assets/ --cache-control "public,max-age=31536000,immutable"
           for file in frontend/dist/*.html; do
             if [ -f "$file" ]; then
@@ -68,6 +80,18 @@ jobs:
             --include "*.svg" \
             --exclude "assets/*" \
             --cache-control "public,max-age=31536000"
+
+      # CloudFront asks S3 for the path as is ("de/pdf-merger"), so each page is
+      # stored under that key without ".html". Anything else falls back to
+      # index.html, which is how every page used to look like the home page.
+      - name: Deploy prerendered pages to S3
+        env:
+          BUCKET: ${{ secrets.S3_BUCKET_NAME }}
+        run: |
+          cd frontend/dist/_prerender
+          find . -name '*.html' -printf '%P\0' \
+            | xargs -0 -P 16 -I{} sh -c 'aws s3 cp "$1" "s3://$BUCKET/${1%.html}" --content-type "text/html; charset=utf-8" --cache-control "public,max-age=0,must-revalidate" --only-show-errors' _ {}
+          echo "Uploaded $(find . -name '*.html' | wc -l) prerendered pages"
 
       - name: Invalidate CloudFront cache
         run: |

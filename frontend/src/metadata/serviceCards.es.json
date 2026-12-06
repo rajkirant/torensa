@@ -657,9 +657,9 @@
   {
     "id": "image-crop-tool",
     "component": "ImageCropTool",
-    "name": "Herramienta de recorte de imágenes",
-    "title": "Herramienta de recorte de imágenes - Recorta y redimensiona online",
-    "description": "Recorta tus imágenes localmente con precisión de píxel y vistas previas en vivo. Exporta tus fotos editadas como PNG, JPEG o WebP sin subirlas a un servidor.",
+    "name": "Recortar imagen online",
+    "title": "Recortar imagen online gratis - Cortar fotos sin subirlas",
+    "description": "Recorta y corta imágenes online gratis con precisión de píxel y vista previa en vivo. Exporta tus fotos como PNG, JPEG o WebP sin subirlas a ningún servidor.",
     "path": "/image-crop-tool",
     "ctaLabel": "Recortar imagen",
     "offlineEnabled": true,

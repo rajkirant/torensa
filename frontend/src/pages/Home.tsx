@@ -1,5 +1,10 @@
 import React from "react";
-import { useNavigate, useOutletContext, useLocation } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useOutletContext,
+  useLocation,
+} from "react-router-dom";
 import type { CSSProperties } from "react";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Button from "@mui/material/Button";
@@ -45,6 +50,10 @@ import {
 import { toolIcons } from "../metadata/toolIcons";
 import { useTranslation } from "react-i18next";
 
+
+// The card itself is the link, so its button is drawn as a plain span:
+// a real <button> inside an <a> is invalid HTML.
+const CardButtonLabel = PrimaryButton as typeof Button;
 
 const INITIAL_VISIBLE_CARDS = 9;
 const LOAD_MORE_STEP = 6;
@@ -179,6 +188,12 @@ export default function Home() {
 
   const secondaryText: CSSProperties = {
     color: secondaryTextColor,
+  };
+  const cardLinkStyle: CSSProperties = {
+    ...cardStyle,
+    display: "block",
+    color: "inherit",
+    textDecoration: "none",
   };
   const cardsGridStyle: CSSProperties = {
     display: "grid",
@@ -436,23 +451,25 @@ export default function Home() {
           {visibleOfflineCards.map((card) => {
             const Icon = toolIcons[card.id];
             return (
-              <div
+              // A real link, so search engines can follow it to the tool page.
+              <Link
                 key={card.id}
+                to={langPath(card.path)}
                 className="card-hover"
-                style={cardStyle}
-                onClick={() => navigate(langPath(card.path))}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ")
-                    navigate(langPath(card.path));
-                }}
+                style={cardLinkStyle}
               >
                 {Icon && <Icon sx={{ mb: 1, fontSize: 32 }} />}
                 <h3>{card.name}</h3>
                 <p style={secondaryText}>{shortDescription(card.description)}</p>
-                <PrimaryButton size="small">{card.ctaLabel}</PrimaryButton>
-              </div>
+                <CardButtonLabel
+                  size="small"
+                  component="span"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  {card.ctaLabel}
+                </CardButtonLabel>
+              </Link>
             );
           })}
 
@@ -534,23 +551,25 @@ export default function Home() {
           {visibleCards.map((card) => {
             const Icon = toolIcons[card.id];
             return (
-              <div
+              // A real link, so search engines can follow it to the tool page.
+              <Link
                 key={card.id}
+                to={langPath(card.path)}
                 className="card-hover"
-                style={cardStyle}
-                onClick={() => navigate(langPath(card.path))}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ")
-                    navigate(langPath(card.path));
-                }}
+                style={cardLinkStyle}
               >
                 {Icon && <Icon sx={{ mb: 1, fontSize: 32 }} />}
                 <h3>{card.name}</h3>
                 <p style={secondaryText}>{shortDescription(card.description)}</p>
-                <PrimaryButton size="small">{card.ctaLabel}</PrimaryButton>
-              </div>
+                <CardButtonLabel
+                  size="small"
+                  component="span"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                >
+                  {card.ctaLabel}
+                </CardButtonLabel>
+              </Link>
             );
           })}
 

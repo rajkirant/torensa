@@ -1,62 +1,45 @@
-import React, { useMemo, useEffect } from "react";
+import { useMemo, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 import {
+  type LanguageCode,
   useLanguage,
   useServiceCards,
   stripLanguagePrefix,
   withLanguagePrefix,
+  getServiceCardsForLanguage,
 } from "../utils/language";
 import {
   type ServiceCardConfig,
   getActiveServiceCards,
 } from "../utils/serviceCards";
+import seo from "../metadata/seo.json";
+
+// The same tags are written into the static HTML by scripts/prerender.mjs,
+// so crawlers that do not run JavaScript see them too. Keep the two in step:
+// titles, descriptions and route lists live in metadata/seo.json and the
+// serviceCards files, and both places derive the tags from them the same way.
 
 type RouteMeta = {
   title: string;
   description: string;
 };
 
-const SITE_URL = "https://torensa.com";
-const DEFAULT_META: RouteMeta = {
-  title: "Torensa: Free Video, PDF & Image Tools Online, No Signup Needed",
-  description:
-    "Free AI image generator, QR code generator, PDF merger, image compressor, video tools & more. No account needed, works instantly in your browser.",
-};
+type SeoRoutes = Record<string, Partial<Record<LanguageCode, RouteMeta>>>;
 
-const STATIC_ROUTE_META: Record<string, RouteMeta> = {
-  "/": DEFAULT_META,
-  "/about": {
-    title: "About Torensa | Free Open-Source Productivity Tools",
-    description:
-      "Learn about Torensa, our mission to build free open-source productivity tools for everyone, the team behind the project, and how to get in touch with us.",
-  },
-  "/privacy": {
-    title: "Privacy Policy | Torensa",
-    description:
-      "Learn how Torensa collects, uses, and protects your information. Covers cookies, analytics, advertising, and your data rights.",
-  },
-  "/terms": {
-    title: "Terms of Service | Torensa",
-    description:
-      "Read the Terms of Service for using Torensa tools, including acceptable use, intellectual property, and liability.",
-  },
-  "/login": {
-    title: "Login to Torensa | Access Your Free Online Tools",
-    description:
-      "Sign in to your Torensa account to access protected tools, save your preferences, manage your custom AI chatbots, and continue where you left off.",
-  },
-  "/signup": {
-    title: "Sign Up for Torensa | Create a Free Account Today",
-    description:
-      "Create your free Torensa account to get started with all available tools, build custom AI chatbots, save preferences, and unlock additional features.",
-  },
-  "/chatbot-plans": {
-    title: "Chatbot Plans & Pricing | Torensa",
-    description:
-      "Choose a plan for your custom AI chatbot. Free, Starter, Pro, and Business tiers — scale your knowledge base, message limits, and number of bots.",
-  },
-};
+const SITE_URL = seo.siteUrl;
+const LANGUAGES = seo.languages as LanguageCode[];
+const ROUTES = seo.routes as SeoRoutes;
+const PUBLIC_STATIC_ROUTES = new Set(seo.publicStaticRoutes);
+const OG_IMAGE = `${SITE_URL}${seo.ogImage}`;
+const OG_LOCALES = seo.ogLocales as Record<LanguageCode, string>;
+
+// Pages that set their own title and meta tags.
+const SELF_MANAGED_PREFIXES = ["/chatbot/"];
+
+// Utility pages that should not be indexed by search engines or evaluated by ad networks
+const NOINDEX_PATHS = new Set(seo.noIndexRoutes);
 
 function normalizePath(pathname: string) {
   if (!pathname) return "/";
@@ -68,23 +51,24 @@ function formatToolTitle(title: string) {
   return title.toLowerCase().includes("torensa") ? title : `${title} | Torensa`;
 }
 
+/** A tool page exists in a language when its card there is active and public. */
+function findPublicTool(language: LanguageCode, path: string) {
+  return getActiveServiceCards(getServiceCardsForLanguage(language)).find(
+    (card) => !card.authRequired && normalizePath(card.path) === path,
+  );
+}
+
+/** Languages that have a real page for this route, for hreflang links. */
+function languagesWithPage(path: string) {
+  if (PUBLIC_STATIC_ROUTES.has(path)) return LANGUAGES;
+  return LANGUAGES.filter((language) => findPublicTool(language, path));
+}
+
 declare function gtag(...args: unknown[]): void;
-
-// Paths that manage their own <Helmet> — SeoManager should not override them
-const SELF_MANAGED_PREFIXES = ["/chatbot/"];
-
-// Utility pages that should not be indexed by search engines or evaluated by ad networks
-const NOINDEX_PATHS = new Set(["/login", "/signup", "/verify-email"]);
 
 export default function SeoManager() {
   const location = useLocation();
-  const normalizedPath = normalizePath(location.pathname);
-  const strippedPath = normalizePath(stripLanguagePrefix(location.pathname));
-
-  // Let these pages manage their own title/meta
-  if (SELF_MANAGED_PREFIXES.some((p) => location.pathname.startsWith(p))) {
-    return null;
-  }
+  const { t } = useTranslation();
   const { language } = useLanguage();
   const serviceCards = useServiceCards();
 
@@ -102,36 +86,35 @@ export default function SeoManager() {
     [serviceCards],
   );
 
-  const toolMetaByPath = useMemo(() => {
-    const map = new Map<string, RouteMeta>();
-    for (const card of activeCards) {
-      map.set(normalizePath(card.path), {
-        title: formatToolTitle(card.title),
-        description: card.description,
-      });
-    }
-    return map;
-  }, [activeCards]);
+  // Let these pages manage their own title/meta
+  if (SELF_MANAGED_PREFIXES.some((p) => location.pathname.startsWith(p))) {
+    return null;
+  }
 
-  const meta = toolMetaByPath.get(strippedPath) ??
-    STATIC_ROUTE_META[strippedPath] ?? {
-      title: "Page Not Found | Torensa",
-      description:
-        "The requested page could not be found. Explore Torensa tools from the homepage.",
-    };
+  const strippedPath = normalizePath(stripLanguagePrefix(location.pathname));
+  const currentTool =
+    activeCards.find((card) => normalizePath(card.path) === strippedPath) ??
+    null;
+  const routeEntry = ROUTES[strippedPath];
+  const isNotFound = !currentTool && !routeEntry;
 
-  const canonicalPath =
-    language === "de" || language === "nl" || language === "es"
-      ? withLanguagePrefix(strippedPath, language)
-      : stripLanguagePrefix(normalizedPath);
+  const meta: RouteMeta = currentTool
+    ? {
+        title: formatToolTitle(currentTool.title),
+        description: currentTool.description,
+      }
+    : routeEntry
+      ? (routeEntry[language] ?? routeEntry.en ?? seo.notFound)
+      : seo.notFound;
+
+  const canonicalPath = withLanguagePrefix(strippedPath, language);
   const canonical = `${SITE_URL}${canonicalPath}`;
+  const homeUrl = `${SITE_URL}${withLanguagePrefix("/", language)}`;
 
   const isHome = strippedPath === "/";
-  const isNoIndex = NOINDEX_PATHS.has(strippedPath);
-  const isTool = toolMetaByPath.has(strippedPath);
-  const currentTool = isTool
-    ? activeCards.find((card) => normalizePath(card.path) === strippedPath)
-    : null;
+  const isNoIndex = isNotFound || NOINDEX_PATHS.has(strippedPath);
+  const alternateLanguages = isNoIndex ? [] : languagesWithPage(strippedPath);
+  const hasAlternates = alternateLanguages.includes(language);
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -147,6 +130,7 @@ export default function SeoManager() {
     sameAs: [
       "https://github.com/rajkirant/torensa",
       "https://www.facebook.com/tryTorensa",
+      "https://www.linkedin.com/company/torensa",
     ],
   };
 
@@ -155,18 +139,23 @@ export default function SeoManager() {
     "@type": "WebSite",
     name: "Torensa",
     url: SITE_URL,
-    description: DEFAULT_META.description,
+    inLanguage: language,
+    description: meta.description,
   };
 
-  const toolSchema = isTool
+  const toolName = currentTool?.name ?? meta.title.replace(" | Torensa", "");
+
+  const toolSchema = currentTool
     ? {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        name: currentTool?.name ?? meta.title.replace(" | Torensa", ""),
+        name: toolName,
         url: canonical,
         description: meta.description,
+        inLanguage: language,
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "All",
+        isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       }
     : null;
@@ -188,7 +177,7 @@ export default function SeoManager() {
       : null;
 
   const breadcrumbSchema =
-    strippedPath !== "/"
+    !isHome && !isNotFound
       ? {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
@@ -196,13 +185,13 @@ export default function SeoManager() {
             {
               "@type": "ListItem",
               position: 1,
-              name: "Home",
-              item: SITE_URL,
+              name: t("nav.home"),
+              item: homeUrl,
             },
             {
               "@type": "ListItem",
               position: 2,
-              name: currentTool?.name ?? meta.title.replace(" | Torensa", ""),
+              name: toolName,
               item: canonical,
             },
           ],
@@ -216,9 +205,35 @@ export default function SeoManager() {
       <meta name="description" content={meta.description} />
       {isNoIndex && <meta name="robots" content="noindex,nofollow" />}
       <link rel="canonical" href={canonical} />
+      {hasAlternates &&
+        alternateLanguages.map((alt) => (
+          <link
+            key={alt}
+            rel="alternate"
+            hrefLang={alt}
+            href={`${SITE_URL}${withLanguagePrefix(strippedPath, alt)}`}
+          />
+        ))}
+      {hasAlternates && alternateLanguages.includes("en") && (
+        <link
+          rel="alternate"
+          hrefLang="x-default"
+          href={`${SITE_URL}${withLanguagePrefix(strippedPath, "en")}`}
+        />
+      )}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Torensa" />
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
       <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image:width" content={String(seo.ogImageWidth)} />
+      <meta property="og:image:height" content={String(seo.ogImageHeight)} />
+      <meta property="og:locale" content={OG_LOCALES[language]} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={meta.title} />
+      <meta name="twitter:description" content={meta.description} />
+      <meta name="twitter:image" content={OG_IMAGE} />
       {isHome && (
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}

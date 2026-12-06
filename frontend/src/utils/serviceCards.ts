@@ -64,6 +64,34 @@ export function findServiceCardByPath(
   return cards.find((card) => target.endsWith(normalize(card.path)));
 }
 
+const RELATED_MAX = 6;
+const RELATED_MIN = 4;
+
+/**
+ * Tools to link from a tool page: public tools from the same category first,
+ * topped up from the rest of the list when the category is small.
+ * scripts/prerender.mjs picks them the same way for the static HTML.
+ */
+export function getRelatedServiceCards(
+  cards: ServiceCardConfig[],
+  current: ServiceCardConfig,
+) {
+  const candidates = getActiveServiceCards(cards).filter(
+    (card) => card.id !== current.id && !card.authRequired,
+  );
+  const sameCategory = candidates.filter(
+    (card) => Boolean(card.categoryId) && card.categoryId === current.categoryId,
+  );
+  const related = sameCategory.slice(0, RELATED_MAX);
+  if (related.length < RELATED_MIN) {
+    for (const card of candidates) {
+      if (related.length >= RELATED_MIN) break;
+      if (!related.includes(card)) related.push(card);
+    }
+  }
+  return related;
+}
+
 export function getServiceCardsByCategory(
   cards: ServiceCardConfig[],
   categoryId: string,

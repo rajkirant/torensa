@@ -12,7 +12,8 @@
     "about": "Über uns",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "allTools": "Alle Tools"
   },
   "home": {
     "heroTitle": "Kostenlose Online‑Tools,",
@@ -36,7 +37,8 @@
     "showAdvanced": "Erweiterte Optionen anzeigen",
     "howToUse": "So funktioniert's",
     "faqs": "Häufige Fragen",
-    "back": "Zurück"
+    "back": "Zurück",
+    "relatedTools": "Ähnliche Tools"
   },
   "notFound": {
     "title": "Seite nicht gefunden",

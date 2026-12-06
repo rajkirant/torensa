@@ -705,8 +705,8 @@
   {
     "id": "image-background-editor",
     "component": "ImageBackgroundEditor",
-    "name": "Bildhintergrund Entfernen/Ändern",
-    "title": "Bildhintergrund Entfernen & Ändern – Kostenlos Online",
+    "name": "Hintergrund entfernen & ändern",
+    "title": "Hintergrund entfernen online - kostenlos & ohne Anmeldung",
     "description": "Hintergrund entfernen, durch eine Vollfarbe ersetzen oder ein eigenes Hintergrundbild verwenden – alles in einem Tool.",
     "path": "/image-background-editor",
     "ctaLabel": "Hintergrund bearbeiten",

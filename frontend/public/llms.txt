@@ -6,7 +6,7 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 
 ## Business Tools
 
-### Text to QR Code Generator - Free QR Builder Online
+### Free QR Code Generator with Logo - No Signup, Never Expires
 - Create scannable QR codes from plain text or links with live preview.
 - Optionally add a logo and short label, then download the final image as PNG.
 - Processing is done in-browser, so no input is uploaded.
@@ -87,13 +87,13 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Works fully offline once loaded.
 - [Convert Files](https://torensa.com/data-format-converter)
 
-### PDF Builder
+### PDF Builder - Write and Create PDF Documents Online Free
 - PDF Builder is a free, browser-based rich-text editor that lets you write, format, and export documents as PDF files — entirely offline, with no data ever leaving your device. Use the formatting toolbar to apply bold, italic, underline, strikethrough, headings (H1–H3), text alignment, bullet and numbered lists, custom font sizes, font families, and text or highlight colors.
 - Choose between A4, Letter, or Legal page sizes and set a custom file name before downloading.
 - Everything runs in your browser using html2canvas and jsPDF — no account or internet connection required after the page loads.
 - [Build PDF](https://torensa.com/pdf-builder)
 
-### TeX Viewer - Online LaTeX Editor with Live Preview
+### TeX & LaTeX Viewer Online - Open .tex Files with Live Preview
 - TeX Viewer is a free online LaTeX editor and previewer. Type or paste LaTeX, or open an existing .tex file, and see the document update live beside your source.
 - It handles the structure most papers use, including title and author blocks, abstracts, numbered sections, lists, tables, figures and captions, footnotes, citations with a bibliography, cross-references, and numbered equations typeset with KaTeX, and it works with classes such as article, acmart and IEEEtran.
 - Download your source as .tex, export the result as a standalone HTML page, or print it to PDF.
@@ -176,7 +176,7 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Requires login.
 - [Open To Do](https://torensa.com/to-do)
 
-### Subtitle Downloader - Download Movie Subtitles Free
+### Subtitle Downloader for YouTube & Online Videos - Free SRT
 - Paste a video URL to fetch subtitles as an SRT file.
 - The tool tries existing captions first, then falls back to auto-generated subtitles if available.
 - Supports YouTube and other sites supported by yt-dlp.
@@ -213,7 +213,7 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Works fully offline once loaded.
 - [Open Text to Speech](https://torensa.com/text-to-speech)
 
-### CSV Builder
+### CSV Builder & Editor - Create and Edit CSV Files Online
 - CSV Builder lets you create and edit CSV files directly in your browser — no sign-up, no software to install. Start a blank spreadsheet, paste raw CSV text to convert it instantly, or upload an existing .csv file to edit it.
 - The built-in spreadsheet view lets you rename columns, add or delete rows and columns, and edit individual cells with a click.
 - Logged-in users can save their CSVs to their account and reload them at any time.
@@ -221,14 +221,14 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Works fully offline once loaded.
 - [Build CSV](https://torensa.com/csv-builder)
 
-### Scam Detector
+### Scam Message Detector - Check if a Message or Call Is a Scam
 - Scam Message Detector analyzes a single message — usually something a caller said on the phone — and tells you how likely it is to be a scam. It returns a 0–100 scam-likelihood score, a verdict (Legitimate, Neutral, Suspicious, Likely Scam, Scam), and a list of detected manipulation features such as urgency, authority impersonation, vague details, evasion of verification, guilt inducement, requests for sensitive information, requests for payment, and tech-support or charity-style scam patterns.
 - Each feature comes with an intensity score and a short quote from your input as evidence.
 - The tool also returns a brief reasoning paragraph and a recommended one-sentence response your assistant could give back to the caller.
 - AI-powered.
 - [Analyze Message](https://torensa.com/scam-detector)
 
-### Scam Trends
+### Scam Trend Tracker - Latest Scams and Scam Alerts This Week
 - Scam Trend Tracker monitors the open web for reports of emerging scam patterns and surfaces the five trends with the strongest current evidence. Each refresh queries multiple curated topics (phishing, smishing, voice-clone scams, romance scams, investment fraud and more) across the last 7 days, extracts a structured pattern record from each source using Claude, then clusters semantically similar reports together using Jaccard token similarity.
 - The ranking favours patterns corroborated by multiple independent sources, weighted by source-type credibility (government advisories rank higher than blogs) and by how recently they were reported.
 - For each trend you see the hook (how victims are first contacted), the payload (what the scammer ultimately wants), a typical victim profile, and every cited source with a publish date and a link.
@@ -244,7 +244,7 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 
 ## Developer Tools
 
-### Custom Chatbot Builder
+### Custom AI Chatbot Builder - Train a Chatbot on Your Own Text
 - Custom Chatbot Builder lets you create an AI assistant trained on your own text in seconds — no coding required. Paste any plain text (product FAQs, support docs, company policies, onboarding guides) into the knowledge base editor and your chatbot is ready to answer questions immediately.
 - Each bot is powered by AWS Bedrock (Claude) and answers strictly from the text you provide — it never guesses or makes things up.
 - Share your chatbot with a public link, embed it on your website via the REST API, or test it directly in the chat panel.

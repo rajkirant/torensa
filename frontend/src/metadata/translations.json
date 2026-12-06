@@ -12,7 +12,8 @@
     "about": "About",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "allTools": "All tools"
   },
   "home": {
     "heroTitle": "Free Online Tools,",
@@ -36,7 +37,8 @@
     "showAdvanced": "Show advanced options",
     "howToUse": "How to use",
     "faqs": "Frequently asked questions",
-    "back": "Back"
+    "back": "Back",
+    "relatedTools": "Related tools"
   },
   "notFound": {
     "title": "Page not found",

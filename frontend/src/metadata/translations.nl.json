@@ -12,7 +12,8 @@
     "about": "Over ons",
     "privacy": "Privacybeleid",
     "terms": "Gebruiksvoorwaarden",
-    "rights": "Alle rechten voorbehouden."
+    "rights": "Alle rechten voorbehouden.",
+    "allTools": "Alle tools"
   },
   "home": {
     "heroTitle": "Gratis online tools,",
@@ -36,7 +37,8 @@
     "showAdvanced": "Geavanceerde opties tonen",
     "howToUse": "Hoe te gebruiken",
     "faqs": "Veelgestelde vragen",
-    "back": "Terug"
+    "back": "Terug",
+    "relatedTools": "Vergelijkbare tools"
   },
   "notFound": {
     "title": "Pagina niet gevonden",
