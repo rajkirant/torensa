@@ -228,6 +228,14 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - AI-powered.
 - [Analyze Message](https://torensa.com/scam-detector)
 
+### NZ Scam Checker - Is This Text, Email or Call a Scam?
+- NZ Scam Checker is the New Zealand version of the Scam Message Detector. Paste a text, email or social media message, or what a caller said, and it checks it against scams common in New Zealand, such as fake NZTA toll texts, Inland Revenue refund emails, NZ Post parcel texts, calls from a fake bank fraud team and "Hi Mum" messages from a new number.
+- You get a scam score from 0 to 100, a verdict, the warning signs it found with a short quote for each, and what to do next.
+- If the message claims to be from an organisation, it tells you how to check with them directly.
+- Below the result you'll find where to report it in New Zealand: forward scam texts free to 7726, report scam emails and fake websites to the NCSC, report scam calls and online scams to Netsafe, and call your bank and Police on 105 if you've lost money.
+- AI-powered.
+- [Check a Message](https://torensa.com/nz-scam-checker)
+
 ### Scam Trend Tracker - Latest Scams and Scam Alerts This Week
 - Scam Trend Tracker monitors the open web for reports of emerging scam patterns and surfaces the five trends with the strongest current evidence. Each refresh queries multiple curated topics (phishing, smishing, voice-clone scams, romance scams, investment fraud and more) across the last 7 days, extracts a structured pattern record from each source using Claude, then clusters semantically similar reports together using Jaccard token similarity.
 - The ranking favours patterns corroborated by multiple independent sources, weighted by source-type credibility (government advisories rank higher than blogs) and by how recently they were reported.

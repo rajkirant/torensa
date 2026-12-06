@@ -15,6 +15,8 @@ export type ServiceCardConfig = {
   isActive?: boolean;
   authRequired?: boolean;
   categoryId?: string;
+  /** Tools to list first under "Related tools", by id. */
+  relatedIds?: string[];
   keywords?: string[];
   detailedDescription?: string;
   advancedOptionsEnabled?: boolean;
@@ -79,10 +81,16 @@ export function getRelatedServiceCards(
   const candidates = getActiveServiceCards(cards).filter(
     (card) => card.id !== current.id && !card.authRequired,
   );
+  const pinned = (current.relatedIds ?? [])
+    .map((id) => candidates.find((card) => card.id === id))
+    .filter((card): card is ServiceCardConfig => Boolean(card));
   const sameCategory = candidates.filter(
-    (card) => Boolean(card.categoryId) && card.categoryId === current.categoryId,
+    (card) =>
+      Boolean(card.categoryId) &&
+      card.categoryId === current.categoryId &&
+      !pinned.includes(card),
   );
-  const related = sameCategory.slice(0, RELATED_MAX);
+  const related = [...pinned, ...sameCategory].slice(0, RELATED_MAX);
   if (related.length < RELATED_MIN) {
     for (const card of candidates) {
       if (related.length >= RELATED_MIN) break;

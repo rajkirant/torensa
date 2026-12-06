@@ -92,6 +92,7 @@ export const toolIcons: Record<string, SvgIconComponent> = {
   "birthday-cake-generator": CakeIcon,
   "festival-greeting": CelebrationIcon,
   "scam-detector": GppMaybeIcon,
+  "nz-scam-checker": GppMaybeIcon,
   "scam-trends": TrendingUpIcon,
   "timer-stopwatch": TimerIcon,
   "tex-viewer": FunctionsIcon,

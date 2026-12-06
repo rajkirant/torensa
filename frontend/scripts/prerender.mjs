@@ -84,10 +84,16 @@ function relatedTools(lang, current) {
   const candidates = content[lang].cards.filter(
     (card) => isActive(card) && card.id !== current.id && !card.authRequired,
   );
+  const pinned = (current.relatedIds ?? [])
+    .map((id) => candidates.find((card) => card.id === id))
+    .filter(Boolean);
   const sameCategory = candidates.filter(
-    (card) => Boolean(card.categoryId) && card.categoryId === current.categoryId,
+    (card) =>
+      Boolean(card.categoryId) &&
+      card.categoryId === current.categoryId &&
+      !pinned.includes(card),
   );
-  const related = sameCategory.slice(0, 6);
+  const related = [...pinned, ...sameCategory].slice(0, 6);
   if (related.length < 4) {
     for (const card of candidates) {
       if (related.length >= 4) break;

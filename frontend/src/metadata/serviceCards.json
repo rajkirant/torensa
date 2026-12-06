@@ -2354,6 +2354,7 @@
     "showAds": false,
     "detailedDescription": "Scam Message Detector analyzes a single message — usually something a caller said on the phone — and tells you how likely it is to be a scam. It returns a 0–100 scam-likelihood score, a verdict (Legitimate, Neutral, Suspicious, Likely Scam, Scam), and a list of detected manipulation features such as urgency, authority impersonation, vague details, evasion of verification, guilt inducement, requests for sensitive information, requests for payment, and tech-support or charity-style scam patterns. Each feature comes with an intensity score and a short quote from your input as evidence. The tool also returns a brief reasoning paragraph and a recommended one-sentence response your assistant could give back to the caller.",
     "categoryId": "utilities",
+    "relatedIds": ["nz-scam-checker", "scam-trends"],
     "keywords": [
       "scam detector",
       "scam message detector",
@@ -2396,6 +2397,71 @@
     ]
   },
   {
+    "id": "nz-scam-checker",
+    "component": "NzScamChecker",
+    "name": "NZ Scam Checker",
+    "title": "NZ Scam Checker - Is This Text, Email or Call a Scam?",
+    "description": "Check a suspicious text, email or call in New Zealand. Get a scam score, the warning signs it found and where to report it: 7726, NCSC, Netsafe or Police.",
+    "path": "/nz-scam-checker",
+    "ctaLabel": "Check a Message",
+    "offlineEnabled": false,
+    "authRequired": false,
+    "aiPowered": true,
+    "showAds": false,
+    "detailedDescription": "NZ Scam Checker is the New Zealand version of the Scam Message Detector. Paste a text, email or social media message, or what a caller said, and it checks it against scams common in New Zealand, such as fake NZTA toll texts, Inland Revenue refund emails, NZ Post parcel texts, calls from a fake bank fraud team and \"Hi Mum\" messages from a new number. You get a scam score from 0 to 100, a verdict, the warning signs it found with a short quote for each, and what to do next. If the message claims to be from an organisation, it tells you how to check with them directly. Below the result you'll find where to report it in New Zealand: forward scam texts free to 7726, report scam emails and fake websites to the NCSC, report scam calls and online scams to Netsafe, and call your bank and Police on 105 if you've lost money.",
+    "categoryId": "utilities",
+    "relatedIds": ["scam-detector", "scam-trends"],
+    "keywords": [
+      "nz scam checker",
+      "scam checker nz",
+      "is this a scam nz",
+      "scam text nz",
+      "report a scam nz",
+      "nzta toll scam text",
+      "ird scam email",
+      "nz post scam text",
+      "bank scam call nz",
+      "hi mum scam",
+      "7726",
+      "netsafe scam report"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Paste the text, email or message you received, or click 'Record' to say what a caller told you (you can also upload an audio file).",
+      "Click 'Analyze' and wait a moment.",
+      "Read the scam score, the verdict and the warning signs it found.",
+      "Follow 'What to do'. If the message claims to be from IRD, NZTA, NZ Post, your bank or another organisation, check with them through their official website, not the link in the message.",
+      "Use 'Report it in New Zealand' to report the message in the right place. The step that fits your message is highlighted."
+    ],
+    "faqs": [
+      {
+        "q": "How do I report a scam text in New Zealand?",
+        "a": "Forward the text free to 7726, the Department of Internal Affairs service for spam and scam texts, then delete it."
+      },
+      {
+        "q": "Where do I report a scam email or fake website?",
+        "a": "Report it to the National Cyber Security Centre (NCSC) using the online form on ncsc.govt.nz. If the email claims to be from Inland Revenue, you can also forward it to phishing@ird.govt.nz."
+      },
+      {
+        "q": "Where do I report a scam call?",
+        "a": "Report scam calls, social media scams and marketplace scams to Netsafe. You can report online at netsafe.org.nz, text 4282, or call 0508 638 723 on weekdays from 9am to 5pm."
+      },
+      {
+        "q": "What should I do if I've already paid or shared my bank details?",
+        "a": "Call your bank straight away on the number on your card or its official website. Then report it to Police online or by calling 105. If you shared ID such as your passport or driver licence, contact IDCARE free on 0800 121 068."
+      },
+      {
+        "q": "How is this different from the Scam Message Detector?",
+        "a": "It uses the same analysis, set up for New Zealand. It knows the scams common here, notices which organisation a message pretends to be from, and points you to the right New Zealand place to report it."
+      },
+      {
+        "q": "Is my message stored?",
+        "a": "No. The message is sent to the analysis model for a single response and is not saved on our servers."
+      }
+    ]
+  },
+  {
     "id": "scam-trends",
     "component": "ScamTrends",
     "name": "Scam Trend Tracker",
@@ -2409,6 +2475,7 @@
     "showAds": false,
     "detailedDescription": "Scam Trend Tracker monitors the open web for reports of emerging scam patterns and surfaces the five trends with the strongest current evidence. Each refresh queries multiple curated topics (phishing, smishing, voice-clone scams, romance scams, investment fraud and more) across the last 7 days, extracts a structured pattern record from each source using Claude, then clusters semantically similar reports together using Jaccard token similarity. The ranking favours patterns corroborated by multiple independent sources, weighted by source-type credibility (government advisories rank higher than blogs) and by how recently they were reported. For each trend you see the hook (how victims are first contacted), the payload (what the scammer ultimately wants), a typical victim profile, and every cited source with a publish date and a link.",
     "categoryId": "utilities",
+    "relatedIds": ["scam-detector", "nz-scam-checker"],
     "keywords": [
       "scam trends",
       "emerging scams",

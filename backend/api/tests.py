@@ -763,3 +763,66 @@ class ImageBackgroundRemoveTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
         self.assertIn("error", response.json())
+
+
+class ScamDetectorRegionTests(TestCase):
+    def _post(self, payload, model_output):
+        from io import BytesIO
+        from unittest import mock
+
+        reply = {"content": [{"text": json.dumps(model_output)}]}
+        fake_response = {"body": BytesIO(json.dumps(reply).encode())}
+        with mock.patch("boto3.client"), mock.patch(
+            "api.views.scam_detector_views.invoke_claude", return_value=fake_response
+        ) as invoke:
+            response = Client().post(
+                "/ai/scam-detector/",
+                data=json.dumps(payload),
+                content_type="application/json",
+            )
+        system_prompt = json.loads(invoke.call_args.args[2])["system"] if invoke.called else ""
+        return response, system_prompt
+
+    def test_nz_request_uses_nz_prompt_and_returns_channel_and_org(self):
+        response, system_prompt = self._post(
+            {"text": "NZTA: unpaid toll, pay now at nzta-toll.help", "region": "nz"},
+            {
+                "scam_score": 92,
+                "verdict": "scam",
+                "confidence": "high",
+                "channel": "text",
+                "impersonated_org": "nzta",
+                "features": [{"name": "toll_or_fine_phishing", "intensity": 90, "evidence": "unpaid toll"}],
+                "reasoning": "Fake toll link.",
+                "recommended_response": "Do not click the link.",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["region"], "nz")
+        self.assertEqual(body["channel"], "text")
+        self.assertEqual(body["impersonated_org"], "nzta")
+        self.assertEqual(body["verdict"], "scam")
+        self.assertIn("New Zealand", system_prompt)
+
+    def test_nz_fields_outside_the_allowed_values_are_replaced(self):
+        response, _ = self._post(
+            {"text": "Hi Mum, my phone broke", "region": "NZ"},
+            {"scam_score": 70, "channel": "carrier pigeon", "impersonated_org": "Some Bank Ltd"},
+        )
+        body = response.json()
+        self.assertEqual(body["channel"], "unknown")
+        self.assertEqual(body["impersonated_org"], "none")
+        self.assertEqual(body["verdict"], "likely_scam")
+
+    def test_request_without_region_keeps_the_original_detector(self):
+        response, system_prompt = self._post(
+            {"text": "This is the IRS, pay now"},
+            {"scam_score": 85, "verdict": "scam", "channel": "call", "impersonated_org": "ird"},
+        )
+        body = response.json()
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("region", body)
+        self.assertNotIn("channel", body)
+        self.assertNotIn("impersonated_org", body)
+        self.assertIn("scam-call analyst", system_prompt)
