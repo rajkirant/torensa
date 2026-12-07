@@ -43,14 +43,19 @@ const COUNTRY_TO_LANGUAGE: Record<string, LanguageCode> = {
   MD: "ru", // Moldova
 };
 
+// Cloudflare, which serves torensa.com, reports the visitor's country at
+// /cdn-cgi/trace ("loc=NZ"). It answers from the nearest Cloudflare server,
+// on the site's own domain, with no rate limit. ipapi.co, used before, often
+// refused with 429 Too Many Requests (and no CORS header), which also logged
+// an error in the console on every such visit.
 async function fetchCountryCode(): Promise<string | null> {
   try {
-    const res = await fetch("https://ipapi.co/json/", {
+    const res = await fetch("/cdn-cgi/trace", {
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return null;
-    const data = (await res.json()) as { country_code?: string };
-    return data.country_code ?? null;
+    const match = (await res.text()).match(/^loc=([A-Z]{2})$/m);
+    return match?.[1] ?? null;
   } catch {
     return null;
   }

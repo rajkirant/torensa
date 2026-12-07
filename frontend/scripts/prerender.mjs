@@ -2,8 +2,9 @@
 // from the app shell (dist/index.html) and the metadata JSON. Search engines,
 // AI crawlers and link previews that do not run JavaScript then get the real
 // title, description, canonical, hreflang and Open Graph tags, structured
-// data, and the page's text and links. When JavaScript runs, index.html hides
-// this content and the React app replaces it.
+// data, and the page's text and links. Visitors see the page's first screen
+// straight away, drawn to look like the app, and the React app replaces it
+// once its code has loaded (see "Body content" below).
 //
 // Run after `vite build`. Output:
 //   dist/index.html                     English home page
@@ -20,7 +21,7 @@
 // read metadata/seo.json and the serviceCards files and derive the tags the
 // same way, and Helmet takes over the tags marked data-rh="true".
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -197,15 +198,187 @@ function breadcrumbSchema(lang, name, canonical) {
 }
 
 // ── Body content ────────────────────────────────────────────────────
+//
+// The page is drawn twice: first by this static HTML, then by React when the
+// JavaScript has loaded. Visitors see the static page straight away instead
+// of a blank screen, so the parts they see first (site header, the home
+// page's hero, intro, category chips, search box and cards, and a tool's
+// title card) copy the app's markup and styles (App.tsx, pages/Home.tsx,
+// components/PageContainer.tsx, styles/appStyles.ts, theme/light.ts). When
+// React takes over, those parts look the same, so the swap is not noticed.
+// Change them together.
+//
+// Content that only crawlers need (full tool lists, how-to steps, FAQs,
+// other languages) is wrapped in .pr-seo, which is hidden once JavaScript
+// runs: React shows that content its own way. Visitors who picked the dark
+// or rainbow theme never see the static page (index.html hides it), since it
+// only comes in the light theme.
 
+const homeLayout = await readJson(join(metadataDir, "homeLayout.json"));
+
+const LANGUAGE_LABELS = {
+  en: "English",
+  de: "German",
+  nl: "Dutch",
+  es: "Spanish",
+  ru: "Russian",
+};
+
+// ── MUI icons as inline SVG ──
+// Reads the path data from @mui/icons-material, so the static page draws the
+// same icons as the app.
+const iconDir = join(projectRoot, "node_modules", "@mui", "icons-material", "esm");
+const iconCache = new Map();
+
+function iconShapes(name) {
+  if (iconCache.has(name)) return iconCache.get(name);
+  const file = join(iconDir, `${name}.js`);
+  if (!existsSync(file)) throw new Error(`Unknown MUI icon "${name}"`);
+  const source = readFileSync(file, "utf-8");
+  const shapes = [];
+  for (const [, tag, body] of source.matchAll(/_jsx\("(\w+)",\s*\{([^}]*)\}/g)) {
+    const attrs = [...body.matchAll(/(\w+):\s*("([^"]*)"|[\d.]+)/g)]
+      .map(([, key, raw, text]) => {
+        const name = key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+        return `${name}="${escapeHtml(text ?? raw)}"`;
+      })
+      .join(" ");
+    shapes.push(`<${tag} ${attrs}/>`);
+  }
+  if (shapes.length === 0) throw new Error(`No shapes found in MUI icon "${name}"`);
+  const markup = shapes.join("");
+  iconCache.set(name, markup);
+  return markup;
+}
+
+function icon(name, className = "") {
+  const cls = className ? ` class="${className}"` : "";
+  return `<svg${cls} focusable="false" aria-hidden="true" viewBox="0 0 24 24">${iconShapes(name)}</svg>`;
+}
+
+// Tool card icons, from src/metadata/toolIcons.ts (id -> MUI icon name).
+const toolIconNames = (() => {
+  const source = readFileSync(join(metadataDir, "toolIcons.ts"), "utf-8");
+  const imports = Object.fromEntries(
+    [...source.matchAll(/import (\w+) from "@mui\/icons-material\/(\w+)"/g)].map(
+      ([, local, file]) => [local, file],
+    ),
+  );
+  return Object.fromEntries(
+    [...source.matchAll(/"([\w-]+)":\s*(\w+)/g)]
+      .filter(([, , local]) => imports[local])
+      .map(([, id, local]) => [id, imports[local]]),
+  );
+})();
+
+// ── Width of a tool's PageContainer card ──
+// Tool pages wrap themselves in <PageContainer maxWidth={...}> (default
+// 1100). Read the value from the page's source, or from a component it uses.
+const pagesDir = join(projectRoot, "src", "pages");
+const componentsDir = join(projectRoot, "src", "components");
+
+function pageContainerWidth(component) {
+  if (!component) return null;
+  const pageFile = join(pagesDir, `${component}.tsx`);
+  if (!existsSync(pageFile)) return null;
+  const files = [pageFile];
+  const source = readFileSync(pageFile, "utf-8");
+  for (const [, path] of source.matchAll(/from "(?:\.\.\/)+components\/([^"]+)"/g)) {
+    files.push(join(componentsDir, `${path}.tsx`));
+  }
+  for (const file of files) {
+    if (!existsSync(file)) continue;
+    const match = readFileSync(file, "utf-8").match(
+      /<PageContainer(?:\s+maxWidth=\{(\d+)\})?[\s>]/,
+    );
+    if (match) return Number(match[1] ?? 1100);
+  }
+  return null;
+}
+
+// MUI sets no letter-spacing when the theme's font is not Roboto (ours is
+// Inter), so text here keeps the browser's default spacing too.
 const STYLE = `<style>
-.pr{max-width:960px;margin:0 auto;padding:24px 20px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2937}
-.pr a{color:#1d4ed8}.pr header,.pr footer{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
-.pr header{justify-content:space-between;border-bottom:1px solid #e5e7eb;padding-bottom:12px}
-.pr .brand{font-weight:800;font-size:20px;color:#111827;text-decoration:none}
-.pr footer{display:block;border-top:1px solid #e5e7eb;margin-top:40px;padding-top:16px;font-size:14px}
-.pr ul.tools{columns:2 260px;padding-left:18px}.pr ul.tools li{break-inside:avoid;margin-bottom:6px}
-.pr .lead{font-size:18px}.pr .crumbs{font-size:14px;margin-top:16px}
+html:not(.pr-off){-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;box-sizing:border-box;-webkit-text-size-adjust:100%}
+html:not(.pr-off) *,html:not(.pr-off) *::before,html:not(.pr-off) *::after{box-sizing:inherit}
+html:not(.pr-off) body{color:#0f172a;font-family:"Inter",system-ui,sans-serif;font-weight:400;font-size:1rem;line-height:1.5;background-color:#f1f5f9}
+.js .pr-seo{display:none}
+.pr-shell{min-height:100svh;display:flex;flex-direction:column}
+.pr-head{background:linear-gradient(90deg,#020617,#0f172a,#020617);display:flex;justify-content:space-between;align-items:center;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.15);color:#fff;flex-wrap:wrap;gap:12px}
+.pr-brand{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:#fff;text-decoration:none;letter-spacing:.8px}
+.pr-brand img{display:block}
+.pr-nav{display:flex;align-items:center;gap:20px}
+.pr-btn{display:inline-flex;align-items:center;justify-content:center;min-width:64px;padding:6px 16px;border-radius:12px;font-family:"Inter",system-ui,sans-serif;font-weight:600;font-size:.95rem;line-height:1.75;color:#6392cb;text-decoration:none;white-space:nowrap}
+.pr-btn svg{width:20px;height:20px;fill:currentColor;margin-left:-4px;margin-right:4px;flex-shrink:0}
+.pr-btn.pr-on{color:#fff;text-decoration:underline}
+.pr-sel{position:relative;display:inline-flex;align-items:center;min-width:120px;height:40px;padding:8.5px 32px 8.5px 14px;border:1px solid rgba(255,255,255,.14);border-radius:4px;font-size:1rem;line-height:1.4375em;color:#fff;white-space:nowrap}
+.pr-sel.pr-wide{min-width:170px}
+.pr-sel svg{fill:currentColor;flex-shrink:0}
+.pr-sel .pr-ic{width:20px;height:20px;margin-right:8px}
+.pr-sel .pr-arrow{position:absolute;right:7px;top:calc(50% - 12px);width:24px;height:24px}
+.pr-burger{display:none;padding:8px;color:#fff}
+.pr-burger svg{display:block;width:35px;height:35px;fill:currentColor}
+.pr-main{flex:1;width:100%;padding-bottom:60px;min-height:100vh}
+.pr-sec{padding:28px 24px;max-width:1100px;margin:0 auto}
+.pr-hero{text-align:center;margin-bottom:8px}
+.pr-hero h1{font-size:32px;font-weight:800;line-height:1.25;margin:0 0 8px;letter-spacing:-.3px}
+.pr-grad{display:inline-block;color:transparent;background-image:linear-gradient(135deg,#2563eb,#7c3aed,#db2777);background-repeat:no-repeat;background-size:100% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pr-pills{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#475569}
+.pr-pills>span{display:inline-flex;align-items:center;gap:5px}
+.pr-pills>span>svg{display:inline-block;width:16px;height:16px;fill:#2563eb;flex-shrink:0}
+.pr-ai{display:inline-flex;align-items:center;font-size:16px;color:#2563eb;margin-right:6px}
+.pr-ai svg{margin-right:2px}
+.pr-w{width:min(100%,1016px);margin-left:auto;margin-right:auto}
+.pr-intro{margin-top:0;margin-bottom:20px;font-size:14px;line-height:1.7;color:#475569}
+.pr-intro p{margin:0}
+.pr-chips{margin-top:0;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pr-chip{padding:6px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.23);background-color:transparent;color:#475569;font-size:13px;font-weight:600;cursor:pointer;line-height:1.4}
+.pr-chip.pr-on{background-color:#2563eb;color:#fff;border-color:#2563eb}
+.pr-search{margin-top:0;margin-bottom:24px}
+.pr-sbox{position:relative;display:flex;align-items:center;height:57px;padding:4px 8px;border:1px solid transparent;border-radius:16px;background:rgba(255,255,255,.9);background-clip:padding-box;font-size:16px;line-height:1.4375em;color:rgba(0,0,0,.4)}
+.pr-sbox::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:linear-gradient(135deg,rgba(120,80,220,.3),rgba(60,120,220,.25),rgba(120,80,220,.2));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.pr-sbox svg{width:22px;height:22px;fill:currentColor;margin-right:8px;flex-shrink:0}
+.pr-sbox span{flex:1;min-width:0;padding:12px 8px;white-space:nowrap;overflow:hidden}
+.pr-grid{display:grid;grid-template-columns:repeat(3,minmax(260px,320px));justify-content:center;gap:28px}
+.pr-card{display:block;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;box-shadow:0 18px 36px rgba(0,0,0,.3);cursor:pointer;text-align:center;background:#f8fafc;color:inherit;text-decoration:none}
+.pr-card>svg{display:inline-block;width:32px;height:32px;margin-bottom:8px;fill:currentColor;flex-shrink:0}
+.pr-card p{color:#475569}
+.pr-cta{display:inline-flex;align-items:center;justify-content:center;position:relative;vertical-align:middle;min-width:64px;margin-top:16px;padding:9.6px 20px;border-radius:14px;font-family:"Inter",system-ui,sans-serif;font-weight:600;font-size:.8125rem;line-height:1.75;color:#fff;background:linear-gradient(135deg,#3b82f6,#1e40af)}
+.pr-more{margin-top:18px}
+.pr-morebtn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:10px 14px;border-radius:10px;border:1px solid rgba(0,0,0,.23);background-color:rgba(255,255,255,.02);color:#475569;font-family:"Inter",system-ui,sans-serif;font-size:14px;font-weight:600;line-height:1.75;cursor:pointer}
+.pr-morebtn svg{width:20px;height:20px;margin-left:8px;margin-right:-4px;fill:currentColor}
+.pr-tool{margin:48px auto 0;border-radius:8px;background-color:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 30px rgba(0,0,0,.35);overflow:hidden}
+.pr-tool-in{padding:24px}
+.pr-stack{display:flex;flex-direction:column}
+.pr-stack>:not(style)~:not(style){margin-top:24px}
+.pr-tool h1{margin:0;font-size:1.5rem;font-weight:700;line-height:1.334;letter-spacing:0;display:flex;align-items:center;width:100%;flex-wrap:wrap;row-gap:8px}
+.pr-tool-d{margin:0;font-size:.875rem;line-height:1.43;color:#475569}
+.pr-tag{display:inline-flex;align-items:center;height:20px;padding:0 11px;margin-left:auto;border:1px solid;border-radius:16px;font-size:.72rem;font-weight:600;line-height:1;letter-spacing:normal;white-space:nowrap;order:1}
+.pr-tag+.pr-tag{margin-left:0}
+.pr-tag-ok{color:#2e7d32;border-color:rgba(46,125,50,.7)}
+.pr-tag-ai{color:#ed08c3;border-color:#ed08c3}
+.pr-adv{display:inline-flex;align-items:center;width:100%;order:2;margin:0;font-size:1rem;font-weight:400;line-height:1.5}
+.pr-adv i{width:42px;height:42px;padding:9px;flex-shrink:0}
+.pr-adv i::before{content:"";display:block;width:18px;height:18px;margin:3px;border:2px solid #475569;border-radius:2px}
+.pr-text{padding-top:28px}
+.pr-seo h2{font-size:1.25rem;margin:28px 0 12px}
+.pr-seo ul.tools{columns:2 260px;padding-left:18px}
+.pr-seo ul.tools li{break-inside:avoid;margin-bottom:6px}
+.pr-seo a{color:#1d4ed8}
+.pr-foot{width:100%;padding:70px 0;background:linear-gradient(90deg,#020617,#0f172a,#020617);border-top:1px solid rgba(255,255,255,.14);color:#fff;flex-shrink:0;min-height:181px;contain:layout paint}
+.pr-foot-in{max-width:1100px;margin:0 auto;padding:0 20px;text-align:center}
+.pr-social{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:8px}
+.pr-social a{color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.pr-social svg{width:24px;height:24px;fill:currentColor}
+.pr-flinks{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.pr-flinks a,.pr-copy{font-size:13px;color:#6392cb;text-decoration:none}
+.pr-copy{margin-top:8px}
+.pr-foot .pr-seo{text-align:left;font-size:14px;color:#cbd5e1}
+.pr-foot .pr-seo a{color:#93c5fd}
+@media (min-width:600px){.pr-tool-in{padding:32px 32px 24px}.pr-tool h1{flex-wrap:nowrap;row-gap:0}.pr-tag,.pr-adv{order:0}.pr-adv{width:auto;margin-left:auto;margin-right:8px}.pr-adv+.pr-tag{margin-left:0}}
+@media (max-width:1050px){.pr-w{width:min(100%,668px)}.pr-grid{grid-template-columns:repeat(2,minmax(260px,320px))}}
+@media (max-width:900px){.pr-nav>:not(.pr-burger){display:none}.pr-burger{display:inline-flex}}
+@media (max-width:700px){.pr-hero h1{font-size:24px}.pr-pills{gap:14px}.pr-w{width:min(100%,320px)}.pr-intro{font-size:13px}.pr-grid{grid-template-columns:minmax(260px,320px)}}
 </style>`;
 
 function link(href, text, extra = "") {
@@ -222,8 +395,33 @@ function toolList(lang, cards, withDescription) {
   return `<ul class="tools">${items.join("")}</ul>`;
 }
 
-function pageFrame(lang, path, main, { listAllTools = true } = {}) {
+// ── Site header and footer (App.tsx) ──
+
+function siteHeader(lang, path) {
   const home = withLanguagePrefix("/", lang);
+  const navLink = (to, iconName, label, active) =>
+    `<a href="${escapeHtml(withLanguagePrefix(to, lang))}" class="pr-btn${active ? " pr-on" : ""}">${icon(iconName)}${escapeHtml(label)}</a>`;
+  const arrow = icon("ArrowDropDown", "pr-arrow");
+  return [
+    `<header class="pr-head">`,
+    `<a href="${escapeHtml(home)}" class="pr-brand"><img src="/favicon.svg" alt="Torensa" width="26" height="26"><span>Torensa.com</span></a>`,
+    `<nav class="pr-nav">`,
+    navLink("/", "Home", t(lang, "nav.home"), path === "/"),
+    navLink("/about", "InfoOutlined", t(lang, "nav.about"), path === "/about"),
+    navLink("/donate", "Favorite", "Donate", path === "/donate"),
+    `<span class="pr-sel" aria-hidden="true">${icon("LightMode", "pr-ic")}Light${arrow}</span>`,
+    `<span class="pr-sel" aria-hidden="true">${LANGUAGE_LABELS[lang]}${arrow}</span>`,
+    `<span class="pr-sel pr-wide" aria-hidden="true">${escapeHtml(t(lang, "nav.allCategories"))}${arrow}</span>`,
+    navLink("/login", "Login", t(lang, "nav.login"), false),
+    navLink("/signup", "PersonAdd", t(lang, "nav.signup"), false),
+    `<span class="pr-burger" aria-hidden="true">${icon("Menu")}</span>`,
+    `</nav></header>`,
+  ].join("");
+}
+
+function siteFooter(lang, path, { listAllTools }) {
+  const footerLink = (to, label) =>
+    link(withLanguagePrefix(to, lang), label);
   const otherLanguages = languagesWithPage(path)
     .map((alt) =>
       link(
@@ -237,23 +435,104 @@ function pageFrame(lang, path, main, { listAllTools = true } = {}) {
     ? `<nav aria-label="${escapeHtml(t(lang, "footer.allTools"))}"><h2>${escapeHtml(t(lang, "footer.allTools"))}</h2>${toolList(lang, publicTools(lang), false)}</nav>`
     : "";
   return [
+    `<footer class="pr-foot"><div class="pr-foot-in">`,
+    `<div class="pr-social">`,
+    `<a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Torensa GitHub">${icon("GitHub")}</a>`,
+    `<a href="https://www.facebook.com/tryTorensa" target="_blank" rel="noopener noreferrer" aria-label="Torensa Facebook">${icon("Facebook")}</a>`,
+    `</div>`,
+    `<div class="pr-flinks">${footerLink("/about", t(lang, "footer.about"))}${footerLink("/privacy", t(lang, "footer.privacy"))}${footerLink("/terms", t(lang, "footer.terms"))}${footerLink("/donate", "Donate")}</div>`,
+    `<div class="pr-copy">© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</div>`,
+    `<div class="pr-seo">${allTools}<p>${otherLanguages}</p></div>`,
+    `</div></footer>`,
+  ].join("");
+}
+
+// CloudFront serves index.html (the English home page) for any URL without
+// a page of its own, such as /login or a tool that has no page in a
+// language. This script runs before the content is drawn and hides it when
+// it is not this URL's page, so those visitors don't see the home page
+// first; React then draws the right page.
+function pathGuard(route) {
+  return `<script data-cfasync="false">if((location.pathname.replace(/\\/+$/,"")||"/")!==${JSON.stringify(route)})document.documentElement.classList.add("pr-off")</script>`;
+}
+
+function pageFrame(lang, path, main, { listAllTools = true } = {}) {
+  return [
     `<div class="pr" data-prerendered>`,
+    pathGuard(withLanguagePrefix(path, lang)),
     STYLE,
-    `<header>${link(home, "Torensa", ' class="brand"')}<nav>${link(home, t(lang, "nav.home"))} · ${link(withLanguagePrefix("/about", lang), t(lang, "nav.about"))}</nav></header>`,
-    `<main>${main}</main>`,
-    `<footer>${allTools}`,
-    `<p>${otherLanguages}</p>`,
-    `<p>${link(withLanguagePrefix("/about", lang), t(lang, "footer.about"))} · ${link(withLanguagePrefix("/privacy", lang), t(lang, "footer.privacy"))} · ${link(withLanguagePrefix("/terms", lang), t(lang, "footer.terms"))} · ${link(REPO_URL, "GitHub")}</p>`,
-    `<p>© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</p>`,
-    `</footer></div>`,
+    `<div class="pr-shell">`,
+    siteHeader(lang, path),
+    `<div class="container pr-main"><main>${main}</main></div>`,
+    siteFooter(lang, path, { listAllTools }),
+    `</div></div>`,
   ].join("\n");
 }
 
+// ── Home page (pages/Home.tsx) ──
+
+const isActiveCard = (card) => card?.isActive !== false;
+
+// Same order as pinFirst in pages/Home.tsx.
+function pinFirst(cards) {
+  const pinned = homeLayout.pinnedToolIds;
+  const rank = (card) => {
+    const index = pinned.indexOf(card.id);
+    return index === -1 ? pinned.length : index;
+  };
+  return [...cards].sort((a, b) => rank(a) - rank(b));
+}
+
+// Same as shortDescription in pages/Home.tsx.
+function shortDescription(description) {
+  const max = 100;
+  const firstSentence = description.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? description;
+  if (firstSentence.length <= max) return firstSentence;
+  const cut = firstSentence.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "")}…`;
+}
+
+const AI_PILLAR_ICON = `<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 4v4m0 4v4m4-4h-4m-4 0h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
 function homeMain(lang) {
-  const tools = publicTools(lang);
-  const intro = (content[lang].t.pages?.home?.seoText ?? [])
-    .map((text) => `<p class="lead">${escapeHtml(text)}</p>`)
+  const allCards = pinFirst(content[lang].cards.filter(isActiveCard));
+  const visible = allCards.slice(0, homeLayout.initialVisibleCards);
+  const usedCategories = new Set(allCards.map((card) => (card.categoryId || "").trim()));
+  const chipLabels = [
+    t(lang, "nav.allCategories"),
+    ...categories
+      .filter((category) => usedCategories.has(category.id))
+      .map((category) => category.label),
+  ];
+  const chips = chipLabels
+    .map(
+      (label, i) =>
+        `<button type="button" class="pr-chip${i === 0 ? " pr-on" : ""}" aria-pressed="${i === 0}">${escapeHtml(label)}</button>`,
+    )
     .join("");
+  const intro = (content[lang].t.pages?.home?.seoText ?? [])
+    .map((text, i) => `<span>${i > 0 ? "<br><br>" : ""}${escapeHtml(text)}</span>`)
+    .join("");
+  const cards = visible
+    .map((card) => {
+      const iconName = toolIconNames[card.id];
+      return [
+        `<a href="${escapeHtml(withLanguagePrefix(card.path, lang))}" class="card-hover pr-card">`,
+        iconName ? icon(iconName) : "",
+        `<h3>${escapeHtml(card.name)}</h3>`,
+        `<p>${escapeHtml(shortDescription(card.description))}</p>`,
+        `<span class="pr-cta" aria-hidden="true">${escapeHtml(card.ctaLabel)}</span>`,
+        `</a>`,
+      ].join("");
+    })
+    .join("");
+  const loadMore =
+    allCards.length > visible.length
+      ? `<div class="pr-w pr-more"><button type="button" class="pr-morebtn">${escapeHtml(t(lang, "home.loadMore"))}${icon("KeyboardArrowDownRounded")}</button></div>`
+      : "";
+
+  // Every public tool with its description, by category, for crawlers.
+  const tools = publicTools(lang);
   const sections = [...categories]
     .filter((category) => category.enabled !== false)
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
@@ -267,36 +546,74 @@ function homeMain(lang) {
     (card) => !categories.some((category) => category.id === card.categoryId),
   );
   const rest = uncategorised.length ? toolList(lang, uncategorised, true) : "";
-  return `<h1>${escapeHtml(`${t(lang, "home.heroTitle")} ${t(lang, "home.heroHighlight")}`)}</h1>${intro}${sections}${rest}`;
+
+  return [
+    `<section class="pr-sec">`,
+    `<header class="pr-hero">`,
+    `<h1>${escapeHtml(t(lang, "home.heroTitle"))} <span class="pr-grad">${escapeHtml(t(lang, "home.heroHighlight"))}</span></h1>`,
+    `<div class="pr-pills">`,
+    `<span>${icon("ShieldOutlined")}${escapeHtml(t(lang, "home.heroPillars.privacy"))}</span>`,
+    `<span>${icon("WifiOffOutlined")}${escapeHtml(t(lang, "home.heroPillars.offline"))}</span>`,
+    `<span>${icon("CodeOutlined")}${escapeHtml(t(lang, "home.heroPillars.openSource"))}</span>`,
+    `<span><span class="pr-ai">${AI_PILLAR_ICON}</span>${escapeHtml(t(lang, "home.heroPillars.ai"))}</span>`,
+    `</div></header>`,
+    `<div>`,
+    `<div class="pr-w pr-intro"><p>${intro}</p></div>`,
+    `<div class="pr-w pr-chips" role="group" aria-label="Categories">${chips}</div>`,
+    `<div class="pr-w pr-search"><div class="pr-sbox">${icon("SearchRounded")}<span>${escapeHtml(t(lang, "home.searchPlaceholder"))}</span></div></div>`,
+    `<div class="pr-grid">${cards}</div>`,
+    loadMore,
+    `</div>`,
+    `<div class="pr-seo">${sections}${rest}</div>`,
+    `</section>`,
+  ].join("\n");
 }
+
+// ── Tool page (components/PageContainer.tsx) ──
 
 function toolMain(lang, card) {
   const home = withLanguagePrefix("/", lang);
-  const parts = [
+  const seoParts = [
     `<nav class="crumbs" aria-label="Breadcrumb">${link(home, t(lang, "nav.home"))} › <span>${escapeHtml(card.name)}</span></nav>`,
-    `<h1>${escapeHtml(card.name)}</h1>`,
-    `<p class="lead">${escapeHtml(card.description)}</p>`,
+    `<p>${escapeHtml(card.description)}</p>`,
   ];
-  if (card.detailedDescription) {
-    parts.push(`<p>${escapeHtml(card.detailedDescription)}</p>`);
-  }
   if (Array.isArray(card.howTo) && card.howTo.length) {
-    parts.push(
+    seoParts.push(
       `<h2>${escapeHtml(t(lang, "tool.howToUse"))}</h2><ol>${card.howTo.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`,
     );
   }
   if (Array.isArray(card.faqs) && card.faqs.length) {
-    parts.push(
+    seoParts.push(
       `<h2>${escapeHtml(t(lang, "tool.faqs"))}</h2>${card.faqs.map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join("")}`,
     );
   }
   const related = relatedTools(lang, card);
   if (related.length) {
-    parts.push(
+    seoParts.push(
       `<nav aria-label="${escapeHtml(t(lang, "tool.relatedTools"))}"><h2>${escapeHtml(t(lang, "tool.relatedTools"))}</h2>${toolList(lang, related, true)}</nav>`,
     );
   }
-  return parts.join("\n");
+  const seoBlock = `<div class="pr-seo">${seoParts.join("\n")}</div>`;
+
+  const width = pageContainerWidth(card.component);
+  if (width === null) {
+    // The page has its own layout: show only the header until React loads.
+    return `<div class="pr-text"><h1 class="pr-seo">${escapeHtml(card.name)}</h1>${seoBlock}</div>`;
+  }
+  const tags = [
+    card.advancedOptionsEnabled
+      ? `<span class="pr-adv" aria-hidden="true"><i></i>${escapeHtml(t(lang, "tool.showAdvanced"))}</span>`
+      : "",
+    card.offlineEnabled ? `<span class="pr-tag pr-tag-ok">Offline-ready</span>` : "",
+    card.aiPowered ? `<span class="pr-tag pr-tag-ai">AI-powered</span>` : "",
+  ].join("");
+  return [
+    `<div class="pr-tool" style="max-width:${width}px"><div class="pr-tool-in"><div class="pr-stack">`,
+    `<h1>${escapeHtml(card.name)}${tags}</h1>`,
+    `<p class="pr-tool-d">${escapeHtml(card.detailedDescription ?? "")}</p>`,
+    seoBlock,
+    `</div></div></div>`,
+  ].join("\n");
 }
 
 function paragraphs(values) {
@@ -307,13 +624,78 @@ function paragraphs(values) {
     .join("");
 }
 
+// About, privacy and terms have their own layouts; their text is for
+// crawlers, and visitors see the header until React draws the page.
 function staticMain(lang, path) {
   const tr = content[lang].t;
   if (path === "/about") {
-    return `<h1>${escapeHtml(t(lang, "about.title"))}</h1>${paragraphs([tr.about?.subtitle, `${t(lang, "about.missionLabel")} ${t(lang, "about.mission")}`])}`;
+    return `<div class="pr-seo pr-text"><h1>${escapeHtml(t(lang, "about.title"))}</h1>${paragraphs([tr.about?.subtitle, `${t(lang, "about.missionLabel")} ${t(lang, "about.mission")}`])}</div>`;
   }
   const key = path === "/privacy" ? "privacy" : "terms";
-  return `<h1>${escapeHtml(t(lang, `${key}.title`))}</h1><p>${escapeHtml(t(lang, `${key}.lastUpdated`))}</p>${paragraphs(Object.values(tr.pages?.[key] ?? {}))}`;
+  return `<div class="pr-seo pr-text"><h1>${escapeHtml(t(lang, `${key}.title`))}</h1><p>${escapeHtml(t(lang, `${key}.lastUpdated`))}</p>${paragraphs(Object.values(tr.pages?.[key] ?? {}))}</div>`;
+}
+
+// ── Code preloading ─────────────────────────────────────────────────
+//
+// main.tsx loads the current page's code (and a non-English page's language
+// pack) before React's first render. Each page's HTML lists those chunks as
+// modulepreload links, so the browser fetches them alongside the app's entry
+// chunks instead of after them. dist/.vite/manifest.json (vite build) maps
+// each source file to its chunk and the chunks it imports.
+
+const manifestPath = join(distDir, ".vite", "manifest.json");
+const manifest = existsSync(manifestPath)
+  ? JSON.parse(readFileSync(manifestPath, "utf-8"))
+  : null;
+if (!manifest) {
+  console.warn("No dist/.vite/manifest.json: pages will not preload their code.");
+}
+
+const STATIC_PAGE_SOURCES = {
+  "/": "src/pages/Home.tsx",
+  "/about": "src/pages/Contact.tsx",
+  "/privacy": "src/pages/PrivacyPolicy.tsx",
+  "/terms": "src/pages/TermsOfService.tsx",
+};
+
+const englishCardsById = new Map(content.en.cards.map((card) => [card.id, card]));
+
+// Routes use the English card's component for every language (utils/routes.ts).
+function toolPageSource(card) {
+  const component = englishCardsById.get(card.id)?.component ?? card.component;
+  return component ? `src/pages/${component}.tsx` : null;
+}
+
+function languagePackSources(lang) {
+  if (lang === "en") return [];
+  return [
+    `src/metadata/serviceCards.${lang}.json`,
+    `src/metadata/translations.${lang}.json`,
+  ];
+}
+
+function chunkClosure(keys) {
+  const files = new Set();
+  const visit = (key) => {
+    const chunk = manifest?.[key];
+    if (!chunk || files.has(chunk.file)) return;
+    files.add(chunk.file);
+    for (const imported of chunk.imports ?? []) visit(imported);
+  };
+  keys.forEach(visit);
+  return files;
+}
+
+// Chunks index.html already loads.
+const entryChunks = chunkClosure(["index.html"]);
+
+function preloadTags(sources) {
+  const files = [...chunkClosure(sources.filter(Boolean))].filter(
+    (file) => !entryChunks.has(file),
+  );
+  return files
+    .map((file) => `    <link rel="modulepreload" crossorigin href="/${file}">`)
+    .join("\n");
 }
 
 // ── Page assembly ───────────────────────────────────────────────────
@@ -367,6 +749,7 @@ function buildPages() {
         head: { lang, path, title: meta.title, description: meta.description, jsonLd },
         main: path === "/" ? homeMain(lang) : staticMain(lang, path),
         listAllTools: path !== "/",
+        preload: [STATIC_PAGE_SOURCES[path], ...languagePackSources(lang)],
       });
     }
 
@@ -411,6 +794,10 @@ function buildPages() {
         },
         main: toolMain(lang, card),
         listAllTools: true,
+        preload: [
+          toolPageSource(card),
+          ...languagePackSources(lang),
+        ],
       });
     }
   }
@@ -419,7 +806,8 @@ function buildPages() {
 
 function render(shell, page) {
   // Replacer functions, so "$" in page text is never read as a pattern.
-  const head = `${buildHead(page.head)}\n  </head>`;
+  const preloads = preloadTags(page.preload ?? []);
+  const head = `${buildHead(page.head)}${preloads ? `\n${preloads}` : ""}\n  </head>`;
   const body = `<div id="root">${pageFrame(page.lang, page.path, page.main, page)}</div>`;
   const html = shell
     .replace(/<title>[\s\S]*?<\/title>\s*/i, "")

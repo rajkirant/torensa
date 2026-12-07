@@ -86,6 +86,16 @@ export function loadLanguage(language: LanguageCode): Promise<void> {
   return pending;
 }
 
+/**
+ * Before the app's first render: loads the page's language and switches the
+ * UI text to it, so that render is in that language. LanguageProvider would
+ * otherwise switch i18n in an effect, after a first render in English.
+ */
+export async function prepareLanguage(language: LanguageCode): Promise<void> {
+  await loadLanguage(language);
+  if (i18n.language !== language) await i18n.changeLanguage(language);
+}
+
 function packFor(language: LanguageCode): LanguagePack {
   return loadedPacks[language] ?? (loadedPacks.en as LanguagePack);
 }

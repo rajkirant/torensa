@@ -1,0 +1,11 @@
+{
+  "pinnedToolIds": [
+    "image-compressor",
+    "image-pdf-to-pdf",
+    "text-to-qr",
+    "image-background-editor",
+    "tex-viewer"
+  ],
+  "initialVisibleCards": 12,
+  "loadMoreStep": 36
+}

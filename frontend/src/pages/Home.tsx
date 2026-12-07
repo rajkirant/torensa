@@ -48,8 +48,13 @@ import {
   getServiceCardsByCategory,
 } from "../utils/serviceCards";
 import { toolIcons } from "../metadata/toolIcons";
+import homeLayout from "../metadata/homeLayout.json";
 import { useTranslation } from "react-i18next";
 
+// scripts/prerender.mjs draws the first screen of this page as static HTML
+// (hero, intro, category chips, search box and the first cards), so it shows
+// before the JavaScript arrives. It reads homeLayout.json too; if you change
+// the layout or styles here, change the static copy there to match.
 
 // The card itself is the link, so its button is drawn as a plain span:
 // a real <button> inside an <a> is invalid HTML.
@@ -57,19 +62,13 @@ const CardButtonLabel = PrimaryButton as typeof Button;
 
 // "Load more" was the most clicked thing on the home page, so show more at
 // first and nearly everything after one click.
-const INITIAL_VISIBLE_CARDS = 12;
-const LOAD_MORE_STEP = 36;
+const INITIAL_VISIBLE_CARDS = homeLayout.initialVisibleCards;
+const LOAD_MORE_STEP = homeLayout.loadMoreStep;
 
 // Tools always listed first on the home page, in this order.
 // Tools anyone can use without an account come first, so a visitor arriving
 // from a link can try something straight away.
-const PINNED_TOOL_IDS = [
-  "image-compressor",
-  "image-pdf-to-pdf",
-  "text-to-qr",
-  "image-background-editor",
-  "tex-viewer",
-];
+const PINNED_TOOL_IDS = homeLayout.pinnedToolIds;
 const SHORT_DESCRIPTION_MAX = 100;
 
 function pinFirst(cards: ServiceCardConfig[]) {

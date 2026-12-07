@@ -216,10 +216,32 @@ function copyTikzJax(): Plugin {
   };
 }
 
+/**
+ * Cloudflare Rocket Loader holds back every script it finds in the HTML until
+ * its own loader has downloaded and run, which delayed the app on every
+ * visit. data-cfasync="false" tells it to leave a script alone, so the app's
+ * entry script is fetched and run by the browser straight away.
+ */
+function skipRocketLoader(): Plugin {
+  return {
+    name: "skip-rocket-loader",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        return html.replace(
+          /<script(?![^>]*data-cfasync)(?=[^>]*\ssrc=)/g,
+          '<script data-cfasync="false"',
+        );
+      },
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     copyTikzJax(),
     languagePages(),
+    skipRocketLoader(),
     react(),
     VitePWA({
       registerType: "autoUpdate",
@@ -317,6 +339,9 @@ export default defineConfig({
   build: {
     // keep default minifier (esbuild) – fast & good
     sourcemap: false,
+    // dist/.vite/manifest.json maps each page to its chunks, so
+    // scripts/prerender.mjs can preload a page's code in its HTML.
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
