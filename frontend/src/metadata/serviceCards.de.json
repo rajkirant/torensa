@@ -1701,7 +1701,7 @@
       "video",
       "untertitel"
     ],
-    "isActive": true,
+    "isActive": false,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Fügen Sie die Video‑URL in das Eingabefeld ein.",

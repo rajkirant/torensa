@@ -119,8 +119,8 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - [Generate Cake](https://torensa.com/birthday-cake-generator)
 
 ### Festival Greeting Generator - Animated Diwali, Christmas & More
-- Send a beautiful animated greeting for any festival in seconds.
-- Choose a festival template (Diwali to start, more coming), pick or write a personalised message, add the recipient's name, and we'll generate an animated GIF with twinkling sparkles and your custom greeting.
+- Send a beautiful animated greeting for any festival in seconds. Choose a festival template (Christmas, New Year or Diwali), pick or write a personalised message, add the recipient's name, and we'll generate an animated GIF with sparkles, fireworks or confetti and your custom greeting.
+- You can also put the greeting on your own photo.
 - Perfect for sharing in WhatsApp groups, family chats, or social media.
 - [Create Greeting](https://torensa.com/festival-greeting)
 
@@ -175,12 +175,6 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Add, remove, and complete items while your list stays saved to your account.
 - Requires login.
 - [Open To Do](https://torensa.com/to-do)
-
-### Subtitle Downloader for YouTube & Online Videos - Free SRT
-- Paste a video URL to fetch subtitles as an SRT file.
-- The tool tries existing captions first, then falls back to auto-generated subtitles if available.
-- Supports YouTube and other sites supported by yt-dlp.
-- [Download Subtitles](https://torensa.com/subtitle-downloader)
 
 ### Speech to Text Converter - Transcribe Audio Free
 - Upload an audio file and receive a clean transcript powered by Amazon Transcribe.
@@ -319,7 +313,7 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 ### Habit Tracker - Track Daily Goals & Habits Online
 - Build a list of habits you want to do every day, each with a custom point value. Check off completed habits daily to earn points.
 - A bar chart shows your points over the last 14 days so you can track your consistency.
-- All data is stored locally in your browser.
+- Your habits and history are saved to your Torensa account, so you need to log in.
 - Requires login.
 - [Track Habits](https://torensa.com/habit-tracker)
 

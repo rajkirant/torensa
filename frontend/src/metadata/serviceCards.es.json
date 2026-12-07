@@ -1685,7 +1685,7 @@
       "yt-dlp",
       "vídeo"
     ],
-    "isActive": true,
+    "isActive": false,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Pega la URL del vídeo en el campo de entrada.",
