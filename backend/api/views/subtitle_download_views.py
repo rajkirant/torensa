@@ -16,6 +16,50 @@ ERROR_INVALID_URL = "Please provide a valid http(s) URL."
 ERROR_SUBTITLES_NOT_FOUND = "No subtitles were found for this video."
 ERROR_YTDLP_MISSING = "yt-dlp is not installed on the server."
 ERROR_DOWNLOAD_FAILED = "Subtitle download failed."
+ERROR_BLOCKED = (
+    "The video site refused our server's request, which it sometimes does "
+    "to servers in data centres. Please try again later."
+)
+ERROR_VIDEO_UNAVAILABLE = (
+    "This video is private, removed, age-restricted or otherwise unavailable."
+)
+
+# How a yt-dlp failure is reported: (reason, HTTP status, message).
+FAILURES = {
+    "blocked": (503, ERROR_BLOCKED),
+    "unavailable": (404, ERROR_VIDEO_UNAVAILABLE),
+    "failed": (502, ERROR_DOWNLOAD_FAILED),
+}
+
+
+def _failure_reason(exc: Exception) -> str:
+    """Sort a yt-dlp error into blocked, unavailable or failed."""
+    message = str(exc).lower()
+    if any(
+        text in message
+        for text in (
+            "confirm your age",
+            "age-restricted",
+            "video unavailable",
+            "private video",
+            "has been removed",
+            "members-only",
+            "join this channel",
+        )
+    ):
+        return "unavailable"
+    if any(
+        text in message
+        for text in (
+            "not a bot",
+            "sign in to confirm",
+            "http error 429",
+            "too many requests",
+            "http error 403",
+        )
+    ):
+        return "blocked"
+    return "failed"
 
 # Installed by lambda/Dockerfile; elsewhere let yt-dlp find deno on PATH.
 DENO_PATH = "/usr/local/bin/deno"
@@ -94,6 +138,9 @@ def _download_subtitles(url: str, tmpdir: str, language: str, auto: bool):
         "quiet": True,
         "no_warnings": True,
         "retries": 3,
+        # Subtitles are listed even when no video format can be resolved
+        # (YouTube often hides formats from servers); don't fail on that.
+        "ignore_no_formats_error": True,
         # yt-dlp expects {runtime: {config}}, not {runtime: path}.
         "js_runtimes": {"deno": {"path": DENO_PATH} if os.path.isfile(DENO_PATH) else {}},
     }
@@ -157,6 +204,10 @@ def subtitle_download_view(request):
             response["Content-Disposition"] = f'attachment; filename="{output_name}"'
             response["Content-Length"] = str(len(subtitle_bytes))
             return response
-        except Exception:
-            logger.exception("Subtitle download failed")
-            return Response({"error": ERROR_DOWNLOAD_FAILED}, status=502)
+        except Exception as exc:
+            reason = _failure_reason(exc)
+            logger.warning(
+                "Subtitle download failed (%s) for %s: %s", reason, url, exc, exc_info=True
+            )
+            status, message = FAILURES[reason]
+            return Response({"error": message, "reason": reason}, status=status)
