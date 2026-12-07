@@ -100,7 +100,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
   const { user, loading, setUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const isMobile = useMediaQuery("(max-width:900px)");
+  const isMobile = useMediaQuery("(max-width:900px)", { noSsr: true });
   const { language, setLanguage } = useLanguage();
   const serviceCards = useServiceCards();
   const [mobileOpen, setMobileOpen] = React.useState(false);

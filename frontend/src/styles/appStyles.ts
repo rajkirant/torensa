@@ -112,6 +112,9 @@ export const contentShellStyle: React.CSSProperties = {
   flex: 1,
   width: "100%",
   paddingBottom: 60,
+  // At least a screen tall, so the footer starts below the fold and doesn't
+  // jump down when the page's code arrives (it was most of the site's CLS).
+  minHeight: "100vh",
 };
 
 export const footerStyle = (theme: Theme): React.CSSProperties => ({
