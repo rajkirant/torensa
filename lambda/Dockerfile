@@ -73,6 +73,17 @@ new_session("u2netp")
 print("u2netp model prepared")
 PY
 
+# YouTube changes often and yt-dlp ships fixes within days, but the
+# dependency layer above stays cached between deploys (and the yt-dlp-ejs
+# pin in requirements.txt holds yt-dlp back too). This layer installs the
+# newest yt-dlp with its matching EJS scripts on every deploy: the deploy
+# workflow passes a new YTDLP_REFRESH each time. curl-cffi lets yt-dlp
+# make its requests look like a browser's, which YouTube now expects.
+ARG YTDLP_REFRESH=manual
+RUN echo "yt-dlp refresh: ${YTDLP_REFRESH}" \
+    && pip install --no-cache-dir --upgrade -t ${LAMBDA_TASK_ROOT} "yt-dlp[default,curl-cffi]" \
+    && python -c "import sys; sys.path.insert(0, '${LAMBDA_TASK_ROOT}'); import yt_dlp, curl_cffi; print('yt-dlp', yt_dlp.version.__version__, 'curl_cffi', curl_cffi.__version__)"
+
 # Copy application code.
 COPY backend ${LAMBDA_TASK_ROOT}/backend
 COPY lambda ${LAMBDA_TASK_ROOT}/lambda
