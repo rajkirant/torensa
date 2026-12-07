@@ -136,7 +136,8 @@ export default function FestivalGreeting() {
 
   const handlePhotoPicked = async (file: File | undefined) => {
     if (!file) return;
-    if (!file.type.startsWith("image/")) {
+    // Some phones leave the type empty, so only refuse a type that isn't an image.
+    if (file.type && !file.type.startsWith("image/")) {
       setStatusMessage({ error: "Please choose a JPG, PNG or WebP photo." });
       return;
     }
@@ -200,10 +201,21 @@ export default function FestivalGreeting() {
           }),
         });
       }
-      const data = await response.json();
+      let data: { image?: string; error?: string } = {};
+      try {
+        data = await response.json();
+      } catch {
+        // A gateway error page isn't JSON; fall through to the message below.
+      }
 
       if (!response.ok) {
-        setStatusMessage({ error: data.error || "Failed to create greeting." });
+        setStatusMessage({
+          error:
+            data.error ||
+            (photo
+              ? "Couldn't make a greeting from that photo. Please try another one."
+              : "Failed to create greeting."),
+        });
         return;
       }
 

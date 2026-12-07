@@ -77,7 +77,10 @@ MAX_PORTRAIT_RATIO = 1.25  # height / width, i.e. 4:5
 # GIF palette size. The drawn templates look right with 96 colours and stay
 # small; photos have smooth skies and skin that band badly below 256.
 GIF_COLORS_TEMPLATE = 96
-GIF_COLORS_PHOTO = 256
+GIF_COLORS_PHOTO = 255  # the 256th palette slot marks unchanged pixels
+# The GIF goes back base64-encoded in JSON, and Lambda responses are capped at
+# 6 MB, so anything near 4 MB would fail with a bare 500. Stay well below.
+MAX_GIF_BYTES = 3_500_000
 
 
 class PhotoError(ValueError):
@@ -627,6 +630,57 @@ def _draw_text_block(base_rgba, lines, font, color, alpha, top_y, line_height, f
     return Image.alpha_composite(base_rgba, overlay)
 
 
+UNCHANGED_INDEX = 255  # palette slot for "same as the previous frame"
+
+
+def _encode_gif(frames, colors: int) -> bytes:
+    """Encode RGB frames as a looping GIF with one shared palette.
+
+    After the first frame, every pixel that matches the previous frame is
+    written as transparent, so each frame only carries what moved (the
+    effects). A detailed camera photo used to make a 3 to 5 MB GIF, which
+    could push the response past the server's 6 MB limit; this keeps it
+    well under 1 MB and makes templates smaller too.
+    """
+    import numpy as np
+    from PIL import Image
+
+    colors = min(colors, UNCHANGED_INDEX)
+    palette_image = frames[len(frames) // 2].quantize(
+        colors=colors, method=Image.Quantize.MEDIANCUT
+    )
+    palette = palette_image.getpalette()[: colors * 3]
+    palette += [0, 0, 0] * (256 - len(palette) // 3)
+
+    indexed = [
+        np.asarray(f.quantize(palette=palette_image, dither=Image.Dither.NONE))
+        for f in frames
+    ]
+    encoded = []
+    for i, current in enumerate(indexed):
+        data = current
+        if i > 0:
+            data = current.copy()
+            data[current == indexed[i - 1]] = UNCHANGED_INDEX
+        frame = Image.frombytes("P", (data.shape[1], data.shape[0]), data.astype(np.uint8).tobytes())
+        frame.putpalette(palette)
+        encoded.append(frame)
+
+    out = io.BytesIO()
+    encoded[0].save(
+        out,
+        format="GIF",
+        save_all=True,
+        append_images=encoded[1:],
+        duration=FRAME_DURATION_MS,
+        loop=0,
+        transparency=UNCHANGED_INDEX,
+        disposal=1,  # keep the previous frame; transparent pixels show it
+        optimize=False,
+    )
+    return out.getvalue()
+
+
 def _render_gif(source, message: str, recipient: str, effect: str = "sparkles", text_position: str = "top") -> bytes:
     """source is a template path or an already opened photo (PIL image).
     text_position puts the greeting at the top or bottom of the picture."""
@@ -738,28 +792,7 @@ def _render_gif(source, message: str, recipient: str, effect: str = "sparkles", 
         composed = Image.alpha_composite(Image.alpha_composite(band_rgba, fx_layer), text_rgba)
         frames.append(composed.convert("RGB"))
 
-    # Shared palette from a mid frame
-    palette_source = frames[len(frames) // 2].quantize(
-        colors=GIF_COLORS_PHOTO if is_photo else GIF_COLORS_TEMPLATE,
-        method=Image.Quantize.MEDIANCUT,
-    )
-    quantized = [
-        f.quantize(palette=palette_source, dither=Image.Dither.NONE)
-        for f in frames
-    ]
-
-    out = io.BytesIO()
-    quantized[0].save(
-        out,
-        format="GIF",
-        save_all=True,
-        append_images=quantized[1:],
-        duration=FRAME_DURATION_MS,
-        loop=0,
-        optimize=True,
-        disposal=2,
-    )
-    return out.getvalue()
+    return _encode_gif(frames, GIF_COLORS_PHOTO if is_photo else GIF_COLORS_TEMPLATE)
 
 
 @api_view(["POST"])
@@ -809,6 +842,12 @@ def festival_greeting_view(request):
         return Response(
             {"error": f"Failed to render greeting: {exc}"},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        )
+
+    if len(gif_bytes) > MAX_GIF_BYTES:
+        return Response(
+            {"error": "That photo makes a GIF too large to send. Please try another photo."},
+            status=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
         )
 
     import base64
