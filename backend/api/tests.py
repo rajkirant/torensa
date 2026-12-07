@@ -873,6 +873,53 @@ class FestivalGreetingTemplateTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("JPG, PNG or WebP", response.json()["error"])
 
+    def test_gif_frames_store_only_what_moved_and_decode_exactly(self):
+        import io
+
+        import numpy as np
+        from PIL import Image, ImageDraw
+
+        from api.views.festival_greeting_views import _encode_gif
+
+        rng = np.random.default_rng(5)
+        background = Image.fromarray(rng.integers(0, 255, (120, 160, 3), dtype=np.uint8))
+        frames = []
+        for i in range(4):
+            frame = background.copy()
+            ImageDraw.Draw(frame).rectangle([10 + i * 20, 10, 20 + i * 20, 20], fill=(255, 0, 0))
+            frames.append(frame)
+        gif = Image.open(io.BytesIO(_encode_gif(frames, 255)))
+        palette_image = frames[2].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
+        for i, frame in enumerate(frames):
+            gif.seek(i)
+            expected = np.asarray(frame.quantize(palette=palette_image, dither=Image.Dither.NONE).convert("RGB"))
+            self.assertTrue(np.array_equal(np.asarray(gif.convert("RGB")), expected), f"frame {i} differs")
+
+    def test_detailed_portrait_photo_makes_a_small_gif(self):
+        # A busy camera photo used to give a 4 MB+ GIF and a server error.
+        import io
+
+        import numpy as np
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        noise = np.random.default_rng(9).integers(0, 255, (1200, 900, 3), dtype=np.uint8)
+        buf = io.BytesIO()
+        Image.fromarray(noise).save(buf, format="JPEG", quality=90)
+        response = Client().post(
+            "/ai/festival-greeting/",
+            data={
+                "festival": "christmas",
+                "message": "Merry Christmas! Wishing you a season full of warmth, joy and good company.",
+                "recipient": "Raj",
+                "effect": "confetti",
+                "image": SimpleUploadedFile("photo.jpg", buf.getvalue(), content_type="image/jpeg"),
+            },
+        )
+        self.assertEqual(response.status_code, 200, response.content[:200])
+        self.assertEqual(self._gif_size(response), (600, 750))
+        self.assertLess(len(response.content), 2_500_000)
+
     def test_new_year_greeting_renders(self):
         response = Client().post(
             "/ai/festival-greeting/",
