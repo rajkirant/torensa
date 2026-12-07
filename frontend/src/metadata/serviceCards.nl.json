@@ -2579,5 +2579,133 @@
         "a": "De brief wordt in je browser gemaakt. Hij gaat alleen naar onze server als je hem met AI afstemt, als .docx downloadt of in je account bewaart."
       }
     ]
+  },
+  {
+    "id": "secret-santa",
+    "component": "SecretSanta",
+    "name": "Lootjes trekken (Secret Santa)",
+    "title": "Lootjes trekken online - Gratis Secret Santa met privélinks",
+    "description": "Trek gratis online lootjes. Voeg iedereen toe, voorkom dat partners elkaar trekken en stuur ieder een privélink die alleen laat zien voor wie hij of zij een cadeau koopt. Zonder account en zonder e-mails.",
+    "path": "/secret-santa",
+    "ctaLabel": "Lootjes trekken",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Regel het lootjes trekken in een minuut. Typ de namen van iedereen, stel in wie elkaar niet mag trekken, zoals partners of huisgenoten, en voeg desgewenst een budget en een datum toe. Iedereen krijgt een eigen link voor op de telefoon die alleen laat zien voor wie hij of zij een cadeau koopt, dus ook de organisator kan meedoen. Stuur de links via WhatsApp of kopieer ze. De trekking gebeurt in je browser en er wordt niets op onze servers opgeslagen.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "lootjes trekken",
+      "lootjes trekken online",
+      "secret santa",
+      "kerst lootjes",
+      "sinterklaas lootjes",
+      "cadeautjes ruilen",
+      "namen trekken",
+      "loting"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Geef je trekking een naam en, als je wilt, een budget en een datum.",
+      "Typ de namen van iedereen, één per regel.",
+      "Voeg eventueel regels toe voor mensen die elkaar niet mogen trekken, zoals partners.",
+      "Klik op Draw names.",
+      "Stuur iedereen zijn eigen link met de knop WhatsApp, Delen of Link kopiëren.",
+      "Iedereen opent zijn link en tikt om te zien voor wie hij een cadeau koopt."
+    ],
+    "faqs": [
+      {
+        "q": "Is lootjes trekken hier gratis?",
+        "a": "Ja. Het is gratis, zonder account en zonder e-mailadressen."
+      },
+      {
+        "q": "Kan de organisator zelf meedoen?",
+        "a": "Ja. Elke link laat alleen het lootje van één persoon zien. Zolang je alleen je eigen link opent, weet je niet wie wie heeft."
+      },
+      {
+        "q": "Hoe voorkom ik dat partners elkaar trekken?",
+        "a": "Voeg per stel een regel toe onder 'People who shouldn't draw each other'. De trekking zorgt ervoor dat ze elkaar niet trekken."
+      },
+      {
+        "q": "Worden de namen ergens opgeslagen?",
+        "a": "Nee. De trekking gebeurt in je browser en ieders lootje zit alleen in zijn eigen link. Je browser onthoudt je laatste trekking zodat je links opnieuw kunt sturen, tot je op Start over klikt."
+      },
+      {
+        "q": "Iemand is zijn link kwijt. Wat nu?",
+        "a": "Open deze pagina opnieuw op hetzelfde apparaat. Je laatste trekking staat er nog, dus je kunt de link van die persoon opnieuw kopiëren of sturen."
+      },
+      {
+        "q": "Kun je het lootje in de link zien?",
+        "a": "Niet in één oogopslag. De namen in een link zijn door elkaar gehusseld, dus een WhatsApp-voorbeeld verraadt niets. Het is geen echte versleuteling, dus vraag iedereen alleen de eigen link te openen."
+      }
+    ],
+    "relatedIds": [
+      "festival-greeting",
+      "birthday-cake-generator",
+      "timer-stopwatch"
+    ]
+  },
+  {
+    "id": "heic-to-jpg",
+    "component": "HeicToJpg",
+    "name": "HEIC naar JPG Converter",
+    "title": "HEIC naar JPG - iPhone-foto's gratis omzetten, zonder upload",
+    "description": "Zet iPhone-foto's in HEIC-formaat in je browser om naar JPG of PNG. Zet veel foto's tegelijk om en download ze als ZIP. Je foto's worden nooit geüpload.",
+    "path": "/heic-to-jpg",
+    "ctaLabel": "HEIC omzetten",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "iPhones en iPads slaan foto's op als HEIC, en dat kunnen veel websites, Windows-programma's en oudere apparaten niet openen. Sleep één foto of een hele reeks naar de pagina en krijg binnen seconden JPG- of PNG-bestanden. Het omzetten gebeurt op je eigen apparaat, dus je foto's worden nooit geüpload, en locatie- en cameragegevens (EXIF) worden uit de omgezette bestanden weggelaten.",
+    "categoryId": "utilities",
+    "keywords": [
+      "heic naar jpg",
+      "heic omzetten",
+      "heic converter",
+      "heic naar png",
+      "iphone foto omzetten",
+      "heif naar jpg",
+      "heic bestand openen",
+      "heic"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies JPG of PNG en bij JPG de kwaliteit.",
+      "Sleep je HEIC-foto's naar de pagina of tik om ze te kiezen.",
+      "Wacht even terwijl elke foto op je apparaat wordt omgezet.",
+      "Download elke foto los of allemaal tegelijk als ZIP-bestand."
+    ],
+    "faqs": [
+      {
+        "q": "Worden mijn foto's geüpload?",
+        "a": "Nee. De converter draait met WebAssembly in je browser, dus je foto's verlaten je apparaat nooit."
+      },
+      {
+        "q": "Wat is een HEIC-bestand?",
+        "a": "HEIC (High Efficiency Image Container) is het fotoformaat dat iPhones en iPads standaard gebruiken. Het bespaart ruimte, maar veel websites en Windows-programma's kunnen het niet openen. Als JPG werken je foto's overal."
+      },
+      {
+        "q": "Kan ik veel foto's tegelijk omzetten?",
+        "a": "Ja. Kies zoveel HEIC-foto's als je wilt en download ze los of samen als ZIP-bestand."
+      },
+      {
+        "q": "Kies ik JPG of PNG?",
+        "a": "JPG geeft veel kleinere bestanden en past bij bijna alles. PNG houdt elke pixel precies gelijk, maar de bestanden worden groter."
+      },
+      {
+        "q": "Waarom ontbreekt de locatie?",
+        "a": "Telefoonfoto's bewaren vaak waar ze zijn gemaakt. De omgezette bestanden laten deze gegevens (EXIF) weg, zodat je ze kunt delen zonder je locatie prijs te geven."
+      },
+      {
+        "q": "Werkt het ook met HEIF-bestanden?",
+        "a": "Ja. HEIF en HEIC horen bij dezelfde familie van formaten, en beide worden omgezet."
+      }
+    ],
+    "relatedIds": [
+      "image-format-converter",
+      "image-compressor",
+      "image-crop-tool"
+    ]
   }
 ]

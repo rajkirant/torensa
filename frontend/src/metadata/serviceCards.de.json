@@ -2601,5 +2601,133 @@
         "a": "Das Erstellen passiert in deinem Browser. Das Anschreiben wird nur an unseren Server gesendet, wenn du es per KI anpasst, als .docx herunterlädst oder im Konto speicherst."
       }
     ]
+  },
+  {
+    "id": "secret-santa",
+    "component": "SecretSanta",
+    "name": "Wichtel-Generator",
+    "title": "Wichtel-Generator - Wichteln kostenlos online auslosen",
+    "description": "Lose eure Wichtelpartner kostenlos online aus. Trage alle ein, verhindere, dass sich Paare gegenseitig ziehen, und schicke jeder Person einen privaten Link, der nur ihren Wichtelpartner zeigt. Ohne Anmeldung und ohne E-Mails.",
+    "path": "/secret-santa",
+    "ctaLabel": "Namen auslosen",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Organisiere euer Wichteln in einer Minute. Gib die Namen aller ein, lege fest, wer sich nicht gegenseitig ziehen soll, zum Beispiel Paare oder Mitbewohner, und füge auf Wunsch ein Budget und ein Datum hinzu. Jede Person bekommt einen eigenen Link für ihr Handy, der nur zeigt, wen sie beschenkt. So kann auch die Person mitmachen, die auslost. Verschicke die Links per WhatsApp oder kopiere sie. Die Auslosung passiert in deinem Browser, auf unseren Servern wird nichts gespeichert.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "wichteln",
+      "wichtel generator",
+      "wichteln online",
+      "wichteln auslosen",
+      "secret santa",
+      "namen auslosen",
+      "weihnachtswichteln",
+      "geschenke tauschen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Gib eurem Wichteln einen Namen und auf Wunsch ein Budget und ein Datum.",
+      "Trage die Namen aller ein, einen pro Zeile.",
+      "Lege bei Bedarf Regeln fest, wer sich nicht gegenseitig ziehen soll, zum Beispiel Paare.",
+      "Klicke auf Draw names.",
+      "Schicke jeder Person ihren eigenen Link über WhatsApp, Teilen oder Link kopieren.",
+      "Jede Person öffnet ihren Link und tippt, um zu sehen, wen sie beschenkt."
+    ],
+    "faqs": [
+      {
+        "q": "Ist der Wichtel-Generator kostenlos?",
+        "a": "Ja. Er ist kostenlos, ohne Anmeldung und ohne E-Mail-Adressen."
+      },
+      {
+        "q": "Kann die Person, die auslost, selbst mitmachen?",
+        "a": "Ja. Jeder Link zeigt nur den Partner einer Person. Solange du nur deinen eigenen Link öffnest, weißt du nicht, wer wen beschenkt."
+      },
+      {
+        "q": "Wie verhindere ich, dass sich Paare gegenseitig ziehen?",
+        "a": "Lege für jedes Paar eine Regel unter 'People who shouldn't draw each other' an. Die Auslosung sorgt dafür, dass keiner der beiden den anderen zieht."
+      },
+      {
+        "q": "Werden die Namen irgendwo gespeichert?",
+        "a": "Nein. Die Auslosung passiert in deinem Browser, und der Partner jeder Person steckt nur in ihrem eigenen Link. Dein Browser merkt sich die letzte Auslosung, damit du Links erneut senden kannst, bis du auf Start over klickst."
+      },
+      {
+        "q": "Jemand hat seinen Link verloren. Was nun?",
+        "a": "Öffne diese Seite noch einmal auf demselben Gerät. Deine letzte Auslosung ist noch da, und du kannst den Link der Person erneut kopieren oder senden."
+      },
+      {
+        "q": "Kann man den Partner im Link erkennen?",
+        "a": "Nicht auf den ersten Blick. Die Namen im Link sind verschlüsselt dargestellt, sodass eine WhatsApp-Vorschau nichts verrät. Echte Verschlüsselung ist es aber nicht, also bitte jeden, nur den eigenen Link zu öffnen."
+      }
+    ],
+    "relatedIds": [
+      "festival-greeting",
+      "birthday-cake-generator",
+      "timer-stopwatch"
+    ]
+  },
+  {
+    "id": "heic-to-jpg",
+    "component": "HeicToJpg",
+    "name": "HEIC zu JPG Konverter",
+    "title": "HEIC in JPG umwandeln - iPhone-Fotos kostenlos konvertieren, ohne Upload",
+    "description": "Wandle iPhone-Fotos im HEIC-Format direkt im Browser in JPG oder PNG um. Konvertiere viele Fotos auf einmal und lade sie als ZIP herunter. Deine Fotos werden nie hochgeladen.",
+    "path": "/heic-to-jpg",
+    "ctaLabel": "HEIC umwandeln",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "iPhones und iPads speichern Fotos als HEIC, das viele Websites, Windows-Programme und ältere Geräte nicht öffnen können. Ziehe ein Foto oder einen ganzen Stapel hinein und erhalte in Sekunden JPG- oder PNG-Dateien. Die Umwandlung läuft auf deinem eigenen Gerät, deine Fotos werden also nie hochgeladen, und Standort- und Kameradaten (EXIF) werden aus den umgewandelten Dateien weggelassen.",
+    "categoryId": "utilities",
+    "keywords": [
+      "heic in jpg",
+      "heic zu jpg",
+      "heic umwandeln",
+      "heic konvertieren",
+      "heic in png",
+      "iphone fotos umwandeln",
+      "heif in jpg",
+      "heic"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Wähle JPG oder PNG und bei JPG die Qualität.",
+      "Ziehe deine HEIC-Fotos auf die Seite oder tippe, um sie auszuwählen.",
+      "Warte einen Moment, während jedes Foto auf deinem Gerät umgewandelt wird.",
+      "Lade jedes Foto einzeln herunter oder alle zusammen als ZIP-Datei."
+    ],
+    "faqs": [
+      {
+        "q": "Werden meine Fotos hochgeladen?",
+        "a": "Nein. Der Konverter läuft mit WebAssembly in deinem Browser, deine Fotos verlassen dein Gerät nie."
+      },
+      {
+        "q": "Was ist eine HEIC-Datei?",
+        "a": "HEIC (High Efficiency Image Container) ist das Fotoformat, das iPhones und iPads standardmäßig verwenden. Es spart Platz, aber viele Websites und Windows-Programme können es nicht öffnen. Als JPG funktionieren deine Fotos überall."
+      },
+      {
+        "q": "Kann ich viele Fotos auf einmal umwandeln?",
+        "a": "Ja. Wähle so viele HEIC-Fotos aus, wie du möchtest, und lade sie einzeln oder zusammen als ZIP-Datei herunter."
+      },
+      {
+        "q": "Soll ich JPG oder PNG wählen?",
+        "a": "JPG ergibt viel kleinere Dateien und passt für fast alles. PNG behält jedes Pixel exakt bei, die Dateien werden aber größer."
+      },
+      {
+        "q": "Warum fehlt der Standort?",
+        "a": "Handyfotos speichern oft, wo sie aufgenommen wurden. Die umgewandelten Dateien lassen diese Daten (EXIF) weg, damit du sie teilen kannst, ohne deinen Standort zu verraten."
+      },
+      {
+        "q": "Funktioniert es auch mit HEIF-Dateien?",
+        "a": "Ja. HEIF und HEIC gehören zur selben Formatfamilie, beide werden umgewandelt."
+      }
+    ],
+    "relatedIds": [
+      "image-format-converter",
+      "image-compressor",
+      "image-crop-tool"
+    ]
   }
 ]

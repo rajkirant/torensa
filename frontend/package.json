@@ -29,6 +29,7 @@
     "@unified-latex/unified-latex-util-print-raw": "1.8.4",
     "crypto-js": "^4.2.0",
     "diff": "^8.0.3",
+    "heic-to": "1.6.7",
     "html2canvas": "^1.4.1",
     "i18next": "^23.16.0",
     "jose": "^6.1.3",
