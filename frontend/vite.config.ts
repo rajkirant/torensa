@@ -272,8 +272,14 @@ export default defineConfig({
         // runtimeCaching below, which fetches the correct pre-rendered HTML online
         // and falls back to the cached page when offline.
         navigateFallback: null,
-        // TikZJax (~9 MB) is only fetched when a document has a diagram.
-        globIgnores: [...workboxGlobIgnores, "**/tikzjax/**"],
+        // TikZJax (~9 MB) is only fetched when a document has a diagram, and
+        // the HEIC decoder (~3 MB) only when someone converts a HEIC photo.
+        // Anything over 2 MiB left in the glob fails the build.
+        globIgnores: [
+          ...workboxGlobIgnores,
+          "**/tikzjax/**",
+          "**/assets/heic-to-*.js",
+        ],
         manifestTransforms: [
           async (entries) => ({
             manifest: entries.filter((entry) =>
