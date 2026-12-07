@@ -1469,7 +1469,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Send a beautiful animated greeting for any festival in seconds. Choose a festival template (Christmas, New Year or Diwali), pick or write a personalised message, add the recipient's name, and we'll generate an animated GIF with twinkling sparkles and your custom greeting. Perfect for sharing in WhatsApp groups, family chats, or social media.",
+    "detailedDescription": "Send a beautiful animated greeting for any festival in seconds. Choose a festival template (Christmas, New Year or Diwali), pick or write a personalised message, add the recipient's name, and we'll generate an animated GIF with sparkles, fireworks or confetti and your custom greeting. You can also put the greeting on your own photo. Perfect for sharing in WhatsApp groups, family chats, or social media.",
     "categoryId": "entertainment",
     "keywords": [
       "festival greeting",
@@ -1486,10 +1486,11 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Pick a festival from the dropdown.",
+      "Optionally click 'Use your own photo' to put the greeting on your own picture, and choose whether the text goes at the top or bottom.",
       "Optionally enter the recipient's name.",
       "Choose a suggested message or write your own.",
       "Click Create Animated Greeting and wait a few seconds.",
-      "Download the GIF or share it directly on WhatsApp."
+      "Download the GIF or click 'Share on WhatsApp'."
     ],
     "faqs": [
       {
@@ -1507,6 +1508,10 @@
       {
         "q": "Can I customise the message?",
         "a": "Yes — pick one of the suggested messages or write your own (up to 140 characters)."
+      },
+      {
+        "q": "Can I use my own photo?",
+        "a": "Yes. Click 'Use your own photo' and pick a JPG, PNG or WebP. Wide photos are cropped to a square, and you can put the text at the top or bottom. Your photo is only used to make the GIF and isn't stored."
       }
     ]
   },

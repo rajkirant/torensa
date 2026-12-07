@@ -1544,6 +1544,10 @@
       {
         "q": "¿Puedo personalizar el mensaje?",
         "a": "Sí: elige uno de los mensajes sugeridos o escribe el tuyo (hasta 140 caracteres)."
+      },
+      {
+        "q": "¿Puedo usar mi propia foto?",
+        "a": "Sí. Haz clic en «Use your own photo» y elige un JPG, PNG o WebP. Las fotos anchas se recortan en cuadrado y puedes poner el texto arriba o abajo. Tu foto solo se usa para crear el GIF y no se guarda."
       }
     ]
   },
