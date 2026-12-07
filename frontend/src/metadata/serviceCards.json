@@ -1635,7 +1635,7 @@
     "detailedDescription": "Paste a video URL to fetch subtitles as an SRT file. The tool tries existing captions first, then falls back to auto-generated subtitles if available. Supports YouTube and other sites supported by yt-dlp.",
     "categoryId": "utilities",
     "keywords": ["subtitle", "subtitles", "srt", "captions", "yt-dlp", "video"],
-    "isActive": true,
+    "isActive": false,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Paste a video URL into the input field.",

@@ -2156,7 +2156,7 @@
       "yt-dlp",
       "video"
     ],
-    "isActive": true,
+    "isActive": false,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Plak een video-URL in het invoerveld.",

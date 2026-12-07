@@ -1732,7 +1732,7 @@
       "yt-dlp",
       "текст видео"
     ],
-    "isActive": true,
+    "isActive": false,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Вставьте ссылку на видео в поле ввода.",
