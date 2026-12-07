@@ -9,6 +9,12 @@ on:
       - ".github/workflows/deploy-frontend.yml"
   workflow_dispatch:
 
+# One frontend deploy at a time. A newer push waits for the running deploy,
+# so an older build can never finish last and overwrite a newer one.
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
 # Needed for AWS OIDC
 permissions:
   id-token: write

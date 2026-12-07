@@ -59,7 +59,15 @@ const INITIAL_VISIBLE_CARDS = 9;
 const LOAD_MORE_STEP = 6;
 
 // Tools always listed first on the home page, in this order.
-const PINNED_TOOL_IDS = ["habit-tracker"];
+// Tools anyone can use without an account come first, so a visitor arriving
+// from a link can try something straight away.
+const PINNED_TOOL_IDS = [
+  "image-compressor",
+  "image-pdf-to-pdf",
+  "text-to-qr",
+  "image-background-editor",
+  "tex-viewer",
+];
 const SHORT_DESCRIPTION_MAX = 100;
 
 function pinFirst(cards: ServiceCardConfig[]) {
