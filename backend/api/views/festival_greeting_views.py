@@ -64,7 +64,7 @@ NUM_FRAMES = 18
 FRAME_DURATION_MS = 90    # ~1.6s loop
 SPARKLE_COUNT = 32
 FIREWORK_COUNT = 6        # number of concurrent bursts scattered across the loop
-CONFETTI_COUNT = 45
+CONFETTI_COUNT = 70
 EFFECT_CHOICES = {"sparkles", "fireworks", "confetti"}
 
 
@@ -247,34 +247,41 @@ def _draw_firework(draw, fw, t: float):
         )
 
 
-def _build_confetti(width: int, height: int, count: int, band_bottom: int):
-    """Colored rectangles that fall from above the band's bottom to the image
-    bottom, wrapping around the loop. Each piece has its own fall speed, sway,
-    rotation rate, and color.
+def _build_confetti(width: int, height: int, count: int):
+    """Colored rectangles that fall over the whole picture, entering above the
+    top edge and leaving below the bottom. They are drawn behind the text, so
+    the greeting stays readable.
+
+    Pieces come in identical pairs half a picture apart, and each falls half a
+    picture per loop, so at the end of the loop every piece sits where its
+    pair started and the GIF repeats without a jump. Spin is a whole number of
+    half turns per loop for the same reason.
     """
     rng = random.Random(17)
     palette = [
         (255, 95, 110), (255, 190, 80), (110, 200, 255),
         (160, 230, 120), (220, 140, 255), (255, 240, 140),
     ]
-    top = max(0, band_bottom + 4)
-    span = max(1, height - top)
+    top = -12
+    span = height + 24
     pieces = []
-    for _ in range(count):
-        pieces.append({
+    for _ in range(max(1, count // 2)):
+        piece = {
             "x": rng.randint(0, width - 1),
-            "y0": rng.randint(top, top + span),
-            "speed": rng.uniform(0.9, 1.6),          # loop fractions travelled
+            "y0": rng.uniform(top, top + span),
+            "speed": 0.5,                            # half a picture per loop
             "sway_amp": rng.uniform(4, 14),
             "sway_phase": rng.uniform(0, math.tau),
             "w": rng.randint(4, 7),
             "h": rng.randint(6, 10),
-            "rot_speed": rng.uniform(1.5, 3.5) * rng.choice([-1, 1]),
+            "rot_speed": rng.choice([0.5, 1.0, 1.5]) * rng.choice([-1, 1]),
             "rot0": rng.uniform(0, math.tau),
             "color": rng.choice(palette),
             "top": top,
             "span": span,
-        })
+        }
+        pieces.append(piece)
+        pieces.append({**piece, "y0": top + ((piece["y0"] - top + span / 2) % span)})
     return pieces
 
 
@@ -608,34 +615,39 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
         if a > 0:
             bd.line([(0, y), (width, y)], fill=(0, 0, 0, a))
 
-    base_rgba = Image.alpha_composite(base.convert("RGBA"), band_layer)
+    band_rgba = Image.alpha_composite(base.convert("RGBA"), band_layer)
 
-    # Bake text directly into base — no fade, sharp & readable in every frame
+    # Text goes on its own transparent layer. Sparkles and fireworks are drawn
+    # on top of the finished picture; confetti is drawn between the band and
+    # the text, so it can fall over the whole picture without covering words.
+    text_rgba = Image.new("RGBA", base.size, (0, 0, 0, 0))
     text_top_y = band_top + int(name_font_size * 0.4) + (name_line_height // 4 if greeting else 0)
     gold = (255, 215, 90)
     name_color = (255, 240, 200)
 
     if greeting:
-        base_rgba = _draw_text_block(
-            base_rgba, [greeting], name_font, name_color,
+        text_rgba = _draw_text_block(
+            text_rgba, [greeting], name_font, name_color,
             255, text_top_y, name_line_height, name_font_size,
         )
         msg_top = text_top_y + name_line_height
     else:
         msg_top = text_top_y
 
-    base_rgba = _draw_text_block(
-        base_rgba, msg_lines, msg_font, gold,
+    text_rgba = _draw_text_block(
+        text_rgba, msg_lines, msg_font, gold,
         255, msg_top, msg_line_height, msg_font_size,
     )
+    base_rgba = Image.alpha_composite(band_rgba, text_rgba)
 
-    # Confine effects to areas outside the text band
+    # Sparkles and fireworks stay outside the text band; confetti uses the
+    # whole picture.
     sparkles = _build_sparkles_outside_band(width, height, SPARKLE_COUNT, band_bottom)
     fireworks = (
         _build_fireworks_outside_band(width, height, FIREWORK_COUNT, band_bottom)
         if effect == "fireworks" else []
     )
-    confetti = _build_confetti(width, height, CONFETTI_COUNT, band_bottom) if effect == "confetti" else []
+    confetti = _build_confetti(width, height, CONFETTI_COUNT) if effect == "confetti" else []
 
     frames = []
 
@@ -665,7 +677,10 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
                 alpha = int(50 + brightness * 200)
                 _draw_sparkle(fx_draw, s["x"], s["y"], s["size"], s["color"], alpha)
 
-        composed = Image.alpha_composite(base_rgba, fx_layer)
+        if effect == "confetti":
+            composed = Image.alpha_composite(Image.alpha_composite(band_rgba, fx_layer), text_rgba)
+        else:
+            composed = Image.alpha_composite(base_rgba, fx_layer)
         frames.append(composed.convert("RGB"))
 
     # Shared palette from a mid frame
