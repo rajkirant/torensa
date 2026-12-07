@@ -4,15 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" />
-    <!-- scripts/prerender.mjs writes each page's content into #root for
-         crawlers and link previews. The app replaces it, so hide it as soon as
-         JavaScript runs to avoid a flash. data-cfasync stops Cloudflare
-         Rocket Loader from deferring this script. -->
+    <!-- scripts/prerender.mjs writes each page's first screen into #root,
+         drawn like the app, so visitors see it before the JavaScript arrives;
+         the app then replaces it. It only comes in the light theme, so it is
+         hidden for visitors who picked another theme. data-cfasync stops
+         Cloudflare Rocket Loader from deferring this script. -->
     <script data-cfasync="false">
-      document.documentElement.classList.add("js");
+      (function (root) {
+        root.classList.add("js");
+        try {
+          var theme = localStorage.getItem("themeName");
+          if (theme && theme !== "light") root.classList.add("pr-off");
+        } catch (e) {}
+      })(document.documentElement);
     </script>
     <style>
-      .js #root > [data-prerendered] {
+      .pr-off #root > [data-prerendered] {
         display: none;
       }
     </style>
@@ -26,33 +33,50 @@
       href="https://api.torensa.com"
       crossorigin="use-credentials"
     />
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=GT-MBG4SVRW"
-    ></script>
-    <script>
+    <!-- Google tag and Microsoft Clarity. Their scripts (over 500 KB) load
+         after the page, on the visitor's first tap, scroll or key press, or
+         4 seconds after the page has loaded, so they don't slow down the
+         page while it starts. gtag() and clarity() queue calls until then. -->
+    <script data-cfasync="false">
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
       gtag("config", "GT-MBG4SVRW");
-    </script>
-    <!-- Microsoft Clarity -->
-    <script type="text/javascript">
-      (function (c, l, a, r, i, t, y) {
-        c[a] =
-          c[a] ||
-          function () {
-            (c[a].q = c[a].q || []).push(arguments);
-          };
-        t = l.createElement(r);
-        t.async = 1;
-        t.src = "https://www.clarity.ms/tag/" + i;
-        y = l.getElementsByTagName(r)[0];
-        y.parentNode.insertBefore(t, y);
-      })(window, document, "clarity", "script", "w5if9va4bm");
+      window.clarity =
+        window.clarity ||
+        function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+      (function () {
+        var events = ["pointerdown", "keydown", "scroll", "touchstart"];
+        var options = { capture: true, passive: true };
+        var loaded = false;
+        function addScript(src) {
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = src;
+          document.head.appendChild(script);
+        }
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (name) {
+            removeEventListener(name, load, options);
+          });
+          addScript("https://www.googletagmanager.com/gtag/js?id=GT-MBG4SVRW");
+          addScript("https://www.clarity.ms/tag/w5if9va4bm");
+        }
+        events.forEach(function (name) {
+          addEventListener(name, load, options);
+        });
+        function loadSoon() {
+          setTimeout(load, 4000);
+        }
+        if (document.readyState === "complete") loadSoon();
+        else addEventListener("load", loadSoon);
+      })();
     </script>
   </head>
   <body>

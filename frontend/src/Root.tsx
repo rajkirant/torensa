@@ -20,33 +20,13 @@ import {
 } from "./utils/serviceCards";
 
 import {
-  Home,
-  Contact,
-  Login,
-  Signup,
-  VerifyEmail,
-  PrivacyPolicy,
-  TermsOfService,
+  staticRoutes,
   toolComponentMap,
   NotFound,
-  ChatbotPlans,
   ChatbotWindow,
-  Donate,
 } from "./utils/routes";
 import { useScrollTop } from "./hooks/useScrollTop";
 import { useGeoRedirect } from "./hooks/useGeoRedirect";
-
-const STATIC_ROUTE_PATHS = [
-  { path: "", component: Home },
-  { path: "about", component: Contact },
-  { path: "privacy", component: PrivacyPolicy },
-  { path: "terms", component: TermsOfService },
-  { path: "login", component: Login },
-  { path: "signup", component: Signup },
-  { path: "verify-email", component: VerifyEmail },
-  { path: "chatbot-plans", component: ChatbotPlans },
-  { path: "donate", component: Donate },
-];
 
 const LANGUAGE_PREFIXES = ["", "/en", "/de", "/nl", "/es", "/ru"];
 
@@ -100,7 +80,7 @@ function RootRoutes({
                   <App themeName={themeName} setThemeName={setThemeName} />
                 }
               >
-                {STATIC_ROUTE_PATHS.map(({ path, component: Component }) => (
+                {staticRoutes.map(({ path, component: Component }) => (
                   <Route key={path} path={path} element={<Component />} />
                 ))}
 
