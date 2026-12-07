@@ -3,12 +3,25 @@ import os
 
 from django.contrib.auth.models import User
 from django.test import Client, TestCase
-from .views.subtitle_download_views import _vtt_to_srt
+from .views.subtitle_download_views import _failure_reason, _vtt_to_srt
 from .views.tool_chat_views import _build_context
 from .models import Habit, HabitLog, TodoCategory, TodoItem
 
 
 class SubtitleDownloadTests(TestCase):
+    def test_failure_reason_sorts_yt_dlp_errors(self):
+        cases = {
+            "ERROR: [youtube] abc: Sign in to confirm you're not a bot.": "blocked",
+            "ERROR: unable to download video data: HTTP Error 429: Too Many Requests": "blocked",
+            "ERROR: [youtube] abc: Sign in to confirm your age.": "unavailable",
+            "ERROR: [youtube] abc: Video unavailable": "unavailable",
+            "ERROR: [youtube] abc: Private video": "unavailable",
+            "ERROR: something unexpected": "failed",
+        }
+        for message, reason in cases.items():
+            with self.subTest(message=message):
+                self.assertEqual(_failure_reason(Exception(message)), reason)
+
     def test_vtt_is_converted_to_srt_without_vtt_settings(self):
         contents = (
             "WEBVTT\n\n"
