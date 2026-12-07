@@ -1557,6 +1557,10 @@
       {
         "q": "Kann ich die Nachricht anpassen?",
         "a": "Ja – wählen Sie eine vorgeschlagene Nachricht oder schreiben Sie Ihre eigene (bis zu 140 Zeichen)."
+      },
+      {
+        "q": "Kann ich mein eigenes Foto verwenden?",
+        "a": "Ja. Klicken Sie auf „Use your own photo“ und wählen Sie ein JPG, PNG oder WebP. Breite Fotos werden quadratisch zugeschnitten, und der Text kann oben oder unten stehen. Ihr Foto wird nur für das GIF verwendet und nicht gespeichert."
       }
     ]
   },

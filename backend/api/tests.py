@@ -818,6 +818,61 @@ class FestivalGreetingTemplateTests(TestCase):
         self.assertTrue(any(fw["cy"] < 240 for fw in fireworks))
         self.assertTrue(any(fw["cy"] >= 240 for fw in fireworks))
 
+    def _photo(self, size, fmt="JPEG"):
+        import io
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        buf = io.BytesIO()
+        Image.new("RGB", size, (40, 120, 200)).save(buf, format=fmt)
+        return SimpleUploadedFile(f"photo.{fmt.lower()}", buf.getvalue(), content_type=f"image/{fmt.lower()}")
+
+    def _gif_size(self, response):
+        import base64
+        import io
+
+        from PIL import Image
+
+        return Image.open(io.BytesIO(base64.b64decode(response.json()["image"]))).size
+
+    def test_greeting_on_your_own_photo(self):
+        # A wide photo is cropped to a square; the text can go at the bottom.
+        response = Client().post(
+            "/ai/festival-greeting/",
+            data={
+                "festival": "christmas",
+                "message": "Merry Christmas!",
+                "effect": "sparkles",
+                "text_position": "bottom",
+                "image": self._photo((1200, 800)),
+            },
+        )
+        self.assertEqual(response.status_code, 200, response.content[:200])
+        self.assertEqual(self._gif_size(response), (600, 600))
+
+    def test_tall_photo_is_cropped_to_portrait(self):
+        response = Client().post(
+            "/ai/festival-greeting/",
+            data={"festival": "new-year", "message": "Happy New Year!", "image": self._photo((800, 1600), "PNG")},
+        )
+        self.assertEqual(response.status_code, 200, response.content[:200])
+        self.assertEqual(self._gif_size(response), (600, 750))
+
+    def test_upload_that_is_not_a_photo_is_refused(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        response = Client().post(
+            "/ai/festival-greeting/",
+            data={
+                "festival": "christmas",
+                "message": "Merry Christmas!",
+                "image": SimpleUploadedFile("notes.txt", b"not an image", content_type="text/plain"),
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("JPG, PNG or WebP", response.json()["error"])
+
     def test_new_year_greeting_renders(self):
         response = Client().post(
             "/ai/festival-greeting/",

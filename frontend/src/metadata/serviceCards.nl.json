@@ -1552,6 +1552,10 @@
       {
         "q": "Kan ik het bericht aanpassen?",
         "a": "Ja – kies een voorgesteld bericht of schrijf je eigen (tot 140 tekens)."
+      },
+      {
+        "q": "Kan ik mijn eigen foto gebruiken?",
+        "a": "Ja. Klik op 'Use your own photo' en kies een JPG, PNG of WebP. Brede foto's worden vierkant bijgesneden en je kunt de tekst boven of onder zetten. Je foto wordt alleen gebruikt om de GIF te maken en wordt niet opgeslagen."
       }
     ]
   },

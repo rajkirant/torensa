@@ -4,13 +4,11 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
-import Tooltip from "@mui/material/Tooltip";
-import IconButton from "@mui/material/IconButton";
 import DownloadIcon from "@mui/icons-material/Download";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import PageContainer from "../components/PageContainer";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../components/buttons/TransparentButton";
+import { WhatsAppShareButton } from "../components/buttons/WhatsAppShareButton";
 import FlexWrapRow from "../components/layout/FlexWrapRow";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
@@ -243,11 +241,7 @@ export default function BirthdayCakeGenerator() {
                 onClick={handleDownload}
                 startIcon={<DownloadIcon />}
               />
-              <Tooltip title="Share on WhatsApp">
-                <IconButton onClick={handleShareWhatsApp} size="small" sx={{ color: "#25D366" }}>
-                  <WhatsAppIcon />
-                </IconButton>
-              </Tooltip>
+              <WhatsAppShareButton onClick={handleShareWhatsApp} />
             </Box>
           </Box>
         )}

@@ -66,6 +66,58 @@ SPARKLE_COUNT = 48
 FIREWORK_COUNT = 6        # number of concurrent bursts scattered across the loop
 CONFETTI_COUNT = 70
 EFFECT_CHOICES = {"sparkles", "fireworks", "confetti"}
+TEXT_POSITIONS = {"top", "bottom"}
+
+# Your own photo instead of a festival template. The page shrinks photos to
+# 1200px before uploading, so these limits only stop oversized direct uploads.
+MAX_PHOTO_BYTES = 5 * 1024 * 1024
+MAX_PHOTO_PIXELS = 40_000_000
+PHOTO_FORMATS = {"JPEG", "PNG", "WEBP"}
+MAX_PORTRAIT_RATIO = 1.25  # height / width, i.e. 4:5
+# GIF palette size. The drawn templates look right with 96 colours and stay
+# small; photos have smooth skies and skin that band badly below 256.
+GIF_COLORS_TEMPLATE = 96
+GIF_COLORS_PHOTO = 256
+
+
+class PhotoError(ValueError):
+    """An uploaded photo that can't be used; the message is shown to the user."""
+
+
+def _load_photo(upload):
+    """Open an uploaded photo upright as RGB, cropped from the centre to a
+    square (wide photos) or at most 4:5 (tall photos), so there is room for
+    the text and the effects."""
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    if upload.size > MAX_PHOTO_BYTES:
+        raise PhotoError("That photo is too large. Please use one under 5 MB.")
+    try:
+        img = Image.open(upload)
+        if img.format not in PHOTO_FORMATS:
+            raise PhotoError("Please upload a JPG, PNG or WebP photo.")
+        if img.width * img.height > MAX_PHOTO_PIXELS:
+            raise PhotoError("That photo is too large. Please use a smaller one.")
+        img = ImageOps.exif_transpose(img)
+        if img.mode in ("RGBA", "LA", "P"):
+            rgba = img.convert("RGBA")
+            flat = Image.new("RGB", rgba.size, (255, 255, 255))
+            flat.paste(rgba, mask=rgba.getchannel("A"))
+            img = flat
+        else:
+            img = img.convert("RGB")
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+        raise PhotoError("Please upload a JPG, PNG or WebP photo.")
+
+    width, height = img.size
+    if width > height:
+        left = (width - height) // 2
+        img = img.crop((left, 0, left + height, height))
+    elif height > width * MAX_PORTRAIT_RATIO:
+        new_height = int(width * MAX_PORTRAIT_RATIO)
+        top = (height - new_height) // 2
+        img = img.crop((0, top, width, top + new_height))
+    return img
 
 
 def _resolve_font(size: int):
@@ -575,10 +627,16 @@ def _draw_text_block(base_rgba, lines, font, color, alpha, top_y, line_height, f
     return Image.alpha_composite(base_rgba, overlay)
 
 
-def _render_gif(template_path: Path, message: str, recipient: str, effect: str = "sparkles") -> bytes:
+def _render_gif(source, message: str, recipient: str, effect: str = "sparkles", text_position: str = "top") -> bytes:
+    """source is a template path or an already opened photo (PIL image).
+    text_position puts the greeting at the top or bottom of the picture."""
     from PIL import Image, ImageDraw
 
-    base = Image.open(template_path).convert("RGB")
+    is_photo = isinstance(source, Image.Image)
+    if is_photo:
+        base = source.convert("RGB")
+    else:
+        base = Image.open(source).convert("RGB")
     if base.width != GIF_WIDTH:
         ratio = GIF_WIDTH / base.width
         base = base.resize((GIF_WIDTH, int(base.height * ratio)), Image.LANCZOS)
@@ -602,10 +660,14 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
         + len(msg_lines) * msg_line_height
     )
 
-    # Position text at top with a translucent dark band behind it for legibility
-    band_top = int(height * 0.03)
+    # Translucent dark band behind the text for legibility, at the top or bottom
     band_height = text_block_height + int(name_font_size * 0.8)
-    band_bottom = band_top + band_height
+    if text_position == "bottom":
+        band_bottom = height - int(height * 0.03)
+        band_top = max(0, band_bottom - band_height)
+    else:
+        band_top = int(height * 0.03)
+        band_bottom = band_top + band_height
 
     band_layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
     bd = ImageDraw.Draw(band_layer)
@@ -677,7 +739,10 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
         frames.append(composed.convert("RGB"))
 
     # Shared palette from a mid frame
-    palette_source = frames[len(frames) // 2].quantize(colors=96, method=Image.Quantize.MEDIANCUT)
+    palette_source = frames[len(frames) // 2].quantize(
+        colors=GIF_COLORS_PHOTO if is_photo else GIF_COLORS_TEMPLATE,
+        method=Image.Quantize.MEDIANCUT,
+    )
     quantized = [
         f.quantize(palette=palette_source, dither=Image.Dither.NONE)
         for f in frames
@@ -708,6 +773,10 @@ def festival_greeting_view(request):
     effect = (payload.get("effect") or "sparkles").strip().lower()
     if effect not in EFFECT_CHOICES:
         effect = "sparkles"
+    text_position = (payload.get("text_position") or "top").strip().lower()
+    if text_position not in TEXT_POSITIONS:
+        text_position = "top"
+    photo_upload = request.FILES.get("image")
 
     if festival not in FESTIVAL_TEMPLATES:
         return Response(
@@ -721,15 +790,21 @@ def festival_greeting_view(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    template_path = TEMPLATE_DIR / FESTIVAL_TEMPLATES[festival]
-    if not template_path.exists():
-        return Response(
-            {"error": "Festival template image is missing on the server."},
-            status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )
+    if photo_upload is not None:
+        try:
+            source = _load_photo(photo_upload)
+        except PhotoError as exc:
+            return Response({"error": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+    else:
+        source = TEMPLATE_DIR / FESTIVAL_TEMPLATES[festival]
+        if not source.exists():
+            return Response(
+                {"error": "Festival template image is missing on the server."},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
 
     try:
-        gif_bytes = _render_gif(template_path, message, recipient, effect)
+        gif_bytes = _render_gif(source, message, recipient, effect, text_position)
     except Exception as exc:
         return Response(
             {"error": f"Failed to render greeting: {exc}"},
