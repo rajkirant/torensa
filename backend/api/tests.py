@@ -15,6 +15,8 @@ class SubtitleDownloadTests(TestCase):
             "ERROR: unable to download video data: HTTP Error 429: Too Many Requests": "blocked",
             "ERROR: [youtube] abc: Sign in to confirm your age.": "unavailable",
             "ERROR: [youtube] abc: Video unavailable": "unavailable",
+            "[youtube] This video is unavailable No video formats found!": "unavailable",
+            "No video formats found! Requested format is not available": "failed",
             "ERROR: [youtube] abc: Private video": "unavailable",
             "ERROR: something unexpected": "failed",
         }

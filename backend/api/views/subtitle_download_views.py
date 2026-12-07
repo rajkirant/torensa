@@ -41,6 +41,8 @@ def _failure_reason(exc: Exception) -> str:
             "confirm your age",
             "age-restricted",
             "video unavailable",
+            "video is unavailable",
+            "video isn't available",
             "private video",
             "has been removed",
             "members-only",
@@ -124,7 +126,28 @@ def _vtt_to_srt(contents: str) -> str:
     return "\n\n".join(srt_cues) + ("\n" if srt_cues else "")
 
 
-def _download_subtitles(url: str, tmpdir: str, language: str, auto: bool):
+class _YtDlpMessages:
+    """yt-dlp logger that keeps warnings and errors, which say why a video
+    gave no subtitles (YouTube's bot check is only a warning once
+    ignore_no_formats_error is set)."""
+
+    def __init__(self):
+        self.messages: list[str] = []
+
+    def debug(self, msg):
+        pass
+
+    def info(self, msg):
+        pass
+
+    def warning(self, msg):
+        self.messages.append(str(msg))
+
+    def error(self, msg):
+        self.messages.append(str(msg))
+
+
+def _download_subtitles(url: str, tmpdir: str, language: str, auto: bool, log):
     import yt_dlp
 
     opts = {
@@ -136,7 +159,8 @@ def _download_subtitles(url: str, tmpdir: str, language: str, auto: bool):
         "outtmpl": os.path.join(tmpdir, "subs.%(id)s.%(ext)s"),
         "noplaylist": True,
         "quiet": True,
-        "no_warnings": True,
+        "no_warnings": False,
+        "logger": log,
         "retries": 3,
         # Subtitles are listed even when no video format can be resolved
         # (YouTube often hides formats from servers); don't fail on that.
@@ -172,8 +196,9 @@ def subtitle_download_view(request):
             info = None
             subtitle_path = None
             download_errors = []
+            log = _YtDlpMessages()
             try:
-                info = _download_subtitles(url, tmpdir, language, auto=False)
+                info = _download_subtitles(url, tmpdir, language, auto=False, log=log)
                 subtitle_path = _find_subtitle_file(tmpdir, language)
             except Exception as exc:
                 download_errors.append(exc)
@@ -181,7 +206,7 @@ def subtitle_download_view(request):
 
             if not subtitle_path:
                 try:
-                    info = _download_subtitles(url, tmpdir, language, auto=True)
+                    info = _download_subtitles(url, tmpdir, language, auto=True, log=log)
                 except Exception as exc:
                     download_errors.append(exc)
                     logger.warning("Subtitle download: auto-generated captions failed", exc_info=True)
@@ -190,6 +215,16 @@ def subtitle_download_view(request):
             if not subtitle_path:
                 if download_errors:
                     raise download_errors[-1]
+                reason = _failure_reason(Exception(" ".join(log.messages)))
+                if reason != "failed":
+                    logger.warning(
+                        "Subtitle download got no subtitles (%s) for %s: %s",
+                        reason,
+                        url,
+                        " | ".join(log.messages),
+                    )
+                    status, message = FAILURES[reason]
+                    return Response({"error": message, "reason": reason}, status=status)
                 return Response({"error": ERROR_SUBTITLES_NOT_FOUND}, status=404)
 
             with open(subtitle_path, "r", encoding="utf-8-sig") as fh:

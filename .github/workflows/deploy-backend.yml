@@ -59,6 +59,10 @@ jobs:
           tags: ${{ steps.login_ecr.outputs.registry }}/${{ secrets.LAMBDA_ECR_REPOSITORY }}:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          # A new value each run rebuilds the yt-dlp layer (lambda/Dockerfile),
+          # so every deploy ships the newest yt-dlp.
+          build-args: |
+            YTDLP_REFRESH=${{ github.run_id }}
           provenance: false
           sbom: false
 
