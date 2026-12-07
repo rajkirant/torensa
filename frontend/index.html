@@ -36,14 +36,18 @@
     <!-- Google tag and Microsoft Clarity. Their scripts (over 500 KB) load
          after the page, on the visitor's first tap, scroll or key press, or
          4 seconds after the page has loaded, so they don't slow down the
-         page while it starts. gtag() and clarity() queue calls until then. -->
+         page while it starts. gtag() and clarity() queue calls until then.
+         Cloudflare's Google tag gateway, when it is on, adds the Google tag
+         library to the page itself (from /9gqs/, before this script). That
+         library only fetches the tag's full code (about 200 KB) once
+         gtag("config") is called, so the config call waits too, and the
+         library is not loaded a second time from googletagmanager.com. -->
     <script data-cfasync="false">
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-      gtag("config", "GT-MBG4SVRW");
       window.clarity =
         window.clarity ||
         function () {
@@ -65,7 +69,10 @@
           events.forEach(function (name) {
             removeEventListener(name, load, options);
           });
-          addScript("https://www.googletagmanager.com/gtag/js?id=GT-MBG4SVRW");
+          gtag("config", "GT-MBG4SVRW");
+          if (!window.google_tags_first_party) {
+            addScript("https://www.googletagmanager.com/gtag/js?id=GT-MBG4SVRW");
+          }
           addScript("https://www.clarity.ms/tag/w5if9va4bm");
         }
         events.forEach(function (name) {
