@@ -1,0 +1,48 @@
+name: Refresh Scam Trends
+
+# Builds a new Scam Trend Tracker run every 6 hours and stores it, so the page
+# loads instantly instead of making a visitor wait for the build.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-scam-trends
+  cancel-in-progress: false
+
+# Needed for AWS OIDC
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Build and store a new run
+        run: |
+          aws lambda invoke \
+            --function-name ${{ secrets.LAMBDA_FUNCTION_NAME }} \
+            --cli-binary-format raw-in-base64-out \
+            --cli-read-timeout 900 \
+            --payload '{"torensa_task": "refresh_scam_trends"}' \
+            refresh-result.json > refresh-invoke.json
+          cat refresh-invoke.json
+          python3 - <<'PY'
+          import json, sys
+          invoke = json.load(open("refresh-invoke.json"))
+          result = json.load(open("refresh-result.json"))
+          print(json.dumps(result, indent=2))
+          if invoke.get("FunctionError") or not result.get("ok"):
+              print("Refresh failed:", result.get("error") or result)
+              sys.exit(1)
+          PY

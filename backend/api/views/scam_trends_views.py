@@ -26,7 +26,7 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import urllib.parse
@@ -61,8 +61,16 @@ TAVILY_ENDPOINT = "https://api.tavily.com/search"
 ENV_SCAM_TRENDS_MODEL_ID = "SCAM_TRENDS_MODEL_ID"
 DEFAULT_SCAM_TRENDS_MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
 
-CACHE_KEY = "scam_trends:v6"
-CACHE_TTL_SECONDS = 6 * 60 * 60  # 6 hours
+CACHE_KEY = "scam_trends:v7"
+# Results live in the database (ScamTrendSnapshot) so every server instance
+# serves the same run straight away. The "Refresh Scam Trends" workflow adds a
+# new run every 6 hours; visitors only wait for a build when there is no
+# stored run yet or the schedule has stopped.
+EDITION = "global"
+LOCAL_CACHE_SECONDS = 5 * 60  # per-instance copy, saves a query per request
+STALE_AFTER = timedelta(hours=12)  # rebuild on a normal request after this
+MANUAL_REFRESH_AFTER = timedelta(hours=6)  # the Refresh button rebuilds after this
+KEEP_SNAPSHOTS_FOR = timedelta(days=90)
 
 QUERIES = [
     "latest scam reports this week phishing smishing",
@@ -718,25 +726,34 @@ def _build_trends(tavily_key: str, region: str, model_id: str) -> dict:
     }
 
 
-@api_view(["POST", "GET"])
-@permission_classes([AllowAny])
-def scam_trends_view(request):
-    force_refresh = False
-    if request.method == "POST":
-        payload = request.data if isinstance(request.data, dict) else {}
-        force_refresh = bool(payload.get("refresh"))
+class TrendsNotConfigured(Exception):
+    pass
 
-    if not force_refresh:
-        cached = cache.get(CACHE_KEY)
-        if cached:
-            return Response({**cached, "cached": True}, status=status.HTTP_200_OK)
+
+def _latest_snapshot() -> dict | None:
+    """The newest stored run as {"data", "created_at"}, or None."""
+    from ..models import ScamTrendSnapshot
+
+    entry = cache.get(CACHE_KEY)
+    if entry:
+        return entry
+    snapshot = ScamTrendSnapshot.objects.filter(edition=EDITION).only("data", "created_at").first()
+    if snapshot is None:
+        return None
+    entry = {"data": snapshot.data, "created_at": snapshot.created_at}
+    cache.set(CACHE_KEY, entry, LOCAL_CACHE_SECONDS)
+    return entry
+
+
+def refresh_scam_trends() -> dict:
+    """Run the pipeline and store the result. Used by the schedule and by
+    requests that find no usable stored run. A run that finds no trends is
+    returned but not stored, so it never replaces a good one."""
+    from ..models import ScamTrendSnapshot
 
     tavily_key = (os.getenv(ENV_TAVILY_API_KEY) or "").strip()
     if not tavily_key:
-        return Response(
-            {"error": "TAVILY_API_KEY is not configured on server."},
-            status=status.HTTP_503_SERVICE_UNAVAILABLE,
-        )
+        raise TrendsNotConfigured("TAVILY_API_KEY is not configured on server.")
 
     region = os.getenv(ENV_AWS_REGION, DEFAULT_AWS_REGION).strip() or DEFAULT_AWS_REGION
     # Use a dedicated (typically Sonnet) model for the trend pipeline; falls back to the default chat model.
@@ -745,6 +762,32 @@ def scam_trends_view(request):
         or os.getenv(ENV_BEDROCK_MODEL_ID, "").strip()
         or DEFAULT_SCAM_TRENDS_MODEL_ID
     )
+
+    started = time.time()
+    result = _build_trends(tavily_key, region, model_id)
+    result["elapsed_seconds"] = round(time.time() - started, 2)
+
+    if result.get("trends"):
+        ScamTrendSnapshot.objects.create(edition=EDITION, data=result)
+        cutoff = datetime.now(timezone.utc) - KEEP_SNAPSHOTS_FOR
+        ScamTrendSnapshot.objects.filter(edition=EDITION, created_at__lt=cutoff).delete()
+        cache.delete(CACHE_KEY)
+    return result
+
+
+@api_view(["POST", "GET"])
+@permission_classes([AllowAny])
+def scam_trends_view(request):
+    force_refresh = False
+    if request.method == "POST":
+        payload = request.data if isinstance(request.data, dict) else {}
+        force_refresh = bool(payload.get("refresh"))
+
+    snapshot = _latest_snapshot()
+    if snapshot:
+        age = datetime.now(timezone.utc) - snapshot["created_at"]
+        if age < (MANUAL_REFRESH_AFTER if force_refresh else STALE_AFTER):
+            return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
 
     try:
         import boto3  # noqa: F401
@@ -755,10 +798,16 @@ def scam_trends_view(request):
         )
 
     try:
-        started = time.time()
-        result = _build_trends(tavily_key, region, model_id)
-        result["elapsed_seconds"] = round(time.time() - started, 2)
+        result = refresh_scam_trends()
+    except TrendsNotConfigured as exc:
+        if snapshot:
+            return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
+        return Response({"error": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
     except Exception as exc:
+        logger.exception("scam_trends.refresh_failed")
+        if snapshot:
+            # An older run beats an error page.
+            return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
         error_msg = str(exc)
         if "Could not connect to the endpoint URL" in error_msg or "UnrecognizedClientException" in error_msg:
             payload = {"error": ERROR_CHAT_NOT_CONFIGURED}
@@ -769,5 +818,6 @@ def scam_trends_view(request):
             payload["exceptionType"] = exc.__class__.__name__
         return Response(payload, status=status.HTTP_502_BAD_GATEWAY)
 
-    cache.set(CACHE_KEY, result, CACHE_TTL_SECONDS)
+    if not result.get("trends") and snapshot:
+        return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
     return Response({**result, "cached": False}, status=status.HTTP_200_OK)

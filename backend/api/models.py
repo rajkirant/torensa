@@ -463,3 +463,21 @@ class CoverLetterTemplate(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.user.username}"
+
+
+class ScamTrendSnapshot(models.Model):
+    """One run of the Scam Trend Tracker.
+
+    Stored in the database so every server instance serves the same latest
+    result straight away. A scheduled job adds a new run every few hours.
+    """
+
+    edition = models.CharField(max_length=20, default="global", db_index=True)
+    data = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.edition} scam trends at {self.created_at:%Y-%m-%d %H:%M}"

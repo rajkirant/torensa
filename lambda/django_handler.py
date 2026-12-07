@@ -53,6 +53,32 @@ def _run_migrations():
     return {"ok": True, "output": output.getvalue()[-4000:]}
 
 
+def _is_refresh_trends_task(event):
+    # Sent by the "Refresh Scam Trends" workflow on a schedule, the same way
+    # as the migrate task. Never reachable from a web request.
+    return event.get("torensa_task") == "refresh_scam_trends" and "requestContext" not in event
+
+
+def _refresh_scam_trends():
+    import django
+
+    django.setup()
+    from api.views.scam_trends_views import refresh_scam_trends
+
+    try:
+        result = refresh_scam_trends()
+    except Exception as exc:
+        return {"ok": False, "error": repr(exc)}
+    trends = len(result.get("trends") or [])
+    return {
+        "ok": trends > 0,
+        "trends": trends,
+        "sources_considered": result.get("sources_considered"),
+        "elapsed_seconds": result.get("elapsed_seconds"),
+        "error": result.get("extraction_error") or (None if trends else "No trends found; the previous run was kept."),
+    }
+
+
 def _get_handler():
     global _handler
     if _handler is None:
@@ -115,6 +141,9 @@ def lambda_handler(event, context):
 
     if _is_migrate_task(event):
         return _run_migrations()
+
+    if _is_refresh_trends_task(event):
+        return _refresh_scam_trends()
 
     path = event.get("rawPath") or event.get("path") or ""
     if _PUBLIC_CHATBOT_RE.match(path) and event.get("requestContext", {}).get("http", {}).get("method") == "OPTIONS":

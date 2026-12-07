@@ -826,3 +826,97 @@ class ScamDetectorRegionTests(TestCase):
         self.assertNotIn("channel", body)
         self.assertNotIn("impersonated_org", body)
         self.assertIn("scam-call analyst", system_prompt)
+
+
+class ScamTrendsSnapshotTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+
+    def _result(self, name):
+        return {
+            "trends": [{"rank": 1, "pattern_name": name}],
+            "sources_considered": 9,
+            "last_updated": "2026-12-07T00:00:00+00:00",
+        }
+
+    def _store(self, hours_old, name="Stored trend"):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from api.models import ScamTrendSnapshot
+
+        snapshot = ScamTrendSnapshot.objects.create(edition="global", data=self._result(name))
+        ScamTrendSnapshot.objects.filter(pk=snapshot.pk).update(
+            created_at=timezone.now() - timedelta(hours=hours_old)
+        )
+
+    def _call(self, body=None, build_result=None, build_error=None):
+        import os
+        from unittest import mock
+
+        from django.core.cache import cache
+
+        cache.clear()
+        build_kwargs = {"side_effect": build_error} if build_error else {"return_value": build_result}
+        with mock.patch.dict(os.environ, {"TAVILY_API_KEY": "test-key"}), mock.patch(
+            "api.views.scam_trends_views._build_trends", **build_kwargs
+        ) as build:
+            response = Client().post(
+                "/ai/scam-trends/", data=json.dumps(body or {}), content_type="application/json"
+            )
+        return response, build
+
+    def test_recent_run_is_served_without_building(self):
+        self._store(hours_old=2)
+        response, build = self._call()
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["cached"])
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Stored trend")
+        build.assert_not_called()
+
+    def test_first_request_builds_and_stores_a_run(self):
+        from api.models import ScamTrendSnapshot
+
+        response, build = self._call(build_result=self._result("Fresh trend"))
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.json()["cached"])
+        build.assert_called_once()
+        self.assertEqual(ScamTrendSnapshot.objects.count(), 1)
+
+        response, build = self._call()
+        self.assertTrue(response.json()["cached"])
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Fresh trend")
+        build.assert_not_called()
+
+    def test_refresh_button_only_rebuilds_an_old_run(self):
+        self._store(hours_old=1)
+        response, build = self._call({"refresh": True}, build_result=self._result("New trend"))
+        build.assert_not_called()
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Stored trend")
+
+        self._store(hours_old=7, name="Old trend")
+        from api.models import ScamTrendSnapshot
+
+        ScamTrendSnapshot.objects.exclude(data__trends__0__pattern_name="Old trend").delete()
+        response, build = self._call({"refresh": True}, build_result=self._result("New trend"))
+        build.assert_called_once()
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "New trend")
+
+    def test_run_without_trends_keeps_the_stored_one(self):
+        from api.models import ScamTrendSnapshot
+
+        self._store(hours_old=13)
+        response, build = self._call(build_result={"trends": [], "sources_considered": 0})
+        build.assert_called_once()
+        self.assertTrue(response.json()["cached"])
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Stored trend")
+        self.assertEqual(ScamTrendSnapshot.objects.count(), 1)
+
+    def test_failed_build_falls_back_to_the_stored_run(self):
+        self._store(hours_old=13)
+        response, _ = self._call(build_error=RuntimeError("search provider down"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Stored trend")
