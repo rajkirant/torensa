@@ -94,7 +94,6 @@ const requiredSharedChunkBases = [
   "rolldown-runtime",
   "react-core",
   "react-router",
-  "vendor",
   // UI libraries required by most offline tools
   "mui-core",
   "mui-icons",
@@ -144,6 +143,46 @@ function fromPkg(id: string, pkg: string) {
   );
 }
 
+const LANGUAGE_CARD_FILES: Record<string, string> = {
+  en: "serviceCards.json",
+  de: "serviceCards.de.json",
+  nl: "serviceCards.nl.json",
+  es: "serviceCards.es.json",
+  ru: "serviceCards.ru.json",
+};
+
+/**
+ * virtual:language-pages lists, per language, the paths of the tool pages
+ * that exist there (active and public). The SEO tags need this for every
+ * language on every page (hreflang), but the full card files of the other
+ * languages now load only when someone uses that language.
+ */
+function languagePages(): Plugin {
+  const publicId = "virtual:language-pages";
+  const resolvedId = `\0${publicId}`;
+  return {
+    name: "language-pages",
+    resolveId(source) {
+      return source === publicId ? resolvedId : null;
+    },
+    load(id) {
+      if (id !== resolvedId) return null;
+      const pages: Record<string, string[]> = {};
+      for (const [language, file] of Object.entries(LANGUAGE_CARD_FILES)) {
+        const path = resolve(process.cwd(), "src/metadata", file);
+        this.addWatchFile(path);
+        const cards = JSON.parse(readFileSync(path, "utf8")) as Array<
+          ServiceCardConfig & { authRequired?: boolean }
+        >;
+        pages[language] = cards
+          .filter((card) => isCardActive(card) && !card.authRequired)
+          .map((card) => card.path.replace(/\/+$/, "") || "/");
+      }
+      return `export default ${JSON.stringify(pages)};`;
+    },
+  };
+}
+
 /**
  * Copies the TikZJax worker, TeX core, fonts and TeX files used by the TeX
  * Viewer into public/tikzjax (git-ignored). Source maps and the unused
@@ -180,6 +219,7 @@ function copyTikzJax(): Plugin {
 export default defineConfig({
   plugins: [
     copyTikzJax(),
+    languagePages(),
     react(),
     VitePWA({
       registerType: "autoUpdate",
@@ -317,45 +357,10 @@ export default defineConfig({
             return "emotion";
           }
 
-          // ---- Heavy feature libs (split to reduce giant vendor chunk) ----
-          if (fromPkg(id, "pdf-lib")) {
-            return "pdf-lib";
-          }
-
-          if (fromPkg(id, "pdfjs-dist")) {
-            return "pdfjs-dist";
-          }
-
-          if (fromPkg(id, "jszip")) {
-            return "jszip";
-          }
-
-          if (fromPkg(id, "read-excel-file")) {
-            return "read-excel-file";
-          }
-
-          if (fromPkg(id, "qrcode")) {
-            return "qrcode";
-          }
-
-          if (fromPkg(id, "jose")) {
-            return "jose";
-          }
-
-          if (fromPkg(id, "diff")) {
-            return "diff";
-          }
-
-          if (fromPkg(id, "katex")) {
-            return "katex";
-          }
-
-          if (id.includes("/@unified-latex")) {
-            return "unified-latex";
-          }
-
-          // ---- Everything else ----
-          return "vendor";
+          // Everything else is left to the bundler: libraries used by one
+          // tool (PDF, Excel, zip, LaTeX...) then load with that tool instead
+          // of with every page, as they did in a catch-all "vendor" chunk.
+          return undefined;
         },
       },
     },

@@ -9,24 +9,95 @@ import { useLocation } from "react-router-dom";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import serviceCardsEn from "../metadata/serviceCards.json";
-import serviceCardsDe from "../metadata/serviceCards.de.json";
-import serviceCardsNl from "../metadata/serviceCards.nl.json";
-import serviceCardsEs from "../metadata/serviceCards.es.json";
-import serviceCardsRu from "../metadata/serviceCards.ru.json";
 import translationsEn from "../metadata/translations.json";
-import translationsDe from "../metadata/translations.de.json";
-import translationsNl from "../metadata/translations.nl.json";
-import translationsEs from "../metadata/translations.es.json";
-import translationsRu from "../metadata/translations.ru.json";
+import languagePages from "virtual:language-pages";
 import type { ServiceCardConfig } from "./serviceCards";
+
+export type LanguageCode = "en" | "de" | "nl" | "es" | "ru";
+
+// English ships with every page. The other languages' tool cards and UI
+// text (about 175 KB compressed together) load only when someone uses that
+// language: before the first render for a /de/, /nl/, /es/ or /ru/ page
+// (see main.tsx), or when switching language.
+type LanguagePack = {
+  cards: ServiceCardConfig[];
+  translations: typeof translationsEn;
+};
+
+const loadedPacks: Partial<Record<LanguageCode, LanguagePack>> = {
+  en: {
+    cards: serviceCardsEn as ServiceCardConfig[],
+    translations: translationsEn,
+  },
+};
+
+const PACK_LOADERS: Record<
+  Exclude<LanguageCode, "en">,
+  () => Promise<[{ default: unknown }, { default: unknown }]>
+> = {
+  de: () =>
+    Promise.all([
+      import("../metadata/serviceCards.de.json"),
+      import("../metadata/translations.de.json"),
+    ]),
+  nl: () =>
+    Promise.all([
+      import("../metadata/serviceCards.nl.json"),
+      import("../metadata/translations.nl.json"),
+    ]),
+  es: () =>
+    Promise.all([
+      import("../metadata/serviceCards.es.json"),
+      import("../metadata/translations.es.json"),
+    ]),
+  ru: () =>
+    Promise.all([
+      import("../metadata/serviceCards.ru.json"),
+      import("../metadata/translations.ru.json"),
+    ]),
+};
+
+const pendingPacks = new Map<LanguageCode, Promise<void>>();
+
+export function isLanguageLoaded(language: LanguageCode) {
+  return Boolean(loadedPacks[language]);
+}
+
+/** Loads a language's cards and UI text once; resolves when they're ready. */
+export function loadLanguage(language: LanguageCode): Promise<void> {
+  if (language === "en" || loadedPacks[language]) return Promise.resolve();
+  let pending = pendingPacks.get(language);
+  if (!pending) {
+    pending = PACK_LOADERS[language]()
+      .then(([cards, translations]) => {
+        const pack: LanguagePack = {
+          cards: cards.default as ServiceCardConfig[],
+          translations: translations.default as typeof translationsEn,
+        };
+        loadedPacks[language] = pack;
+        i18n.addResourceBundle(language, "translation", pack.translations, true, true);
+      })
+      .catch((error) => {
+        pendingPacks.delete(language);
+        throw error;
+      });
+    pendingPacks.set(language, pending);
+  }
+  return pending;
+}
+
+function packFor(language: LanguageCode): LanguagePack {
+  return loadedPacks[language] ?? (loadedPacks.en as LanguagePack);
+}
+
+/** Whether a public tool page exists at this path in this language. */
+export function languageHasPublicPage(language: LanguageCode, path: string) {
+  return languagePages[language].includes(path);
+}
 
 i18n.use(initReactI18next).init({
   resources: {
     en: { translation: translationsEn },
-    de: { translation: translationsDe },
-    nl: { translation: translationsNl },
-    es: { translation: translationsEs },
-    ru: { translation: translationsRu },
   },
   lng: "en",
   fallbackLng: "en",
@@ -34,8 +105,6 @@ i18n.use(initReactI18next).init({
     escapeValue: false,
   },
 });
-
-export type LanguageCode = "en" | "de" | "nl" | "es" | "ru";
 
 const LANGUAGE_STORAGE_KEY = "language";
 const DEFAULT_LANGUAGE: LanguageCode = "en";
@@ -57,12 +126,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return fromPath ?? DEFAULT_LANGUAGE;
   }, [location.pathname]);
 
-  const [language, setLanguageState] = useState<LanguageCode>(derivedLanguage);
+  const [language, setLanguageState] = useState<LanguageCode>(() =>
+    isLanguageLoaded(derivedLanguage) ? derivedLanguage : DEFAULT_LANGUAGE,
+  );
 
+  // Follow the URL's language once its cards and text have loaded.
   useEffect(() => {
-    if (language !== derivedLanguage) {
-      setLanguageState(derivedLanguage);
-    }
+    if (language === derivedLanguage) return;
+    let cancelled = false;
+    loadLanguage(derivedLanguage).then(
+      () => {
+        if (!cancelled) setLanguageState(derivedLanguage);
+      },
+      () => {
+        // Couldn't load it (offline?): stay on the current language.
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
   }, [derivedLanguage, language]);
 
   useEffect(() => {
@@ -73,7 +155,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [language]);
 
   const setLanguage = (nextLanguage: LanguageCode) => {
-    setLanguageState(nextLanguage);
+    if (isLanguageLoaded(nextLanguage)) {
+      setLanguageState(nextLanguage);
+      return;
+    }
+    loadLanguage(nextLanguage).then(
+      () => setLanguageState(nextLanguage),
+      () => {},
+    );
   };
 
   const value = useMemo(
@@ -144,12 +233,9 @@ export function withLanguagePrefix(
   return stripped === "/" ? `/${language}` : `/${language}${stripped}`;
 }
 
+/** Cards for a language, or English until that language has loaded. */
 export function getServiceCardsForLanguage(language: LanguageCode) {
-  if (language === "de") return serviceCardsDe as ServiceCardConfig[];
-  if (language === "nl") return serviceCardsNl as ServiceCardConfig[];
-  if (language === "es") return serviceCardsEs as ServiceCardConfig[];
-  if (language === "ru") return serviceCardsRu as ServiceCardConfig[];
-  return serviceCardsEn as ServiceCardConfig[];
+  return packFor(language).cards;
 }
 
 export function useServiceCards() {
@@ -158,11 +244,7 @@ export function useServiceCards() {
 }
 
 export function getPageDescriptionsForLanguage(language: LanguageCode) {
-  if (language === "de") return translationsDe.pages;
-  if (language === "nl") return translationsNl.pages;
-  if (language === "es") return translationsEs.pages;
-  if (language === "ru") return translationsRu.pages;
-  return translationsEn.pages;
+  return packFor(language).translations.pages;
 }
 
 export function usePageDescriptions() {

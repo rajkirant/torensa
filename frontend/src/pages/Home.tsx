@@ -55,8 +55,10 @@ import { useTranslation } from "react-i18next";
 // a real <button> inside an <a> is invalid HTML.
 const CardButtonLabel = PrimaryButton as typeof Button;
 
-const INITIAL_VISIBLE_CARDS = 9;
-const LOAD_MORE_STEP = 6;
+// "Load more" was the most clicked thing on the home page, so show more at
+// first and nearly everything after one click.
+const INITIAL_VISIBLE_CARDS = 12;
+const LOAD_MORE_STEP = 36;
 
 // Tools always listed first on the home page, in this order.
 // Tools anyone can use without an account come first, so a visitor arriving
@@ -183,8 +185,10 @@ export default function Home() {
   const location = useLocation();
   const theme = useTheme();
   const isOnline = useOnlineStatus();
-  const isMobile = useMediaQuery("(max-width:700px)");
-  const isTablet = useMediaQuery("(max-width:1050px)");
+  // noSsr: read the real screen size on the first render. Without it the
+  // page first drew 3 columns, then jumped to 1 on phones.
+  const isMobile = useMediaQuery("(max-width:700px)", { noSsr: true });
+  const isTablet = useMediaQuery("(max-width:1050px)", { noSsr: true });
   const { language } = useLanguage();
   const typedServiceCards = useServiceCards();
   const pageDescriptions = usePageDescriptions();

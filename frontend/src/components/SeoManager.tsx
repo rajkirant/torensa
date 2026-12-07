@@ -8,7 +8,7 @@ import {
   useServiceCards,
   stripLanguagePrefix,
   withLanguagePrefix,
-  getServiceCardsForLanguage,
+  languageHasPublicPage,
 } from "../utils/language";
 import {
   type ServiceCardConfig,
@@ -51,17 +51,13 @@ function formatToolTitle(title: string) {
   return title.toLowerCase().includes("torensa") ? title : `${title} | Torensa`;
 }
 
-/** A tool page exists in a language when its card there is active and public. */
-function findPublicTool(language: LanguageCode, path: string) {
-  return getActiveServiceCards(getServiceCardsForLanguage(language)).find(
-    (card) => !card.authRequired && normalizePath(card.path) === path,
-  );
-}
 
 /** Languages that have a real page for this route, for hreflang links. */
 function languagesWithPage(path: string) {
   if (PUBLIC_STATIC_ROUTES.has(path)) return LANGUAGES;
-  return LANGUAGES.filter((language) => findPublicTool(language, path));
+  // A tool page exists in a language when its card there is active and
+  // public; the list comes from the build (virtual:language-pages).
+  return LANGUAGES.filter((language) => languageHasPublicPage(language, path));
 }
 
 // Page views are not sent from here. The Google tag in index.html records the
