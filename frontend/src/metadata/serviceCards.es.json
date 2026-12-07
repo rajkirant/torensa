@@ -2615,5 +2615,133 @@
         "a": "La carta se crea en tu navegador. Solo se envía a nuestro servidor cuando la adaptas con IA, la descargas en .docx o la guardas en tu cuenta."
       }
     ]
+  },
+  {
+    "id": "secret-santa",
+    "component": "SecretSanta",
+    "name": "Amigo Invisible Online",
+    "title": "Amigo Invisible Online - Sorteo Gratis con Enlaces Privados",
+    "description": "Haz el sorteo del amigo invisible gratis y online. Añade a todos, evita que las parejas se toquen entre sí y envía a cada persona un enlace privado que solo muestra a quién le hace el regalo. Sin registro ni correos.",
+    "path": "/secret-santa",
+    "ctaLabel": "Hacer el sorteo",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Organiza el amigo invisible en un minuto. Escribe los nombres de todos, añade reglas para que las parejas o compañeros de piso no se toquen entre sí y, si quieres, fija un presupuesto y una fecha. Cada persona recibe su propio enlace para abrir en el móvil, que solo muestra a quién le hace el regalo, así que quien organiza también puede participar. Envía los enlaces por WhatsApp o cópialos. El sorteo se hace en tu navegador y no se guarda nada en nuestros servidores.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "amigo invisible",
+      "amigo secreto",
+      "sorteo amigo invisible",
+      "amigo invisible online",
+      "secret santa",
+      "sorteo de nombres",
+      "intercambio de regalos",
+      "sorteo navidad"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Ponle nombre al sorteo y, si quieres, un presupuesto y una fecha para el intercambio.",
+      "Escribe los nombres de todos, uno por línea.",
+      "Si hace falta, añade reglas para quienes no deben tocarse entre sí, como las parejas.",
+      "Pulsa Draw names.",
+      "Envía a cada persona su propio enlace con el botón de WhatsApp, Compartir o Copiar enlace.",
+      "Cada persona abre su enlace y toca para ver a quién le hace el regalo."
+    ],
+    "faqs": [
+      {
+        "q": "¿El sorteo del amigo invisible es gratis?",
+        "a": "Sí. Es gratis, sin registro y sin direcciones de correo."
+      },
+      {
+        "q": "¿Puede participar quien organiza?",
+        "a": "Sí. Cada enlace solo muestra el resultado de una persona, así que mientras abras solo tu enlace no sabrás a quién le ha tocado cada uno."
+      },
+      {
+        "q": "¿Cómo evito que las parejas se toquen entre sí?",
+        "a": "Añade una regla para cada pareja en 'People who shouldn't draw each other'. El sorteo se asegura de que ninguno de los dos le toque al otro."
+      },
+      {
+        "q": "¿Se guardan los nombres en algún sitio?",
+        "a": "No. El sorteo se hace en tu navegador y el resultado de cada persona va solo dentro de su propio enlace. Tu navegador recuerda el último sorteo para que puedas reenviar los enlaces, hasta que pulses Start over."
+      },
+      {
+        "q": "Alguien ha perdido su enlace. ¿Qué hago?",
+        "a": "Vuelve a abrir esta página en el mismo dispositivo. Tu último sorteo sigue ahí, así que puedes copiar o reenviar el enlace de esa persona."
+      },
+      {
+        "q": "¿Se ve el resultado en el enlace?",
+        "a": "No a simple vista. Los nombres del enlace van codificados, así que la vista previa de WhatsApp no desvela nada. No es un cifrado de verdad, así que pide a cada uno que abra solo su propio enlace."
+      }
+    ],
+    "relatedIds": [
+      "festival-greeting",
+      "birthday-cake-generator",
+      "timer-stopwatch"
+    ]
+  },
+  {
+    "id": "heic-to-jpg",
+    "component": "HeicToJpg",
+    "name": "Convertidor de HEIC a JPG",
+    "title": "Convertir HEIC a JPG - Fotos de iPhone Gratis y Sin Subirlas",
+    "description": "Convierte fotos HEIC del iPhone a JPG o PNG en tu navegador. Convierte muchas fotos a la vez y descárgalas en un ZIP. Tus fotos nunca se suben.",
+    "path": "/heic-to-jpg",
+    "ctaLabel": "Convertir HEIC",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Los iPhone y iPad guardan las fotos en HEIC, un formato que muchas webs, programas de Windows y dispositivos antiguos no pueden abrir. Arrastra una foto o un lote entero y obtén archivos JPG o PNG en segundos. La conversión se hace en tu propio dispositivo, así que tus fotos nunca se suben, y los datos de ubicación y de la cámara (EXIF) se quitan de los archivos convertidos.",
+    "categoryId": "utilities",
+    "keywords": [
+      "heic a jpg",
+      "convertir heic a jpg",
+      "convertidor heic",
+      "heic a png",
+      "convertir fotos iphone",
+      "heif a jpg",
+      "abrir archivo heic",
+      "heic"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige JPG o PNG y, si es JPG, la calidad.",
+      "Arrastra tus fotos HEIC a la página o tócala para elegirlas.",
+      "Espera un momento mientras cada foto se convierte en tu dispositivo.",
+      "Descarga cada foto por separado o todas juntas en un archivo ZIP."
+    ],
+    "faqs": [
+      {
+        "q": "¿Se suben mis fotos?",
+        "a": "No. El convertidor funciona en tu navegador con WebAssembly, así que tus fotos nunca salen de tu dispositivo."
+      },
+      {
+        "q": "¿Qué es un archivo HEIC?",
+        "a": "HEIC (High Efficiency Image Container) es el formato de foto que usan por defecto los iPhone y iPad. Ahorra espacio, pero muchas webs y programas de Windows no pueden abrirlo. En JPG tus fotos funcionan en cualquier sitio."
+      },
+      {
+        "q": "¿Puedo convertir muchas fotos a la vez?",
+        "a": "Sí. Elige todas las fotos HEIC que quieras y descárgalas por separado o juntas en un archivo ZIP."
+      },
+      {
+        "q": "¿Elijo JPG o PNG?",
+        "a": "JPG da archivos mucho más pequeños y sirve para casi todo. PNG conserva cada píxel exactamente, pero los archivos son más grandes."
+      },
+      {
+        "q": "¿Por qué desaparece la ubicación?",
+        "a": "Las fotos del móvil suelen guardar dónde se hicieron. Los archivos convertidos no incluyen estos datos (EXIF), así que puedes compartirlos sin revelar tu ubicación."
+      },
+      {
+        "q": "¿Funciona con archivos HEIF?",
+        "a": "Sí. HEIF y HEIC son de la misma familia de formatos, y los dos se convierten."
+      }
+    ],
+    "relatedIds": [
+      "image-format-converter",
+      "image-compressor",
+      "image-crop-tool"
+    ]
   }
 ]

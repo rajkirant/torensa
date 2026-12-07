@@ -2697,5 +2697,133 @@
         "a": "Building a letter happens in your browser. The letter is only sent to our server when you tailor it with AI, download it as .docx or save it to your account."
       }
     ]
+  },
+  {
+    "id": "secret-santa",
+    "component": "SecretSanta",
+    "name": "Secret Santa Generator",
+    "title": "Secret Santa Generator - Free Name Draw with Private Links",
+    "description": "Draw Secret Santa names online for free. Add everyone, stop couples drawing each other, and send each person a private link that shows only who they're buying for. No sign-up or emails needed.",
+    "path": "/secret-santa",
+    "ctaLabel": "Draw Names",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Organise a Secret Santa in a minute. Type in everyone's names, add rules so couples or housemates don't draw each other, and set a budget and date if you like. Each person gets their own link to open on their phone, which shows only who they're buying for, so the organiser can take part too. Send the links on WhatsApp or copy them. The draw happens in your browser and nothing is saved on our servers.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "secret santa",
+      "secret santa generator",
+      "name draw",
+      "kris kringle",
+      "gift exchange",
+      "christmas draw",
+      "random name picker",
+      "white elephant"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Give your draw a name and, if you like, a budget and a gift exchange date.",
+      "Type everyone's names, one per line.",
+      "Optionally add rules for people who shouldn't draw each other, such as couples.",
+      "Click Draw names.",
+      "Send each person their own link with the WhatsApp, Share or Copy link button.",
+      "Each person opens their link and taps to see who they're buying for."
+    ],
+    "faqs": [
+      {
+        "q": "Is the Secret Santa generator free?",
+        "a": "Yes. It's free, with no sign-up and no email addresses needed."
+      },
+      {
+        "q": "Can the organiser take part too?",
+        "a": "Yes. Each link shows only one person's match, so as long as you open only your own link, you won't know who has whom."
+      },
+      {
+        "q": "How do I stop couples drawing each other?",
+        "a": "Add a rule for each pair under 'People who shouldn't draw each other'. The draw makes sure neither person draws the other."
+      },
+      {
+        "q": "Are the names stored anywhere?",
+        "a": "No. The draw happens in your browser, and each person's match travels only inside their own link. Your browser keeps your last draw so you can resend links, until you click Start over."
+      },
+      {
+        "q": "Someone lost their link. What do I do?",
+        "a": "Open this page again on the same device. Your last draw is still there, so you can copy or resend that person's link."
+      },
+      {
+        "q": "Can people see their match in the link?",
+        "a": "Not at a glance. The names in a link are scrambled, so a WhatsApp preview doesn't give anything away. It isn't encryption, though, so ask people to open only their own link."
+      }
+    ],
+    "relatedIds": [
+      "festival-greeting",
+      "birthday-cake-generator",
+      "timer-stopwatch"
+    ]
+  },
+  {
+    "id": "heic-to-jpg",
+    "component": "HeicToJpg",
+    "name": "HEIC to JPG Converter",
+    "title": "HEIC to JPG Converter - Convert iPhone Photos Free, No Upload",
+    "description": "Convert iPhone HEIC photos to JPG or PNG in your browser. Convert many photos at once and download them as a ZIP. Your photos are never uploaded.",
+    "path": "/heic-to-jpg",
+    "ctaLabel": "Convert HEIC",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "iPhones and iPads save photos as HEIC, which many websites, Windows apps and older devices can't open. Drop in one photo or a whole batch and get JPG or PNG files in seconds. The conversion runs on your own device, so your photos are never uploaded, and location and camera details (EXIF) are left out of the converted files.",
+    "categoryId": "utilities",
+    "keywords": [
+      "heic to jpg",
+      "heic converter",
+      "heic to png",
+      "iphone photo converter",
+      "heif to jpg",
+      "convert heic",
+      "heic",
+      "heif"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Choose JPG or PNG, and for JPG, the quality.",
+      "Drag and drop your HEIC photos onto the page, or tap to pick them.",
+      "Wait a moment while each photo converts on your device.",
+      "Download each photo, or all of them at once as a ZIP file."
+    ],
+    "faqs": [
+      {
+        "q": "Are my photos uploaded?",
+        "a": "No. The converter runs in your browser using WebAssembly, so your photos never leave your device."
+      },
+      {
+        "q": "What is a HEIC file?",
+        "a": "HEIC (High Efficiency Image Container) is the photo format iPhones and iPads use by default. It saves space, but many websites and Windows programs can't open it, so converting to JPG makes your photos work everywhere."
+      },
+      {
+        "q": "Can I convert many photos at once?",
+        "a": "Yes. Select or drop as many HEIC photos as you like, then download them one by one or all together as a ZIP file."
+      },
+      {
+        "q": "Should I choose JPG or PNG?",
+        "a": "JPG gives much smaller files and suits almost every use. PNG keeps every pixel exactly but makes larger files."
+      },
+      {
+        "q": "Why is the location left out?",
+        "a": "Phone photos often record where they were taken. The converted files leave out these details (EXIF), so you can share them without giving away a location."
+      },
+      {
+        "q": "Does it work with HEIF files?",
+        "a": "Yes. HEIF and HEIC belong to the same family of formats, and both convert."
+      }
+    ],
+    "relatedIds": [
+      "image-format-converter",
+      "image-compressor",
+      "image-crop-tool"
+    ]
   }
 ]

@@ -124,6 +124,14 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Perfect for sharing in WhatsApp groups, family chats, or social media.
 - [Create Greeting](https://torensa.com/festival-greeting)
 
+### Secret Santa Generator - Free Name Draw with Private Links
+- Organise a Secret Santa in a minute. Type in everyone's names, add rules so couples or housemates don't draw each other, and set a budget and date if you like.
+- Each person gets their own link to open on their phone, which shows only who they're buying for, so the organiser can take part too.
+- Send the links on WhatsApp or copy them.
+- The draw happens in your browser and nothing is saved on our servers.
+- Works fully offline once loaded.
+- [Draw Names](https://torensa.com/secret-santa)
+
 ## Communication Tools
 
 ### Easy File & Text Sharing - Quick Share Tool Online
@@ -243,6 +251,12 @@ Torensa provides free online tools designed to enhance work efficiency, streamli
 - Everything runs in your browser and stays accurate even when the tab is throttled.
 - Works fully offline once loaded.
 - [Start timing](https://torensa.com/timer-stopwatch)
+
+### HEIC to JPG Converter - Convert iPhone Photos Free, No Upload
+- iPhones and iPads save photos as HEIC, which many websites, Windows apps and older devices can't open.
+- Drop in one photo or a whole batch and get JPG or PNG files in seconds.
+- The conversion runs on your own device, so your photos are never uploaded, and location and camera details (EXIF) are left out of the converted files.
+- [Convert HEIC](https://torensa.com/heic-to-jpg)
 
 ## Developer Tools
 

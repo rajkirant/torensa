@@ -1,6 +1,8 @@
 {
   "pinnedToolIds": [
+    "secret-santa",
     "image-compressor",
+    "heic-to-jpg",
     "image-pdf-to-pdf",
     "text-to-qr",
     "image-background-editor",
