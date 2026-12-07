@@ -765,6 +765,36 @@ class ImageBackgroundRemoveTests(TestCase):
         self.assertIn("error", response.json())
 
 
+class FestivalGreetingTemplateTests(TestCase):
+    def test_next_festival_is_listed_first(self):
+        import datetime as dt
+
+        from api.views.festival_greeting_views import FESTIVAL_TEMPLATES, _days_until
+
+        def first_on(day):
+            return sorted(FESTIVAL_TEMPLATES, key=lambda fid: _days_until(fid, day))[0]
+
+        self.assertEqual(first_on(dt.date(2026, 12, 7)), "christmas")
+        self.assertEqual(first_on(dt.date(2026, 12, 25)), "christmas")
+        self.assertEqual(first_on(dt.date(2026, 12, 26)), "new-year")
+        self.assertEqual(first_on(dt.date(2027, 10, 15)), "diwali")
+
+    def test_options_list_the_new_festivals_with_labels(self):
+        festivals = Client().get("/ai/festival-greeting/options/").json()["festivals"]
+        labels = {f["id"]: f["label"] for f in festivals}
+        self.assertEqual(labels, {"diwali": "Diwali", "christmas": "Christmas", "new-year": "New Year"})
+        self.assertTrue(all(f["messages"] for f in festivals))
+
+    def test_new_year_greeting_renders(self):
+        response = Client().post(
+            "/ai/festival-greeting/",
+            data=json.dumps({"festival": "new-year", "message": "Happy New Year!", "effect": "confetti"}),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["image"])
+
+
 class ScamDetectorRegionTests(TestCase):
     def _post(self, payload, model_output):
         from io import BytesIO

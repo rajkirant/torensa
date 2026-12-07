@@ -17,6 +17,22 @@ MAX_MESSAGE_LENGTH = 140
 
 FESTIVAL_TEMPLATES = {
     "diwali": "diwali.jpg",
+    "christmas": "christmas.jpg",
+    "new-year": "new-year.jpg",
+}
+
+FESTIVAL_LABELS = {
+    "diwali": "Diwali",
+    "christmas": "Christmas",
+    "new-year": "New Year",
+}
+
+# Rough (month, day) of each festival, used only to list the next one first.
+# Diwali moves each year, falling in October or November.
+FESTIVAL_DATES = {
+    "diwali": (11, 1),
+    "christmas": (12, 25),
+    "new-year": (1, 1),
 }
 
 DEFAULT_MESSAGES = {
@@ -25,6 +41,18 @@ DEFAULT_MESSAGES = {
         "May the festival of lights brighten your life with joy and prosperity.",
         "Happy Diwali! May your home glow with happiness this season.",
         "Shubh Deepavali — may every diya light your path to success.",
+    ],
+    "christmas": [
+        "Merry Christmas! Wishing you a season full of warmth, joy and good company.",
+        "May your Christmas be merry and bright, and the new year even brighter.",
+        "Wishing you peace, love and plenty of good food this Christmas.",
+        "Meri Kirihimete! Wishing you a happy and relaxing Christmas.",
+    ],
+    "new-year": [
+        "Happy New Year! Wishing you health, happiness and success in the year ahead.",
+        "Cheers to a fresh start and a year full of new adventures.",
+        "May the new year bring you joy, good health and every success.",
+        "Ngā mihi o te Tau Hou! Wishing you a wonderful year ahead.",
     ],
 }
 
@@ -705,19 +733,35 @@ def festival_greeting_view(request):
     return Response({"image": gif_b64, "mime": "image/gif"}, status=status.HTTP_200_OK)
 
 
+def _days_until(festival: str, today) -> int:
+    """Days from today to the festival's next date (0 on the day itself)."""
+    import datetime as dt
+
+    month, day = FESTIVAL_DATES.get(festival, (12, 31))
+    target = dt.date(today.year, month, day)
+    if target < today:
+        target = dt.date(today.year + 1, month, day)
+    return (target - today).days
+
+
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def festival_options_view(request):
-    """Return available festivals and their suggested messages/template URL."""
+    """Return available festivals and their suggested messages/template URL.
+    The next festival comes first, so the page opens on the one people need."""
+    import datetime as dt
+
+    today = dt.date.today()
+    ordered = sorted(FESTIVAL_TEMPLATES, key=lambda fid: _days_until(fid, today))
     return Response({
         "festivals": [
             {
                 "id": fid,
-                "label": fid.title(),
+                "label": FESTIVAL_LABELS.get(fid, fid.title()),
                 "templateUrl": f"/ai/festival-greeting/template/{fid}/",
                 "messages": DEFAULT_MESSAGES.get(fid, []),
             }
-            for fid in FESTIVAL_TEMPLATES
+            for fid in ordered
         ],
         "effects": [
             {"id": "sparkles", "label": "Sparkles"},

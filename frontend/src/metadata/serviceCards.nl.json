@@ -1518,7 +1518,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Verstuur in seconden een prachtige geanimeerde wens voor elk festival. Kies een festivalsjabloon (Diwali om mee te beginnen, meer komen eraan), schrijf een persoonlijk bericht, voeg de naam van de ontvanger toe en wij maken een geanimeerde GIF met fonkelende sterren.",
+    "detailedDescription": "Verstuur in seconden een prachtige geanimeerde wens voor elk festival. Kies een festivalsjabloon (Kerstmis, Nieuwjaar of Diwali), schrijf een persoonlijk bericht, voeg de naam van de ontvanger toe en wij maken een geanimeerde GIF met fonkelende sterren.",
     "categoryId": "entertainment",
     "keywords": [
       "festival wens",
@@ -1543,7 +1543,7 @@
       },
       {
         "q": "Welke festivals worden ondersteund?",
-        "a": "Diwali is nu beschikbaar. Meer festivals worden binnenkort toegevoegd."
+        "a": "Kerstmis, Nieuwjaar en Diwali. Het eerstvolgende feest staat bovenaan de lijst, en er komen er meer bij."
       },
       {
         "q": "Speelt de GIF in WhatsApp af?",
