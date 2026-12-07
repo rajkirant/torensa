@@ -62,7 +62,7 @@ TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "static" / "festival_tem
 GIF_WIDTH = 600           # downscaled from 1024 source for size
 NUM_FRAMES = 18
 FRAME_DURATION_MS = 90    # ~1.6s loop
-SPARKLE_COUNT = 32
+SPARKLE_COUNT = 48
 FIREWORK_COUNT = 6        # number of concurrent bursts scattered across the loop
 CONFETTI_COUNT = 70
 EFFECT_CHOICES = {"sparkles", "fireworks", "confetti"}
@@ -117,15 +117,14 @@ def _wrap_text(draw, text: str, font, max_width: int, target_size: int) -> list[
     return lines
 
 
-def _build_sparkles_outside_band(width: int, height: int, count: int, band_bottom: int):
+def _build_sparkles(width: int, height: int, count: int):
+    """Twinkling stars spread over the whole picture. They are drawn behind
+    the text, so the ones in the text area twinkle around the words."""
     rng = random.Random(42)
     sparkles = []
-    # Spread sparkles across the image but skip the text band area
     for _ in range(count):
-        # 70% in lower-middle/upper area, 30% scattered
         x = rng.randint(0, width - 1)
-        # y must be either above band_top (none — band starts near 0) or below band_bottom
-        y = rng.randint(band_bottom + 4, height - 1)
+        y = rng.randint(6, height - 6)
         sparkles.append({
             "x": x,
             "y": y,
@@ -142,15 +141,18 @@ def _build_sparkles_outside_band(width: int, height: int, count: int, band_botto
     return sparkles
 
 
-def _build_fireworks_outside_band(width: int, height: int, count: int, band_bottom: int):
+def _build_fireworks(width: int, height: int, count: int):
     """Each firework has a fixed burst center, launch time within the loop, color,
     ray count, and max radius. Rendering derives per-frame radius/alpha from those.
+
+    Bursts alternate between the upper and lower half of the picture, so the
+    sky behind the text gets fireworks too; they are drawn behind the text.
     """
     rng = random.Random(73)
-    safe_top = band_bottom + 20
-    safe_bottom = int(height * 0.75)
-    if safe_bottom <= safe_top:
-        safe_bottom = safe_top + 1
+    zones = [
+        (int(height * 0.12), int(height * 0.40)),
+        (int(height * 0.40), int(height * 0.72)),
+    ]
 
     palettes = [
         (255, 180, 80),
@@ -165,7 +167,7 @@ def _build_fireworks_outside_band(width: int, height: int, count: int, band_bott
     for i in range(count):
         fireworks.append({
             "cx": rng.randint(int(width * 0.08), int(width * 0.92)),
-            "cy": rng.randint(safe_top, safe_bottom),
+            "cy": rng.randint(*zones[i % 2]),
             "launch_x": rng.randint(int(width * 0.15), int(width * 0.85)),
             "launch_y": height - 4,
             "start": (i / count) + rng.uniform(-0.03, 0.03),  # staggered across the loop
@@ -617,9 +619,9 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
 
     band_rgba = Image.alpha_composite(base.convert("RGBA"), band_layer)
 
-    # Text goes on its own transparent layer. Sparkles and fireworks are drawn
-    # on top of the finished picture; confetti is drawn between the band and
-    # the text, so it can fall over the whole picture without covering words.
+    # Text goes on its own transparent layer. Every effect is drawn between
+    # the band and the text, so effects can use the whole picture without
+    # covering the words.
     text_rgba = Image.new("RGBA", base.size, (0, 0, 0, 0))
     text_top_y = band_top + int(name_font_size * 0.4) + (name_line_height // 4 if greeting else 0)
     gold = (255, 215, 90)
@@ -638,15 +640,9 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
         text_rgba, msg_lines, msg_font, gold,
         255, msg_top, msg_line_height, msg_font_size,
     )
-    base_rgba = Image.alpha_composite(band_rgba, text_rgba)
-
-    # Sparkles and fireworks stay outside the text band; confetti uses the
-    # whole picture.
-    sparkles = _build_sparkles_outside_band(width, height, SPARKLE_COUNT, band_bottom)
-    fireworks = (
-        _build_fireworks_outside_band(width, height, FIREWORK_COUNT, band_bottom)
-        if effect == "fireworks" else []
-    )
+    # Effects use the whole picture.
+    sparkles = _build_sparkles(width, height, SPARKLE_COUNT)
+    fireworks = _build_fireworks(width, height, FIREWORK_COUNT) if effect == "fireworks" else []
     confetti = _build_confetti(width, height, CONFETTI_COUNT) if effect == "confetti" else []
 
     frames = []
@@ -654,7 +650,7 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
     for i in range(NUM_FRAMES):
         t = i / NUM_FRAMES
 
-        fx_layer = Image.new("RGBA", base_rgba.size, (0, 0, 0, 0))
+        fx_layer = Image.new("RGBA", band_rgba.size, (0, 0, 0, 0))
         fx_draw = ImageDraw.Draw(fx_layer)
 
         if effect == "fireworks":
@@ -677,10 +673,7 @@ def _render_gif(template_path: Path, message: str, recipient: str, effect: str =
                 alpha = int(50 + brightness * 200)
                 _draw_sparkle(fx_draw, s["x"], s["y"], s["size"], s["color"], alpha)
 
-        if effect == "confetti":
-            composed = Image.alpha_composite(Image.alpha_composite(band_rgba, fx_layer), text_rgba)
-        else:
-            composed = Image.alpha_composite(base_rgba, fx_layer)
+        composed = Image.alpha_composite(Image.alpha_composite(band_rgba, fx_layer), text_rgba)
         frames.append(composed.convert("RGB"))
 
     # Shared palette from a mid frame

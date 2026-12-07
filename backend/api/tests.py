@@ -803,6 +803,21 @@ class FestivalGreetingTemplateTests(TestCase):
         # The last frame leads straight back into the first one.
         self.assertEqual(sorted(state(p, 0) for p in pieces), sorted(state(p, 1) for p in pieces))
 
+    def test_sparkles_and_fireworks_reach_the_top_of_the_picture(self):
+        from api.views.festival_greeting_views import (
+            FIREWORK_COUNT,
+            SPARKLE_COUNT,
+            _build_fireworks,
+            _build_sparkles,
+        )
+
+        sparkles = _build_sparkles(600, 600, SPARKLE_COUNT)
+        self.assertTrue(any(s["y"] < 150 for s in sparkles))
+        self.assertTrue(any(s["y"] > 450 for s in sparkles))
+        fireworks = _build_fireworks(600, 600, FIREWORK_COUNT)
+        self.assertTrue(any(fw["cy"] < 240 for fw in fireworks))
+        self.assertTrue(any(fw["cy"] >= 240 for fw in fireworks))
+
     def test_new_year_greeting_renders(self):
         response = Client().post(
             "/ai/festival-greeting/",
