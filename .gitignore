@@ -22,3 +22,6 @@ dist/
 
 # TikZJax assets copied from node_modules at build time
 frontend/public/tikzjax/
+
+# Fetched by the frontend deploy for the Scam Trend Tracker weekly pages
+frontend/scam-weeks.json

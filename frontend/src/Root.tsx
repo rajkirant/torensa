@@ -97,21 +97,18 @@ function RootRoutes({
                   if (!Page) return null;
 
                   const routePath = tool.path.replace(/^\//, "");
+                  const element = tool.authRequired ? (
+                    <ProtectedRoute>
+                      <Page />
+                    </ProtectedRoute>
+                  ) : (
+                    <Page />
+                  );
 
-                  return (
-                    <Route
-                      key={`${prefix}-${tool.id}`}
-                      path={routePath}
-                      element={
-                        tool.authRequired ? (
-                          <ProtectedRoute>
-                            <Page />
-                          </ProtectedRoute>
-                        ) : (
-                          <Page />
-                        )
-                      }
-                    />
+                  return [routePath, ...(tool.subPaths ?? []).map((sub) => `${routePath}/${sub}`)].map(
+                    (path) => (
+                      <Route key={`${prefix}-${tool.id}-${path}`} path={path} element={element} />
+                    ),
                   );
                 })}
               </Route>

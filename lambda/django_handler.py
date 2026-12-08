@@ -59,24 +59,47 @@ def _is_refresh_trends_task(event):
     return event.get("torensa_task") == "refresh_scam_trends" and "requestContext" not in event
 
 
-def _refresh_scam_trends():
+def _refresh_scam_trends(event):
     import django
 
     django.setup()
-    from api.views.scam_trends_views import refresh_scam_trends
+    from api.views.scam_trends_views import edition_from, refresh_scam_trends
 
+    edition = edition_from(event.get("edition"))
+    if edition is None:
+        return {"ok": False, "error": f"Unknown edition: {event.get('edition')!r}"}
     try:
-        result = refresh_scam_trends()
+        result = refresh_scam_trends(edition)
     except Exception as exc:
-        return {"ok": False, "error": repr(exc)}
+        return {"ok": False, "edition": edition, "error": repr(exc)}
     trends = len(result.get("trends") or [])
     return {
         "ok": trends > 0,
+        "edition": edition,
         "trends": trends,
         "sources_considered": result.get("sources_considered"),
         "elapsed_seconds": result.get("elapsed_seconds"),
         "error": result.get("extraction_error") or (None if trends else "No trends found; the previous run was kept."),
     }
+
+
+def _is_trend_weeks_task(event):
+    # Sent by the frontend deploy workflows, which write a static page for
+    # every finished week of the Scam Trend Tracker. Read-only.
+    return event.get("torensa_task") == "scam_trend_weeks" and "requestContext" not in event
+
+
+def _scam_trend_weeks():
+    import django
+
+    django.setup()
+    from api.views.scam_trends_views import EDITIONS, scam_trend_weeks
+
+    try:
+        editions = {edition: scam_trend_weeks(edition) for edition in EDITIONS}
+    except Exception as exc:
+        return {"ok": False, "error": repr(exc)}
+    return {"ok": True, "editions": editions}
 
 
 def _get_handler():
@@ -143,7 +166,10 @@ def lambda_handler(event, context):
         return _run_migrations()
 
     if _is_refresh_trends_task(event):
-        return _refresh_scam_trends()
+        return _refresh_scam_trends(event)
+
+    if _is_trend_weeks_task(event):
+        return _scam_trend_weeks()
 
     path = event.get("rawPath") or event.get("path") or ""
     if _PUBLIC_CHATBOT_RE.match(path) and event.get("requestContext", {}).get("http", {}).get("method") == "OPTIONS":

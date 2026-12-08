@@ -1,6 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { getLanguageFromPath, withLanguagePrefix } from "../utils/language";
+import {
+  getLanguageFromPath,
+  languageHasPublicPage,
+  withLanguagePrefix,
+} from "../utils/language";
 import type { LanguageCode } from "../utils/language";
 
 const STORAGE_KEY = "geo_redirect_done";
@@ -98,6 +102,18 @@ export function useGeoRedirect() {
 
       const targetLang = COUNTRY_TO_LANGUAGE[countryCode.toUpperCase()];
       if (!targetLang) return;
+
+      // Stay on English-only tools (and their sub-pages, such as the Scam
+      // Trend Tracker's weekly pages) instead of landing on a page that does
+      // not exist in the visitor's language.
+      const path = location.pathname.replace(/\/+$/, "") || "/";
+      const toolPath = `/${path.split("/")[1] ?? ""}`;
+      if (
+        languageHasPublicPage("en", toolPath) &&
+        (toolPath !== path || !languageHasPublicPage(targetLang, toolPath))
+      ) {
+        return;
+      }
 
       const targetPath = withLanguagePrefix(location.pathname, targetLang);
       navigate(targetPath, { replace: true });

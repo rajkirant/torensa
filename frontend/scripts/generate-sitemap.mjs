@@ -305,6 +305,51 @@ async function readLanguageCards(lang) {
   return Array.isArray(cards) ? cards : [];
 }
 
+// ── Scam Trend Tracker sub-pages ────────────────────────────────────
+//
+// /scam-trends/nz and a page per finished week (English only). The weeks come
+// from scam-weeks.json, which the workflow fetches from the backend. If that
+// fetch failed, the weekly URLs of the sitemap now on the site are kept
+// (PREVIOUS_SITEMAP_DIR), so a backend hiccup never drops them.
+
+const WEEK_ROUTE_RE = /^\/scam-trends(?:\/nz)?\/week\/\d{4}-\d{2}-\d{2}$/;
+
+async function readScamWeekRoutes() {
+  const routes = new Map();
+  const weeksFile = process.env.SCAM_WEEKS_FILE || path.join(projectRoot, "scam-weeks.json");
+  try {
+    const editions = JSON.parse(await readFile(weeksFile, "utf-8"));
+    for (const [edition, weeks] of Object.entries(editions)) {
+      const base = edition === "nz" ? "/scam-trends/nz" : "/scam-trends";
+      for (const week of Array.isArray(weeks) ? weeks : []) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(week?.week ?? "")) continue;
+        // A finished week never changes: date it by its last report.
+        const lastmod = String(week.last_updated ?? "").slice(0, 10) || week.week_end;
+        routes.set(`${base}/week/${week.week}`, lastmod);
+      }
+    }
+    return routes;
+  } catch {
+    // No weeks file: fall back to the published sitemap below.
+  }
+
+  const previousDir = process.env.PREVIOUS_SITEMAP_DIR;
+  if (!previousDir) return routes;
+  try {
+    const xml = await readFile(path.join(previousDir, "sitemap-en.xml"), "utf-8");
+    const urlBlockRegex = /<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]+)<\/lastmod>)?/g;
+    let match;
+    while ((match = urlBlockRegex.exec(xml)) !== null) {
+      const pathname = new URL(match[1].trim()).pathname;
+      if (WEEK_ROUTE_RE.test(pathname)) routes.set(pathname, (match[2] ?? "").trim());
+    }
+    console.warn(`No scam-weeks.json: kept ${routes.size} weekly URLs from the published sitemap.`);
+  } catch {
+    console.warn("No scam-weeks.json and no published sitemap: no weekly Scam Trend Tracker URLs.");
+  }
+  return routes;
+}
+
 // ── Main ────────────────────────────────────────────────────────────
 
 async function main() {
@@ -315,6 +360,9 @@ async function main() {
   const metadata = JSON.parse(metadataRaw);
   const routeToComponent = new Map(Object.entries(staticRouteComponents));
 
+  // Sub-pages with a fixed path (such as /scam-trends/nz) share their tool's
+  // component; they only exist in English.
+  const englishOnlyRoutes = new Set();
   if (Array.isArray(metadata)) {
     for (const item of metadata) {
       if (!item || typeof item !== "object") continue;
@@ -323,10 +371,17 @@ async function main() {
 
       const normalized = normalizePath(item.path);
       if (normalized) routeToComponent.set(normalized, item.component);
+      for (const sub of Array.isArray(item.subPaths) ? item.subPaths : []) {
+        if (!normalized || sub.includes(":")) continue;
+        const subRoute = `${normalized}/${sub}`;
+        routeToComponent.set(subRoute, item.component);
+        englishOnlyRoutes.add(subRoute);
+      }
     }
   }
+  const weekRoutes = await readScamWeekRoutes();
 
-  const sortedRoutes = [...routeToComponent.keys()].sort((a, b) => {
+  const sortedRoutes = [...routeToComponent.keys(), ...weekRoutes.keys()].sort((a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;
     return a.localeCompare(b);
@@ -341,6 +396,10 @@ async function main() {
   const lastmodMap = new Map();
   await Promise.all(
     sortedRoutes.map(async (route) => {
+      if (weekRoutes.has(route)) {
+        lastmodMap.set(route, weekRoutes.get(route) || fallbackLastmod);
+        return;
+      }
       const lastmod = await resolveLastmod(
         route,
         routeToComponent.get(route),
@@ -356,6 +415,10 @@ async function main() {
   const routesByLang = new Map();
   for (const lang of LANGUAGES) {
     const available = new Set(Object.keys(staticRouteComponents));
+    if (lang.isDefault) {
+      for (const route of englishOnlyRoutes) available.add(route);
+      for (const route of weekRoutes.keys()) available.add(route);
+    }
     for (const item of await readLanguageCards(lang)) {
       if (!item || typeof item !== "object") continue;
       if (item.authRequired === true || item.isActive === false) continue;

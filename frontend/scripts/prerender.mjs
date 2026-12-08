@@ -587,6 +587,7 @@ function toolMain(lang, card) {
       `<h2>${escapeHtml(t(lang, "tool.faqs"))}</h2>${card.faqs.map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join("")}`,
     );
   }
+  if (lang === "en" && card.id === SCAM_TRENDS_ID) seoParts.push(scamTrendsLinks("global"));
   const related = relatedTools(lang, card);
   if (related.length) {
     seoParts.push(
@@ -633,6 +634,205 @@ function staticMain(lang, path) {
   }
   const key = path === "/privacy" ? "privacy" : "terms";
   return `<div class="pr-seo pr-text"><h1>${escapeHtml(t(lang, `${key}.title`))}</h1><p>${escapeHtml(t(lang, `${key}.lastUpdated`))}</p>${paragraphs(Object.values(tr.pages?.[key] ?? {}))}</div>`;
+}
+
+// ── Scam Trend Tracker: New Zealand and weekly pages (pages/ScamTrends.tsx) ──
+//
+// Every finished week of each edition gets a page with a fixed URL, so it can
+// be cited. The deploy workflow fetches the weeks from the backend into
+// scam-weeks.json; without that file only the New Zealand page is written.
+
+const SCAM_TRENDS_ID = "scam-trends";
+const scamText = (await readJson(join(metadataDir, "scamTrends.json"))).editions;
+const scamCard = content.en.cards.find((card) => card.id === SCAM_TRENDS_ID && isActive(card));
+const scamWeeksFile = process.env.SCAM_WEEKS_FILE || join(projectRoot, "scam-weeks.json");
+const scamWeeks = existsSync(scamWeeksFile)
+  ? JSON.parse(readFileSync(scamWeeksFile, "utf-8"))
+  : null;
+if (scamCard && !scamWeeks) {
+  console.warn(`No ${scamWeeksFile}: skipping the Scam Trend Tracker's weekly pages.`);
+}
+
+function weeksOf(edition) {
+  return Array.isArray(scamWeeks?.[edition]) ? scamWeeks[edition] : [];
+}
+
+// Same as addDays, formatDay, fill and joinNames in pages/ScamTrends.tsx.
+function addDays(isoDay, days) {
+  const [year, month, day] = isoDay.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
+function formatDay(isoDay, withYear = true) {
+  const [year, month, day] = isoDay.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-NZ", {
+    day: "numeric",
+    month: "long",
+    ...(withYear ? { year: "numeric" } : {}),
+    timeZone: "UTC",
+  });
+}
+
+const fill = (template, values) =>
+  template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+
+function joinNames(names) {
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+const weekPath = (edition, week) => `${scamText[edition].path}/week/${week}`;
+
+function formatPublished(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("en-NZ", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** Links to the other edition and to every finished week, for crawlers. */
+function scamTrendsLinks(edition, currentWeek = null) {
+  const other = edition === "nz" ? "global" : "nz";
+  const weeks = weeksOf(edition).filter((week) => week.week !== currentWeek);
+  const items = weeks.map((week) => {
+    const names = joinNames(week.trends.slice(0, 3).map((trend) => trend.pattern_name));
+    return `<li>${link(weekPath(edition, week.week), `Week of ${formatDay(week.week)}`)}${names ? `: ${escapeHtml(names)}` : ""}</li>`;
+  });
+  return [
+    `<p>${link(scamText[other].path, other === "nz" ? "Scams in New Zealand this week" : "Scams worldwide this week")}</p>`,
+    items.length ? `<nav aria-label="Past weeks"><h2>Past weeks</h2><ul>${items.join("")}</ul></nav>` : "",
+  ].join("");
+}
+
+function trendsHtml(trends) {
+  const items = trends.map((trend) => {
+    const sources = trend.sources
+      .map((source) => {
+        const date = source.published ? ` (${escapeHtml(formatPublished(source.published))})` : "";
+        return `<li><a href="${escapeHtml(source.url)}" rel="noopener">${escapeHtml(source.title || source.url)}</a>${date}</li>`;
+      })
+      .join("");
+    return [
+      `<li><h2>${escapeHtml(trend.pattern_name)}</h2>`,
+      trend.lure ? `<p>How they hook you: ${escapeHtml(trend.lure)}</p>` : "",
+      trend.payload ? `<p>What they want: ${escapeHtml(trend.payload)}</p>` : "",
+      trend.victim_profile ? `<p>Typical victim: ${escapeHtml(trend.victim_profile)}</p>` : "",
+      sources ? `<h3>Sources</h3><ul>${sources}</ul>` : "",
+      `</li>`,
+    ].join("");
+  });
+  return `<ol>${items.join("")}</ol>`;
+}
+
+// Same title card as components/PageContainer.tsx with a title and
+// description passed in.
+function scamMain(heading, intro, seoHtml) {
+  const width = pageContainerWidth(scamCard.component) ?? 1100;
+  const tags = scamCard.aiPowered ? `<span class="pr-tag pr-tag-ai">AI-powered</span>` : "";
+  return [
+    `<div class="pr-tool" style="max-width:${width}px"><div class="pr-tool-in"><div class="pr-stack">`,
+    `<h1>${escapeHtml(heading)}${tags}</h1>`,
+    `<p class="pr-tool-d">${escapeHtml(intro)}</p>`,
+    `<div class="pr-seo">${seoHtml}</div>`,
+    `</div></div></div>`,
+  ].join("\n");
+}
+
+function scamCrumbs(lang, trail) {
+  const home = link(withLanguagePrefix("/", lang), t(lang, "nav.home"));
+  const parts = trail.map(([path, name], i) =>
+    i === trail.length - 1 ? `<span>${escapeHtml(name)}</span>` : link(path, name),
+  );
+  return `<nav class="crumbs" aria-label="Breadcrumb">${[home, ...parts].join(" › ")}</nav>`;
+}
+
+function scamBreadcrumbSchema(trail) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: t("en", "nav.home"), item: urlFor("/", "en") },
+      ...trail.map(([path, name], i) => ({
+        "@type": "ListItem",
+        position: i + 2,
+        name,
+        item: urlFor(path, "en"),
+      })),
+    ],
+  };
+}
+
+function scamTrendsPages() {
+  if (!scamCard) return [];
+  const lang = "en";
+  const preload = [toolPageSource(scamCard)];
+  const pages = [];
+
+  const nz = scamText.nz;
+  const nzTrail = [[scamCard.path, scamCard.name], [nz.path, nz.label]];
+  pages.push({
+    lang,
+    path: nz.path,
+    head: {
+      lang,
+      path: nz.path,
+      title: formatToolTitle(nz.liveTitle),
+      description: nz.liveDescription,
+      jsonLd: [scamBreadcrumbSchema(nzTrail)],
+    },
+    main: scamMain(
+      nz.liveHeading,
+      nz.liveIntro,
+      [scamCrumbs(lang, nzTrail), `<p>${escapeHtml(nz.liveDescription)}</p>`, scamTrendsLinks("nz")].join("\n"),
+    ),
+    listAllTools: true,
+    preload,
+  });
+
+  for (const edition of ["global", "nz"]) {
+    const text = scamText[edition];
+    const weeks = weeksOf(edition);
+    weeks.forEach((week, index) => {
+      const date = formatDay(week.week);
+      const path = weekPath(edition, week.week);
+      const names = joinNames(week.trends.slice(0, 3).map((trend) => trend.pattern_name));
+      const heading = fill(text.weekHeading, { date });
+      const trail = [
+        [scamCard.path, scamCard.name],
+        ...(edition === "nz" ? [[nz.path, nz.label]] : []),
+        [path, `Week of ${date}`],
+      ];
+      const before = weeks[index + 1];
+      const after = weeks[index - 1];
+      const nav = [
+        before ? link(weekPath(edition, before.week), `Week before: ${formatDay(before.week)}`) : "",
+        after ? link(weekPath(edition, after.week), `Week after: ${formatDay(after.week)}`) : "",
+      ].filter(Boolean);
+      pages.push({
+        lang,
+        path,
+        head: {
+          lang,
+          path,
+          title: formatToolTitle(fill(text.weekTitle, { date })),
+          description: fill(text.weekDescription, { date, names: names || "the week's top scam patterns" }),
+          jsonLd: [scamBreadcrumbSchema(trail)],
+        },
+        main: scamMain(
+          heading,
+          fill(text.weekIntro, { start: formatDay(week.week, false), end: formatDay(addDays(week.week, 6)) }),
+          [
+            scamCrumbs(lang, trail),
+            trendsHtml(week.trends),
+            nav.length ? `<p>${nav.join(" · ")}</p>` : "",
+            scamTrendsLinks(edition, week.week),
+          ].join("\n"),
+        ),
+        listAllTools: true,
+        preload,
+      });
+    });
+  }
+  return pages;
 }
 
 // ── Code preloading ─────────────────────────────────────────────────
@@ -801,6 +1001,7 @@ function buildPages() {
       });
     }
   }
+  pages.push(...scamTrendsPages());
   return pages;
 }
 

@@ -1,11 +1,22 @@
 name: Refresh Scam Trends
 
-# Builds a new Scam Trend Tracker run every 6 hours and stores it, so the page
-# loads instantly instead of making a visitor wait for the build.
+# Builds a new Scam Trend Tracker run and stores it, so the page loads
+# instantly instead of making a visitor wait for the build: the worldwide
+# tracker every 6 hours, the New Zealand edition once a day.
 on:
   schedule:
     - cron: "41 */6 * * *"
+    # New Zealand edition: 6:23 am NZ daylight time.
+    - cron: "23 17 * * *"
   workflow_dispatch:
+    inputs:
+      edition:
+        description: "Which tracker to refresh"
+        type: choice
+        options:
+          - global
+          - nz
+        default: global
 
 concurrency:
   group: refresh-scam-trends
@@ -29,12 +40,15 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Build and store a new run
+        env:
+          EDITION: ${{ github.event.schedule == '23 17 * * *' && 'nz' || inputs.edition || 'global' }}
         run: |
+          echo "Edition: $EDITION"
           aws lambda invoke \
             --function-name ${{ secrets.LAMBDA_FUNCTION_NAME }} \
             --cli-binary-format raw-in-base64-out \
             --cli-read-timeout 900 \
-            --payload '{"torensa_task": "refresh_scam_trends"}' \
+            --payload "{\"torensa_task\": \"refresh_scam_trends\", \"edition\": \"$EDITION\"}" \
             refresh-result.json > refresh-invoke.json
           cat refresh-invoke.json
           python3 - <<'PY'

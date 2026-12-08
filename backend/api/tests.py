@@ -1100,3 +1100,179 @@ class ScamTrendsSnapshotTests(TestCase):
         response, _ = self._call(build_error=RuntimeError("search provider down"))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["trends"][0]["pattern_name"], "Stored trend")
+
+
+class ScamTrendEditionAndWeekTests(TestCase):
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+
+    def _result(self, name, edition="global"):
+        return {
+            "edition": edition,
+            "trends": [
+                {
+                    "rank": 1,
+                    "pattern_name": name,
+                    "channel": "sms",
+                    "lure": "A text about a parcel",
+                    "payload": "Card details",
+                    "victim_profile": "Anyone expecting a delivery",
+                    "severity": 60,
+                    "score": 1.23,
+                    "scoring_breakdown": {"source_count": 2},
+                    "sources": [
+                        {
+                            "title": "Police warn of parcel texts",
+                            "url": "https://www.police.govt.nz/news/parcel",
+                            "published": "2026-11-26",
+                            "source_type": "government",
+                        }
+                    ],
+                }
+            ],
+            "sources_considered": 9,
+            "last_updated": "2026-11-29T00:00:00+00:00",
+            "method": {"retrieve": "test"},
+        }
+
+    def _store_at(self, when, name, edition="global"):
+        from api.models import ScamTrendSnapshot
+
+        snapshot = ScamTrendSnapshot.objects.create(edition=edition, data=self._result(name, edition))
+        ScamTrendSnapshot.objects.filter(pk=snapshot.pk).update(created_at=when)
+        return snapshot.pk
+
+    def _post(self, body, build_result):
+        from unittest import mock
+
+        with mock.patch.dict(os.environ, {"TAVILY_API_KEY": "test-key"}), mock.patch(
+            "api.views.scam_trends_views._build_trends", return_value=build_result
+        ) as build:
+            response = Client().post(
+                "/ai/scam-trends/", data=json.dumps(body), content_type="application/json"
+            )
+        return response, build
+
+    def test_week_starts_on_monday_new_zealand_time(self):
+        from datetime import date, datetime, timezone
+
+        from api.views.scam_trends_views import week_start_for
+
+        # Sunday 23:59 at UTC+12 is still the week of Monday 30 November.
+        self.assertEqual(week_start_for(datetime(2026, 12, 6, 11, 59, tzinfo=timezone.utc)), date(2026, 11, 30))
+        # Half past midnight on Monday 7 December at UTC+12 starts a new week.
+        self.assertEqual(week_start_for(datetime(2026, 12, 6, 12, 30, tzinfo=timezone.utc)), date(2026, 12, 7))
+
+    def test_nz_edition_is_built_and_stored_on_its_own(self):
+        from api.models import ScamTrendSnapshot
+
+        response, build = self._post({"edition": "nz"}, self._result("NZ trend", "nz"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(build.call_args.args[3], "nz")
+        self.assertEqual(ScamTrendSnapshot.objects.filter(edition="nz").count(), 1)
+        self.assertEqual(ScamTrendSnapshot.objects.filter(edition="global").count(), 0)
+
+        # The global tracker does not serve the New Zealand run.
+        response, build = self._post({}, self._result("Global trend"))
+        build.assert_called_once()
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Global trend")
+
+        # A GET with ?edition=nz serves the stored New Zealand run.
+        with self.settings():
+            response = Client().get("/ai/scam-trends/?edition=nz")
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "NZ trend")
+        self.assertTrue(response.json()["cached"])
+
+    def test_unknown_edition_is_rejected(self):
+        response, build = self._post({"edition": "mars"}, self._result("x"))
+        self.assertEqual(response.status_code, 400)
+        build.assert_not_called()
+        self.assertEqual(Client().get("/ai/scam-trends/weeks/?edition=mars").status_code, 400)
+
+    def test_finished_weeks_use_their_last_run(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc)
+        from api.views.scam_trends_views import week_start_for, WEEK_TZ
+
+        this_monday = week_start_for(now)
+        last_monday = this_monday - timedelta(days=7)
+        two_back = this_monday - timedelta(days=14)
+
+        def at(monday, days, hours):
+            return datetime(monday.year, monday.month, monday.day, tzinfo=WEEK_TZ) + timedelta(days=days, hours=hours)
+
+        self._store_at(at(two_back, 2, 9), "Early in week two back")
+        self._store_at(at(two_back, 6, 20), "Last of week two back")
+        self._store_at(at(last_monday, 3, 9), "Last of last week")
+        self._store_at(now - timedelta(minutes=5), "This week, not finished")
+        self._store_at(at(last_monday, 3, 9), "New Zealand only", edition="nz")
+
+        response = Client().get("/ai/scam-trends/weeks/")
+        self.assertEqual(response.status_code, 200)
+        weeks = response.json()["weeks"]
+        self.assertEqual([w["week"] for w in weeks], [last_monday.isoformat(), two_back.isoformat()])
+        self.assertEqual(weeks[0]["top"][0]["pattern_name"], "Last of last week")
+        self.assertEqual(weeks[1]["top"][0]["pattern_name"], "Last of week two back")
+        self.assertEqual(weeks[0]["week_end"], (last_monday + timedelta(days=6)).isoformat())
+
+        week = Client().get(f"/ai/scam-trends/weeks/{two_back.isoformat()}/").json()
+        self.assertEqual(week["trends"][0]["pattern_name"], "Last of week two back")
+        self.assertEqual(week["trends"][0]["sources"][0]["url"], "https://www.police.govt.nz/news/parcel")
+        self.assertNotIn("score", week["trends"][0])
+        self.assertNotIn("scoring_breakdown", week["trends"][0])
+        self.assertIsNone(week["previous"])
+        self.assertEqual(week["next"], last_monday.isoformat())
+
+        nz = Client().get(f"/ai/scam-trends/weeks/{last_monday.isoformat()}/?edition=nz").json()
+        self.assertEqual(nz["trends"][0]["pattern_name"], "New Zealand only")
+        self.assertIsNone(nz["previous"])
+        self.assertIsNone(nz["next"])
+
+        # The current week, a day that is not a Monday and a week without a
+        # run have no page.
+        for bad in [this_monday.isoformat(), (last_monday + timedelta(days=1)).isoformat(), "2020-01-06", "nope"]:
+            self.assertEqual(Client().get(f"/ai/scam-trends/weeks/{bad}/").status_code, 404, bad)
+
+    def test_cleanup_keeps_the_last_run_of_each_week(self):
+        from datetime import datetime, timedelta, timezone
+
+        from api.models import ScamTrendSnapshot
+        from api.views.scam_trends_views import week_start_for, WEEK_TZ
+
+        old_monday = week_start_for(datetime.now(timezone.utc)) - timedelta(days=7 * 20)
+        start = datetime(old_monday.year, old_monday.month, old_monday.day, tzinfo=WEEK_TZ)
+        early = self._store_at(start + timedelta(days=1), "Early")
+        last = self._store_at(start + timedelta(days=5), "Last of an old week")
+
+        self._post({"refresh": True}, self._result("Fresh"))
+        remaining = set(ScamTrendSnapshot.objects.values_list("pk", flat=True))
+        self.assertIn(last, remaining)
+        self.assertNotIn(early, remaining)
+        self.assertEqual(len(remaining), 2)
+
+    def test_sources_are_classified_for_new_zealand(self):
+        from api.views.scam_trends_views import _classify_source
+
+        self.assertEqual(_classify_source("https://www.police.govt.nz/news/release/x"), "government")
+        self.assertEqual(_classify_source("https://netsafe.org.nz/scams/x"), "government")
+        self.assertEqual(_classify_source("https://www.rnz.co.nz/news/national/x"), "news")
+        self.assertEqual(_classify_source("https://www.nzherald.co.nz/business/x"), "news")
+
+    def test_nz_search_is_limited_to_new_zealand_sites(self):
+        from unittest import mock
+
+        from api.views.scam_trends_views import EDITIONS, _tavily_search
+
+        response = mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"results": []}'
+        with mock.patch("urllib.request.urlopen", return_value=response) as urlopen:
+            _tavily_search("key", "scam warning", include_domains=EDITIONS["nz"]["include_domains"])
+            _tavily_search("key", "scam warning")
+        nz_body = json.loads(urlopen.call_args_list[0].args[0].data)
+        global_body = json.loads(urlopen.call_args_list[1].args[0].data)
+        self.assertIn("rnz.co.nz", nz_body["include_domains"])
+        self.assertIn("netsafe.org.nz", nz_body["include_domains"])
+        self.assertNotIn("include_domains", global_body)

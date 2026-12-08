@@ -1,0 +1,27 @@
+{
+  "_comment": "Text for the Scam Trend Tracker's New Zealand and weekly pages. Read by pages/ScamTrends.tsx and scripts/prerender.mjs, so the app and the static HTML say the same thing. {date} is like '7 December 2026', {start} '7 December', {end} '13 December 2026', {names} the week's top patterns.",
+  "editions": {
+    "global": {
+      "label": "Worldwide",
+      "path": "/scam-trends",
+      "updates": "every 6 hours",
+      "weekHeading": "Top scams worldwide, week of {date}",
+      "weekTitle": "Top Scams Worldwide, Week of {date}",
+      "weekDescription": "The five scam patterns with the most evidence worldwide in the week of {date}: {names}. Each shows how it starts, what the scammer wants and dated sources.",
+      "weekIntro": "The five scam patterns with the most evidence in reports published from Monday {start} to Sunday {end}. Reports come from news sites, government advisories and consumer-protection sites. AI structures each one, then they are clustered by similarity and ranked by how many sources back them up, the kinds of sources and how recent they are."
+    },
+    "nz": {
+      "label": "New Zealand",
+      "path": "/scam-trends/nz",
+      "updates": "once a day",
+      "liveHeading": "NZ Scam Tracker",
+      "liveTitle": "NZ Scam Tracker - Latest Scams in New Zealand This Week",
+      "liveDescription": "The top 5 scams reported in New Zealand in the last 7 days, from NZ news, Police, NCSC and Netsafe warnings. Updated daily, with dated sources.",
+      "liveIntro": "The top 5 scam patterns reported in New Zealand in the last 7 days. Every source is a New Zealand news site, NZ Police, the National Cyber Security Centre, another government agency or Netsafe. AI structures each report, then they are clustered by similarity and ranked by how many sources back them up, the kinds of sources and how recent they are. Updated once a day.",
+      "weekHeading": "Top scams in New Zealand, week of {date}",
+      "weekTitle": "Top Scams in New Zealand, Week of {date}",
+      "weekDescription": "The five most reported scams in New Zealand in the week of {date}: {names}. Each shows how it starts, what the scammer wants and dated sources.",
+      "weekIntro": "The five scam patterns with the most evidence in New Zealand reports published from Monday {start} to Sunday {end}. Sources are New Zealand news sites, NZ Police, the National Cyber Security Centre, other government agencies and Netsafe. AI structures each report, then they are clustered by similarity and ranked by how many sources back them up, the kinds of sources and how recent they are."
+    }
+  }
+}
