@@ -133,12 +133,14 @@ const jsonForScript = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 // ── Head tags ───────────────────────────────────────────────────────
 
-function buildHead({ lang, path, title, description, jsonLd }) {
+function buildHead({ lang, path, title, description, jsonLd, noindex = false }) {
   const canonical = urlFor(path, lang);
-  const alternates = languagesWithPage(path);
+  const alternates = noindex ? [] : languagesWithPage(path);
   const tags = [
     `<title data-rh="true">${escapeHtml(title)}</title>`,
     `<meta data-rh="true" name="description" content="${escapeHtml(description)}">`,
+    // Same as SeoManager on the app's 404 page.
+    ...(noindex ? [`<meta data-rh="true" name="robots" content="noindex,nofollow">`] : []),
     `<link data-rh="true" rel="canonical" href="${escapeHtml(canonical)}">`,
   ];
   if (alternates.includes(lang)) {
@@ -835,6 +837,50 @@ function scamTrendsPages() {
   return pages;
 }
 
+// ── Retired tools (cards with "isActive": false) ──
+//
+// A retired tool has no route in the app, so its old URL shows the app's 404
+// page (pages/NotFound.tsx). Writing that page here, with noindex in the HTML
+// itself, tells every crawler the page is gone without running JavaScript;
+// otherwise CloudFront answers the URL with the home page.
+
+function notFoundMain(lang) {
+  const home = withLanguagePrefix("/", lang);
+  return [
+    `<div style="min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px">`,
+    `<h1 style="font-size:56px;margin-bottom:8px">404</h1>`,
+    `<h2 style="margin-bottom:12px">${escapeHtml(t(lang, "notFound.title"))}</h2>`,
+    `<p style="opacity:0.7;max-width:420px;margin-bottom:24px">${escapeHtml(t(lang, "notFound.body"))}</p>`,
+    `<a href="${escapeHtml(home)}" style="padding:10px 18px;border-radius:6px;background:#1976d2;color:#fff;text-decoration:none;font-weight:500">${escapeHtml(t(lang, "notFound.backHome"))}</a>`,
+    `</div>`,
+  ].join("\n");
+}
+
+function retiredToolPages() {
+  const pages = [];
+  for (const lang of LANGUAGES) {
+    for (const card of content[lang].cards) {
+      if (isActive(card) || card.authRequired) continue;
+      if (typeof card.path !== "string" || !card.path.startsWith("/")) continue;
+      pages.push({
+        lang,
+        path: card.path,
+        head: {
+          lang,
+          path: card.path,
+          title: seo.notFound.title,
+          description: seo.notFound.description,
+          jsonLd: [],
+          noindex: true,
+        },
+        main: notFoundMain(lang),
+        listAllTools: true,
+      });
+    }
+  }
+  return pages;
+}
+
 // ── Code preloading ─────────────────────────────────────────────────
 //
 // main.tsx loads the current page's code (and a non-English page's language
@@ -1002,6 +1048,7 @@ function buildPages() {
     }
   }
   pages.push(...scamTrendsPages());
+  pages.push(...retiredToolPages());
   return pages;
 }
 
