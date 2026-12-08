@@ -61,15 +61,16 @@ TAVILY_ENDPOINT = "https://api.tavily.com/search"
 ENV_SCAM_TRENDS_MODEL_ID = "SCAM_TRENDS_MODEL_ID"
 DEFAULT_SCAM_TRENDS_MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
 
-CACHE_KEY = "scam_trends:v7"
+CACHE_KEY = "scam_trends:v8"
 # Results live in the database (ScamTrendSnapshot) so every server instance
-# serves the same run straight away. The "Refresh Scam Trends" workflow adds a
-# new run every 6 hours; visitors only wait for a build when there is no
+# serves the same run straight away. The "Refresh Scam Trends" workflow adds
+# new runs on a schedule; visitors only wait for a build when there is no
 # stored run yet or the schedule has stopped.
-EDITION = "global"
 LOCAL_CACHE_SECONDS = 5 * 60  # per-instance copy, saves a query per request
 STALE_AFTER = timedelta(hours=12)  # rebuild on a normal request after this
 MANUAL_REFRESH_AFTER = timedelta(hours=6)  # the Refresh button rebuilds after this
+# Older runs are deleted, except the last run of each week, which is that
+# week's permanent page (/scam-trends/week/<monday>).
 KEEP_SNAPSHOTS_FOR = timedelta(days=90)
 
 QUERIES = [
@@ -79,8 +80,48 @@ QUERIES = [
     "romance scam new pattern victims report",
     "delivery courier impersonation scam consumer warning",
     "bank impersonation refund scam customers",
-    "action fraud FTC scam advisory this week",
+    "Report Fraud UK FTC scam advisory this week",
 ]
+
+# The New Zealand edition searches only New Zealand news sites, government
+# agencies and Netsafe, so every trend it shows was reported here.
+NZ_DOMAINS = [
+    "rnz.co.nz", "nzherald.co.nz", "stuff.co.nz", "1news.co.nz", "thepost.co.nz",
+    "odt.co.nz", "newsroom.co.nz", "interest.co.nz", "thespinoff.co.nz", "nbr.co.nz",
+    "newstalkzb.co.nz", "goodreturns.co.nz", "consumer.org.nz", "netsafe.org.nz",
+    "police.govt.nz", "ncsc.govt.nz", "dia.govt.nz", "fma.govt.nz", "ird.govt.nz",
+    "mbie.govt.nz", "consumerprotection.govt.nz", "beehive.govt.nz",
+]
+NZ_QUERIES = [
+    "scam warning",
+    "scam victims lost money",
+    "text message email phishing scam",
+    "bank impersonation scam",
+    "investment crypto scam",
+    "Netsafe police warn scam",
+]
+
+DEFAULT_EDITION = "global"
+EDITIONS: dict[str, dict] = {
+    "global": {
+        "queries": QUERIES,
+        "include_domains": None,
+        "stale_after": STALE_AFTER,
+        "manual_refresh_after": MANUAL_REFRESH_AFTER,
+    },
+    # Refreshed once a day: New Zealand has fewer scam reports than the world.
+    "nz": {
+        "queries": NZ_QUERIES,
+        "include_domains": NZ_DOMAINS,
+        "stale_after": timedelta(hours=36),
+        "manual_refresh_after": timedelta(hours=12),
+    },
+}
+
+# Weeks run Monday to Sunday in New Zealand, where Torensa is run from. A fixed
+# UTC+12 offset needs no time zone data; in daylight saving time the week
+# turns over at 1 am instead of midnight.
+WEEK_TZ = timezone(timedelta(hours=12))
 
 MAX_RESULTS_PER_QUERY = 5
 MAX_SOURCES_TO_EXTRACT = 10  # single parallel batch of Sonnet calls -- keeps cold runtime ~15s
@@ -105,13 +146,17 @@ SOURCE_TYPE_WEIGHT = {
 }
 
 GOVERNMENT_DOMAINS = (
-    "ftc.gov", "consumer.ftc.gov", "actionfraud.police.uk", "ncsc.gov.uk",
+    "ftc.gov", "consumer.ftc.gov", "actionfraud.police.uk", "reportfraud.police.uk", "ncsc.gov.uk",
     "citizensadvice.org.uk", "fbi.gov", "ic3.gov", "ofcom.org.uk",
     "europa.eu", "europol.europa.eu", "gov.uk", "usa.gov", "cisa.gov",
+    ".govt.nz", "netsafe.org.nz", ".gov.au",
 )
 NEWS_DOMAINS = (
     "bbc.", "reuters.", "apnews.", "theguardian.", "nytimes.", "washingtonpost.",
     "cnn.", "cnbc.", "forbes.", "wired.", "ft.com", "which.co.uk", "moneysavingexpert.",
+    "rnz.co.nz", "nzherald.co.nz", "stuff.co.nz", "1news.co.nz", "thepost.co.nz",
+    "odt.co.nz", "newsroom.co.nz", "interest.co.nz", "thespinoff.co.nz", "nbr.co.nz",
+    "newstalkzb.co.nz", "goodreturns.co.nz", "consumer.org.nz", "abc.net.au",
 )
 FORUM_DOMAINS = ("reddit.com", "quora.com", "stackexchange.com", "discord.")
 
@@ -198,8 +243,10 @@ Return ONLY the JSON, no preamble, no markdown."""
 # Step 1: Retrieve (Tavily)
 # ---------------------------------------------------------------------------
 
-def _tavily_search(api_key: str, query: str, days: int = 7) -> list[dict]:
-    body = json.dumps({
+def _tavily_search(
+    api_key: str, query: str, days: int = 7, include_domains: list[str] | None = None
+) -> list[dict]:
+    params = {
         "api_key": api_key,
         "query": query,
         "topic": "news",
@@ -208,7 +255,10 @@ def _tavily_search(api_key: str, query: str, days: int = 7) -> list[dict]:
         "days": days,
         "include_answer": False,
         "include_raw_content": False,
-    }).encode("utf-8")
+    }
+    if include_domains:
+        params["include_domains"] = include_domains
+    body = json.dumps(params).encode("utf-8")
     req = urllib.request.Request(
         TAVILY_ENDPOINT,
         data=body,
@@ -516,18 +566,21 @@ def _summarize_cluster(items: list[dict]) -> dict:
 # Orchestrator
 # ---------------------------------------------------------------------------
 
-def _build_trends(tavily_key: str, region: str, model_id: str) -> dict:
+def _build_trends(tavily_key: str, region: str, model_id: str, edition: str = DEFAULT_EDITION) -> dict:
+    config = EDITIONS[edition]
+    queries = config["queries"]
+
     # ---- retrieve (parallel Tavily calls) ----
     def _fetch_one(q: str) -> tuple[str, list[dict]]:
         try:
-            return q, _tavily_search(tavily_key, q)
+            return q, _tavily_search(tavily_key, q, include_domains=config["include_domains"])
         except Exception:
             return q, []
 
     seen_urls: set[str] = set()
     raw_sources: list[dict] = []
-    with ThreadPoolExecutor(max_workers=min(TAVILY_PARALLELISM, len(QUERIES))) as ex:
-        for q, results in ex.map(_fetch_one, QUERIES):
+    with ThreadPoolExecutor(max_workers=min(TAVILY_PARALLELISM, len(queries))) as ex:
+        for q, results in ex.map(_fetch_one, queries):
             for r in results:
                 url = (r.get("url") or "").strip()
                 if not url or url in seen_urls:
@@ -705,7 +758,11 @@ def _build_trends(tavily_key: str, region: str, model_id: str) -> dict:
             "scoring_breakdown": breakdown,
         })
 
+    retrieve = f"Tavily news search across {len(queries)} queries, last 7 days, up to {MAX_RESULTS_PER_QUERY} results each"
+    if config["include_domains"]:
+        retrieve += f", limited to {len(config['include_domains'])} New Zealand news, government and Netsafe sites"
     return {
+        "edition": edition,
         "trends": trends_out,
         "sources_considered": len(raw_sources),
         "records_extracted": len(records),
@@ -715,7 +772,7 @@ def _build_trends(tavily_key: str, region: str, model_id: str) -> dict:
         "model_id_used": model_id,
         "last_updated": now.isoformat(),
         "method": {
-            "retrieve": f"Tavily news search across {len(QUERIES)} queries, last 7 days, up to {MAX_RESULTS_PER_QUERY} results each",
+            "retrieve": retrieve,
             "extract": f"Bedrock Claude ({model_id}) per-source structured extraction (parallel, severity-aware)",
             "cluster_stage1": f"Weighted Jaccard on (pattern_name x3 + payload x2 + channel) tokens, threshold {CLUSTER_THRESHOLD}; channels do not cross-merge",
             "cluster_stage2": "LLM consolidation: Claude regroups Jaccard clusters by underlying pattern (one extra call total)",
@@ -730,26 +787,138 @@ class TrendsNotConfigured(Exception):
     pass
 
 
-def _latest_snapshot() -> dict | None:
+def edition_from(value) -> str | None:
+    """The edition a request asked for ("global" when it named none), or None
+    for an unknown one."""
+    edition = str(value or DEFAULT_EDITION).strip().lower()
+    return edition if edition in EDITIONS else None
+
+
+def _cache_key(edition: str) -> str:
+    return f"{CACHE_KEY}:{edition}"
+
+
+def _latest_snapshot(edition: str = DEFAULT_EDITION) -> dict | None:
     """The newest stored run as {"data", "created_at"}, or None."""
     from ..models import ScamTrendSnapshot
 
-    entry = cache.get(CACHE_KEY)
+    entry = cache.get(_cache_key(edition))
     if entry:
         return entry
-    snapshot = ScamTrendSnapshot.objects.filter(edition=EDITION).only("data", "created_at").first()
+    snapshot = ScamTrendSnapshot.objects.filter(edition=edition).only("data", "created_at").first()
     if snapshot is None:
         return None
     entry = {"data": snapshot.data, "created_at": snapshot.created_at}
-    cache.set(CACHE_KEY, entry, LOCAL_CACHE_SECONDS)
+    cache.set(_cache_key(edition), entry, LOCAL_CACHE_SECONDS)
     return entry
 
 
-def refresh_scam_trends() -> dict:
+# ---------------------------------------------------------------------------
+# Weekly pages
+# ---------------------------------------------------------------------------
+
+def week_start_for(moment: datetime):
+    """The Monday (a date) of the New Zealand week this moment falls in."""
+    local = moment.astimezone(WEEK_TZ)
+    return local.date() - timedelta(days=local.weekday())
+
+
+def _weekly_snapshot_ids(edition: str) -> list[tuple]:
+    """(monday, snapshot id) for the last run of every finished week, newest
+    week first. The last run of a week covers that whole week, because each
+    run looks back seven days."""
+    from ..models import ScamTrendSnapshot
+
+    current = week_start_for(datetime.now(timezone.utc))
+    picked: dict = {}
+    # Newest first (the model's ordering), so the first run seen for a week
+    # is its last one.
+    for snapshot_id, created_at in ScamTrendSnapshot.objects.filter(edition=edition).values_list(
+        "id", "created_at"
+    ):
+        week = week_start_for(created_at)
+        if week < current:
+            picked.setdefault(week, snapshot_id)
+    return sorted(picked.items(), reverse=True)
+
+
+def _public_trends(data: dict) -> list[dict]:
+    """The parts of a run a page shows, without scoring internals."""
+    trends = []
+    for trend in data.get("trends") or []:
+        trends.append({
+            "rank": trend.get("rank"),
+            "pattern_name": trend.get("pattern_name") or "",
+            "channel": trend.get("channel") or "unknown",
+            "lure": trend.get("lure") or "",
+            "payload": trend.get("payload") or "",
+            "victim_profile": trend.get("victim_profile") or "",
+            "severity": trend.get("severity") or 0,
+            "sources": [
+                {
+                    "title": source.get("title") or "",
+                    "url": source.get("url") or "",
+                    "published": source.get("published") or "",
+                    "source_type": source.get("source_type") or "other",
+                }
+                for source in trend.get("sources") or []
+            ],
+        })
+    return trends
+
+
+def _week_payload(edition: str, week, data: dict) -> dict:
+    return {
+        "edition": edition,
+        "week": week.isoformat(),
+        "week_end": (week + timedelta(days=6)).isoformat(),
+        "last_updated": data.get("last_updated"),
+        "sources_considered": data.get("sources_considered"),
+        "trends": _public_trends(data),
+    }
+
+
+def scam_trend_weeks(edition: str) -> list[dict]:
+    """Every finished week of an edition, newest first, with its trends."""
+    from ..models import ScamTrendSnapshot
+
+    picked = _weekly_snapshot_ids(edition)
+    data_by_id = dict(
+        ScamTrendSnapshot.objects.filter(id__in=[snapshot_id for _, snapshot_id in picked]).values_list("id", "data")
+    )
+    return [
+        _week_payload(edition, week, data_by_id[snapshot_id])
+        for week, snapshot_id in picked
+        if snapshot_id in data_by_id
+    ]
+
+
+def scam_trend_week(edition: str, week) -> dict | None:
+    """One finished week with links to the weeks before and after it."""
+    from ..models import ScamTrendSnapshot
+
+    picked = _weekly_snapshot_ids(edition)
+    weeks = [w for w, _ in picked]
+    if week not in weeks:
+        return None
+    index = weeks.index(week)
+    snapshot = ScamTrendSnapshot.objects.filter(id=picked[index][1]).only("data").first()
+    if snapshot is None:
+        return None
+    payload = _week_payload(edition, week, snapshot.data)
+    payload["previous"] = weeks[index + 1].isoformat() if index + 1 < len(weeks) else None
+    payload["next"] = weeks[index - 1].isoformat() if index > 0 else None
+    return payload
+
+
+def refresh_scam_trends(edition: str = DEFAULT_EDITION) -> dict:
     """Run the pipeline and store the result. Used by the schedule and by
     requests that find no usable stored run. A run that finds no trends is
     returned but not stored, so it never replaces a good one."""
     from ..models import ScamTrendSnapshot
+
+    if edition not in EDITIONS:
+        raise ValueError(f"Unknown scam trends edition: {edition}")
 
     tavily_key = (os.getenv(ENV_TAVILY_API_KEY) or "").strip()
     if not tavily_key:
@@ -764,29 +933,43 @@ def refresh_scam_trends() -> dict:
     )
 
     started = time.time()
-    result = _build_trends(tavily_key, region, model_id)
+    result = _build_trends(tavily_key, region, model_id, edition)
     result["elapsed_seconds"] = round(time.time() - started, 2)
 
     if result.get("trends"):
-        ScamTrendSnapshot.objects.create(edition=EDITION, data=result)
+        ScamTrendSnapshot.objects.create(edition=edition, data=result)
         cutoff = datetime.now(timezone.utc) - KEEP_SNAPSHOTS_FOR
-        ScamTrendSnapshot.objects.filter(edition=EDITION, created_at__lt=cutoff).delete()
-        cache.delete(CACHE_KEY)
+        keep = [snapshot_id for _, snapshot_id in _weekly_snapshot_ids(edition)]
+        ScamTrendSnapshot.objects.filter(edition=edition, created_at__lt=cutoff).exclude(id__in=keep).delete()
+        cache.delete(_cache_key(edition))
     return result
+
+
+def _bad_edition_response():
+    return Response(
+        {"error": f"Unknown edition. Use one of: {', '.join(EDITIONS)}."},
+        status=status.HTTP_400_BAD_REQUEST,
+    )
 
 
 @api_view(["POST", "GET"])
 @permission_classes([AllowAny])
 def scam_trends_view(request):
     force_refresh = False
+    edition_value = request.query_params.get("edition")
     if request.method == "POST":
         payload = request.data if isinstance(request.data, dict) else {}
         force_refresh = bool(payload.get("refresh"))
+        edition_value = payload.get("edition") or edition_value
+    edition = edition_from(edition_value)
+    if edition is None:
+        return _bad_edition_response()
+    config = EDITIONS[edition]
 
-    snapshot = _latest_snapshot()
+    snapshot = _latest_snapshot(edition)
     if snapshot:
         age = datetime.now(timezone.utc) - snapshot["created_at"]
-        if age < (MANUAL_REFRESH_AFTER if force_refresh else STALE_AFTER):
+        if age < (config["manual_refresh_after"] if force_refresh else config["stale_after"]):
             return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
 
     try:
@@ -798,13 +981,13 @@ def scam_trends_view(request):
         )
 
     try:
-        result = refresh_scam_trends()
+        result = refresh_scam_trends(edition)
     except TrendsNotConfigured as exc:
         if snapshot:
             return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
         return Response({"error": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
     except Exception as exc:
-        logger.exception("scam_trends.refresh_failed")
+        logger.exception("scam_trends.refresh_failed edition=%s", edition)
         if snapshot:
             # An older run beats an error page.
             return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
@@ -821,3 +1004,47 @@ def scam_trends_view(request):
     if not result.get("trends") and snapshot:
         return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
     return Response({**result, "cached": False}, status=status.HTTP_200_OK)
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def scam_trend_weeks_view(request):
+    """The finished weeks of an edition, newest first, with their top patterns."""
+    edition = edition_from(request.query_params.get("edition"))
+    if edition is None:
+        return _bad_edition_response()
+    weeks = [
+        {
+            "week": week["week"],
+            "week_end": week["week_end"],
+            "top": [
+                {"rank": trend["rank"], "pattern_name": trend["pattern_name"], "channel": trend["channel"]}
+                for trend in week["trends"][:3]
+            ],
+        }
+        for week in scam_trend_weeks(edition)
+    ]
+    response = Response({"edition": edition, "weeks": weeks}, status=status.HTTP_200_OK)
+    response["Cache-Control"] = "public, max-age=600"
+    return response
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def scam_trend_week_view(request, week: str):
+    """One finished week. It never changes once the week is over."""
+    edition = edition_from(request.query_params.get("edition"))
+    if edition is None:
+        return _bad_edition_response()
+    try:
+        monday = datetime.strptime(week, "%Y-%m-%d").date()
+    except ValueError:
+        monday = None
+    payload = scam_trend_week(edition, monday) if monday and monday.weekday() == 0 else None
+    if payload is None:
+        return Response({"error": "No report for that week."}, status=status.HTTP_404_NOT_FOUND)
+    response = Response(payload, status=status.HTTP_200_OK)
+    # The page itself never changes; the link to the following week appears
+    # once that week is over, so keep the cache short enough to pick it up.
+    response["Cache-Control"] = "public, max-age=3600"
+    return response

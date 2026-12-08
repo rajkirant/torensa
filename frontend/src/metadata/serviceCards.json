@@ -2473,12 +2473,13 @@
     "title": "Scam Trend Tracker - Latest Scams and Scam Alerts This Week",
     "description": "See the top 5 emerging scam patterns from the last 7 days, drawn from news, government advisories, and consumer-protection sites, then clustered and ranked.",
     "path": "/scam-trends",
+    "subPaths": ["nz", "week/:week", "nz/week/:week"],
     "ctaLabel": "View Latest Trends",
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
     "showAds": false,
-    "detailedDescription": "Scam Trend Tracker monitors the open web for reports of emerging scam patterns and surfaces the five trends with the strongest current evidence. Each refresh queries multiple curated topics (phishing, smishing, voice-clone scams, romance scams, investment fraud and more) across the last 7 days, extracts a structured pattern record from each source using Claude, then clusters semantically similar reports together using Jaccard token similarity. The ranking favours patterns corroborated by multiple independent sources, weighted by source-type credibility (government advisories rank higher than blogs) and by how recently they were reported. For each trend you see the hook (how victims are first contacted), the payload (what the scammer ultimately wants), a typical victim profile, and every cited source with a publish date and a link.",
+    "detailedDescription": "Scam Trend Tracker monitors the open web for reports of emerging scam patterns and surfaces the five trends with the strongest current evidence. Each refresh queries multiple curated topics (phishing, smishing, voice-clone scams, romance scams, investment fraud and more) across the last 7 days, extracts a structured pattern record from each source using Claude, then clusters semantically similar reports together using Jaccard token similarity. The ranking favours patterns corroborated by multiple independent sources, weighted by source-type credibility (government advisories rank higher than blogs) and by how recently they were reported. For each trend you see the hook (how victims are first contacted), the payload (what the scammer ultimately wants), a typical victim profile, and every cited source with a publish date and a link. There is also a New Zealand edition, and every finished week keeps its own page.",
     "categoryId": "utilities",
     "relatedIds": ["scam-detector", "nz-scam-checker"],
     "keywords": [
@@ -2500,6 +2501,7 @@
       "Read each trend card: the pattern name, how victims are hooked, what the scammer wants, and the typical target.",
       "Expand 'Sources' on any card to see the cited news or government articles with publish dates.",
       "The report updates automatically every 6 hours. Click 'Refresh' to load the newest results.",
+      "Choose New Zealand to see only scams reported in New Zealand, or open a past week under 'Past weeks'.",
       "Cross-check any suspicious message you received with Scam Message Detector for a per-message score."
     ],
     "faqs": [
@@ -2516,8 +2518,12 @@
         "a": "The tracker checks the web for new reports every 6 hours, so the page always opens on a recent report without waiting. Click Refresh to load the newest results."
       },
       {
-        "q": "Is this advice tailored to my country?",
-        "a": "The default queries are global with a UK/US emphasis. We will add per-region tracking in a future release."
+        "q": "Is this tailored to my country?",
+        "a": "There is a New Zealand edition at torensa.com/scam-trends/nz. It only uses New Zealand news sites, NZ Police, the National Cyber Security Centre, other government agencies and Netsafe, and updates once a day. The worldwide tracker leans towards the UK and US, where most English-language scam reporting comes from."
+      },
+      {
+        "q": "Can I see or link to an earlier week?",
+        "a": "Yes. Every finished week, Monday to Sunday in New Zealand time, keeps its own page with that week's top five and their sources, such as torensa.com/scam-trends/week/2026-12-07. The link never changes, so you can cite it."
       }
     ]
   },

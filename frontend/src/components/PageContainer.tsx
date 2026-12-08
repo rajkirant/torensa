@@ -80,6 +80,11 @@ import ReviewSection from "./ReviewSection";
 type PageContainerProps = {
   children: React.ReactNode;
   maxWidth?: number;
+  /** Heading and intro in place of the tool card's, for a tool's sub-pages. */
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  /** Show the tool's how-to steps and FAQs (default true). */
+  showGuide?: boolean;
 };
 
 type PageOptionsContextValue = {
@@ -101,6 +106,9 @@ export function usePageOptions() {
 export default function PageContainer({
   children,
   maxWidth = 1100,
+  title: titleOverride,
+  description: descriptionOverride,
+  showGuide = true,
 }: PageContainerProps) {
   const { t } = useTranslation();
   const location = useLocation();
@@ -110,12 +118,17 @@ export default function PageContainer({
   const { language } = useLanguage();
   const donatePath = withLanguagePrefix("/donate", language);
 
-  const meta = findServiceCardByPath(
-    serviceCards as ServiceCardConfig[],
-    stripLanguagePrefix(currentPath),
-  );
+  const strippedPath = stripLanguagePrefix(currentPath);
+  // A sub-page (such as /scam-trends/nz) belongs to the tool it sits under.
+  const meta =
+    findServiceCardByPath(serviceCards as ServiceCardConfig[], strippedPath) ??
+    (serviceCards as ServiceCardConfig[]).find(
+      (card) =>
+        Boolean(card.subPaths?.length) &&
+        strippedPath.startsWith(`${card.path.replace(/\/+$/, "")}/`),
+    );
 
-  const title = meta?.name;
+  const title = titleOverride ?? meta?.name;
   const advancedOptionsEnabled = Boolean(meta?.advancedOptionsEnabled);
   const relatedTools = useMemo(
     () =>
@@ -206,7 +219,7 @@ export default function PageContainer({
               )}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              {meta?.detailedDescription}
+              {descriptionOverride ?? meta?.detailedDescription}
             </Typography>
             {/* {meta?.showAds !== false && <HighPerformanceAd />} */}
             <PageOptionsContext.Provider
@@ -218,7 +231,7 @@ export default function PageContainer({
             >
               {children}
             </PageOptionsContext.Provider>
-            {(meta?.howTo?.length || meta?.faqs?.length) && (
+            {showGuide && (meta?.howTo?.length || meta?.faqs?.length) && (
               <Box
                 component="section"
                 sx={{ mt: 2 }}

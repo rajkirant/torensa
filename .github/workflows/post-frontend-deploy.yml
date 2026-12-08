@@ -78,10 +78,6 @@ jobs:
         run: |
           echo "VITE_API_URL=${{ secrets.VITE_API_URL }}" > .env.production
 
-      - name: Generate sitemaps
-        working-directory: frontend
-        run: pnpm run sitemap:generate
-
       - name: Download current sitemaps from S3
         run: |
           mkdir -p /tmp/current-sitemaps
@@ -91,6 +87,36 @@ jobs:
           aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-nl.xml /tmp/current-sitemaps/sitemap-nl.xml || true
           aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-es.xml /tmp/current-sitemaps/sitemap-es.xml || true
           aws s3 cp s3://${{ secrets.S3_BUCKET_NAME }}/sitemap-ru.xml /tmp/current-sitemaps/sitemap-ru.xml || true
+
+      # The Scam Trend Tracker's weekly pages go in the sitemap. If the backend
+      # can't be reached, the generator keeps the weekly URLs of the sitemap
+      # downloaded above instead of dropping them.
+      - name: Fetch Scam Trend Tracker weeks
+        continue-on-error: true
+        run: |
+          aws lambda invoke \
+            --function-name ${{ secrets.LAMBDA_FUNCTION_NAME }} \
+            --cli-binary-format raw-in-base64-out \
+            --cli-read-timeout 300 \
+            --payload '{"torensa_task": "scam_trend_weeks"}' \
+            /tmp/scam-weeks-result.json > /tmp/scam-weeks-invoke.json
+          python3 - <<'PY'
+          import json, sys
+          invoke = json.load(open("/tmp/scam-weeks-invoke.json"))
+          result = json.load(open("/tmp/scam-weeks-result.json"))
+          if invoke.get("FunctionError") or not isinstance(result, dict) or not result.get("ok"):
+              print("Could not fetch the weeks:", str(result)[:500])
+              sys.exit(1)
+          with open("frontend/scam-weeks.json", "w") as f:
+              json.dump(result["editions"], f)
+          print({edition: len(weeks) for edition, weeks in result["editions"].items()})
+          PY
+
+      - name: Generate sitemaps
+        working-directory: frontend
+        env:
+          PREVIOUS_SITEMAP_DIR: /tmp/current-sitemaps
+        run: pnpm run sitemap:generate
 
       - name: Check for sitemap changes
         id: sitemap_diff

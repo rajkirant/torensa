@@ -1,6 +1,7 @@
 import { Link as RouterLink } from "react-router-dom";
 import Link from "@mui/material/Link";
 import ScamDetectorTool from "../components/tools/ScamDetectorTool";
+import ReportScamBox from "../components/ReportScamBox";
 import { useLanguage, withLanguagePrefix } from "../utils/language";
 
 const EXAMPLES = [
@@ -37,6 +38,8 @@ export default function ScamDetector() {
         'e.g. "This is Agent Thompson from the Federal Tax Agency. We\'ve identified a discrepancy that requires immediate payment to avoid legal action."'
       }
       examples={EXAMPLES}
+      // The reporting box is written in English, like the NZ checker.
+      renderExtra={language === "en" ? () => <ReportScamBox region="global" /> : undefined}
     />
   );
 }

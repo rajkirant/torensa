@@ -35,8 +35,9 @@ const PUBLIC_STATIC_ROUTES = new Set(seo.publicStaticRoutes);
 const OG_IMAGE = `${SITE_URL}${seo.ogImage}`;
 const OG_LOCALES = seo.ogLocales as Record<LanguageCode, string>;
 
-// Pages that set their own title and meta tags.
-const SELF_MANAGED_PREFIXES = ["/chatbot/"];
+// Pages that set their own title and meta tags. The Scam Trend Tracker's
+// New Zealand and weekly pages build theirs from the week's data.
+const SELF_MANAGED_PREFIXES = ["/chatbot/", "/scam-trends/"];
 
 // Utility pages that should not be indexed by search engines or evaluated by ad networks
 const NOINDEX_PATHS = new Set(seo.noIndexRoutes);

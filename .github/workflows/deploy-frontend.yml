@@ -7,6 +7,10 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/deploy-frontend.yml"
+  # Weekly, just after a New Zealand week ends (Monday 1 to 2 am NZ time), so
+  # the Scam Trend Tracker's page for that week goes live.
+  schedule:
+    - cron: "17 13 * * 0"
   workflow_dispatch:
 
 # One frontend deploy at a time. A newer push waits for the running deploy,
@@ -57,6 +61,31 @@ jobs:
         working-directory: frontend
         run: pnpm run build
 
+      # Every finished week of the Scam Trend Tracker gets its own static page.
+      # The weeks come from the backend through a read-only Lambda task. If
+      # that fails, the deploy goes ahead without new weekly pages, and the
+      # ones already published stay (the sync below never deletes scam-trends/*).
+      - name: Fetch Scam Trend Tracker weeks
+        continue-on-error: true
+        run: |
+          aws lambda invoke \
+            --function-name ${{ secrets.LAMBDA_FUNCTION_NAME }} \
+            --cli-binary-format raw-in-base64-out \
+            --cli-read-timeout 300 \
+            --payload '{"torensa_task": "scam_trend_weeks"}' \
+            /tmp/scam-weeks-result.json > /tmp/scam-weeks-invoke.json
+          python3 - <<'PY'
+          import json, sys
+          invoke = json.load(open("/tmp/scam-weeks-invoke.json"))
+          result = json.load(open("/tmp/scam-weeks-result.json"))
+          if invoke.get("FunctionError") or not isinstance(result, dict) or not result.get("ok"):
+              print("Could not fetch the weeks:", str(result)[:500])
+              sys.exit(1)
+          with open("frontend/scam-weeks.json", "w") as f:
+              json.dump(result["editions"], f)
+          print({edition: len(weeks) for edition, weeks in result["editions"].items()})
+          PY
+
       # Writes real HTML for every public page and language (no browser needed),
       # so crawlers and link previews see each page's own title and content.
       - name: Prerender static HTML
@@ -75,7 +104,9 @@ jobs:
           # the build, so the sync must not delete them. Deleting them left the
           # site without a sitemap for a few minutes after every deploy, and made
           # Post Frontend Deploy treat every URL as new and send it to IndexNow.
-          aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --exclude "assets/*" --exclude "_prerender/*" --exclude "sitemap*.xml" --exclude "metadata/*" --exclude ".vite/*" "${EXCLUDES[@]}"
+          # scam-trends/* holds the Scam Trend Tracker's weekly pages, which must
+          # stay up even when a deploy could not fetch the weeks.
+          aws s3 sync frontend/dist/ s3://${{ secrets.S3_BUCKET_NAME }}/ --delete --exclude "assets/*" --exclude "_prerender/*" --exclude "sitemap*.xml" --exclude "metadata/*" --exclude ".vite/*" --exclude "scam-trends/*" "${EXCLUDES[@]}"
           aws s3 sync frontend/dist/assets/ s3://${{ secrets.S3_BUCKET_NAME }}/assets/ --cache-control "public,max-age=31536000,immutable"
           for file in frontend/dist/*.html; do
             if [ -f "$file" ]; then

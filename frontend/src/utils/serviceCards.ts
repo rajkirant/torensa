@@ -24,6 +24,11 @@ export type ServiceCardConfig = {
   howTo?: string[];
   faqs?: Faq[];
   showAds?: boolean;
+  /**
+   * Extra routes under the tool's path that render the same page, such as
+   * "nz" and "week/:week" for the Scam Trend Tracker.
+   */
+  subPaths?: string[];
 };
 
 type ActiveFlag = {

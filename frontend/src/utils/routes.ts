@@ -133,6 +133,14 @@ const toolPageByPath = new Map(
   ]),
 );
 
+/** Tools with routes under their path, such as /scam-trends/nz. */
+const toolsWithSubPaths = toolsWithComponent
+  .filter((tool) => tool.subPaths?.length)
+  .map((tool) => ({
+    prefix: `${tool.path.replace(/\/+$/, "")}/`,
+    page: toolComponentMap[tool.id.toLowerCase()],
+  }));
+
 /**
  * Loads the code of the page at this URL path, so the first render can draw
  * it. Resolves (never rejects) once it has loaded or failed; unknown paths
@@ -146,7 +154,8 @@ export function preloadPage(pathname: string): Promise<void> {
   } else {
     page =
       staticRoutes.find((route) => `/${route.path}` === path)?.component ??
-      toolPageByPath.get(path);
+      toolPageByPath.get(path) ??
+      toolsWithSubPaths.find((tool) => path.startsWith(tool.prefix))?.page;
   }
   if (!page) return Promise.resolve();
   return page.preload().then(
