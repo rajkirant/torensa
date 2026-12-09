@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Select from "@mui/material/Select";
@@ -52,21 +52,34 @@ export default function TextToSpeech() {
   const { error, success, info, setError, setSuccess, setInfo } =
     useToolStatus();
 
-  // Voices may load asynchronously
-  const refreshVoices = useCallback(() => {
-    const v = getVoices();
-    setVoices(v);
-    if (v.length > 0 && !voiceUri) {
-      const defaultVoice = v.find((voice) => voice.default) ?? v[0];
-      setVoiceUri(defaultVoice.voiceURI);
-    }
-  }, [voiceUri]);
+  // Browsers often return an empty voice list at first and fill it in later,
+  // announcing it with "voiceschanged". Load voices in an effect: setting
+  // state during render while the list is still empty re-renders forever
+  // and crashed the page (React error #301).
+  useEffect(() => {
+    const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
+    if (!synth) return;
 
-  // Trigger voice loading
-  if (typeof window !== "undefined" && window.speechSynthesis) {
-    window.speechSynthesis.onvoiceschanged = refreshVoices;
-    if (voices.length === 0) refreshVoices();
-  }
+    const loadVoices = () => {
+      const v = getVoices();
+      if (v.length === 0) return;
+      setVoices(v);
+      setVoiceUri((current) => {
+        if (current && v.some((voice) => voice.voiceURI === current)) return current;
+        return (v.find((voice) => voice.default) ?? v[0]).voiceURI;
+      });
+    };
+
+    loadVoices();
+    if (typeof synth.addEventListener === "function") {
+      synth.addEventListener("voiceschanged", loadVoices);
+      return () => synth.removeEventListener("voiceschanged", loadVoices);
+    }
+    synth.onvoiceschanged = loadVoices;
+    return () => {
+      if (synth.onvoiceschanged === loadVoices) synth.onvoiceschanged = null;
+    };
+  }, []);
 
   const clearAlerts = () => {
     setError();
