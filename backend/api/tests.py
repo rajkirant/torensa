@@ -1276,3 +1276,34 @@ class ScamTrendEditionAndWeekTests(TestCase):
         self.assertIn("rnz.co.nz", nz_body["include_domains"])
         self.assertIn("netsafe.org.nz", nz_body["include_domains"])
         self.assertNotIn("include_domains", global_body)
+
+
+class SupabaseRowLevelSecurityTests(TestCase):
+    """Supabase serves every public table over its Data API unless RLS is on."""
+
+    def test_every_owned_public_table_has_rls_after_migrate(self):
+        from django.db import connection
+
+        if connection.vendor != "postgresql":
+            self.skipTest("Row level security only exists on PostgreSQL.")
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT c.relname FROM pg_class c
+                JOIN pg_namespace n ON n.oid = c.relnamespace
+                WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p')
+                  AND pg_get_userbyid(c.relowner) = current_user
+                  AND NOT c.relrowsecurity
+                """
+            )
+            self.assertEqual(cursor.fetchall(), [])
+
+    def test_does_nothing_on_other_databases(self):
+        from unittest import mock
+
+        from .db_security import enable_rls_on_public_tables
+
+        fake = mock.MagicMock(vendor="sqlite")
+        with mock.patch("api.db_security.connections", {"default": fake}):
+            self.assertEqual(enable_rls_on_public_tables(), [])
+        fake.cursor.assert_not_called()
