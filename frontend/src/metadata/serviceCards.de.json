@@ -1602,15 +1602,15 @@
       },
       {
         "q": "Welche Sprachen unterstützt die OCR?",
-        "a": "Die Standard‑OCR erkennt englischen Text. Für die meisten Scans wie Belege, Verträge und Berichte auf Englisch sind die Ergebnisse sehr genau."
+        "a": "Gescannte Seiten werden auf Deutsch und Englisch erkannt. Text aus digitalen PDFs wird in jeder Sprache direkt ausgelesen, ganz ohne OCR."
       },
       {
         "q": "Gibt es ein Seiten‑ oder Dateigrößenlimit?",
-        "a": "Dateien bis 20 MB werden akzeptiert. Große gescannte PDFs können länger dauern, da jede Seite per OCR verarbeitet wird."
+        "a": "Es gibt kein festes Limit, weil alles auf Ihrem Gerät läuft. Digitale Seiten sind fast sofort fertig, jede gescannte Seite braucht ein paar Sekunden OCR."
       },
       {
         "q": "Wird meine Datei auf dem Server gespeichert?",
-        "a": "Nein. Die Datei wird in einem temporären Verzeichnis verarbeitet und direkt nach der Textextraktion gelöscht."
+        "a": "Nein. Ihre PDF verlässt den Browser nicht. Für gescannte Seiten werden die OCR-Engine und die Sprachdaten einmalig geladen und dann auf Ihrem Gerät ausgeführt."
       },
       {
         "q": "Warum ist der extrahierte Text leer?",

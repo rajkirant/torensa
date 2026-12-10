@@ -1588,15 +1588,15 @@
       },
       {
         "q": "¿Qué idiomas se admiten para el OCR?",
-        "a": "El motor OCR por defecto reconoce texto en inglés. Para la mayoría de documentos escaneados, recibos, contratos e informes en inglés los resultados son muy precisos."
+        "a": "Las páginas escaneadas se reconocen en español e inglés. El texto de los PDF digitales se extrae en cualquier idioma, sin necesidad de OCR."
       },
       {
         "q": "¿Hay un límite de páginas o tamaño?",
-        "a": "Se aceptan archivos de hasta 20 MB. Los PDFs escaneados grandes con muchas páginas pueden tardar más debido al OCR de cada página."
+        "a": "No hay un límite fijo, porque todo se ejecuta en tu dispositivo. Las páginas digitales se leen casi al instante y cada página escaneada tarda unos segundos de OCR."
       },
       {
         "q": "¿Mi archivo se almacena en el servidor?",
-        "a": "No. El archivo subido se procesa en un directorio temporal y se elimina inmediatamente después de completar la extracción de texto. Nada se almacena."
+        "a": "No. Tu PDF nunca sale de tu navegador. Para las páginas escaneadas, el motor OCR y los datos del idioma se descargan una vez y luego se ejecutan en tu dispositivo."
       },
       {
         "q": "¿Por qué el texto extraído está vacío?",

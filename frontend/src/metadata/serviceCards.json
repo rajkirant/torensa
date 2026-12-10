@@ -1525,7 +1525,7 @@
     "ctaLabel": "Extract Text",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Upload any PDF — whether it contains selectable text or scanned images — and extract all readable text. Digital PDFs are parsed directly for perfect accuracy, while scanned pages are processed with Tesseract OCR. Copy the result to your clipboard or download as a .txt file.",
+    "detailedDescription": "Open any PDF, whether it has selectable text or scanned images, and extract all readable text. Digital PDFs are read directly for perfect accuracy, while scanned pages are processed with Tesseract OCR right in your browser. Copy the result to your clipboard or download it as a .txt file.",
     "categoryId": "documents",
     "keywords": [
       "pdf",
@@ -1552,15 +1552,15 @@
       },
       {
         "q": "What languages are supported for OCR?",
-        "a": "The default OCR engine recognizes English text. For most scanned documents, receipts, contracts, and reports in English the results are highly accurate."
+        "a": "Scanned pages are read in English. Open the tool in German, Dutch, Spanish or Russian and scanned pages are read in that language too. Text in digital PDFs is extracted in any language, no OCR needed."
       },
       {
         "q": "Is there a page or file size limit?",
-        "a": "Files up to 20 MB are accepted. Larger scanned PDFs with many pages may take longer to process due to OCR on each page."
+        "a": "There is no fixed limit, because everything runs on your device. Digital pages are read almost instantly, and each scanned page takes a few seconds of OCR, so long scanned documents take longer."
       },
       {
         "q": "Is my file stored on the server?",
-        "a": "No. The uploaded file is processed in a temporary directory and deleted immediately after text extraction completes. Nothing is stored."
+        "a": "No. Your PDF never leaves your browser. For scanned pages, the OCR engine and its language data are downloaded once and then run on your device."
       },
       {
         "q": "Why is the extracted text empty?",
