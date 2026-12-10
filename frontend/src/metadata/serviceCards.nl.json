@@ -1562,14 +1562,14 @@
   {
     "id": "pdf-text-extractor",
     "component": "PdfTextExtractor",
-    "name": "PDF tekstextractor (OCR)",
-    "title": "PDF tekstextractor (OCR) – Tekst uit PDF halen",
-    "description": "Extraheer tekst uit gescande of digitale PDF's met OCR-technologie. Kopieer tekst naar je klembord of download als .txt zonder gegevens op te slaan online.",
+    "name": "PDF tekstherkenning (OCR)",
+    "title": "Tekstherkenning PDF (OCR) gratis - tekst uit PDF halen",
+    "description": "Tekst herkennen in gescande en digitale PDF's met gratis OCR-tekstherkenning in je browser. Kopieer de tekst of download hem als .txt-bestand.",
     "path": "/pdf-text-extractor",
     "ctaLabel": "Tekst extraheren",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Upload een PDF met selecteerbare tekst of gescande afbeeldingen en extraheer alle leesbare tekst. Digitale PDF's worden direct geparset voor perfecte nauwkeurigheid, terwijl gescande pagina's automatisch met Tesseract OCR worden verwerkt. Kopieer het resultaat naar je klembord of download als .txt-bestand.",
+    "detailedDescription": "Open een PDF met selecteerbare tekst of gescande afbeeldingen en haal alle leesbare tekst eruit. Digitale PDF's worden direct gelezen voor perfecte nauwkeurigheid, en gescande pagina's worden automatisch herkend met Tesseract OCR-tekstherkenning, gewoon in je browser. Kopieer het resultaat naar je klembord of download het als .txt-bestand.",
     "categoryId": "documents",
     "keywords": [
       "pdf",
@@ -1579,7 +1579,10 @@
       "scan",
       "gescand",
       "lezen",
-      "converteren"
+      "converteren",
+      "tekstherkenning",
+      "tekst herkennen",
+      "ocr gratis"
     ],
     "isActive": true,
     "advancedOptionsEnabled": false,
@@ -1590,6 +1593,10 @@
       "Klik op Tekst kopiëren om het resultaat naar je klembord te kopiëren, of Download .txt om het als tekstbestand op te slaan."
     ],
     "faqs": [
+      {
+        "q": "Wat is OCR-tekstherkenning?",
+        "a": "OCR (optische tekenherkenning) zet tekst in een afbeelding om in tekst die je kunt kopiëren en bewerken. Deze tool herkent zo de tekst op gescande PDF-pagina's, gratis en zonder account."
+      },
       {
         "q": "Werkt dit tool met gescande PDF's?",
         "a": "Ja. Pagina's die alleen afbeeldingen bevatten (gescande documenten) worden automatisch met Tesseract OCR verwerkt om de tekst te extraheren. Digitale PDF's met selecteerbare tekst worden direct geparset voor beste nauwkeurigheid."

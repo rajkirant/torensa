@@ -686,6 +686,10 @@
     ],
     "faqs": [
       {
+        "q": "¿Cómo recortar una foto online gratis?",
+        "a": "Arrastra tu foto (PNG, JPG o WebP) a la zona de subida, ajusta el área de recorte y descarga el resultado. Es gratis, sin registro, y la imagen no sale de tu dispositivo."
+      },
+      {
         "q": "¿Se envía mi imagen a un servidor para recortarla?",
         "a": "No. Todo el recorte se realiza localmente en tu navegador con la API Canvas. Tu imagen nunca se sube a ningún lugar."
       },

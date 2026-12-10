@@ -707,7 +707,7 @@
     "component": "ImageBackgroundEditor",
     "name": "Hintergrund entfernen & ändern",
     "title": "Hintergrund entfernen online - kostenlos & ohne Anmeldung",
-    "description": "Hintergrund entfernen, durch eine Vollfarbe ersetzen oder ein eigenes Hintergrundbild verwenden – alles in einem Tool.",
+    "description": "Hintergrund entfernen, durch eine Vollfarbe ersetzen oder ein eigenes Hintergrundbild verwenden, alles in einem Tool.",
     "path": "/image-background-editor",
     "ctaLabel": "Hintergrund bearbeiten",
     "offlineEnabled": false,
@@ -739,6 +739,10 @@
       "Vergleichen Sie Vorher/Nachher nebeneinander und klicken Sie auf PNG herunterladen."
     ],
     "faqs": [
+      {
+        "q": "Wie mache ich den Hintergrund eines Bildes transparent?",
+        "a": "Wählen Sie den Modus Hintergrund entfernen und laden Sie Ihr Bild hoch. Das Tool stellt das Motiv frei, und Sie laden es als PNG mit transparentem Hintergrund herunter."
+      },
       {
         "q": "Welche Modi unterstützt das Tool?",
         "a": "Drei Modi: Hintergrund entfernen erstellt einen transparenten PNG-Ausschnitt, Vollfarbe füllt den Hintergrund mit einer ausgewählten Farbe, und Eigenes Hintergrundbild setzt das Motiv auf ein neues, hochgeladenes Bild."
