@@ -11,10 +11,26 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import TextSnippetIcon from "@mui/icons-material/TextSnippet";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DownloadIcon from "@mui/icons-material/Download";
-import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
+import { useLanguage } from "../utils/language";
+import {
+  extractPdfText,
+  PdfPasswordError,
+  type ExtractProgress,
+} from "../utils/pdfTextExtract";
 
 const ACCEPT_TYPES = ".pdf,application/pdf";
+
+function progressLabel(p: ExtractProgress | null) {
+  if (!p) return "Opening the PDF…";
+  if (p.stage === "loading-ocr") {
+    return "Page " + p.page + " is a scan. Loading the OCR engine (first time only)…";
+  }
+  if (p.stage === "ocr") {
+    return "Recognising text on scanned page " + p.page + " of " + p.pages + "…";
+  }
+  return "Reading page " + p.page + " of " + p.pages + "…";
+}
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
@@ -23,7 +39,9 @@ function formatBytes(bytes: number) {
 }
 
 export default function PdfTextExtractor() {
+  const { language } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
+  const [progress, setProgress] = useState<ExtractProgress | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -52,40 +70,38 @@ export default function PdfTextExtractor() {
     setError(null);
     setSuccess(null);
     setExtractedText("");
+    setProgress(null);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const response = await apiFetch("/api/doc-convert/pdf-extract-text/", {
-        method: "POST",
-        body: formData,
-        csrf: true,
-      });
-
-      if (!response.ok) {
-        let msg = `Server error (${response.status})`;
-        try {
-          const data = await response.json();
-          msg = data?.error || msg;
-        } catch {
-          // ignore JSON parse error
-        }
-        throw new Error(msg);
+      // Runs in the browser: the PDF is never uploaded.
+      const result = await extractPdfText(file, language, setProgress);
+      setExtractedText(result.text);
+      if (result.text.length === 0) {
+        setSuccess(
+          "No text found in this PDF. Its pages may contain only pictures without readable words.",
+        );
+      } else {
+        const scanned =
+          result.ocrPages > 0
+            ? `, ${result.ocrPages} scanned page${result.ocrPages === 1 ? "" : "s"} read with OCR`
+            : "";
+        setSuccess(
+          `Extracted ${result.text.length.toLocaleString()} characters from ${result.pages} page${result.pages === 1 ? "" : "s"}${scanned}.`,
+        );
       }
-
-      const data = await response.json();
-      const text = data.text ?? "";
-      setExtractedText(text);
-      setSuccess(
-        text.length > 0
-          ? `Extracted ${text.length.toLocaleString()} characters`
-          : "No text found in PDF — the document may contain only images.",
-      );
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Text extraction failed.");
+      if (err instanceof PdfPasswordError) {
+        setError(err.message);
+      } else {
+        setError(
+          err instanceof Error && err.message
+            ? `Text extraction failed: ${err.message}`
+            : "Text extraction failed.",
+        );
+      }
     } finally {
       setLoading(false);
+      setProgress(null);
     }
   };
 
@@ -151,8 +167,7 @@ export default function PdfTextExtractor() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Extracting text — scanned pages may take longer for OCR
-              processing…
+              {progressLabel(progress)}
             </Typography>
           </Box>
         )}

@@ -1596,15 +1596,15 @@
       },
       {
         "q": "Welke talen worden ondersteund voor OCR?",
-        "a": "De standaard OCR-engine herkent Engelse tekst. Voor de meeste gescande documenten, bonnen, contracten en rapporten in het Engels zijn de resultaten zeer nauwkeurig."
+        "a": "Gescande pagina's worden herkend in het Nederlands en het Engels. Tekst uit digitale PDF's wordt in elke taal direct overgenomen, zonder OCR."
       },
       {
         "q": "Is er een pagina- of bestandsgroottelimiet?",
-        "a": "Bestanden tot 20 MB worden geaccepteerd. Grotere gescande PDF's met veel pagina's kunnen langer duren vanwege OCR-verwerking op elke pagina."
+        "a": "Er is geen vaste limiet, want alles draait op je eigen apparaat. Digitale pagina's zijn vrijwel direct klaar. Elke gescande pagina kost een paar seconden OCR."
       },
       {
         "q": "Wordt mijn bestand op de server opgeslagen?",
-        "a": "Nee. Het geüploade bestand wordt in een tijdelijke map verwerkt en direct na het extraheren van de tekst verwijderd. Er wordt niets bewaard."
+        "a": "Nee. Je PDF verlaat je browser niet. Voor gescande pagina's worden de OCR-engine en de taalgegevens één keer gedownload en daarna op je apparaat uitgevoerd."
       },
       {
         "q": "Waarom is de geëxtraheerde tekst leeg?",
