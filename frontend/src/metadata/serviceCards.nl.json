@@ -2714,5 +2714,69 @@
       "image-compressor",
       "image-crop-tool"
     ]
+  },
+  {
+    "id": "study-notes",
+    "component": "StudyNotes",
+    "name": "Studienotities",
+    "title": "Studienotities online - onderwerpen en antwoorden per vak",
+    "description": "Bewaar studienotities per vak. Voeg een onderwerp met uitleg toe, bewerk of verwijder het en doorzoek alles. Gratis, met optionele opslag in je account.",
+    "path": "/study-notes",
+    "ctaLabel": "Notities openen",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Maak een groep voor elk vak dat je leert, zoals Java of Spring Boot, en voeg onderwerpen met hun uitleg toe. Open een groep om de onderwerpen te herhalen, antwoorden te tonen of te verbergen en al je notities te doorzoeken. Code tussen ```-regels verschijnt in een codeblok. Zonder account blijven je notities in deze browser. Log in om ze in je account te bewaren en op elk apparaat te gebruiken.",
+    "categoryId": "utilities",
+    "keywords": [
+      "studienotities",
+      "notities app",
+      "flashcards",
+      "leren",
+      "herhalen",
+      "programmeren leren",
+      "java notities",
+      "spring boot"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Maak een groep voor een vak, bijvoorbeeld Java of Spring Boot.",
+      "Open de groep en klik op Add topic. Schrijf het onderwerp als kop en de uitleg eronder.",
+      "Klik op een onderwerp om de uitleg te tonen of te verbergen, of gebruik Show all answers om de hele groep te herhalen.",
+      "Doorzoek alle groepen vanaf de hoofdpagina van de tool, en pas onderwerpen aan met de knoppen voor bewerken en verwijderen.",
+      "Log in om je notities in je account te bewaren. Notities van voor het inloggen kun je met één klik overzetten."
+    ],
+    "faqs": [
+      {
+        "q": "Heb ik een account nodig?",
+        "a": "Nee. Zonder account worden je notities in deze browser opgeslagen. Log in om ze in je Torensa-account te bewaren en ze op je telefoon en laptop te zien."
+      },
+      {
+        "q": "Wat gebeurt er met notities die ik voor het inloggen heb gemaakt?",
+        "a": "Na het inloggen krijg je de vraag of je ze naar je account wilt kopiëren. Groepen met dezelfde naam worden samengevoegd en onderwerpen die er al staan worden overgeslagen."
+      },
+      {
+        "q": "Kan ik code in een uitleg zetten?",
+        "a": "Ja. Zet de code tussen twee regels met drie backticks (```) en hij verschijnt in een codeblok met een letter van vaste breedte."
+      },
+      {
+        "q": "Kan ik een onderwerp naar een andere groep verplaatsen?",
+        "a": "Ja. Bewerk het onderwerp, kies een andere groep en sla op."
+      },
+      {
+        "q": "Is er een limiet?",
+        "a": "Een onderwerp mag tot 200 tekens lang zijn en een uitleg tot 20.000. Je kunt zoveel groepen en onderwerpen maken als je wilt."
+      },
+      {
+        "q": "Wie kan mijn notities zien?",
+        "a": "Alleen jij. Notities in de browser verlaten je apparaat niet, en notities in je account zie alleen jij als je bent ingelogd."
+      }
+    ],
+    "relatedIds": [
+      "to-do",
+      "pdf-text-extractor",
+      "json-formatter-validator"
+    ]
   }
 ]

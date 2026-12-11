@@ -2747,5 +2747,69 @@
       "image-compressor",
       "image-crop-tool"
     ]
+  },
+  {
+    "id": "study-notes",
+    "component": "StudyNotes",
+    "name": "Apuntes de estudio",
+    "title": "Apuntes de estudio online - temas y respuestas por materia",
+    "description": "Organiza tus apuntes por materia. Añade un tema con su explicación, edítalo o bórralo y busca en todo. Gratis, con opción de guardarlos en tu cuenta.",
+    "path": "/study-notes",
+    "ctaLabel": "Abrir apuntes",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Crea un grupo para cada materia que estudias, como Java o Spring Boot, y añade temas con su explicación. Abre un grupo para repasar sus temas, mostrar u ocultar las respuestas y buscar en todos tus apuntes. El código entre líneas ``` aparece en un recuadro de código. Sin cuenta, tus apuntes se quedan en este navegador. Inicia sesión para guardarlos en tu cuenta y usarlos en cualquier dispositivo.",
+    "categoryId": "utilities",
+    "keywords": [
+      "apuntes de estudio",
+      "app de notas",
+      "tarjetas de estudio",
+      "aprender",
+      "repasar",
+      "aprender a programar",
+      "apuntes java",
+      "spring boot"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Crea un grupo para una materia, por ejemplo Java o Spring Boot.",
+      "Abre el grupo y pulsa Add topic. Escribe el tema como título y la explicación debajo.",
+      "Pulsa un tema para mostrar u ocultar su explicación, o usa Show all answers para repasar todo el grupo.",
+      "Busca en todos los grupos desde la página principal de la herramienta, y cambia un tema con los botones de editar y borrar.",
+      "Inicia sesión para guardar tus apuntes en tu cuenta. Los apuntes creados antes de iniciar sesión se copian con un clic."
+    ],
+    "faqs": [
+      {
+        "q": "¿Necesito una cuenta?",
+        "a": "No. Sin cuenta, tus apuntes se guardan en este navegador. Inicia sesión para guardarlos en tu cuenta de Torensa y verlos en el móvil y en el portátil."
+      },
+      {
+        "q": "¿Qué pasa con los apuntes que hice antes de iniciar sesión?",
+        "a": "Al iniciar sesión, un aviso te ofrece copiarlos a tu cuenta. Los grupos con el mismo nombre se combinan y los temas que ya existen se omiten."
+      },
+      {
+        "q": "¿Puedo añadir código a una explicación?",
+        "a": "Sí. Pon el código entre dos líneas con tres comillas invertidas (```) y aparecerá en un recuadro de código con letra monoespaciada."
+      },
+      {
+        "q": "¿Puedo mover un tema a otro grupo?",
+        "a": "Sí. Edita el tema, elige otro grupo y guarda."
+      },
+      {
+        "q": "¿Hay algún límite?",
+        "a": "El título de un tema puede tener hasta 200 caracteres y una explicación hasta 20.000. Puedes crear todos los grupos y temas que quieras."
+      },
+      {
+        "q": "¿Quién puede ver mis apuntes?",
+        "a": "Solo tú. Los apuntes del navegador no salen de tu dispositivo, y los de tu cuenta solo se te muestran a ti cuando has iniciado sesión."
+      }
+    ],
+    "relatedIds": [
+      "to-do",
+      "pdf-text-extractor",
+      "json-formatter-validator"
+    ]
   }
 ]
