@@ -1413,3 +1413,41 @@ class StudyNotesApiTests(TestCase):
         bad = {"groups": [{"name": "SQL", "notes": [{"title": "ok"}, {"title": ""}]}]}
         self.assertEqual(self._send("post", "/api/study-notes/import/", bad).status_code, 400)
         self.assertFalse(StudyGroup.objects.filter(user=self.user, name="SQL").exists())
+
+    def test_favourites(self):
+        group = self._send("post", "/api/study-notes/groups/", {"name": "Java"}).json()
+        note = self._send("post", f"/api/study-notes/groups/{group['id']}/notes/", {"title": "JVM", "body": "Runs bytecode."}).json()
+        self.assertIs(note["favourite"], False)
+        before = StudyNote.objects.get(id=note["id"]).updated_at
+
+        starred = self._send("patch", f"/api/study-notes/notes/{note['id']}/", {"favourite": True})
+        self.assertEqual(starred.status_code, 200)
+        self.assertIs(starred.json()["favourite"], True)
+        self.assertTrue(StudyNote.objects.get(id=note["id"]).favourite)
+        self.assertEqual(StudyNote.objects.get(id=note["id"]).updated_at, before)  # starring is not an edit
+        listed = self.client.get("/api/study-notes/groups/").json()[0]["notes"][0]
+        self.assertIs(listed["favourite"], True)
+
+        self.assertEqual(self._send("patch", f"/api/study-notes/notes/{note['id']}/", {"favourite": "yes"}).status_code, 400)
+        self.assertIs(self._send("patch", f"/api/study-notes/notes/{note['id']}/", {"favourite": False}).json()["favourite"], False)
+
+        # Another user cannot star someone else's topic.
+        self.client.logout()
+        self.client.force_login(self.other)
+        self.token = self.client.get("/api/me/").json()["csrfToken"]
+        self.assertEqual(self._send("patch", f"/api/study-notes/notes/{note['id']}/", {"favourite": True}).status_code, 404)
+
+    def test_import_keeps_stars(self):
+        existing = StudyGroup.objects.create(user=self.user, name="Java")
+        StudyNote.objects.create(group=existing, title="JVM", body="Runs bytecode.")
+        payload = {"groups": [{"name": "Java", "notes": [
+            {"title": "JVM", "body": "Runs bytecode.", "favourite": True},
+            {"title": "JIT", "body": "Compiles hot code.", "favourite": True},
+            {"title": "GC", "body": "Frees memory."},
+        ]}]}
+        result = self._send("post", "/api/study-notes/import/", payload).json()
+        self.assertEqual(result["addedNotes"], 2)
+        stars = dict(StudyNote.objects.filter(group__user=self.user).values_list("title", "favourite"))
+        self.assertEqual(stars, {"JVM": True, "JIT": True, "GC": False})
+        bad = {"groups": [{"name": "Java", "notes": [{"title": "X", "favourite": 1}]}]}
+        self.assertEqual(self._send("post", "/api/study-notes/import/", bad).status_code, 400)

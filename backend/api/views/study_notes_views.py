@@ -25,6 +25,7 @@ def _serialize_note(note):
         "id": note.id,
         "title": note.title,
         "body": note.body,
+        "favourite": note.favourite,
         "updatedAt": note.updated_at.isoformat(),
     }
 
@@ -146,9 +147,15 @@ def study_note_detail_view(request, note_id):
         note.delete()
         return Response({"success": True})
 
-    if not any(key in request.data for key in ("title", "body", "groupId")):
+    if not any(key in request.data for key in ("title", "body", "groupId", "favourite")):
         return _error("Nothing to update.")
-    fields = ["updated_at"]
+    fields = []
+    if "favourite" in request.data:
+        favourite = request.data.get("favourite")
+        if not isinstance(favourite, bool):
+            return _error("favourite must be true or false.")
+        note.favourite = favourite
+        fields.append("favourite")
     if "title" in request.data:
         title, error = _clean_title(request.data.get("title"))
         if error:
@@ -169,6 +176,8 @@ def study_note_detail_view(request, note_id):
             return _error("Group not found.", status.HTTP_404_NOT_FOUND)
         note.group = target
         fields.append("group")
+    if set(fields) - {"favourite"}:
+        fields.append("updated_at")  # starring a topic is not an edit
     note.save(update_fields=fields)
     return Response(_serialize_note(note))
 
@@ -178,11 +187,13 @@ def study_note_detail_view(request, note_id):
 def study_notes_import_view(request):
     """Copies notes kept in the browser into the account.
 
-    Body: {"groups": [{"name": str, "notes": [{"title": str, "body": str}]}]}.
+    Body: {"groups": [{"name": str, "notes": [{"title": str, "body": str, "favourite": bool}]}]}
+    ("favourite" is optional).
     Groups are matched by name, case-insensitively, so importing into an
     account that already has "Java" adds to it. A note whose topic and
     explanation both match an existing note in that group is skipped, so
-    importing twice does not create duplicates. All or nothing.
+    importing twice does not create duplicates (a star on the skipped copy is
+    kept). All or nothing.
     """
     groups_in = request.data.get("groups")
     if not isinstance(groups_in, list):
@@ -211,7 +222,10 @@ def study_notes_import_view(request):
             body, error = _clean_body(raw_note.get("body"))
             if error:
                 return _error(error)
-            notes.append((title, body))
+            favourite = raw_note.get("favourite", False)
+            if not isinstance(favourite, bool):
+                return _error("favourite must be true or false.")
+            notes.append((title, body, favourite))
         total_notes += len(notes)
         if total_notes > IMPORT_MAX_NOTES:
             return _error(f"At most {IMPORT_MAX_NOTES} topics can be imported at once.")
@@ -225,14 +239,19 @@ def study_notes_import_view(request):
             if group is None:
                 group = StudyGroup.objects.create(user=request.user, name=name)
                 added_groups += 1
-            existing = set(group.notes.values_list("title", "body"))
+            existing = {(title, body): note_id for note_id, title, body in group.notes.values_list("id", "title", "body")}
             new_notes = []
-            for title, body in notes:
+            star_existing = []
+            for title, body, favourite in notes:
                 if (title, body) in existing:
+                    if favourite and existing[(title, body)] is not None:
+                        star_existing.append(existing[(title, body)])
                     continue
-                existing.add((title, body))
-                new_notes.append(StudyNote(group=group, title=title, body=body))
+                existing[(title, body)] = None
+                new_notes.append(StudyNote(group=group, title=title, body=body, favourite=favourite))
             StudyNote.objects.bulk_create(new_notes)
+            if star_existing:
+                StudyNote.objects.filter(id__in=star_existing).update(favourite=True)
             added_notes += len(new_notes)
 
     groups = StudyGroup.objects.filter(user=request.user).prefetch_related("notes")
