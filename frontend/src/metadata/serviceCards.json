@@ -2831,5 +2831,70 @@
       "image-compressor",
       "image-crop-tool"
     ]
+  },
+  {
+    "id": "study-notes",
+    "component": "StudyNotes",
+    "name": "Study Notes",
+    "title": "Study Notes Online - Organise Topics and Answers by Subject",
+    "description": "Keep study notes by subject. Add a topic and its explanation, edit or delete it, and search everything. Free, with optional sync to your account.",
+    "path": "/study-notes",
+    "ctaLabel": "Open Study Notes",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Make a group for each subject you're learning, like Java or Spring Boot, and add topics with their explanations. Open a group to revise its topics, show or hide the answers, and search across all your notes. Put code between ``` lines to show it in a code box. Without an account your notes stay in this browser. Sign in to save them to your account and use them on any device.",
+    "categoryId": "utilities",
+    "keywords": [
+      "study notes",
+      "notes app",
+      "flashcards",
+      "question and answer notes",
+      "revision",
+      "learning",
+      "programming notes",
+      "java notes",
+      "spring boot notes"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Add a group for a subject, for example Java or Spring Boot.",
+      "Open the group and click Add topic. Write the topic as a heading and the explanation underneath.",
+      "Click a topic to show or hide its explanation, or use Show all answers to revise the whole group.",
+      "Search across all groups from the main page, and use the edit and delete buttons to change a topic.",
+      "Sign in to keep your notes in your account. Notes made before signing in can be copied across with one click."
+    ],
+    "faqs": [
+      {
+        "q": "Do I need an account?",
+        "a": "No. Without an account your notes are saved in this browser. Sign in to keep them in your Torensa account and see them on your phone and laptop."
+      },
+      {
+        "q": "What happens to notes I made before signing in?",
+        "a": "After you sign in, a banner offers to copy them to your account. Groups with the same name are merged, and topics that are already there are skipped."
+      },
+      {
+        "q": "Can I add code to an explanation?",
+        "a": "Yes. Put the code between two lines of three backticks (```) and it shows in a code box with a monospaced font."
+      },
+      {
+        "q": "Can I move a topic to another group?",
+        "a": "Yes. Edit the topic, pick a different group, and save."
+      },
+      {
+        "q": "Is there a limit?",
+        "a": "A topic heading can be up to 200 characters and an explanation up to 20,000. You can have as many groups and topics as you like."
+      },
+      {
+        "q": "Who can see my notes?",
+        "a": "Only you. Browser notes never leave your device, and account notes are only shown to you when you're signed in."
+      }
+    ],
+    "relatedIds": [
+      "to-do",
+      "pdf-text-extractor",
+      "json-formatter-validator"
+    ]
   }
 ]

@@ -2,6 +2,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import ContactMailIcon from "@mui/icons-material/ContactMail";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
 import QrCodeIcon from "@mui/icons-material/QrCode";
 import ShareIcon from "@mui/icons-material/Share";
 import BarcodeReaderIcon from "@mui/icons-material/BarcodeReader";
@@ -101,4 +102,5 @@ export const toolIcons: Record<string, SvgIconComponent> = {
   "cover-letter-builder": ContactMailIcon,
   "secret-santa": CardGiftcardIcon,
   "heic-to-jpg": PhotoLibraryIcon,
+  "study-notes": MenuBookIcon,
 };

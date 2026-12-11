@@ -52,6 +52,13 @@ from .views.habit_views import (
     habit_toggle_view,
     habit_logs_view,
 )
+from .views.study_notes_views import (
+    study_group_detail_view,
+    study_groups_view,
+    study_note_create_view,
+    study_note_detail_view,
+    study_notes_import_view,
+)
 from .views.todo_views import (
     todo_categories_view,
     todo_category_delete_view,
@@ -146,6 +153,11 @@ urlpatterns = [
     path("habits/<int:habit_id>/toggle/", habit_toggle_view),
     path("habits/logs/", habit_logs_view),
     # To Do list
+    path("study-notes/groups/", study_groups_view),
+    path("study-notes/groups/<int:group_id>/", study_group_detail_view),
+    path("study-notes/groups/<int:group_id>/notes/", study_note_create_view),
+    path("study-notes/notes/<int:note_id>/", study_note_detail_view),
+    path("study-notes/import/", study_notes_import_view),
     path("todo/categories/", todo_categories_view),
     path("todo/categories/<int:category_id>/", todo_category_delete_view),
     path("todo/categories/<int:category_id>/items/", todo_item_create_view),

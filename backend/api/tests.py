@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from .views.subtitle_download_views import _failure_reason, _vtt_to_srt
 from .views.tool_chat_views import _build_context
-from .models import Habit, HabitLog, TodoCategory, TodoItem
+from .models import Habit, HabitLog, StudyGroup, StudyNote, TodoCategory, TodoItem
 
 
 class SubtitleDownloadTests(TestCase):
@@ -1307,3 +1307,109 @@ class SupabaseRowLevelSecurityTests(TestCase):
         with mock.patch("api.db_security.connections", {"default": fake}):
             self.assertEqual(enable_rls_on_public_tables(), [])
         fake.cursor.assert_not_called()
+
+
+class StudyNotesApiTests(TestCase):
+    def setUp(self):
+        self.client = Client(enforce_csrf_checks=True)
+        self.user = User.objects.create_user(username="learner", password="StrongPass123!")
+        self.other = User.objects.create_user(username="someone-else", password="StrongPass123!")
+        self.client.force_login(self.user)
+        self.token = self.client.get("/api/me/").json()["csrfToken"]
+
+    def _send(self, method, url, data=None):
+        return getattr(self.client, method)(
+            url,
+            data=json.dumps(data if data is not None else {}),
+            content_type="application/json",
+            HTTP_X_CSRFTOKEN=self.token,
+        )
+
+    def test_signed_out_visitors_are_refused(self):
+        anonymous = Client()
+        self.assertIn(anonymous.get("/api/study-notes/groups/").status_code, (401, 403))
+
+    def test_groups_and_notes_full_flow(self):
+        group = self._send("post", "/api/study-notes/groups/", {"name": "  Spring   Boot "})
+        self.assertEqual(group.status_code, 201)
+        group_id = group.json()["id"]
+        self.assertEqual(group.json()["name"], "Spring Boot")
+
+        # Names are unique per user, ignoring case.
+        self.assertEqual(self._send("post", "/api/study-notes/groups/", {"name": "spring boot"}).status_code, 400)
+
+        note = self._send(
+            "post",
+            f"/api/study-notes/groups/{group_id}/notes/",
+            {"title": "What is @Transactional?", "body": "Wraps a method in a transaction.\n\n```java\n@Transactional\nvoid save() {}\n```"},
+        )
+        self.assertEqual(note.status_code, 201)
+        note_id = note.json()["id"]
+
+        edited = self._send("patch", f"/api/study-notes/notes/{note_id}/", {"body": "Rolls back on runtime exceptions."})
+        self.assertEqual(edited.status_code, 200)
+        self.assertEqual(edited.json()["title"], "What is @Transactional?")
+        self.assertEqual(edited.json()["body"], "Rolls back on runtime exceptions.")
+
+        java = self._send("post", "/api/study-notes/groups/", {"name": "Java"}).json()["id"]
+        moved = self._send("patch", f"/api/study-notes/notes/{note_id}/", {"groupId": java})
+        self.assertEqual(moved.status_code, 200)
+        renamed = self._send("patch", f"/api/study-notes/groups/{group_id}/", {"name": "Spring"})
+        self.assertEqual(renamed.json()["name"], "Spring")
+
+        listing = self.client.get("/api/study-notes/groups/").json()
+        self.assertEqual([g["name"] for g in listing], ["Spring", "Java"])
+        self.assertEqual(listing[0]["notes"], [])
+        self.assertEqual(listing[1]["notes"][0]["title"], "What is @Transactional?")
+
+        # Another user sees nothing and cannot touch these.
+        self.client.logout()
+        self.client.force_login(self.other)
+        self.token = self.client.get("/api/me/").json()["csrfToken"]
+        self.assertEqual(self.client.get("/api/study-notes/groups/").json(), [])
+        self.assertEqual(self._send("patch", f"/api/study-notes/notes/{note_id}/", {"title": "x"}).status_code, 404)
+        self.assertEqual(self._send("delete", f"/api/study-notes/groups/{java}/").status_code, 404)
+        self.assertEqual(self._send("post", f"/api/study-notes/groups/{java}/notes/", {"title": "x"}).status_code, 404)
+
+        # Deleting a group deletes its notes.
+        self.client.logout()
+        self.client.force_login(self.user)
+        self.token = self.client.get("/api/me/").json()["csrfToken"]
+        self.assertEqual(self._send("delete", f"/api/study-notes/groups/{java}/").status_code, 200)
+        self.assertFalse(StudyNote.objects.filter(id=note_id).exists())
+
+    def test_validation(self):
+        group_id = self._send("post", "/api/study-notes/groups/", {"name": "Java"}).json()["id"]
+        url = f"/api/study-notes/groups/{group_id}/notes/"
+        self.assertEqual(self._send("post", "/api/study-notes/groups/", {"name": "   "}).status_code, 400)
+        self.assertEqual(self._send("post", "/api/study-notes/groups/", {"name": "x" * 101}).status_code, 400)
+        self.assertEqual(self._send("post", url, {"title": ""}).status_code, 400)
+        self.assertEqual(self._send("post", url, {"title": "x" * 201}).status_code, 400)
+        self.assertEqual(self._send("post", url, {"title": "ok", "body": "x" * 20001}).status_code, 400)
+        self.assertEqual(self._send("post", url, {"title": "ok", "body": 5}).status_code, 400)
+        note_id = self._send("post", url, {"title": "Topic only"}).json()["id"]
+        self.assertEqual(self._send("patch", f"/api/study-notes/notes/{note_id}/", {}).status_code, 400)
+
+    def test_import_merges_by_group_name_and_skips_duplicates(self):
+        existing = StudyGroup.objects.create(user=self.user, name="Java")
+        StudyNote.objects.create(group=existing, title="What is a record?", body="An immutable data class.")
+        payload = {
+            "groups": [
+                {"name": "java", "notes": [
+                    {"title": "What is a record?", "body": "An immutable data class."},
+                    {"title": "What is a sealed class?", "body": "Limits which classes may extend it."},
+                ]},
+                {"name": "Spring Boot", "notes": [{"title": "What does @SpringBootApplication do?", "body": ""}]},
+            ]
+        }
+        first = self._send("post", "/api/study-notes/import/", payload)
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual((first.json()["addedGroups"], first.json()["addedNotes"]), (1, 2))
+        again = self._send("post", "/api/study-notes/import/", payload).json()
+        self.assertEqual((again["addedGroups"], again["addedNotes"]), (0, 0))
+        self.assertEqual(StudyNote.objects.filter(group__user=self.user).count(), 4 - 1)
+
+        # A bad note anywhere rejects the whole import.
+        bad = {"groups": [{"name": "SQL", "notes": [{"title": "ok"}, {"title": ""}]}]}
+        self.assertEqual(self._send("post", "/api/study-notes/import/", bad).status_code, 400)
+        self.assertFalse(StudyGroup.objects.filter(user=self.user, name="SQL").exists())

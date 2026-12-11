@@ -208,6 +208,44 @@ class TodoItem(models.Model):
         return f"{self.text} ({self.category.name})"
 
 
+class StudyGroup(models.Model):
+    """A subject in the Study Notes tool, e.g. "Java" or "Spring Boot"."""
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="study_groups",
+    )
+    name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"{self.name} ({self.user.username})"
+
+
+class StudyNote(models.Model):
+    """A topic and its explanation inside a study group."""
+
+    group = models.ForeignKey(
+        StudyGroup,
+        on_delete=models.CASCADE,
+        related_name="notes",
+    )
+    title = models.CharField(max_length=200)
+    body = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["created_at", "id"]
+
+    def __str__(self):
+        return f"{self.title} ({self.group.name})"
+
+
 class ChatbotSubscription(models.Model):
     """Subscription record for the chatbot feature."""
 

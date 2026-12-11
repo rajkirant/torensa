@@ -2733,5 +2733,69 @@
       "image-compressor",
       "image-crop-tool"
     ]
+  },
+  {
+    "id": "study-notes",
+    "component": "StudyNotes",
+    "name": "Lernnotizen",
+    "title": "Lernnotizen online - Themen und Antworten nach Fach ordnen",
+    "description": "Lernnotizen nach Fach ordnen: Thema mit Erklärung hinzufügen, bearbeiten, löschen und alles durchsuchen. Kostenlos, optional im Konto gespeichert.",
+    "path": "/study-notes",
+    "ctaLabel": "Notizen öffnen",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Legen Sie für jedes Fach eine Gruppe an, zum Beispiel Java oder Spring Boot, und fügen Sie Themen mit ihrer Erklärung hinzu. Öffnen Sie eine Gruppe, um die Themen zu wiederholen, Antworten ein- oder auszublenden und alle Notizen zu durchsuchen. Code zwischen ```-Zeilen erscheint in einem Codekasten. Ohne Konto bleiben Ihre Notizen in diesem Browser. Melden Sie sich an, um sie in Ihrem Konto zu speichern und auf jedem Gerät zu nutzen.",
+    "categoryId": "utilities",
+    "keywords": [
+      "lernnotizen",
+      "notizen app",
+      "karteikarten",
+      "lernen",
+      "wiederholen",
+      "programmieren lernen",
+      "java notizen",
+      "spring boot"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Legen Sie eine Gruppe für ein Fach an, zum Beispiel Java oder Spring Boot.",
+      "Öffnen Sie die Gruppe und klicken Sie auf Add topic. Schreiben Sie das Thema als Überschrift und die Erklärung darunter.",
+      "Klicken Sie auf ein Thema, um die Erklärung ein- oder auszublenden, oder zeigen Sie mit Show all answers alle Antworten der Gruppe.",
+      "Durchsuchen Sie auf der Startseite des Tools alle Gruppen, und ändern Sie Themen mit den Schaltflächen zum Bearbeiten und Löschen.",
+      "Melden Sie sich an, um Ihre Notizen im Konto zu speichern. Notizen von vor der Anmeldung lassen sich mit einem Klick übernehmen."
+    ],
+    "faqs": [
+      {
+        "q": "Brauche ich ein Konto?",
+        "a": "Nein. Ohne Konto werden Ihre Notizen in diesem Browser gespeichert. Mit Anmeldung liegen sie in Ihrem Torensa-Konto und sind auf Handy und Laptop verfügbar."
+      },
+      {
+        "q": "Was passiert mit Notizen, die ich vor der Anmeldung erstellt habe?",
+        "a": "Nach der Anmeldung bietet ein Hinweis an, sie in Ihr Konto zu kopieren. Gruppen mit gleichem Namen werden zusammengeführt, und bereits vorhandene Themen werden übersprungen."
+      },
+      {
+        "q": "Kann ich Code in eine Erklärung schreiben?",
+        "a": "Ja. Setzen Sie den Code zwischen zwei Zeilen mit drei Backticks (```), dann erscheint er in einem Codekasten mit Festbreitenschrift."
+      },
+      {
+        "q": "Kann ich ein Thema in eine andere Gruppe verschieben?",
+        "a": "Ja. Bearbeiten Sie das Thema, wählen Sie eine andere Gruppe und speichern Sie."
+      },
+      {
+        "q": "Gibt es ein Limit?",
+        "a": "Eine Themenüberschrift kann bis zu 200 Zeichen lang sein und eine Erklärung bis zu 20.000. Die Anzahl der Gruppen und Themen ist nicht begrenzt."
+      },
+      {
+        "q": "Wer kann meine Notizen sehen?",
+        "a": "Nur Sie. Notizen im Browser verlassen Ihr Gerät nicht, und Notizen im Konto werden nur Ihnen angezeigt, wenn Sie angemeldet sind."
+      }
+    ],
+    "relatedIds": [
+      "to-do",
+      "pdf-text-extractor",
+      "json-formatter-validator"
+    ]
   }
 ]
