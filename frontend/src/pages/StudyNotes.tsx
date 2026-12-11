@@ -7,6 +7,7 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
+import KeyboardReturnIcon from "@mui/icons-material/KeyboardReturn";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -25,6 +26,7 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
+import { alpha, type Theme } from "@mui/material/styles";
 import PageContainer from "../components/PageContainer";
 import SearchField from "../components/inputs/SearchField";
 import { ActionButton } from "../components/buttons/ActionButton";
@@ -214,6 +216,22 @@ function NoteEditor({
 
 type Confirm = { title: string; message: string; action: () => Promise<void> } | null;
 
+type SearchResult =
+  | { kind: "group"; group: StudyGroup }
+  | { kind: "note"; group: StudyGroup; note: StudyNote };
+
+/** Marks the result that Enter opens. */
+function EnterHint() {
+  return (
+    <KeyboardReturnIcon data-enter-hint aria-hidden fontSize="small" sx={{ color: "primary.main", flexShrink: 0 }} />
+  );
+}
+
+const activeResultSx = {
+  borderColor: "primary.main",
+  backgroundColor: (theme: Theme) => alpha(theme.palette.primary.main, 0.08),
+};
+
 export default function StudyNotes() {
   const { user } = useAuth();
   const location = useLocation();
@@ -385,13 +403,16 @@ export default function StudyNotes() {
 
   /* ----- search ----- */
 
+  // Search on the groups page: groups whose name matches come first, then topics.
   const searchResults = useMemo(() => {
     if (!query) return [];
-    const results: { group: StudyGroup; note: StudyNote }[] = [];
+    const results: SearchResult[] = groups
+      .filter((group) => matchesQuery(group.name, query))
+      .map((group) => ({ kind: "group" as const, group }));
     for (const group of groups) {
       for (const note of group.notes) {
         if (matchesQuery(note.title, query) || matchesQuery(note.body, query)) {
-          results.push({ group, note });
+          results.push({ kind: "note", group, note });
         }
       }
     }
@@ -406,13 +427,59 @@ export default function StudyNotes() {
     );
   }, [openGroup, query]);
 
-  const openResult = (group: StudyGroup, note: StudyNote) => {
-    setOpenGroupId(group.id);
-    setExpanded((current) => ({ ...current, [note.id]: true }));
+  // The result Enter opens: the first one, unless the arrow keys moved it.
+  const [activeIndex, setActiveIndex] = useState(0);
+  useEffect(() => setActiveIndex(0), [query, openGroupId]);
+  const resultCount = !query ? 0 : openGroup ? visibleNotes.length : searchResults.length;
+  const activeResult = Math.max(0, Math.min(activeIndex, resultCount - 1));
+
+  const openNote = (groupId: string, noteId: string) => {
+    setOpenGroupId(groupId);
+    setEditing(null);
+    setSearch("");
+    setExpanded((current) => ({ ...current, [noteId]: true }));
     setTimeout(() => {
-      document.getElementById(`note-${note.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const card = document.getElementById(`note-${noteId}`);
+      card?.scrollIntoView({ behavior: "smooth", block: "start" });
+      card?.querySelector<HTMLElement>("button[aria-expanded]")?.focus({ preventScroll: true });
     }, 50);
   };
+
+  const openGroupById = (groupId: string) => {
+    setOpenGroupId(groupId);
+    setEditing(null);
+    setSearch("");
+    setTimeout(() => document.getElementById("study-group-heading")?.focus(), 50);
+  };
+
+  const openSearchResult = (result: SearchResult) =>
+    result.kind === "group" ? openGroupById(result.group.id) : openNote(result.group.id, result.note.id);
+
+  /** Enter opens the highlighted result; the arrow keys move the highlight. */
+  const onSearchKeyDown = (event: React.KeyboardEvent) => {
+    if (resultCount === 0) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const next =
+        event.key === "ArrowDown" ? Math.min(activeResult + 1, resultCount - 1) : Math.max(activeResult - 1, 0);
+      setActiveIndex(next);
+      const id = openGroup ? `note-${visibleNotes[next].id}` : `search-result-${next}`;
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "nearest" }));
+    } else if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      if (openGroup) openNote(openGroup.id, visibleNotes[activeResult].id);
+      else openSearchResult(searchResults[activeResult]);
+    }
+  };
+
+  const groupHits = searchResults.filter((result) => result.kind === "group").length;
+  const topicHits = searchResults.length - groupHits;
+  const resultSummary = [
+    groupHits ? `${groupHits} group${groupHits === 1 ? "" : "s"}` : "",
+    topicHits ? `${topicHits} topic${topicHits === 1 ? "" : "s"}` : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
 
   const allExpanded = visibleNotes.length > 0 && visibleNotes.every((note) => expanded[note.id]);
   const toggleAll = () =>
@@ -506,41 +573,67 @@ export default function StudyNotes() {
             </Stack>
 
             {groups.length > 0 && (
-              <SearchField value={search} onChange={setSearch} placeholder="Search all topics and explanations" />
+              <SearchField
+                value={search}
+                onChange={setSearch}
+                onKeyDown={onSearchKeyDown}
+                enterKeyHint="go"
+                placeholder="Search groups, topics and explanations"
+              />
             )}
 
             {query ? (
               searchResults.length === 0 ? (
-                <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }}>
-                  No topics match "{search.trim()}".
+                <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }} aria-live="polite">
+                  No groups or topics match "{search.trim()}".
                 </Typography>
               ) : (
                 <Stack spacing={1}>
-                  <Typography variant="body2" color="text.secondary">
-                    {searchResults.length} matching topic{searchResults.length === 1 ? "" : "s"}
+                  <Typography variant="body2" color="text.secondary" aria-live="polite">
+                    Found {resultSummary}. Press Enter to open the highlighted one.
                   </Typography>
-                  {searchResults.map(({ group, note }) => (
+                  {searchResults.map((result, index) => (
                     <Box
-                      key={note.id}
+                      key={result.kind === "group" ? `group-${result.group.id}` : `note-${result.note.id}`}
+                      id={`search-result-${index}`}
                       role="button"
                       tabIndex={0}
-                      onClick={() => openResult(group, note)}
-                      onKeyDown={(event) => event.key === "Enter" && openResult(group, note)}
+                      onClick={() => openSearchResult(result)}
+                      onKeyDown={(event) => event.key === "Enter" && openSearchResult(result)}
                       sx={{
                         p: 1.5,
                         borderRadius: 2,
                         cursor: "pointer",
                         border: "1px solid rgba(148,163,184,0.25)",
                         "&:hover": { borderColor: "primary.main" },
+                        ...(index === activeResult ? activeResultSx : {}),
                       }}
                     >
-                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-                        <Chip size="small" label={group.name} variant="outlined" />
-                        <Typography fontWeight={700}>{highlightMatch(note.title, query)}</Typography>
-                      </Stack>
-                      <Typography variant="body2" color="text.secondary">
-                        {highlightMatch(snippet(note.body, query), query)}
-                      </Typography>
+                      {result.kind === "group" ? (
+                        <Stack direction="row" spacing={1} alignItems="center">
+                          <FolderOutlinedIcon color="primary" fontSize="small" />
+                          <Typography fontWeight={700} sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+                            {highlightMatch(result.group.name, query)}
+                          </Typography>
+                          <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
+                            {result.group.notes.length} topic{result.group.notes.length === 1 ? "" : "s"}
+                          </Typography>
+                          {index === activeResult && <EnterHint />}
+                        </Stack>
+                      ) : (
+                        <>
+                          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                            <Chip size="small" label={result.group.name} variant="outlined" />
+                            <Typography fontWeight={700} sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+                              {highlightMatch(result.note.title, query)}
+                            </Typography>
+                            {index === activeResult && <EnterHint />}
+                          </Stack>
+                          <Typography variant="body2" color="text.secondary">
+                            {highlightMatch(snippet(result.note.body, query), query)}
+                          </Typography>
+                        </>
+                      )}
                     </Box>
                   ))}
                 </Stack>
@@ -669,8 +762,10 @@ export default function StudyNotes() {
                 <Typography
                   variant="h5"
                   component="h2"
+                  id="study-group-heading"
+                  tabIndex={-1}
                   fontWeight={800}
-                  sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}
+                  sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", "&:focus": { outline: "none" } }}
                 >
                   {openGroup.name}
                 </Typography>
@@ -696,7 +791,13 @@ export default function StudyNotes() {
             {openGroup.notes.length > 0 && (
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
                 <Box sx={{ flex: 1 }}>
-                  <SearchField value={search} onChange={setSearch} placeholder={`Search in ${openGroup.name}`} />
+                  <SearchField
+                    value={search}
+                    onChange={setSearch}
+                    onKeyDown={onSearchKeyDown}
+                    enterKeyHint="go"
+                    placeholder={`Search in ${openGroup.name}`}
+                  />
                 </Box>
                 <Button onClick={toggleAll} size="small" sx={{ textTransform: "none", whiteSpace: "nowrap" }}>
                   {allExpanded ? "Hide all answers" : "Show all answers"}
@@ -709,12 +810,18 @@ export default function StudyNotes() {
                 No topics in {openGroup.name} yet. Add your first one.
               </Typography>
             ) : query && visibleNotes.length === 0 ? (
-              <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }}>
+              <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }} aria-live="polite">
                 No topics in {openGroup.name} match "{search.trim()}".
               </Typography>
             ) : (
               <Stack spacing={1.25}>
-                {visibleNotes.map((note) =>
+                {query && (
+                  <Typography variant="body2" color="text.secondary" aria-live="polite">
+                    {visibleNotes.length} of {openGroup.notes.length} topics match. Press Enter to open the
+                    highlighted one.
+                  </Typography>
+                )}
+                {visibleNotes.map((note, index) =>
                   editing === note.id ? (
                     <NoteEditor
                       key={note.id}
@@ -737,13 +844,18 @@ export default function StudyNotes() {
                         backgroundColor: "rgba(148,163,184,0.06)",
                         overflow: "hidden",
                         scrollMarginTop: 80,
+                        ...(query && index === activeResult ? activeResultSx : {}),
                       }}
                     >
                       <Stack direction="row" alignItems="center" sx={{ pr: 1 }}>
                         <ButtonBase
                           aria-expanded={Boolean(expanded[note.id] || query)}
                           aria-controls={`note-body-${note.id}`}
-                          onClick={() => setExpanded((current) => ({ ...current, [note.id]: !current[note.id] }))}
+                          onClick={() =>
+                            query
+                              ? openNote(openGroup.id, note.id)
+                              : setExpanded((current) => ({ ...current, [note.id]: !current[note.id] }))
+                          }
                           sx={{
                             flex: 1,
                             minWidth: 0,
@@ -766,6 +878,7 @@ export default function StudyNotes() {
                             {highlightMatch(note.title, query)}
                           </Typography>
                         </ButtonBase>
+                        {query && index === activeResult && <EnterHint />}
                         <Tooltip title="Edit topic">
                           <IconButton size="small" aria-label={`Edit ${note.title}`} onClick={() => setEditing(note.id)}>
                             <EditOutlinedIcon fontSize="small" />
