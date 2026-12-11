@@ -9,14 +9,18 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import FolderOutlinedIcon from "@mui/icons-material/FolderOutlined";
 import KeyboardReturnIcon from "@mui/icons-material/KeyboardReturn";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
+import StarIcon from "@mui/icons-material/Star";
+import StarBorderIcon from "@mui/icons-material/StarBorder";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Button from "@mui/material/Button";
+import Checkbox from "@mui/material/Checkbox";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
 import Collapse from "@mui/material/Collapse";
 import Dialog from "@mui/material/Dialog";
+import FormControlLabel from "@mui/material/FormControlLabel";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -216,9 +220,157 @@ function NoteEditor({
 
 type Confirm = { title: string; message: string; action: () => Promise<void> } | null;
 
-type SearchResult =
-  | { kind: "group"; group: StudyGroup }
-  | { kind: "note"; group: StudyGroup; note: StudyNote };
+type SearchResult = { group: StudyGroup; note: StudyNote };
+
+const SEARCH_BODIES_KEY = "torensa_study_notes_search_explanations";
+
+/** Topic titles always count; explanations only when the checkbox is ticked. */
+const noteMatches = (note: StudyNote, query: string, searchBodies: boolean) =>
+  matchesQuery(note.title, query) || (searchBodies && matchesQuery(note.body, query));
+
+/** Checkbox under a search box: also look inside the explanations. */
+function SearchBodiesToggle({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
+  return (
+    <FormControlLabel
+      control={<Checkbox size="small" checked={checked} onChange={(event) => onChange(event.target.checked)} />}
+      label="Search explanations too"
+      slotProps={{ typography: { variant: "body2", color: "text.secondary" } }}
+      sx={{ alignSelf: "flex-start", ml: -0.75, mr: 0 }}
+    />
+  );
+}
+
+type TopicCardProps = {
+  domId: string;
+  note: StudyNote;
+  /** Shown as a chip when the card is listed outside its group. */
+  groupName?: string;
+  titleQuery: string;
+  /** Highlighted in the explanation (empty when only titles are searched). */
+  bodyQuery: string;
+  /** A one-line preview of the explanation while the card is closed. */
+  preview: boolean;
+  open: boolean;
+  active: boolean;
+  onToggle: () => void;
+  onFavourite: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
+  onOpenInGroup?: () => void;
+};
+
+/** A topic: its title opens and closes the explanation; star, edit and delete beside it. */
+function TopicCard(props: TopicCardProps) {
+  const { domId, note, groupName, titleQuery, bodyQuery, open, active } = props;
+  const preview = props.preview && !open ? snippet(note.body, bodyQuery) : "";
+  return (
+    <Box
+      id={domId}
+      sx={{
+        borderRadius: 2,
+        border: "1px solid rgba(148,163,184,0.25)",
+        backgroundColor: "rgba(148,163,184,0.06)",
+        overflow: "hidden",
+        scrollMarginTop: 80,
+        ...(active ? activeResultSx : {}),
+      }}
+    >
+      <Stack direction="row" alignItems="center" sx={{ pr: 1 }}>
+        <ButtonBase
+          aria-label={note.title}
+          aria-describedby={preview ? `${domId}-preview` : undefined}
+          aria-expanded={open}
+          aria-controls={`${domId}-body`}
+          onClick={props.onToggle}
+          sx={{ flex: 1, minWidth: 0, display: "block", px: 2, py: 1.25, textAlign: "left" }}
+        >
+          <Box component="span" sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <ExpandMoreIcon
+              fontSize="small"
+              sx={{
+                flexShrink: 0,
+                transition: "transform 0.15s",
+                transform: open ? "rotate(180deg)" : "none",
+                color: "text.secondary",
+              }}
+            />
+            {groupName && <Chip component="span" size="small" label={groupName} variant="outlined" />}
+            <Typography component="span" display="block" fontWeight={700} sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
+              {highlightMatch(note.title, titleQuery)}
+            </Typography>
+          </Box>
+          {preview && (
+            <Typography
+              id={`${domId}-preview`}
+              component="span"
+              display="block"
+              variant="body2"
+              color="text.secondary"
+              sx={{ mt: 0.5, pl: 3.5, overflowWrap: "anywhere" }}
+            >
+              {highlightMatch(preview, bodyQuery)}
+            </Typography>
+          )}
+        </ButtonBase>
+        {active && <EnterHint />}
+        <Tooltip title={note.favourite ? "Remove from favourites" : "Add to favourites"}>
+          <IconButton size="small" aria-label={`Favourite ${note.title}`} aria-pressed={note.favourite} onClick={props.onFavourite}>
+            {note.favourite ? (
+              <StarIcon fontSize="small" sx={{ color: "#f59e0b" }} />
+            ) : (
+              <StarBorderIcon fontSize="small" />
+            )}
+          </IconButton>
+        </Tooltip>
+        {props.onEdit && (
+          <Tooltip title="Edit topic">
+            <IconButton size="small" aria-label={`Edit ${note.title}`} onClick={props.onEdit}>
+              <EditOutlinedIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        )}
+        {props.onDelete && (
+          <Tooltip title="Delete topic">
+            <IconButton size="small" aria-label={`Delete ${note.title}`} onClick={props.onDelete}>
+              <DeleteOutlineIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
+        )}
+      </Stack>
+      <Collapse in={open} unmountOnExit>
+        <Box id={`${domId}-body`} sx={{ px: 2, pb: 2, pt: 0.5, borderTop: "1px solid rgba(148,163,184,0.15)" }}>
+          <NoteBody body={note.body} query={bodyQuery} />
+          {props.onOpenInGroup && groupName && (
+            <Button
+              size="small"
+              startIcon={<FolderOutlinedIcon />}
+              onClick={props.onOpenInGroup}
+              sx={{ mt: 1, textTransform: "none" }}
+            >
+              Open in {groupName}
+            </Button>
+          )}
+        </Box>
+      </Collapse>
+    </Box>
+  );
+}
+
+/** Empty search result, with a shortcut when only explanations contain the text. */
+function NoMatches({ message, hiddenHits, onSearchBodies }: { message: string; hiddenHits: number; onSearchBodies: () => void }) {
+  return (
+    <Stack spacing={1} alignItems="center" sx={{ py: 3 }} aria-live="polite">
+      <Typography color="text.secondary" sx={{ textAlign: "center" }}>
+        {message}
+      </Typography>
+      {hiddenHits > 0 && (
+        <Button size="small" onClick={onSearchBodies} sx={{ textTransform: "none" }}>
+          Show {hiddenHits} {hiddenHits === 1 ? "match" : "matches"} in explanations
+        </Button>
+      )}
+    </Stack>
+  );
+}
 
 /** Marks the result that Enter opens. */
 function EnterHint() {
@@ -403,33 +555,64 @@ export default function StudyNotes() {
 
   /* ----- search ----- */
 
-  // Search on the groups page: groups whose name matches come first, then topics.
+  // Topic titles only by default; the checkbox adds the explanations. Remembered per browser.
+  const [searchBodies, setSearchBodies] = useState(() => {
+    try {
+      return localStorage.getItem(SEARCH_BODIES_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const changeSearchBodies = (value: boolean) => {
+    setSearchBodies(value);
+    try {
+      localStorage.setItem(SEARCH_BODIES_KEY, value ? "1" : "0");
+    } catch {
+      // storage unavailable: the choice lasts for this visit
+    }
+  };
+
+  // Search on the groups page: topics from every group.
   const searchResults = useMemo(() => {
     if (!query) return [];
-    const results: SearchResult[] = groups
-      .filter((group) => matchesQuery(group.name, query))
-      .map((group) => ({ kind: "group" as const, group }));
+    const results: SearchResult[] = [];
     for (const group of groups) {
       for (const note of group.notes) {
-        if (matchesQuery(note.title, query) || matchesQuery(note.body, query)) {
-          results.push({ kind: "note", group, note });
-        }
+        if (noteMatches(note, query, searchBodies)) results.push({ group, note });
       }
     }
     return results;
-  }, [groups, query]);
+  }, [groups, query, searchBodies]);
 
-  const visibleNotes = useMemo(() => {
-    if (!openGroup) return [];
-    if (!query) return openGroup.notes;
-    return openGroup.notes.filter(
-      (note) => matchesQuery(note.title, query) || matchesQuery(note.body, query),
-    );
-  }, [openGroup, query]);
+  const favourites = useMemo(() => {
+    const results: SearchResult[] = [];
+    for (const group of groups) {
+      for (const note of group.notes) if (note.favourite) results.push({ group, note });
+    }
+    return results;
+  }, [groups]);
+
+  // Inside a group: optionally only the starred topics, then the search.
+  const [favouritesOnly, setFavouritesOnly] = useState(false);
+  const groupScope = useMemo(
+    () => (openGroup ? openGroup.notes.filter((note) => !favouritesOnly || note.favourite) : []),
+    [openGroup, favouritesOnly],
+  );
+  const visibleNotes = useMemo(
+    () => (query ? groupScope.filter((note) => noteMatches(note, query, searchBodies)) : groupScope),
+    [groupScope, query, searchBodies],
+  );
+
+  // With titles-only search, how many topics mention the text only in their explanation.
+  const explanationOnlyHits = useMemo(() => {
+    if (!query || searchBodies) return 0;
+    const scope = openGroup ? groupScope : groups.flatMap((group) => group.notes);
+    return scope.filter((note) => !matchesQuery(note.title, query) && matchesQuery(note.body, query)).length;
+  }, [groups, openGroup, groupScope, query, searchBodies]);
 
   // The result Enter opens: the first one, unless the arrow keys moved it.
   const [activeIndex, setActiveIndex] = useState(0);
-  useEffect(() => setActiveIndex(0), [query, openGroupId]);
+  useEffect(() => setActiveIndex(0), [query, openGroupId, searchBodies, favouritesOnly]);
   const resultCount = !query ? 0 : openGroup ? visibleNotes.length : searchResults.length;
   const activeResult = Math.max(0, Math.min(activeIndex, resultCount - 1));
 
@@ -445,17 +628,27 @@ export default function StudyNotes() {
     }, 50);
   };
 
-  const openGroupById = (groupId: string) => {
-    setOpenGroupId(groupId);
-    setEditing(null);
-    setSearch("");
-    setTimeout(() => document.getElementById("study-group-heading")?.focus(), 50);
+  const toggleNote = (noteId: string) => setExpanded((current) => ({ ...current, [noteId]: !current[noteId] }));
+
+  /** Stars a topic straight away, then saves it; undone if saving fails. */
+  const toggleFavourite = async (note: StudyNote) => {
+    const setStar = (value: boolean) =>
+      setGroups((current) =>
+        current.map((group) => ({
+          ...group,
+          notes: group.notes.map((n) => (n.id === note.id ? { ...n, favourite: value } : n)),
+        })),
+      );
+    setStar(!note.favourite);
+    try {
+      await store.updateNote(note.id, { favourite: !note.favourite });
+    } catch (reason) {
+      setStar(note.favourite);
+      setError(reason instanceof Error ? reason.message : "Couldn't update favourites.");
+    }
   };
 
-  const openSearchResult = (result: SearchResult) =>
-    result.kind === "group" ? openGroupById(result.group.id) : openNote(result.group.id, result.note.id);
-
-  /** Enter opens the highlighted result; the arrow keys move the highlight. */
+  /** Enter shows or hides the highlighted result's answer; the arrow keys move the highlight. */
   const onSearchKeyDown = (event: React.KeyboardEvent) => {
     if (resultCount === 0) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -467,19 +660,12 @@ export default function StudyNotes() {
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "nearest" }));
     } else if (event.key === "Enter" && !event.nativeEvent.isComposing) {
       event.preventDefault();
-      if (openGroup) openNote(openGroup.id, visibleNotes[activeResult].id);
-      else openSearchResult(searchResults[activeResult]);
+      const noteId = openGroup ? visibleNotes[activeResult].id : searchResults[activeResult].note.id;
+      const id = openGroup ? `note-${noteId}` : `search-result-${activeResult}`;
+      toggleNote(noteId);
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 200);
     }
   };
-
-  const groupHits = searchResults.filter((result) => result.kind === "group").length;
-  const topicHits = searchResults.length - groupHits;
-  const resultSummary = [
-    groupHits ? `${groupHits} group${groupHits === 1 ? "" : "s"}` : "",
-    topicHits ? `${topicHits} topic${topicHits === 1 ? "" : "s"}` : "",
-  ]
-    .filter(Boolean)
-    .join(" and ");
 
   const allExpanded = visibleNotes.length > 0 && visibleNotes.every((note) => expanded[note.id]);
   const toggleAll = () =>
@@ -573,68 +759,53 @@ export default function StudyNotes() {
             </Stack>
 
             {groups.length > 0 && (
-              <SearchField
-                value={search}
-                onChange={setSearch}
-                onKeyDown={onSearchKeyDown}
-                enterKeyHint="go"
-                placeholder="Search groups, topics and explanations"
-              />
+              <Stack spacing={0.25}>
+                <SearchField
+                  value={search}
+                  onChange={setSearch}
+                  onKeyDown={onSearchKeyDown}
+                  enterKeyHint="go"
+                  placeholder={searchBodies ? "Search topics and explanations" : "Search topics"}
+                />
+                <SearchBodiesToggle checked={searchBodies} onChange={changeSearchBodies} />
+              </Stack>
             )}
 
             {query ? (
               searchResults.length === 0 ? (
-                <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }} aria-live="polite">
-                  No groups or topics match "{search.trim()}".
-                </Typography>
+                <NoMatches
+                  message={
+                    searchBodies
+                      ? `No topics match "${search.trim()}".`
+                      : `No topic titles match "${search.trim()}".`
+                  }
+                  hiddenHits={explanationOnlyHits}
+                  onSearchBodies={() => changeSearchBodies(true)}
+                />
               ) : (
                 <Stack spacing={1}>
                   <Typography variant="body2" color="text.secondary" aria-live="polite">
-                    Found {resultSummary}. Press Enter to open the highlighted one.
+                    Found {searchResults.length} topic{searchResults.length === 1 ? "" : "s"}. Press Enter to show or
+                    hide the highlighted answer.
                   </Typography>
-                  {searchResults.map((result, index) => (
-                    <Box
-                      key={result.kind === "group" ? `group-${result.group.id}` : `note-${result.note.id}`}
-                      id={`search-result-${index}`}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => openSearchResult(result)}
-                      onKeyDown={(event) => event.key === "Enter" && openSearchResult(result)}
-                      sx={{
-                        p: 1.5,
-                        borderRadius: 2,
-                        cursor: "pointer",
-                        border: "1px solid rgba(148,163,184,0.25)",
-                        "&:hover": { borderColor: "primary.main" },
-                        ...(index === activeResult ? activeResultSx : {}),
+                  {searchResults.map(({ group, note }, index) => (
+                    <TopicCard
+                      key={note.id}
+                      domId={`search-result-${index}`}
+                      note={note}
+                      groupName={group.name}
+                      titleQuery={query}
+                      bodyQuery={searchBodies ? query : ""}
+                      preview
+                      open={Boolean(expanded[note.id])}
+                      active={index === activeResult}
+                      onToggle={() => {
+                        setActiveIndex(index);
+                        toggleNote(note.id);
                       }}
-                    >
-                      {result.kind === "group" ? (
-                        <Stack direction="row" spacing={1} alignItems="center">
-                          <FolderOutlinedIcon color="primary" fontSize="small" />
-                          <Typography fontWeight={700} sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
-                            {highlightMatch(result.group.name, query)}
-                          </Typography>
-                          <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
-                            {result.group.notes.length} topic{result.group.notes.length === 1 ? "" : "s"}
-                          </Typography>
-                          {index === activeResult && <EnterHint />}
-                        </Stack>
-                      ) : (
-                        <>
-                          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-                            <Chip size="small" label={result.group.name} variant="outlined" />
-                            <Typography fontWeight={700} sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
-                              {highlightMatch(result.note.title, query)}
-                            </Typography>
-                            {index === activeResult && <EnterHint />}
-                          </Stack>
-                          <Typography variant="body2" color="text.secondary">
-                            {highlightMatch(snippet(result.note.body, query), query)}
-                          </Typography>
-                        </>
-                      )}
-                    </Box>
+                      onFavourite={() => toggleFavourite(note)}
+                      onOpenInGroup={() => openNote(group.id, note.id)}
+                    />
                   ))}
                 </Stack>
               )
@@ -742,6 +913,34 @@ export default function StudyNotes() {
                 )}
               </Box>
             )}
+
+            {!query && favourites.length > 0 && (
+              <Stack spacing={1}>
+                <Stack direction="row" spacing={1} alignItems="center">
+                  <StarIcon fontSize="small" sx={{ color: "#f59e0b" }} />
+                  <Typography fontWeight={700}>Favourites</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {favourites.length} topic{favourites.length === 1 ? "" : "s"}
+                  </Typography>
+                </Stack>
+                {favourites.map(({ group, note }) => (
+                  <TopicCard
+                    key={note.id}
+                    domId={`favourite-${note.id}`}
+                    note={note}
+                    groupName={group.name}
+                    titleQuery=""
+                    bodyQuery=""
+                    preview={false}
+                    open={Boolean(expanded[note.id])}
+                    active={false}
+                    onToggle={() => toggleNote(note.id)}
+                    onFavourite={() => toggleFavourite(note)}
+                    onOpenInGroup={() => openNote(group.id, note.id)}
+                  />
+                ))}
+              </Stack>
+            )}
           </Stack>
         ) : (
           /* ================= one group ================= */
@@ -789,19 +988,33 @@ export default function StudyNotes() {
             )}
 
             {openGroup.notes.length > 0 && (
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
-                <Box sx={{ flex: 1 }}>
-                  <SearchField
-                    value={search}
-                    onChange={setSearch}
-                    onKeyDown={onSearchKeyDown}
-                    enterKeyHint="go"
-                    placeholder={`Search in ${openGroup.name}`}
-                  />
-                </Box>
-                <Button onClick={toggleAll} size="small" sx={{ textTransform: "none", whiteSpace: "nowrap" }}>
-                  {allExpanded ? "Hide all answers" : "Show all answers"}
-                </Button>
+              <Stack spacing={0.25}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
+                  <Box sx={{ flex: 1 }}>
+                    <SearchField
+                      value={search}
+                      onChange={setSearch}
+                      onKeyDown={onSearchKeyDown}
+                      enterKeyHint="go"
+                      placeholder={`Search in ${openGroup.name}`}
+                    />
+                  </Box>
+                  <Stack direction="row" spacing={0.5}>
+                    <Button
+                      size="small"
+                      aria-pressed={favouritesOnly}
+                      onClick={() => setFavouritesOnly((value) => !value)}
+                      startIcon={favouritesOnly ? <StarIcon sx={{ color: "#f59e0b" }} /> : <StarBorderIcon />}
+                      sx={{ textTransform: "none", whiteSpace: "nowrap" }}
+                    >
+                      Favourites only
+                    </Button>
+                    <Button onClick={toggleAll} size="small" sx={{ textTransform: "none", whiteSpace: "nowrap" }}>
+                      {allExpanded ? "Hide all answers" : "Show all answers"}
+                    </Button>
+                  </Stack>
+                </Stack>
+                <SearchBodiesToggle checked={searchBodies} onChange={changeSearchBodies} />
               </Stack>
             )}
 
@@ -809,16 +1022,26 @@ export default function StudyNotes() {
               <Typography color="text.secondary" sx={{ textAlign: "center", py: 5 }}>
                 No topics in {openGroup.name} yet. Add your first one.
               </Typography>
-            ) : query && visibleNotes.length === 0 ? (
-              <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }} aria-live="polite">
-                No topics in {openGroup.name} match "{search.trim()}".
+            ) : favouritesOnly && groupScope.length === 0 ? (
+              <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }}>
+                No favourites in {openGroup.name} yet. Tap the star on a topic to add it.
               </Typography>
+            ) : query && visibleNotes.length === 0 ? (
+              <NoMatches
+                message={
+                  searchBodies
+                    ? `No topics in ${openGroup.name} match "${search.trim()}".`
+                    : `No topic titles in ${openGroup.name} match "${search.trim()}".`
+                }
+                hiddenHits={explanationOnlyHits}
+                onSearchBodies={() => changeSearchBodies(true)}
+              />
             ) : (
               <Stack spacing={1.25}>
                 {query && (
                   <Typography variant="body2" color="text.secondary" aria-live="polite">
-                    {visibleNotes.length} of {openGroup.notes.length} topics match. Press Enter to open the
-                    highlighted one.
+                    {visibleNotes.length} of {groupScope.length} {favouritesOnly ? "favourites" : "topics"} match. Press
+                    Enter to show or hide the highlighted answer.
                   </Typography>
                 )}
                 {visibleNotes.map((note, index) =>
@@ -835,74 +1058,23 @@ export default function StudyNotes() {
                       onCancel={() => setEditing(null)}
                     />
                   ) : (
-                    <Box
+                    <TopicCard
                       key={note.id}
-                      id={`note-${note.id}`}
-                      sx={{
-                        borderRadius: 2,
-                        border: "1px solid rgba(148,163,184,0.25)",
-                        backgroundColor: "rgba(148,163,184,0.06)",
-                        overflow: "hidden",
-                        scrollMarginTop: 80,
-                        ...(query && index === activeResult ? activeResultSx : {}),
+                      domId={`note-${note.id}`}
+                      note={note}
+                      titleQuery={query}
+                      bodyQuery={searchBodies ? query : ""}
+                      preview={Boolean(query) && searchBodies && matchesQuery(note.body, query)}
+                      open={Boolean(expanded[note.id])}
+                      active={Boolean(query) && index === activeResult}
+                      onToggle={() => {
+                        if (query) setActiveIndex(index);
+                        toggleNote(note.id);
                       }}
-                    >
-                      <Stack direction="row" alignItems="center" sx={{ pr: 1 }}>
-                        <ButtonBase
-                          aria-expanded={Boolean(expanded[note.id] || query)}
-                          aria-controls={`note-body-${note.id}`}
-                          onClick={() =>
-                            query
-                              ? openNote(openGroup.id, note.id)
-                              : setExpanded((current) => ({ ...current, [note.id]: !current[note.id] }))
-                          }
-                          sx={{
-                            flex: 1,
-                            minWidth: 0,
-                            gap: 1,
-                            px: 2,
-                            py: 1.25,
-                            justifyContent: "flex-start",
-                            textAlign: "left",
-                          }}
-                        >
-                          <ExpandMoreIcon
-                            fontSize="small"
-                            sx={{
-                              transition: "transform 0.15s",
-                              transform: expanded[note.id] || query ? "rotate(180deg)" : "none",
-                              color: "text.secondary",
-                            }}
-                          />
-                          <Typography component="span" display="block" fontWeight={700} sx={{ flex: 1, overflowWrap: "anywhere" }}>
-                            {highlightMatch(note.title, query)}
-                          </Typography>
-                        </ButtonBase>
-                        {query && index === activeResult && <EnterHint />}
-                        <Tooltip title="Edit topic">
-                          <IconButton size="small" aria-label={`Edit ${note.title}`} onClick={() => setEditing(note.id)}>
-                            <EditOutlinedIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                        <Tooltip title="Delete topic">
-                          <IconButton
-                            size="small"
-                            aria-label={`Delete ${note.title}`}
-                            onClick={() => askDeleteNote(note, openGroup.id)}
-                          >
-                            <DeleteOutlineIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                      </Stack>
-                      <Collapse in={Boolean(expanded[note.id] || query)} unmountOnExit>
-                        <Box
-                          id={`note-body-${note.id}`}
-                          sx={{ px: 2, pb: 2, pt: 0.5, borderTop: "1px solid rgba(148,163,184,0.15)" }}
-                        >
-                          <NoteBody body={note.body} query={query} />
-                        </Box>
-                      </Collapse>
-                    </Box>
+                      onFavourite={() => toggleFavourite(note)}
+                      onEdit={() => setEditing(note.id)}
+                      onDelete={() => askDeleteNote(note, openGroup.id)}
+                    />
                   ),
                 )}
               </Stack>

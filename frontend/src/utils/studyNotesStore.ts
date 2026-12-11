@@ -13,6 +13,8 @@ export type StudyNote = {
   id: string;
   title: string;
   body: string;
+  /** Starred: listed under Favourites. */
+  favourite: boolean;
   updatedAt: string;
 };
 
@@ -22,7 +24,7 @@ export type StudyGroup = {
   notes: StudyNote[];
 };
 
-export type NotePatch = { title?: string; body?: string; groupId?: string };
+export type NotePatch = { title?: string; body?: string; groupId?: string; favourite?: boolean };
 
 export interface StudyNotesStore {
   kind: "browser" | "account";
@@ -97,6 +99,7 @@ export function readBrowserGroups(): StudyGroup[] {
             id: n.id,
             title: n.title,
             body: typeof n.body === "string" ? n.body : "",
+            favourite: n.favourite === true,
             updatedAt: typeof n.updatedAt === "string" ? n.updatedAt : new Date().toISOString(),
           })),
       }));
@@ -167,7 +170,7 @@ export const browserStore: StudyNotesStore = {
     const groups = readBrowserGroups();
     const group = groups.find((g) => g.id === groupId);
     if (!group) throw new StudyNotesError("Group not found.");
-    const note: StudyNote = { id: newId(), title, body, updatedAt: new Date().toISOString() };
+    const note: StudyNote = { id: newId(), title, body, favourite: false, updatedAt: new Date().toISOString() };
     group.notes.push(note);
     writeBrowserGroups(groups);
     return note;
@@ -177,9 +180,13 @@ export const browserStore: StudyNotesStore = {
     const from = groups.find((g) => g.notes.some((n) => n.id === noteId));
     const note = from?.notes.find((n) => n.id === noteId);
     if (!from || !note) throw new StudyNotesError("Topic not found.");
+    if (patch.favourite !== undefined) note.favourite = patch.favourite;
     if (patch.title !== undefined) note.title = cleanTitle(patch.title);
     if (patch.body !== undefined) note.body = cleanBody(patch.body);
-    note.updatedAt = new Date().toISOString();
+    // Starring a topic is not an edit.
+    if (patch.title !== undefined || patch.body !== undefined || patch.groupId !== undefined) {
+      note.updatedAt = new Date().toISOString();
+    }
     if (patch.groupId !== undefined && patch.groupId !== from.id) {
       const to = groups.find((g) => g.id === patch.groupId);
       if (!to) throw new StudyNotesError("Group not found.");
@@ -200,13 +207,14 @@ export const browserStore: StudyNotesStore = {
 
 /* ---------- account store ---------- */
 
-type ApiNote = { id: number; title: string; body: string; updatedAt: string };
+type ApiNote = { id: number; title: string; body: string; favourite?: boolean; updatedAt: string };
 type ApiGroup = { id: number; name: string; notes: ApiNote[] };
 
 const toNote = (n: ApiNote): StudyNote => ({
   id: String(n.id),
   title: n.title,
   body: n.body,
+  favourite: n.favourite === true,
   updatedAt: n.updatedAt,
 });
 
@@ -288,7 +296,7 @@ export async function importBrowserNotes(groups: StudyGroup[]) {
     {
       groups: groups.map((g) => ({
         name: g.name,
-        notes: g.notes.map((n) => ({ title: n.title, body: n.body })),
+        notes: g.notes.map((n) => ({ title: n.title, body: n.body, favourite: n.favourite })),
       })),
     },
   );
