@@ -35,6 +35,7 @@ import PageContainer from "../components/PageContainer";
 import SearchField from "../components/inputs/SearchField";
 import { ActionButton } from "../components/buttons/ActionButton";
 import { useAuth } from "../utils/auth";
+import { initialsMatch, titleRank } from "../utils/titleMatch";
 import {
   highlightMatch,
   matchesQuery,
@@ -225,8 +226,45 @@ type SearchResult = { group: StudyGroup; note: StudyNote };
 const SEARCH_BODIES_KEY = "torensa_study_notes_search_explanations";
 
 /** Topic titles always count; explanations only when the checkbox is ticked. */
-const noteMatches = (note: StudyNote, query: string, searchBodies: boolean) =>
-  matchesQuery(note.title, query) || (searchBodies && matchesQuery(note.body, query));
+/**
+ * How well a topic matches, lower first, or null: its title (text or initials, see titleRank),
+ * then, only when the checkbox is ticked, its explanation.
+ */
+const noteRank = (note: StudyNote, query: string, searchBodies: boolean) => {
+  const rank = titleRank(note.title, query);
+  if (rank !== null) return rank;
+  return searchBodies && matchesQuery(note.body, query) ? 3 : null;
+};
+
+/** Best matches first; topics that match equally keep their order. */
+function rankTopics<T>(items: T[], noteOf: (item: T) => StudyNote, query: string, searchBodies: boolean) {
+  return items
+    .map((item, index) => ({ item, index, rank: noteRank(noteOf(item), query, searchBodies) }))
+    .filter((entry) => entry.rank !== null)
+    .sort((a, b) => (a.rank as number) - (b.rank as number) || a.index - b.index)
+    .map((entry) => entry.item);
+}
+
+/** Highlights the search text in a title, or the first letters that spell it ("oop"). */
+function highlightTitle(title: string, query: string): React.ReactNode {
+  if (!query || title.toLocaleLowerCase().includes(query)) return highlightMatch(title, query);
+  const initials = initialsMatch(title, query);
+  if (!initials) return title;
+  const marked = new Set(initials.positions);
+  return title.split("").map((char, index) =>
+    marked.has(index) ? (
+      <Box
+        component="mark"
+        key={index}
+        sx={{ bgcolor: "rgba(250,204,21,0.35)", color: "inherit", borderRadius: 0.5, px: 0.25 }}
+      >
+        {char}
+      </Box>
+    ) : (
+      char
+    ),
+  );
+}
 
 /** Checkbox under a search box: also look inside the explanations. */
 function SearchBodiesToggle({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
@@ -296,7 +334,7 @@ function TopicCard(props: TopicCardProps) {
             />
             {groupName && <Chip component="span" size="small" label={groupName} variant="outlined" />}
             <Typography component="span" display="block" fontWeight={700} sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
-              {highlightMatch(note.title, titleQuery)}
+              {highlightTitle(note.title, titleQuery)}
             </Typography>
           </Box>
           {preview && (
@@ -575,13 +613,8 @@ export default function StudyNotes() {
   // Search on the groups page: topics from every group.
   const searchResults = useMemo(() => {
     if (!query) return [];
-    const results: SearchResult[] = [];
-    for (const group of groups) {
-      for (const note of group.notes) {
-        if (noteMatches(note, query, searchBodies)) results.push({ group, note });
-      }
-    }
-    return results;
+    const all: SearchResult[] = groups.flatMap((group) => group.notes.map((note) => ({ group, note })));
+    return rankTopics(all, (result) => result.note, query, searchBodies);
   }, [groups, query, searchBodies]);
 
   const favourites = useMemo(() => {
@@ -599,7 +632,7 @@ export default function StudyNotes() {
     [openGroup, favouritesOnly],
   );
   const visibleNotes = useMemo(
-    () => (query ? groupScope.filter((note) => noteMatches(note, query, searchBodies)) : groupScope),
+    () => (query ? rankTopics(groupScope, (note) => note, query, searchBodies) : groupScope),
     [groupScope, query, searchBodies],
   );
 
@@ -607,7 +640,7 @@ export default function StudyNotes() {
   const explanationOnlyHits = useMemo(() => {
     if (!query || searchBodies) return 0;
     const scope = openGroup ? groupScope : groups.flatMap((group) => group.notes);
-    return scope.filter((note) => !matchesQuery(note.title, query) && matchesQuery(note.body, query)).length;
+    return scope.filter((note) => titleRank(note.title, query) === null && matchesQuery(note.body, query)).length;
   }, [groups, openGroup, groupScope, query, searchBodies]);
 
   // The result Enter opens: the first one, unless the arrow keys moved it.
