@@ -398,6 +398,110 @@ class BedrockFallbackTests(TestCase):
         self.assertEqual(response.json()["answer"], "Hello! We sell shoes.")
 
 
+class BirthdayCakeTests(TestCase):
+    """Hugging Face first, then the AI Image Generator's provider."""
+
+    URL = "/ai/birthday-cake/"
+
+    def _post(self):
+        return Client().post(
+            self.URL,
+            data=json.dumps({"name": "Asha", "age": 7, "theme": "unicorn"}),
+            content_type="application/json",
+        )
+
+    def _hf_error(self, code):
+        import io
+        import urllib.error
+
+        return urllib.error.HTTPError("https://router.huggingface.co", code, "error", {}, io.BytesIO(b'{"error":"x"}'))
+
+    def test_huggingface_image_is_used(self):
+        import io
+        from email.message import Message
+        from unittest import mock
+
+        headers = Message()
+        headers["Content-Type"] = "image/jpeg"
+        reply = mock.MagicMock()
+        reply.__enter__.return_value = mock.Mock(headers=headers, read=mock.Mock(return_value=b"\xff\xd8jpeg"))
+        with mock.patch.dict("os.environ", {"HUGGINGFACE_API_TOKEN": "hf_x"}), mock.patch(
+            "urllib.request.urlopen", return_value=reply
+        ), mock.patch("api.views.birthday_cake_views.generate_image") as fallback:
+            response = self._post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["provider"], "huggingface")
+        fallback.assert_not_called()
+
+    def test_falls_back_when_huggingface_refuses(self):
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", {"HUGGINGFACE_API_TOKEN": "hf_x"}), mock.patch(
+            "urllib.request.urlopen", side_effect=self._hf_error(402)
+        ), mock.patch(
+            "api.views.birthday_cake_views.generate_image", return_value=("cGluZw==", "stability.stable-image-core-v1:1")
+        ) as fallback, self.assertLogs("api.views.birthday_cake_views", level="WARNING"):
+            response = self._post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["provider"], "fallback")
+        self.assertEqual(response.json()["image"], "cGluZw==")
+        self.assertIn("Asha", fallback.call_args.args[0])
+
+    def test_falls_back_without_token(self):
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", {"HUGGINGFACE_API_TOKEN": ""}), mock.patch(
+            "api.views.birthday_cake_views.generate_image", return_value=("cGluZw==", "m")
+        ):
+            response = self._post()
+        self.assertEqual(response.json()["provider"], "fallback")
+
+    def test_reports_both_failures(self):
+        from unittest import mock
+
+        from .views.image_generate_views import ImageGenerationError
+
+        with mock.patch.dict("os.environ", {"HUGGINGFACE_API_TOKEN": "hf_x"}), mock.patch(
+            "urllib.request.urlopen", side_effect=self._hf_error(404)
+        ), mock.patch(
+            "api.views.birthday_cake_views.generate_image",
+            side_effect=ImageGenerationError("failed", "AccessDeniedException"),
+        ), self.assertLogs("api.views.birthday_cake_views", level="WARNING"):
+            response = self._post()
+        self.assertEqual(response.status_code, 502)
+        self.assertEqual(response.json()["code"], "huggingface_http_404")
+        self.assertEqual(response.json()["fallbackCode"], "AccessDeniedException")
+
+
+class ImageGenerateTests(TestCase):
+    def test_bedrock_image_and_error(self):
+        import base64
+        import io
+        from unittest import mock
+
+        from botocore.exceptions import ClientError
+        from PIL import Image
+
+        png = io.BytesIO()
+        Image.new("RGB", (64, 64), "pink").save(png, format="PNG")
+        image_b64 = base64.b64encode(png.getvalue()).decode()
+        client = mock.Mock()
+        client.invoke_model.return_value = {"body": io.BytesIO(json.dumps({"images": [image_b64]}).encode())}
+        with mock.patch.dict("os.environ", {"IMAGE_PROVIDER": "bedrock"}), mock.patch("boto3.client", return_value=client):
+            ok = Client().post("/ai/image-generate/", data=json.dumps({"prompt": "a cat"}), content_type="application/json")
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(Image.open(io.BytesIO(base64.b64decode(ok.json()["image"]))).size, (512, 512))
+
+        client.invoke_model.side_effect = ClientError({"Error": {"Code": "ValidationException", "Message": "x"}}, "InvokeModel")
+        with mock.patch.dict("os.environ", {"IMAGE_PROVIDER": "bedrock"}), mock.patch("boto3.client", return_value=client):
+            failed = Client().post("/ai/image-generate/", data=json.dumps({"prompt": "a cat"}), content_type="application/json")
+        self.assertEqual(failed.status_code, 502)
+        from .views.tool_chat_static import ERROR_ASSISTANT_REQUEST_FAILED
+
+        # Same response as before generate_image() was extracted.
+        self.assertEqual(failed.json(), {"error": ERROR_ASSISTANT_REQUEST_FAILED})
+
+
 class AuthCsrfTests(TestCase):
     def setUp(self):
         self.client = Client(enforce_csrf_checks=True)
