@@ -1,5 +1,7 @@
 import base64
 import io
+import json
+import logging
 import os
 import urllib.error
 import urllib.request
@@ -10,14 +12,16 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from .image_generate_views import ImageGenerationError, generate_image
+
+logger = logging.getLogger(__name__)
+
 ENV_HF_TOKEN = "HUGGINGFACE_API_TOKEN"
 ENV_HF_MODEL = "HUGGINGFACE_CAKE_MODEL"
 DEFAULT_HF_MODEL = "black-forest-labs/FLUX.1-schnell"
 HF_INFERENCE_URL = "https://router.huggingface.co/hf-inference/models/{model}"
 
-ERROR_TOKEN_MISSING = "Hugging Face API token is not configured."
 ERROR_GENERATION_FAILED = "Image generation failed. Please try again."
-ERROR_NO_IMAGE = "No image returned from the model."
 
 MAX_NAME_LENGTH = 60
 MAX_AGE = 150
@@ -111,54 +115,72 @@ def birthday_cake_view(request):
         except (ValueError, TypeError):
             age = None
 
-    hf_token = os.getenv(ENV_HF_TOKEN, "").strip()
-    if not hf_token:
-        return Response(
-            {"error": ERROR_TOKEN_MISSING},
-            status=status.HTTP_502_BAD_GATEWAY,
-        )
-
-    model = os.getenv(ENV_HF_MODEL, DEFAULT_HF_MODEL).strip() or DEFAULT_HF_MODEL
-    url = HF_INFERENCE_URL.format(model=model)
     prompt = _build_prompt(name, age, theme)
 
-    import json
-    body = json.dumps({"inputs": prompt}).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=body,
-        headers={
-            "Authorization": f"Bearer {hf_token}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            image_bytes = resp.read()
-
-        if not image_bytes:
-            return Response({"error": ERROR_NO_IMAGE}, status=status.HTTP_502_BAD_GATEWAY)
-
-        image_b64 = base64.b64encode(image_bytes).decode("utf-8")
+    # Hugging Face first; if it fails (no token, free credits used up, model
+    # moved to another provider...), use the AI Image Generator's provider.
+    image_b64, hf_error = _generate_with_huggingface(prompt)
+    if image_b64:
         return Response(
-            {"image": image_b64, "prompt": prompt},
+            {"image": image_b64, "prompt": prompt, "provider": "huggingface"},
             status=status.HTTP_200_OK,
         )
 
-    except urllib.error.HTTPError as exc:
-        error_body = exc.read().decode("utf-8", errors="ignore")
-        error_payload = {"error": ERROR_GENERATION_FAILED}
+    try:
+        image_b64, model_id = generate_image(prompt)
+    except ImageGenerationError as exc:
+        logger.error(
+            "Birthday cake generation failed: Hugging Face %s, fallback %s %s",
+            hf_error,
+            exc.code,
+            exc.details[:500],
+        )
+        error_payload = {
+            "error": ERROR_GENERATION_FAILED,
+            "code": hf_error,
+            "fallbackCode": exc.code,
+        }
         if settings.DEBUG:
-            error_payload["details"] = error_body
-        # HuggingFace returns 503 when model is loading
-        if exc.code == 503:
-            error_payload["error"] = "Model is loading, please try again in 20 seconds."
+            error_payload["details"] = exc.details
         return Response(error_payload, status=status.HTTP_502_BAD_GATEWAY)
 
+    return Response(
+        {"image": image_b64, "prompt": prompt, "provider": "fallback", "model": model_id},
+        status=status.HTTP_200_OK,
+    )
+
+
+def _generate_with_huggingface(prompt: str) -> tuple[str | None, str]:
+    """Returns (base64 image, "") or (None, a short reason it failed)."""
+    hf_token = os.getenv(ENV_HF_TOKEN, "").strip()
+    if not hf_token:
+        return None, "huggingface_not_configured"
+
+    model = os.getenv(ENV_HF_MODEL, DEFAULT_HF_MODEL).strip() or DEFAULT_HF_MODEL
+    req = urllib.request.Request(
+        HF_INFERENCE_URL.format(model=model),
+        data=json.dumps({"inputs": prompt}).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {hf_token}",
+            "Content-Type": "application/json",
+            "Accept": "image/png",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            content_type = resp.headers.get_content_type()
+            image_bytes = resp.read()
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="ignore")
+        # 402: free credits used up; 404/410: model not served there; 503: loading.
+        logger.warning("Hugging Face cake model %s failed: HTTP %s %s", model, exc.code, body[:300])
+        return None, f"huggingface_http_{exc.code}"
     except Exception as exc:
-        error_payload = {"error": ERROR_GENERATION_FAILED}
-        if settings.DEBUG:
-            error_payload["details"] = str(exc)
-        return Response(error_payload, status=status.HTTP_502_BAD_GATEWAY)
+        logger.warning("Hugging Face cake model %s failed: %s", model, exc)
+        return None, type(exc).__name__
+
+    if not image_bytes or not content_type.startswith("image/"):
+        logger.warning("Hugging Face cake model %s returned %s, not an image", model, content_type)
+        return None, "huggingface_no_image"
+    return base64.b64encode(image_bytes).decode("utf-8"), ""
