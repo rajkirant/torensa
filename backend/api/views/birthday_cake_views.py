@@ -20,6 +20,12 @@ ENV_HF_TOKEN = "HUGGINGFACE_API_TOKEN"
 ENV_HF_MODEL = "HUGGINGFACE_CAKE_MODEL"
 DEFAULT_HF_MODEL = "black-forest-labs/FLUX.1-schnell"
 HF_INFERENCE_URL = "https://router.huggingface.co/hf-inference/models/{model}"
+# Partner providers on the Hugging Face router (same token), OpenAI-style images API.
+# Tried in order when the hf-inference route no longer serves the model (e.g. HTTP 410).
+HF_PROVIDER_ROUTES = (
+    ("together", "https://router.huggingface.co/together/v1/images/generations", "black-forest-labs/FLUX.1-schnell"),
+    ("nebius", "https://router.huggingface.co/nebius/v1/images/generations", "black-forest-labs/flux-schnell"),
+)
 
 ERROR_GENERATION_FAILED = "Image generation failed. Please try again."
 
@@ -151,20 +157,28 @@ def birthday_cake_view(request):
 
 
 def _generate_with_huggingface(prompt: str) -> tuple[str | None, str]:
-    """Returns (base64 image, "") or (None, a short reason it failed)."""
+    """Returns (base64 image, "") or (None, the reasons each route failed)."""
     hf_token = os.getenv(ENV_HF_TOKEN, "").strip()
     if not hf_token:
         return None, "huggingface_not_configured"
+    image_b64, error = _hf_inference(prompt, hf_token)
+    if image_b64:
+        return image_b64, ""
+    errors = [error]
+    for provider, url, model in HF_PROVIDER_ROUTES:
+        image_b64, error = _hf_provider(prompt, hf_token, provider, url, model)
+        if image_b64:
+            return image_b64, ""
+        errors.append(error)
+    return None, ",".join(errors)
 
+
+def _hf_inference(prompt: str, hf_token: str) -> tuple[str | None, str]:
     model = os.getenv(ENV_HF_MODEL, DEFAULT_HF_MODEL).strip() or DEFAULT_HF_MODEL
     req = urllib.request.Request(
         HF_INFERENCE_URL.format(model=model),
         data=json.dumps({"inputs": prompt}).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {hf_token}",
-            "Content-Type": "application/json",
-            "Accept": "image/png",
-        },
+        headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json", "Accept": "image/png"},
         method="POST",
     )
     try:
@@ -173,14 +187,35 @@ def _generate_with_huggingface(prompt: str) -> tuple[str | None, str]:
             image_bytes = resp.read()
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="ignore")
-        # 402: free credits used up; 404/410: model not served there; 503: loading.
         logger.warning("Hugging Face cake model %s failed: HTTP %s %s", model, exc.code, body[:300])
         return None, f"huggingface_http_{exc.code}"
     except Exception as exc:
         logger.warning("Hugging Face cake model %s failed: %s", model, exc)
         return None, type(exc).__name__
-
     if not image_bytes or not content_type.startswith("image/"):
-        logger.warning("Hugging Face cake model %s returned %s, not an image", model, content_type)
         return None, "huggingface_no_image"
     return base64.b64encode(image_bytes).decode("utf-8"), ""
+
+
+def _hf_provider(prompt: str, hf_token: str, provider: str, url: str, model: str) -> tuple[str | None, str]:
+    req = urllib.request.Request(
+        url,
+        data=json.dumps({"model": model, "prompt": prompt, "response_format": "b64_json"}).encode("utf-8"),
+        headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="ignore")
+        logger.warning("Hugging Face provider %s failed: HTTP %s %s", provider, exc.code, body[:300])
+        return None, f"{provider}_http_{exc.code}"
+    except Exception as exc:
+        logger.warning("Hugging Face provider %s failed: %s", provider, exc)
+        return None, f"{provider}_{type(exc).__name__}"
+    items = data.get("data") or []
+    image_b64 = items[0].get("b64_json") if items and isinstance(items[0], dict) else None
+    if not image_b64:
+        return None, f"{provider}_no_image"
+    return image_b64, ""
