@@ -59,7 +59,7 @@ TAVILY_ENDPOINT = "https://api.tavily.com/search"
 # Must be an inference profile id available in the deployment region. Sonnet 4.5 by default for accuracy;
 # override to a Haiku profile for lower cost / faster runs.
 ENV_SCAM_TRENDS_MODEL_ID = "SCAM_TRENDS_MODEL_ID"
-DEFAULT_SCAM_TRENDS_MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+DEFAULT_SCAM_TRENDS_MODEL_ID = "global.anthropic.claude-sonnet-5-5"
 
 CACHE_KEY = "scam_trends:v8"
 # Results live in the database (ScamTrendSnapshot) so every server instance
