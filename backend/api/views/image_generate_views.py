@@ -1,6 +1,7 @@
 import base64
 import io
 import json
+import logging
 import os
 import urllib.error
 import urllib.request
@@ -113,6 +114,31 @@ def _generate_with_openai(prompt: str) -> tuple[str, str]:
     return resize_base64_png(images[0]["b64_json"], TARGET_IMAGE_SIZE), model_id
 
 
+# Active Stability text-to-image models on Bedrock in us-west-2, tried in this order
+# when the configured model is gone (end of life, or not offered in the region).
+logger = logging.getLogger(__name__)
+
+FALLBACK_IMAGE_MODELS = (
+    ("stability.stable-image-core-v1:1", "us-west-2"),
+    ("stability.sd3-5-large-v1:0", "us-west-2"),
+    ("stability.stable-image-ultra-v1:1", "us-west-2"),
+)
+# Errors that mean "this model can't be used here", so the next model is worth trying.
+MODEL_UNAVAILABLE_CODES = {"ResourceNotFoundException", "ValidationException", "AccessDeniedException"}
+
+
+def _invoke_bedrock_image(boto3, model_id: str, region: str, prompt: str) -> str:
+    bedrock = boto3.client("bedrock-runtime", region_name=region)
+    response = bedrock.invoke_model(
+        modelId=model_id,
+        body=json.dumps({"prompt": prompt, "output_format": "png"}),
+    )
+    images = json.loads(response["body"].read()).get("images", [])
+    if not images:
+        raise ImageGenerationError(ERROR_NO_IMAGE, "no_image")
+    return images[0]
+
+
 def _generate_with_bedrock(prompt: str) -> tuple[str, str]:
     image_region = os.getenv(ENV_IMAGE_REGION, "").strip() or DEFAULT_IMAGE_REGION
     model_id = os.getenv(ENV_IMAGE_MODEL_ID, DEFAULT_IMAGE_MODEL_ID).strip() or DEFAULT_IMAGE_MODEL_ID
@@ -121,23 +147,29 @@ def _generate_with_bedrock(prompt: str) -> tuple[str, str]:
     except Exception:
         raise ImageGenerationError(ERROR_BEDROCK_SDK_MISSING, "sdk_missing", status_code=503)
 
-    try:
-        bedrock = boto3.client("bedrock-runtime", region_name=image_region)
-        response = bedrock.invoke_model(modelId=model_id, body=json.dumps({"prompt": prompt}))
-        images = json.loads(response["body"].read()).get("images", [])
-    except Exception as exc:
-        error_msg = str(exc)
-        if "Could not connect to the endpoint URL" in error_msg or "UnrecognizedClientException" in error_msg:
-            raise ImageGenerationError(ERROR_CHAT_NOT_CONFIGURED, "bedrock_not_configured") from exc
-        error = getattr(exc, "response", None)
-        code = error.get("Error", {}).get("Code") if isinstance(error, dict) else None
-        raise ImageGenerationError(
-            ERROR_ASSISTANT_REQUEST_FAILED, code or type(exc).__name__, details=error_msg
-        ) from exc
-
-    if not images:
-        raise ImageGenerationError(ERROR_NO_IMAGE, "no_image")
-    return resize_base64_png(images[0], TARGET_IMAGE_SIZE), model_id
+    candidates = [(model_id, image_region)]
+    candidates += [c for c in FALLBACK_IMAGE_MODELS if c not in candidates]
+    last_error = None
+    for candidate_model, region in candidates:
+        try:
+            image = _invoke_bedrock_image(boto3, candidate_model, region, prompt)
+        except ImageGenerationError:
+            raise
+        except Exception as exc:
+            error_msg = str(exc)
+            if "Could not connect to the endpoint URL" in error_msg or "UnrecognizedClientException" in error_msg:
+                raise ImageGenerationError(ERROR_CHAT_NOT_CONFIGURED, "bedrock_not_configured") from exc
+            error = getattr(exc, "response", None)
+            code = error.get("Error", {}).get("Code") if isinstance(error, dict) else None
+            last_error = ImageGenerationError(
+                ERROR_ASSISTANT_REQUEST_FAILED, code or type(exc).__name__, details=error_msg
+            )
+            if code in MODEL_UNAVAILABLE_CODES:
+                logger.warning("Bedrock image model %s in %s unavailable (%s); trying the next one", candidate_model, region, code)
+                continue
+            raise last_error from exc
+        return resize_base64_png(image, TARGET_IMAGE_SIZE), candidate_model
+    raise last_error
 
 
 def generate_image(prompt: str) -> tuple[str, str]:
