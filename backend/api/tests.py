@@ -1,5 +1,6 @@
 import json
 import os
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.test import Client, TestCase
@@ -399,9 +400,23 @@ class BedrockFallbackTests(TestCase):
 
 
 class BirthdayCakeTests(TestCase):
-    """Hugging Face first, then the AI Image Generator's provider."""
+    """With CAKE_IMAGE_PROVIDER=huggingface: Hugging Face first, then the AI Image Generator's provider."""
 
     URL = "/ai/birthday-cake/"
+
+    def setUp(self):
+        patcher = patch.dict(os.environ, {"CAKE_IMAGE_PROVIDER": "huggingface", "HUGGINGFACE_API_TOKEN": os.environ.get("HUGGINGFACE_API_TOKEN", "test-token")})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_bedrock_by_default(self):
+        with patch.dict(os.environ, {"CAKE_IMAGE_PROVIDER": ""}), \
+             patch("api.views.birthday_cake_views._generate_with_huggingface") as hf, \
+             patch("api.views.birthday_cake_views.generate_image", return_value=("QUJD", "stability.stable-image-core-v1:1")):
+            response = self._post()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["provider"], "fallback")
+        hf.assert_not_called()
 
     def _post(self):
         return Client().post(
