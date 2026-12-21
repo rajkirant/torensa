@@ -11,10 +11,13 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# Tried in order after the configured model. US cross-region inference
-# profiles, which Claude 4.5 models on Bedrock require.
+# Tried in order after the configured model. Cross-region inference profiles,
+# which current Claude models on Bedrock require. Sonnet 4.5 is Legacy (end of
+# life 8 April 2027) and stays last only as a safety net until then.
 FALLBACK_MODEL_IDS = (
     "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "global.anthropic.claude-sonnet-5-5",
+    "us.anthropic.claude-sonnet-5",
     "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
 )
 
