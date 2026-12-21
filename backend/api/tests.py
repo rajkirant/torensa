@@ -469,7 +469,7 @@ class BirthdayCakeTests(TestCase):
         ), self.assertLogs("api.views.birthday_cake_views", level="WARNING"):
             response = self._post()
         self.assertEqual(response.status_code, 502)
-        self.assertEqual(response.json()["code"], "huggingface_http_404")
+        self.assertTrue(response.json()["code"].startswith("huggingface_http_404"))
         self.assertEqual(response.json()["fallbackCode"], "AccessDeniedException")
 
 

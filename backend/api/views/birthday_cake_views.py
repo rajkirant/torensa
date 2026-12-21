@@ -23,8 +23,13 @@ HF_INFERENCE_URL = "https://router.huggingface.co/hf-inference/models/{model}"
 # Partner providers on the Hugging Face router (same token), OpenAI-style images API.
 # Tried in order when the hf-inference route no longer serves the model (e.g. HTTP 410).
 HF_PROVIDER_ROUTES = (
-    ("together", "https://router.huggingface.co/together/v1/images/generations", "black-forest-labs/FLUX.1-schnell"),
-    ("nebius", "https://router.huggingface.co/nebius/v1/images/generations", "black-forest-labs/flux-schnell"),
+    # (provider, url, request body maker)
+    ("together", "https://router.huggingface.co/together/v1/images/generations",
+     lambda prompt: {"model": "black-forest-labs/FLUX.1-schnell", "prompt": prompt, "response_format": "base64", "steps": 4}),
+    ("fal", "https://router.huggingface.co/fal-ai/fal-ai/flux/schnell",
+     lambda prompt: {"prompt": prompt, "sync_mode": True}),
+    ("nebius", "https://router.huggingface.co/nebius/v1/images/generations",
+     lambda prompt: {"model": "black-forest-labs/flux-schnell", "prompt": prompt, "response_format": "b64_json"}),
 )
 
 ERROR_GENERATION_FAILED = "Image generation failed. Please try again."
@@ -165,8 +170,8 @@ def _generate_with_huggingface(prompt: str) -> tuple[str | None, str]:
     if image_b64:
         return image_b64, ""
     errors = [error]
-    for provider, url, model in HF_PROVIDER_ROUTES:
-        image_b64, error = _hf_provider(prompt, hf_token, provider, url, model)
+    for provider, url, make_body in HF_PROVIDER_ROUTES:
+        image_b64, error = _hf_provider(prompt, hf_token, provider, url, make_body(prompt))
         if image_b64:
             return image_b64, ""
         errors.append(error)
@@ -197,10 +202,10 @@ def _hf_inference(prompt: str, hf_token: str) -> tuple[str | None, str]:
     return base64.b64encode(image_bytes).decode("utf-8"), ""
 
 
-def _hf_provider(prompt: str, hf_token: str, provider: str, url: str, model: str) -> tuple[str | None, str]:
+def _hf_provider(prompt: str, hf_token: str, provider: str, url: str, body: dict) -> tuple[str | None, str]:
     req = urllib.request.Request(
         url,
-        data=json.dumps({"model": model, "prompt": prompt, "response_format": "b64_json"}).encode("utf-8"),
+        data=json.dumps(body).encode("utf-8"),
         headers={"Authorization": f"Bearer {hf_token}", "Content-Type": "application/json"},
         method="POST",
     )
@@ -214,8 +219,12 @@ def _hf_provider(prompt: str, hf_token: str, provider: str, url: str, model: str
     except Exception as exc:
         logger.warning("Hugging Face provider %s failed: %s", provider, exc)
         return None, f"{provider}_{type(exc).__name__}"
-    items = data.get("data") or []
-    image_b64 = items[0].get("b64_json") if items and isinstance(items[0], dict) else None
+    # OpenAI style: {"data": [{"b64_json"}]}; fal: {"images": [{"url": "data:image/...;base64,..."}]}
+    items = data.get("data") or data.get("images") or []
+    first = items[0] if items and isinstance(items[0], dict) else {}
+    image_b64 = first.get("b64_json")
+    if not image_b64 and str(first.get("url", "")).startswith("data:image"):
+        image_b64 = first["url"].split(",", 1)[1]
     if not image_b64:
         return None, f"{provider}_no_image"
     return image_b64, ""
