@@ -150,6 +150,7 @@ def _generate_with_bedrock(prompt: str) -> tuple[str, str]:
     candidates = [(model_id, image_region)]
     candidates += [c for c in FALLBACK_IMAGE_MODELS if c not in candidates]
     last_error = None
+    tried = []
     for candidate_model, region in candidates:
         try:
             image = _invoke_bedrock_image(boto3, candidate_model, region, prompt)
@@ -164,11 +165,14 @@ def _generate_with_bedrock(prompt: str) -> tuple[str, str]:
             last_error = ImageGenerationError(
                 ERROR_ASSISTANT_REQUEST_FAILED, code or type(exc).__name__, details=error_msg
             )
+            tried.append(f"{candidate_model.split('.', 1)[-1]}@{region}:{code or type(exc).__name__}")
             if code in MODEL_UNAVAILABLE_CODES:
                 logger.warning("Bedrock image model %s in %s unavailable (%s); trying the next one", candidate_model, region, code)
                 continue
             raise last_error from exc
         return resize_base64_png(image, TARGET_IMAGE_SIZE), candidate_model
+    # Every model failed: report each one, so the cause is visible in the response code.
+    last_error.code = ",".join(tried)
     raise last_error
 
 
