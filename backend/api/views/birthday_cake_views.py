@@ -128,9 +128,12 @@ def birthday_cake_view(request):
 
     prompt = _build_prompt(name, age, theme)
 
-    # Hugging Face first; if it fails (no token, free credits used up, model
-    # moved to another provider...), use the AI Image Generator's provider.
-    image_b64, hf_error = _generate_with_huggingface(prompt)
+    # AWS Bedrock is the image provider. Hugging Face is only tried when
+    # CAKE_IMAGE_PROVIDER=huggingface (its free routes no longer serve the model).
+    if os.getenv("CAKE_IMAGE_PROVIDER", "bedrock").strip().lower() == "huggingface":
+        image_b64, hf_error = _generate_with_huggingface(prompt)
+    else:
+        image_b64, hf_error = None, "huggingface_disabled"
     if image_b64:
         return Response(
             {"image": image_b64, "prompt": prompt, "provider": "huggingface"},
