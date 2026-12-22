@@ -129,7 +129,7 @@ def _generate_with_cloudflare(prompt: str) -> tuple[str, str]:
     model_id = os.getenv(ENV_CLOUDFLARE_IMAGE_MODEL, "").strip() or DEFAULT_CLOUDFLARE_IMAGE_MODEL
     req = urllib.request.Request(
         CLOUDFLARE_RUN_URL.format(account=account, model=model_id),
-        data=json.dumps({"prompt": prompt, "num_steps": 4}).encode("utf-8"),
+        data=json.dumps({"prompt": prompt}).encode("utf-8"),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
         method="POST",
     )
