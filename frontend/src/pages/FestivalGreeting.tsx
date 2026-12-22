@@ -37,7 +37,7 @@ type TextPosition = "top" | "bottom";
 const SHARE_URL = "https://torensa.com/festival-greeting";
 
 // Your own photo is shrunk in the browser before upload: faster, and well
-// under the server's 5 MB limit. The GIF is 600px wide anyway.
+// under the server's 5 MB limit. The GIF is 1024px wide.
 const MAX_PHOTO_SIDE = 1200;
 const PHOTO_TYPES = "image/jpeg,image/png,image/webp";
 

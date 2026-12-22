@@ -59,7 +59,13 @@ DEFAULT_MESSAGES = {
 TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "static" / "festival_templates"
 
 # Output GIF settings — keep small enough for WhatsApp share
-GIF_WIDTH = 600           # downscaled from 1024 source for size
+GIF_WIDTH = 1024          # the templates' full resolution
+# Photos carry much more detail per pixel, so a detailed photo at 1024px can
+# make a GIF near the response limit (see MAX_GIF_BYTES); 800px stays well under.
+PHOTO_GIF_WIDTH = 800
+# Effects (sparkles, fireworks, confetti) are drawn at this width and enlarged,
+# so they keep the size and line weights they were designed with.
+FX_DESIGN_WIDTH = 600
 NUM_FRAMES = 18
 FRAME_DURATION_MS = 90    # ~1.6s loop
 SPARKLE_COUNT = 48
@@ -74,9 +80,9 @@ MAX_PHOTO_BYTES = 5 * 1024 * 1024
 MAX_PHOTO_PIXELS = 40_000_000
 PHOTO_FORMATS = {"JPEG", "PNG", "WEBP"}
 MAX_PORTRAIT_RATIO = 1.25  # height / width, i.e. 4:5
-# GIF palette size. The drawn templates look right with 96 colours and stay
-# small; photos have smooth skies and skin that band badly below 256.
-GIF_COLORS_TEMPLATE = 96
+# GIF palette size: the full 255 (the 256th slot marks unchanged pixels).
+# Fewer colours band the templates' glows and photos' skies and skin.
+GIF_COLORS_TEMPLATE = 255
 GIF_COLORS_PHOTO = 255  # the 256th palette slot marks unchanged pixels
 # The GIF goes back base64-encoded in JSON, and Lambda responses are capped at
 # 6 MB, so anything near 4 MB would fail with a bare 500. Stay well below.
@@ -691,9 +697,10 @@ def _render_gif(source, message: str, recipient: str, effect: str = "sparkles", 
         base = source.convert("RGB")
     else:
         base = Image.open(source).convert("RGB")
-    if base.width != GIF_WIDTH:
-        ratio = GIF_WIDTH / base.width
-        base = base.resize((GIF_WIDTH, int(base.height * ratio)), Image.LANCZOS)
+    target_width = PHOTO_GIF_WIDTH if is_photo else GIF_WIDTH
+    if base.width != target_width:
+        ratio = target_width / base.width
+        base = base.resize((target_width, int(base.height * ratio)), Image.LANCZOS)
 
     width, height = base.size
 
@@ -757,16 +764,18 @@ def _render_gif(source, message: str, recipient: str, effect: str = "sparkles", 
         255, msg_top, msg_line_height, msg_font_size,
     )
     # Effects use the whole picture.
-    sparkles = _build_sparkles(width, height, SPARKLE_COUNT)
-    fireworks = _build_fireworks(width, height, FIREWORK_COUNT) if effect == "fireworks" else []
-    confetti = _build_confetti(width, height, CONFETTI_COUNT) if effect == "confetti" else []
+    fx_width = min(width, FX_DESIGN_WIDTH)
+    fx_height = max(1, round(height * fx_width / width))
+    sparkles = _build_sparkles(fx_width, fx_height, SPARKLE_COUNT)
+    fireworks = _build_fireworks(fx_width, fx_height, FIREWORK_COUNT) if effect == "fireworks" else []
+    confetti = _build_confetti(fx_width, fx_height, CONFETTI_COUNT) if effect == "confetti" else []
 
     frames = []
 
     for i in range(NUM_FRAMES):
         t = i / NUM_FRAMES
 
-        fx_layer = Image.new("RGBA", band_rgba.size, (0, 0, 0, 0))
+        fx_layer = Image.new("RGBA", (fx_width, fx_height), (0, 0, 0, 0))
         fx_draw = ImageDraw.Draw(fx_layer)
 
         if effect == "fireworks":
@@ -789,6 +798,8 @@ def _render_gif(source, message: str, recipient: str, effect: str = "sparkles", 
                 alpha = int(50 + brightness * 200)
                 _draw_sparkle(fx_draw, s["x"], s["y"], s["size"], s["color"], alpha)
 
+        if fx_layer.size != band_rgba.size:
+            fx_layer = fx_layer.resize(band_rgba.size, Image.LANCZOS)
         composed = Image.alpha_composite(Image.alpha_composite(band_rgba, fx_layer), text_rgba)
         frames.append(composed.convert("RGB"))
 
