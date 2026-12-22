@@ -1740,6 +1740,14 @@ class CloudflareToolTests(TestCase):
             r = self._post("/ai/describe-image/", {"image": image})
         self.assertEqual(r.json()["text"], "A dog on a beach.")
 
+        # Moondream gives nothing back: the Llama vision model answers instead.
+        with mock.patch.dict("os.environ", self.env), mock.patch(
+            "urllib.request.urlopen", side_effect=[self._reply({}), self._reply({"response": "A cake."})]
+        ) as call, self.assertLogs("api.views.cloudflare_ai_views", level="WARNING"):
+            r = self._post("/ai/describe-image/", {"image": image, "length": "short"})
+        self.assertEqual(r.json()["text"], "A cake.")
+        self.assertIn("llama-4-scout", call.call_args.args[0].full_url)
+
         quota = urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b"{}"))
         with mock.patch.dict("os.environ", self.env), mock.patch("urllib.request.urlopen", side_effect=quota), self.assertLogs(
             "api.views.cloudflare_ai_views", level="WARNING"

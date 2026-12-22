@@ -27,6 +27,12 @@ WHISPER_MODEL = "@cf/openai/whisper-large-v3-turbo"
 M2M100_MODEL = "@cf/meta/m2m100-1.2b"
 INDICTRANS_MODEL = "@cf/ai4bharat/indictrans2-en-indic-1B"
 MOONDREAM_MODEL = "@cf/moondream/moondream3.1-9B-A2B"
+VISION_FALLBACK_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
+CAPTION_PROMPTS = {
+    "short": "Write alt text for this image: one short sentence, no preamble.",
+    "normal": "Describe this image in a short paragraph.",
+    "long": "Describe this image in detail: the subject, setting, colours, any text and anything notable.",
+}
 
 # One request carries 30 seconds of 16 kHz mono WAV (about 1.3 MB as base64),
 # under Django's 2.5 MB request body limit.
@@ -279,25 +285,49 @@ def describe_image_view(request):
 
     mode = str(payload.get("mode") or "caption").strip().lower()
     if mode == "question":
-        question = str(payload.get("question") or "").strip()
+        question = str(payload.get("question") or "").strip()[:MAX_QUESTION_CHARS]
         if not question:
             return _bad_request("question is required")
-        body = {"task": "query", "image": image, "question": question[:MAX_QUESTION_CHARS], "reasoning": False, "max_tokens": 1024}
+        body = {"task": "query", "image": image, "question": question, "reasoning": False, "stream": False}
+        prompt = question
     else:
         length = str(payload.get("length") or "normal").strip().lower()
-        if length not in {"short", "normal", "long"}:
+        if length not in CAPTION_PROMPTS:
             length = "normal"
-        body = {"task": "caption", "image": image, "caption_length": length, "max_tokens": 1024}
+        body = {"task": "caption", "image": image, "caption_length": length, "stream": False}
+        prompt = CAPTION_PROMPTS[length]
 
+    text = ""
     try:
         result = run_model(MOONDREAM_MODEL, body, timeout=90)
+        text = str(_moondream_text(result)).strip()
+        if not text:
+            logger.warning("Moondream returned no text: %s", str(result)[:300])
     except CloudflareAIError as exc:
-        return _error_response(exc)
-    text = str(_moondream_text(result)).strip()
+        if exc.code == "cloudflare_quota":
+            return _error_response(exc)
     if not text:
-        shape = list(result.keys())[:12] if isinstance(result, dict) else type(result).__name__
-        logger.warning("Moondream returned no text: %s", str(result)[:500])
-        return Response(
-            {"error": ERROR_FAILED, "code": f"moondream_no_text:{shape}"}, status=status.HTTP_502_BAD_GATEWAY
-        )
+        # Llama 4 Scout also reads images; use it when Moondream gives nothing back.
+        try:
+            result = run_model(
+                VISION_FALLBACK_MODEL,
+                {
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": [
+                                {"type": "text", "text": prompt},
+                                {"type": "image_url", "image_url": {"url": image}},
+                            ],
+                        }
+                    ],
+                    "max_tokens": 700,
+                },
+                timeout=90,
+            )
+        except CloudflareAIError as exc:
+            return _error_response(exc)
+        text = str(_moondream_text(result)).strip()
+    if not text:
+        return Response({"error": ERROR_FAILED, "code": "vision_no_text"}, status=status.HTTP_502_BAD_GATEWAY)
     return Response({"text": text})
