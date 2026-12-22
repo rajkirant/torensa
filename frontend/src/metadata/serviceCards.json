@@ -2896,5 +2896,179 @@
       "pdf-text-extractor",
       "json-formatter-validator"
     ]
+  },
+  {
+    "id": "subtitle-generator",
+    "component": "SubtitleGenerator",
+    "name": "Subtitle Generator",
+    "title": "Subtitle Generator - Free Auto Subtitles to SRT and VTT",
+    "description": "Upload a video or audio file and get timed subtitles you can download as SRT or VTT. Free AI captions in about 100 languages, with English translation.",
+    "path": "/subtitle-generator",
+    "ctaLabel": "Generate Subtitles",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Make subtitles for your videos automatically. Drop in an MP4, MOV, MKV, WebM, MP3 or WAV file and AI listens to the speech and writes timed captions. Download them as an SRT file for YouTube, Premiere, DaVinci Resolve or VLC, or as WebVTT for web players. It works in about 100 languages and can translate the subtitles into English. The sound is taken from your video inside your browser, so the video itself is never uploaded.",
+    "categoryId": "utilities",
+    "keywords": [
+      "subtitle generator",
+      "auto subtitle generator",
+      "srt generator",
+      "generate subtitles",
+      "video to srt",
+      "captions generator",
+      "vtt generator",
+      "add subtitles to video",
+      "transcribe video",
+      "free subtitle maker"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Drop a video or audio file into the box, or tap to choose one.",
+      "Pick the spoken language, or leave it on Detect automatically.",
+      "Tick Translate subtitles into English if you want English captions for a video in another language.",
+      "Click Generate Subtitles and wait while each part is written.",
+      "Download the result as SRT or VTT, or copy it."
+    ],
+    "faqs": [
+      {
+        "q": "Is the subtitle generator free?",
+        "a": "Yes. There's no sign-up and no watermark. A shared daily allowance keeps it free, so on a very busy day you may be asked to try again tomorrow."
+      },
+      {
+        "q": "Which file types and lengths work?",
+        "a": "Most video and audio files your browser can play, including MP4, MOV, MKV, WebM, MP3, WAV and M4A, up to 30 minutes and 300 MB."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. Your browser extracts the sound and sends only short pieces of audio for transcription. Nothing is stored afterwards."
+      },
+      {
+        "q": "Can I use the SRT file on YouTube?",
+        "a": "Yes. Upload the .srt file in YouTube Studio under Subtitles. SRT also works in Premiere Pro, DaVinci Resolve, CapCut and VLC."
+      },
+      {
+        "q": "Can it make subtitles for a YouTube link?",
+        "a": "No, it needs a file. Download your own video first, or for someone else's YouTube video use Show transcript under the video description."
+      }
+    ],
+    "relatedIds": [
+      "speech-to-text",
+      "video-to-audio",
+      "ai-translator"
+    ]
+  },
+  {
+    "id": "ai-translator",
+    "component": "AiTranslator",
+    "name": "AI Translator",
+    "title": "AI Translator - Translate English to Malayalam, Hindi, Tamil and 100 Languages",
+    "description": "Free AI translation between about 100 languages, with a dedicated model for English to Hindi, Malayalam, Tamil, Telugu, Bengali and other Indian languages.",
+    "path": "/ai-translator",
+    "ctaLabel": "Open Translator",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Translate text between about 100 languages for free. English to Indian languages such as Hindi, Malayalam, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati, Punjabi and Urdu uses IndicTrans2, a model built for Indian languages, so translations read more naturally. Other pairs, like Spanish, French, German, Arabic, Chinese or Japanese, use Meta's M2M-100 model. Paste up to 5,000 characters, pick the languages and copy the result.",
+    "categoryId": "communication",
+    "keywords": [
+      "ai translator",
+      "english to malayalam translation",
+      "english to hindi translation",
+      "english to tamil translation",
+      "translate english to telugu",
+      "free translator",
+      "online translation",
+      "language translator",
+      "indian language translator"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Choose the language you're translating from and the one you want.",
+      "Type or paste your text, up to 5,000 characters.",
+      "Click Translate, or press Ctrl + Enter.",
+      "Copy the translation, or use the swap button to translate it back."
+    ],
+    "faqs": [
+      {
+        "q": "Which languages are supported?",
+        "a": "About 100, including Hindi, Malayalam, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati, Punjabi, Urdu, Spanish, French, German, Arabic, Chinese, Japanese and Russian."
+      },
+      {
+        "q": "Why are some Indian languages only available from English?",
+        "a": "Assamese, Sanskrit, Konkani, Maithili and Bhojpuri come from IndicTrans2, which translates from English into Indian languages. Pick English as the source to use them."
+      },
+      {
+        "q": "How accurate is it?",
+        "a": "It's good for everyday text and getting the meaning across. For legal, medical or official documents, have a fluent speaker check it."
+      },
+      {
+        "q": "Is my text stored?",
+        "a": "No. Your text is sent for translation and not saved."
+      }
+    ],
+    "relatedIds": [
+      "subtitle-generator",
+      "text-to-speech",
+      "image-describer"
+    ]
+  },
+  {
+    "id": "image-describer",
+    "component": "ImageDescriber",
+    "name": "Image Describer",
+    "title": "Image Describer - AI Alt Text Generator and Image to Text",
+    "description": "Upload a photo and AI describes it, writes alt text, reads the text in it or answers your questions about it. Free, no sign-up.",
+    "path": "/image-describer",
+    "ctaLabel": "Describe an Image",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Find out what's in any picture. Upload a photo, screenshot or chart and the AI writes a short alt text, a full description or a detailed one. Switch to Ask a question to ask anything about the image, such as what text it contains, how many people are in it or what an object is. Use it to write alt text for websites and social posts, to make images accessible, or to pull information out of a screenshot.",
+    "categoryId": "utilities",
+    "keywords": [
+      "image describer",
+      "alt text generator",
+      "describe image",
+      "image to text",
+      "ai image description",
+      "picture description",
+      "what is in this image",
+      "image caption generator",
+      "photo describer"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Upload an image (JPG, PNG, WebP or GIF).",
+      "Choose Short for alt text, Description, or Detailed.",
+      "Or choose Ask a question and type what you want to know about the picture.",
+      "Copy the answer for your website, post or notes."
+    ],
+    "faqs": [
+      {
+        "q": "What is alt text?",
+        "a": "Alt text is a short description of an image that screen readers read aloud and search engines use. Choose Short to get one sentence you can paste into your website or social post."
+      },
+      {
+        "q": "Can it read text in an image?",
+        "a": "Yes. Choose Ask a question and ask what text is written in the image. For long documents, the PDF Text Extractor is a better fit."
+      },
+      {
+        "q": "Are my images stored?",
+        "a": "No. The image is shrunk in your browser, sent for the description and not saved."
+      },
+      {
+        "q": "Is it free?",
+        "a": "Yes, with no sign-up. A shared daily allowance keeps it free, so on a very busy day you may be asked to try again tomorrow."
+      }
+    ],
+    "relatedIds": [
+      "image-generator",
+      "pdf-text-extractor",
+      "image-background-editor"
+    ]
   }
 ]

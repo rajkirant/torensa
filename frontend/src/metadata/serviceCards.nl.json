@@ -2778,5 +2778,151 @@
       "pdf-text-extractor",
       "json-formatter-validator"
     ]
+  },
+  {
+    "id": "subtitle-generator",
+    "component": "SubtitleGenerator",
+    "name": "Ondertitelgenerator",
+    "title": "Ondertitelgenerator - Gratis automatische ondertitels als SRT en VTT",
+    "description": "Upload een video- of audiobestand en download getimede ondertitels als SRT of VTT. Gratis AI-ondertitels in ongeveer 100 talen, ook met vertaling naar het Engels.",
+    "path": "/subtitle-generator",
+    "ctaLabel": "Ondertitels maken",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Maak automatisch ondertitels voor je video's. Sleep een MP4-, MOV-, MKV-, WebM-, MP3- of WAV-bestand erin en de AI schrijft getimede ondertitels uit de gesproken tekst. Download ze als SRT voor YouTube, Premiere, DaVinci Resolve of VLC, of als WebVTT voor webspelers. Ongeveer 100 talen worden herkend en de ondertitels kunnen naar het Engels worden vertaald. Het geluid wordt in je browser uit de video gehaald, de video zelf wordt nooit geüpload.",
+    "categoryId": "utilities",
+    "keywords": [
+      "ondertitels maken",
+      "ondertitel generator",
+      "automatische ondertitels",
+      "srt maken",
+      "video ondertitelen",
+      "srt generator"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Sleep een video- of audiobestand in het vak of tik om er een te kiezen.",
+      "Kies de gesproken taal of laat die automatisch herkennen.",
+      "Vink vertalen naar het Engels aan als je Engelse ondertitels wilt.",
+      "Klik op Ondertitels maken en wacht tot alle delen klaar zijn.",
+      "Download het resultaat als SRT of VTT, of kopieer het."
+    ],
+    "faqs": [
+      {
+        "q": "Is de ondertitelgenerator gratis?",
+        "a": "Ja, zonder account en zonder watermerk. Een gedeeld dagelijks tegoed houdt hem gratis, dus op heel drukke dagen moet je het misschien morgen opnieuw proberen."
+      },
+      {
+        "q": "Welke bestanden en lengtes werken?",
+        "a": "De meeste video- en audiobestanden die je browser kan afspelen, zoals MP4, MOV, MKV, WebM, MP3, WAV en M4A, tot 30 minuten en 300 MB."
+      },
+      {
+        "q": "Wordt mijn video geüpload?",
+        "a": "Nee. Je browser haalt het geluid eruit en stuurt alleen korte stukjes audio voor transcriptie. Daarna wordt niets bewaard."
+      }
+    ],
+    "relatedIds": [
+      "speech-to-text",
+      "video-to-audio",
+      "ai-translator"
+    ]
+  },
+  {
+    "id": "ai-translator",
+    "component": "AiTranslator",
+    "name": "AI-vertaler",
+    "title": "AI-vertaler - Gratis vertalen tussen ongeveer 100 talen",
+    "description": "Gratis AI-vertaling tussen ongeveer 100 talen, met een eigen model voor Engels naar Hindi, Malayalam, Tamil en andere Indiase talen.",
+    "path": "/ai-translator",
+    "ctaLabel": "Vertaler openen",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Vertaal gratis tekst tussen ongeveer 100 talen, zoals Nederlands, Engels, Duits, Frans, Spaans, Turks, Arabisch en Chinees, met Meta's M2M-100-model. Voor Engels naar Indiase talen zoals Hindi, Malayalam of Tamil wordt IndicTrans2 gebruikt, een model speciaal voor Indiase talen. Plak tot 5.000 tekens, kies de talen en kopieer het resultaat.",
+    "categoryId": "communication",
+    "keywords": [
+      "ai vertaler",
+      "vertalen",
+      "gratis vertalen",
+      "nederlands engels vertalen",
+      "online vertaler",
+      "tekst vertalen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies de brontaal en de doeltaal.",
+      "Typ of plak je tekst, tot 5.000 tekens.",
+      "Klik op Translate of druk op Ctrl + Enter.",
+      "Kopieer de vertaling, of wissel de talen om terug te vertalen."
+    ],
+    "faqs": [
+      {
+        "q": "Welke talen worden ondersteund?",
+        "a": "Ongeveer 100, waaronder Nederlands, Engels, Duits, Frans, Spaans, Turks, Arabisch, Chinees, Japans en veel Indiase talen."
+      },
+      {
+        "q": "Hoe nauwkeurig is het?",
+        "a": "Goed voor alledaagse tekst en om de betekenis te begrijpen. Laat juridische, medische of officiële teksten nakijken door iemand die de taal goed spreekt."
+      },
+      {
+        "q": "Wordt mijn tekst bewaard?",
+        "a": "Nee. De tekst wordt verstuurd voor de vertaling en niet opgeslagen."
+      }
+    ],
+    "relatedIds": [
+      "subtitle-generator",
+      "text-to-speech",
+      "image-describer"
+    ]
+  },
+  {
+    "id": "image-describer",
+    "component": "ImageDescriber",
+    "name": "Afbeeldingsbeschrijver",
+    "title": "Afbeeldingsbeschrijver - AI alt-tekst generator en afbeelding naar tekst",
+    "description": "Upload een foto en de AI beschrijft hem, schrijft alt-tekst, leest de tekst erin of beantwoordt je vragen erover. Gratis, zonder account.",
+    "path": "/image-describer",
+    "ctaLabel": "Afbeelding beschrijven",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Ontdek wat er op een afbeelding staat. Upload een foto, screenshot of grafiek en de AI schrijft een korte alt-tekst, een beschrijving of een uitgebreide beschrijving. Met Ask a question stel je elke vraag over de afbeelding, bijvoorbeeld welke tekst erop staat of hoeveel mensen erop staan. De antwoorden zijn in het Engels.",
+    "categoryId": "utilities",
+    "keywords": [
+      "afbeelding beschrijven",
+      "alt tekst generator",
+      "afbeelding naar tekst",
+      "foto beschrijving ai"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Upload een afbeelding (JPG, PNG, WebP of GIF).",
+      "Kies Short voor alt-tekst, Description of Detailed.",
+      "Of kies Ask a question en stel een vraag over de afbeelding.",
+      "Kopieer het antwoord voor je website, bericht of notities."
+    ],
+    "faqs": [
+      {
+        "q": "Wat is alt-tekst?",
+        "a": "Een korte beschrijving van een afbeelding die schermlezers voorlezen en zoekmachines gebruiken. Met Short krijg je één zin om te plakken."
+      },
+      {
+        "q": "In welke taal zijn de antwoorden?",
+        "a": "De beschrijvingen zijn in het Engels. Met de AI-vertaler kun je ze naar het Nederlands vertalen."
+      },
+      {
+        "q": "Worden mijn afbeeldingen bewaard?",
+        "a": "Nee. De afbeelding wordt in je browser verkleind, verstuurd voor de beschrijving en niet opgeslagen."
+      }
+    ],
+    "relatedIds": [
+      "image-generator",
+      "pdf-text-extractor",
+      "image-background-editor"
+    ]
   }
 ]

@@ -2797,5 +2797,157 @@
       "pdf-text-extractor",
       "json-formatter-validator"
     ]
+  },
+  {
+    "id": "subtitle-generator",
+    "component": "SubtitleGenerator",
+    "name": "Untertitel-Generator",
+    "title": "Untertitel-Generator - Kostenlos automatische Untertitel als SRT und VTT",
+    "description": "Video oder Audio hochladen und zeitgenaue Untertitel als SRT oder VTT herunterladen. Kostenlose KI-Untertitel in rund 100 Sprachen, auch mit Übersetzung ins Englische.",
+    "path": "/subtitle-generator",
+    "ctaLabel": "Untertitel erstellen",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Erstellen Sie Untertitel für Ihre Videos automatisch. Ziehen Sie eine MP4-, MOV-, MKV-, WebM-, MP3- oder WAV-Datei hinein, und die KI schreibt aus der Sprache zeitgenaue Untertitel. Laden Sie sie als SRT für YouTube, Premiere, DaVinci Resolve oder VLC herunter, oder als WebVTT für Web-Player. Rund 100 Sprachen werden erkannt, und die Untertitel lassen sich ins Englische übersetzen. Der Ton wird in Ihrem Browser aus dem Video gelöst, das Video selbst wird nie hochgeladen.",
+    "categoryId": "utilities",
+    "keywords": [
+      "untertitel generator",
+      "untertitel erstellen",
+      "automatische untertitel",
+      "srt erstellen",
+      "video untertitel",
+      "srt generator",
+      "vtt"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Ziehen Sie eine Video- oder Audiodatei in das Feld oder tippen Sie, um eine auszuwählen.",
+      "Wählen Sie die gesprochene Sprache oder lassen Sie sie automatisch erkennen.",
+      "Aktivieren Sie die Übersetzung ins Englische, wenn Sie englische Untertitel möchten.",
+      "Klicken Sie auf Untertitel erstellen und warten Sie, bis alle Teile fertig sind.",
+      "Laden Sie das Ergebnis als SRT oder VTT herunter oder kopieren Sie es."
+    ],
+    "faqs": [
+      {
+        "q": "Ist der Untertitel-Generator kostenlos?",
+        "a": "Ja, ohne Anmeldung und ohne Wasserzeichen. Ein gemeinsames Tageskontingent hält ihn kostenlos, an sehr vollen Tagen kann es sein, dass Sie es morgen erneut versuchen müssen."
+      },
+      {
+        "q": "Welche Dateien und Längen funktionieren?",
+        "a": "Die meisten Video- und Audiodateien, die Ihr Browser abspielen kann, etwa MP4, MOV, MKV, WebM, MP3, WAV und M4A, bis 30 Minuten und 300 MB."
+      },
+      {
+        "q": "Wird mein Video hochgeladen?",
+        "a": "Nein. Ihr Browser löst den Ton heraus und sendet nur kurze Audioabschnitte zur Transkription. Danach wird nichts gespeichert."
+      },
+      {
+        "q": "Kann ich die SRT-Datei auf YouTube nutzen?",
+        "a": "Ja. Laden Sie die .srt-Datei in YouTube Studio unter Untertitel hoch. SRT funktioniert auch in Premiere Pro, DaVinci Resolve, CapCut und VLC."
+      }
+    ],
+    "relatedIds": [
+      "speech-to-text",
+      "video-to-audio",
+      "ai-translator"
+    ]
+  },
+  {
+    "id": "ai-translator",
+    "component": "AiTranslator",
+    "name": "KI-Übersetzer",
+    "title": "KI-Übersetzer - Kostenlos zwischen rund 100 Sprachen übersetzen",
+    "description": "Kostenlose KI-Übersetzung zwischen rund 100 Sprachen, mit einem eigenen Modell für Englisch nach Hindi, Malayalam, Tamil und weitere indische Sprachen.",
+    "path": "/ai-translator",
+    "ctaLabel": "Übersetzer öffnen",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Übersetzen Sie Texte kostenlos zwischen rund 100 Sprachen, etwa Deutsch, Englisch, Spanisch, Französisch, Türkisch, Polnisch, Russisch, Arabisch und Chinesisch, mit Metas Modell M2M-100. Für Englisch in indische Sprachen wie Hindi, Malayalam oder Tamil kommt IndicTrans2 zum Einsatz, ein Modell speziell für indische Sprachen. Fügen Sie bis zu 5.000 Zeichen ein, wählen Sie die Sprachen und kopieren Sie das Ergebnis.",
+    "categoryId": "communication",
+    "keywords": [
+      "ki übersetzer",
+      "übersetzer",
+      "kostenlos übersetzen",
+      "deutsch englisch übersetzen",
+      "online übersetzer",
+      "text übersetzen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Wählen Sie die Ausgangs- und die Zielsprache.",
+      "Geben Sie Ihren Text ein oder fügen Sie ihn ein, bis zu 5.000 Zeichen.",
+      "Klicken Sie auf Translate oder drücken Sie Strg + Enter.",
+      "Kopieren Sie die Übersetzung oder tauschen Sie die Sprachen, um zurückzuübersetzen."
+    ],
+    "faqs": [
+      {
+        "q": "Welche Sprachen werden unterstützt?",
+        "a": "Rund 100, darunter Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Türkisch, Russisch, Arabisch, Chinesisch, Japanisch und viele indische Sprachen."
+      },
+      {
+        "q": "Wie genau ist die Übersetzung?",
+        "a": "Gut für Alltagstexte und um den Sinn zu verstehen. Rechtliche, medizinische oder offizielle Texte sollte eine sprachkundige Person prüfen."
+      },
+      {
+        "q": "Wird mein Text gespeichert?",
+        "a": "Nein. Der Text wird zur Übersetzung gesendet und nicht gespeichert."
+      }
+    ],
+    "relatedIds": [
+      "subtitle-generator",
+      "text-to-speech",
+      "image-describer"
+    ]
+  },
+  {
+    "id": "image-describer",
+    "component": "ImageDescriber",
+    "name": "Bildbeschreiber",
+    "title": "Bildbeschreiber - KI Alt-Text-Generator und Bild zu Text",
+    "description": "Foto hochladen und die KI beschreibt es, schreibt einen Alt-Text, liest den Text darin oder beantwortet Fragen dazu. Kostenlos, ohne Anmeldung.",
+    "path": "/image-describer",
+    "ctaLabel": "Bild beschreiben",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Finden Sie heraus, was auf einem Bild zu sehen ist. Laden Sie ein Foto, einen Screenshot oder ein Diagramm hoch, und die KI schreibt einen kurzen Alt-Text, eine Beschreibung oder eine ausführliche Beschreibung. Mit Ask a question stellen Sie beliebige Fragen zum Bild, etwa welcher Text darauf steht oder wie viele Personen zu sehen sind. Die Antworten sind auf Englisch.",
+    "categoryId": "utilities",
+    "keywords": [
+      "bild beschreiben",
+      "alt text generator",
+      "bild zu text",
+      "bildbeschreibung ki",
+      "alt-text erstellen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Laden Sie ein Bild hoch (JPG, PNG, WebP oder GIF).",
+      "Wählen Sie Short für Alt-Text, Description oder Detailed.",
+      "Oder wählen Sie Ask a question und stellen Sie eine Frage zum Bild.",
+      "Kopieren Sie die Antwort für Ihre Website, Ihren Beitrag oder Ihre Notizen."
+    ],
+    "faqs": [
+      {
+        "q": "Was ist ein Alt-Text?",
+        "a": "Eine kurze Bildbeschreibung, die Screenreader vorlesen und Suchmaschinen auswerten. Mit Short erhalten Sie einen Satz zum Einfügen."
+      },
+      {
+        "q": "In welcher Sprache sind die Antworten?",
+        "a": "Die Beschreibungen sind auf Englisch. Mit dem KI-Übersetzer können Sie sie ins Deutsche übersetzen."
+      },
+      {
+        "q": "Werden meine Bilder gespeichert?",
+        "a": "Nein. Das Bild wird im Browser verkleinert, zur Beschreibung gesendet und nicht gespeichert."
+      }
+    ],
+    "relatedIds": [
+      "image-generator",
+      "pdf-text-extractor",
+      "image-background-editor"
+    ]
   }
 ]
