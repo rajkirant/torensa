@@ -2963,5 +2963,49 @@
       "pdf-text-extractor",
       "image-background-editor"
     ]
+  },
+  {
+    "id": "transit-visa-checker",
+    "component": "TransitVisaChecker",
+    "name": "Verificador de visado de tránsito",
+    "title": "Verificador de visado de tránsito - ¿Necesito visa de tránsito?",
+    "description": "Elige tu pasaporte y dónde haces escala para saber si necesitas visado de tránsito, ESTA, eTA o NZeTA. 18 grandes aeropuertos, con fuentes oficiales.",
+    "path": "/transit-visa-checker",
+    "ctaLabel": "Comprobar visado de tránsito",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Averigua si necesitas un visado solo para cambiar de avión. Elige tu nacionalidad y el país donde haces escala, y el verificador te dice si puedes quedarte en la zona de tránsito sin visado, si necesitas un visado de tránsito aeroportuario o una ESTA, eTA o NZeTA. Cubre el Reino Unido, España y otros países Schengen, Alemania, Francia, Países Bajos, EE. UU., Canadá, Australia, Nueva Zelanda, EAU, Catar, Singapur, Hong Kong, Turquía y más, con excepciones y enlaces a las páginas oficiales. Los resultados están en inglés.",
+    "categoryId": "utilities",
+    "keywords": [
+      "visado de transito",
+      "visa de transito",
+      "necesito visa de transito",
+      "escala visa",
+      "visado de transito aeroportuario"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige tu nacionalidad.",
+      "Elige el país o aeropuerto donde haces escala.",
+      "Lee el resultado: sin visado, una autorización electrónica o un visado de tránsito.",
+      "Revisa las excepciones y condiciones y confirma con tu aerolínea antes de volar."
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué es el tránsito en zona internacional?",
+        "a": "Cambiar de avión sin pasar el control de pasaportes. Los billetes separados, cambiar de aeropuerto o terminal, o recoger el equipaje suelen implicar entrar en el país."
+      },
+      {
+        "q": "¿Qué tan actualizada está la información?",
+        "a": "Cada resultado muestra la fecha de la última revisión con las fuentes oficiales, que se repite cada dos semanas. Confirma siempre con tu aerolínea."
+      }
+    ],
+    "relatedIds": [
+      "ai-translator",
+      "bmi-calculator",
+      "timer-stopwatch"
+    ]
   }
 ]

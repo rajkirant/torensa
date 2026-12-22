@@ -3070,5 +3070,63 @@
       "pdf-text-extractor",
       "image-background-editor"
     ]
+  },
+  {
+    "id": "transit-visa-checker",
+    "component": "TransitVisaChecker",
+    "name": "Transit Visa Checker",
+    "title": "Transit Visa Checker - Do I Need a Transit Visa?",
+    "description": "Pick your passport and where you change planes to see if you need a transit visa, ESTA, eTA or NZeTA. Covers 18 major hubs, with official sources.",
+    "path": "/transit-visa-checker",
+    "ctaLabel": "Check Transit Visa",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Find out whether you need a visa just to change planes. Choose your nationality and the country where you connect, and the checker tells you if you can stay airside without a visa, need a transit visa such as a UK DATV or Schengen airport transit visa, or need an ESTA, eTA or NZeTA. It covers the UK, Germany, the Netherlands, France and other Schengen countries, the US, Canada, Australia, New Zealand, the UAE, Qatar, Singapore, Hong Kong, Türkiye, Malaysia, Thailand, China and Japan, lists the visas and residence permits that exempt you, and links to each government's official page. Rules are rechecked every two weeks.",
+    "categoryId": "utilities",
+    "keywords": [
+      "transit visa checker",
+      "do i need a transit visa",
+      "airport transit visa",
+      "uk transit visa",
+      "schengen transit visa",
+      "datv",
+      "transit visa for india passport",
+      "layover visa",
+      "frankfurt transit visa",
+      "dubai transit visa"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Pick your passport nationality.",
+      "Pick the country or airport where you change planes.",
+      "Read the result: no visa, an electronic authorisation such as ESTA or eTA, or a transit visa.",
+      "Check the exemptions, for example a valid US or UK visa, and the conditions.",
+      "Confirm with your airline or the official source linked in the result before you fly."
+    ],
+    "faqs": [
+      {
+        "q": "What is airside transit?",
+        "a": "Changing planes without passing through passport control, staying in the airport's international transit area. Separate tickets, changing airports or terminals, or collecting bags usually means entering the country, where normal entry rules apply."
+      },
+      {
+        "q": "Do I need a transit visa for the UK with an Indian passport?",
+        "a": "Yes, Indian citizens need a Direct Airside Transit Visa to change planes in the UK, unless they hold a valid US, Canadian, Australian or New Zealand visa, or certain EEA or Swiss permits."
+      },
+      {
+        "q": "Can I transit the US without a visa?",
+        "a": "No. The US has no airside transit, so everyone connecting there goes through immigration. Visa Waiver Program citizens need an ESTA; others need a transit (C-1) or visitor visa."
+      },
+      {
+        "q": "How up to date is this?",
+        "a": "Each result shows the date its rules were last checked against the government sources, and the rules are rechecked every two weeks. Rules can change at short notice, so always confirm with your airline."
+      }
+    ],
+    "relatedIds": [
+      "ai-translator",
+      "bmi-calculator",
+      "timer-stopwatch"
+    ]
   }
 ]
