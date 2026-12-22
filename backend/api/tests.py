@@ -930,6 +930,20 @@ class ImageBackgroundRemoveTests(TestCase):
 
 
 class FestivalGreetingTemplateTests(TestCase):
+    def test_festival_cards_render_at_full_resolution(self):
+        import io
+
+        from .views import festival_greeting_views as fg
+
+        for effect in ("sparkles", "fireworks", "confetti"):
+            gif = fg._render_gif(
+                fg.TEMPLATE_DIR / "christmas.jpg", fg.DEFAULT_MESSAGES["christmas"][0], "Asha", effect, "top"
+            )
+            from PIL import Image
+
+            self.assertEqual(Image.open(io.BytesIO(gif)).size, (1024, 1024))
+            self.assertLess(len(gif), 1_000_000, effect)
+
     def test_next_festival_is_listed_first(self):
         import datetime as dt
 
@@ -1013,7 +1027,7 @@ class FestivalGreetingTemplateTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 200, response.content[:200])
-        self.assertEqual(self._gif_size(response), (600, 600))
+        self.assertEqual(self._gif_size(response), (800, 800))
 
     def test_tall_photo_is_cropped_to_portrait(self):
         response = Client().post(
@@ -1021,7 +1035,7 @@ class FestivalGreetingTemplateTests(TestCase):
             data={"festival": "new-year", "message": "Happy New Year!", "image": self._photo((800, 1600), "PNG")},
         )
         self.assertEqual(response.status_code, 200, response.content[:200])
-        self.assertEqual(self._gif_size(response), (600, 750))
+        self.assertEqual(self._gif_size(response), (800, 1000))
 
     def test_upload_that_is_not_a_photo_is_refused(self):
         from django.core.files.uploadedfile import SimpleUploadedFile
@@ -1081,7 +1095,7 @@ class FestivalGreetingTemplateTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 200, response.content[:200])
-        self.assertEqual(self._gif_size(response), (600, 750))
+        self.assertEqual(self._gif_size(response), (800, 1000))
         self.assertLess(len(response.content), 2_500_000)
 
     def test_new_year_greeting_renders(self):
