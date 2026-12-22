@@ -25,7 +25,13 @@ DEFAULT_IMAGE_MODEL_ID = "stability.stable-image-core-v1:1"
 ENV_IMAGE_REGION = "BEDROCK_IMAGE_REGION"
 DEFAULT_IMAGE_REGION = "us-west-2"
 ENV_IMAGE_PROVIDER = "IMAGE_PROVIDER"
-DEFAULT_IMAGE_PROVIDER = "bedrock"
+DEFAULT_IMAGE_PROVIDER = "cloudflare"
+
+ENV_CLOUDFLARE_ACCOUNT_ID = "CLOUDFLARE_ACCOUNT_ID"
+ENV_CLOUDFLARE_API_TOKEN = "CLOUDFLARE_API_TOKEN"
+ENV_CLOUDFLARE_IMAGE_MODEL = "CLOUDFLARE_IMAGE_MODEL"
+DEFAULT_CLOUDFLARE_IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+CLOUDFLARE_RUN_URL = "https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
 
 ENV_OPENAI_API_KEY = "OPENAI_API_KEY"
 ENV_OPENAI_IMAGE_MODEL = "OPENAI_IMAGE_MODEL"
@@ -114,6 +120,40 @@ def _generate_with_openai(prompt: str) -> tuple[str, str]:
     return resize_base64_png(images[0]["b64_json"], TARGET_IMAGE_SIZE), model_id
 
 
+def _generate_with_cloudflare(prompt: str) -> tuple[str, str]:
+    """Cloudflare Workers AI (free daily allowance). Returns (base64 PNG, model id)."""
+    account = os.getenv(ENV_CLOUDFLARE_ACCOUNT_ID, "").strip()
+    token = os.getenv(ENV_CLOUDFLARE_API_TOKEN, "").strip()
+    if not account or not token:
+        raise ImageGenerationError("Cloudflare Workers AI is not configured.", "cloudflare_not_configured")
+    model_id = os.getenv(ENV_CLOUDFLARE_IMAGE_MODEL, "").strip() or DEFAULT_CLOUDFLARE_IMAGE_MODEL
+    req = urllib.request.Request(
+        CLOUDFLARE_RUN_URL.format(account=account, model=model_id),
+        data=json.dumps({"prompt": prompt, "num_steps": 4}).encode("utf-8"),
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="ignore")
+        # 429 or a "daily free allocation" error means today's free quota is used up.
+        code = "cloudflare_quota" if exc.code == 429 or "allocation" in body.lower() else f"cloudflare_http_{exc.code}"
+        logger.warning("Cloudflare image generation failed: HTTP %s %s", exc.code, body[:300])
+        raise ImageGenerationError("Cloudflare image generation failed.", code, details=body) from exc
+    except Exception as exc:
+        raise ImageGenerationError("Cloudflare image generation failed.", f"cloudflare_{type(exc).__name__}", details=str(exc)) from exc
+
+    try:
+        image_b64 = (json.loads(raw.decode("utf-8")).get("result") or {}).get("image")
+    except ValueError:
+        image_b64 = None
+    if not image_b64:
+        raise ImageGenerationError(ERROR_NO_IMAGE, "cloudflare_no_image")
+    return resize_base64_png(image_b64, TARGET_IMAGE_SIZE), model_id
+
+
 # Active Stability text-to-image models on Bedrock in us-west-2, tried in this order
 # when the configured model is gone (end of life, or not offered in the region).
 logger = logging.getLogger(__name__)
@@ -185,7 +225,17 @@ def generate_image(prompt: str) -> tuple[str, str]:
     provider = (os.getenv(ENV_IMAGE_PROVIDER, DEFAULT_IMAGE_PROVIDER) or DEFAULT_IMAGE_PROVIDER).strip().lower()
     if provider == "openai":
         return _generate_with_openai(prompt)
-    return _generate_with_bedrock(prompt)
+    if provider == "bedrock":
+        return _generate_with_bedrock(prompt)
+    # Cloudflare first; Bedrock is kept as a fallback in case AWS restores access.
+    try:
+        return _generate_with_cloudflare(prompt)
+    except ImageGenerationError as cf_error:
+        try:
+            return _generate_with_bedrock(prompt)
+        except ImageGenerationError as bedrock_error:
+            bedrock_error.code = f"{cf_error.code};{bedrock_error.code}"
+            raise bedrock_error
 
 
 @api_view(["POST"])
