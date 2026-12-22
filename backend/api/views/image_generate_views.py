@@ -140,6 +140,13 @@ def _generate_with_cloudflare(prompt: str) -> tuple[str, str]:
         body = exc.read().decode("utf-8", errors="ignore")
         # 429 or a "daily free allocation" error means today's free quota is used up.
         code = "cloudflare_quota" if exc.code == 429 or "allocation" in body.lower() else f"cloudflare_http_{exc.code}"
+        try:
+            # Cloudflare explains a refusal as errors: [{"code": 7003, "message": "..."}].
+            first = (json.loads(body).get("errors") or [{}])[0]
+            if first.get("code"):
+                code += f"_{first['code']}:{str(first.get('message', ''))[:80]}"
+        except (ValueError, AttributeError, IndexError):
+            pass
         logger.warning("Cloudflare image generation failed: HTTP %s %s", exc.code, body[:300])
         raise ImageGenerationError("Cloudflare image generation failed.", code, details=body) from exc
     except Exception as exc:
