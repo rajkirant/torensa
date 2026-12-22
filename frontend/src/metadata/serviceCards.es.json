@@ -44,7 +44,7 @@
       "buscar canción escuchando",
       "identificador de canciones gratis"
     ],
-    "isActive": false,
+    "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Reproduce la canción que quieres identificar desde cualquier fuente: altavoces, TV, radio, o incluso tararéala o cántala.",

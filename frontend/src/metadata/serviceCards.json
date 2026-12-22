@@ -44,7 +44,7 @@
       "song search by listening",
       "free song identifier"
     ],
-    "isActive": false,
+    "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Play the song you want to identify from any source — speakers, TV, radio, or even hum or sing it.",
