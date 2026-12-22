@@ -1681,3 +1681,69 @@ class SongQuotaTests(TestCase):
             again = self._post()
         self.assertEqual(again.status_code, 429)
         call.assert_not_called()
+
+
+class CloudflareToolTests(TestCase):
+    env = {"CLOUDFLARE_ACCOUNT_ID": "acc", "CLOUDFLARE_API_TOKEN": "tok"}
+
+    def _reply(self, result):
+        from unittest import mock
+
+        reply = mock.MagicMock()
+        reply.__enter__.return_value.read.return_value = json.dumps({"success": True, "result": result}).encode()
+        return reply
+
+    def _post(self, url, body):
+        return Client().post(url, data=json.dumps(body), content_type="application/json")
+
+    def test_subtitles_offset_segments(self):
+        import base64
+        from unittest import mock
+
+        result = {"text": "hi there", "segments": [{"start": 0.5, "end": 2.0, "text": " hi there "}, {"start": 2, "end": 3, "text": " "}],
+                  "transcription_info": {"language": "en"}}
+        with mock.patch.dict("os.environ", self.env), mock.patch("urllib.request.urlopen", return_value=self._reply(result)) as call:
+            r = self._post("/ai/subtitles/", {"audio": base64.b64encode(b"RIFF....").decode(), "offset": 30, "language": "en"})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["segments"], [{"start": 30.5, "end": 32.0, "text": "hi there", "words": []}])
+        sent = json.loads(call.call_args.args[0].data)
+        self.assertEqual(sent["task"], "transcribe")
+        self.assertIn("whisper", call.call_args.args[0].full_url)
+
+    def test_translate_routes_indic_and_other(self):
+        from unittest import mock
+
+        with mock.patch.dict("os.environ", self.env), mock.patch(
+            "urllib.request.urlopen", return_value=self._reply({"translations": ["നമസ്കാരം"]})
+        ) as call:
+            r = self._post("/ai/translate/", {"text": "Hello", "source": "en", "target": "ml"})
+        self.assertEqual(r.json()["translation"], "നമസ്കാരം")
+        self.assertEqual(json.loads(call.call_args.args[0].data)["target_language"], "mal_Mlym")
+
+        with mock.patch.dict("os.environ", self.env), mock.patch(
+            "urllib.request.urlopen", return_value=self._reply({"translated_text": "Bonjour"})
+        ) as call:
+            r = self._post("/ai/translate/", {"text": "Hello\n\nWorld", "source": "en", "target": "fr"})
+        self.assertEqual(r.json()["translation"], "Bonjour\n\nBonjour")
+        self.assertIn("m2m100", call.call_args.args[0].full_url)
+        self.assertEqual(self._post("/ai/translate/", {"text": "x", "source": "fr", "target": "sat"}).status_code, 400)
+
+    def test_describe_image_and_quota_message(self):
+        import io
+        import urllib.error
+        from unittest import mock
+
+        image = "data:image/jpeg;base64,/9j/AAAA"
+        with mock.patch.dict("os.environ", self.env), mock.patch(
+            "urllib.request.urlopen", return_value=self._reply({"caption": "A dog on a beach."})
+        ):
+            r = self._post("/ai/describe-image/", {"image": image})
+        self.assertEqual(r.json()["text"], "A dog on a beach.")
+
+        quota = urllib.error.HTTPError("u", 429, "x", {}, io.BytesIO(b"{}"))
+        with mock.patch.dict("os.environ", self.env), mock.patch("urllib.request.urlopen", side_effect=quota), self.assertLogs(
+            "api.views.cloudflare_ai_views", level="WARNING"
+        ):
+            r = self._post("/ai/describe-image/", {"image": image, "mode": "question", "question": "What breed?"})
+        self.assertEqual(r.status_code, 429)
+        self.assertIn("tomorrow", r.json()["error"])

@@ -2811,5 +2811,157 @@
       "pdf-text-extractor",
       "json-formatter-validator"
     ]
+  },
+  {
+    "id": "subtitle-generator",
+    "component": "SubtitleGenerator",
+    "name": "Generador de subtítulos",
+    "title": "Generador de subtítulos - Subtítulos automáticos gratis en SRT y VTT",
+    "description": "Sube un vídeo o audio y descarga subtítulos sincronizados en SRT o VTT. Subtítulos con IA gratis en unos 100 idiomas, también con traducción al inglés.",
+    "path": "/subtitle-generator",
+    "ctaLabel": "Generar subtítulos",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Crea subtítulos para tus vídeos automáticamente. Arrastra un archivo MP4, MOV, MKV, WebM, MP3 o WAV y la IA escucha el habla y escribe subtítulos sincronizados. Descárgalos como SRT para YouTube, Premiere, DaVinci Resolve o VLC, o como WebVTT para reproductores web. Reconoce unos 100 idiomas y puede traducir los subtítulos al inglés. El sonido se extrae del vídeo en tu navegador, así que el vídeo nunca se sube.",
+    "categoryId": "utilities",
+    "keywords": [
+      "generador de subtitulos",
+      "subtitulos automaticos",
+      "crear subtitulos",
+      "generar srt",
+      "subtitular video",
+      "srt generador",
+      "subtitulos gratis"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Arrastra un archivo de vídeo o audio al recuadro, o toca para elegir uno.",
+      "Elige el idioma hablado o deja la detección automática.",
+      "Marca la traducción al inglés si quieres subtítulos en inglés.",
+      "Pulsa Generar subtítulos y espera a que se escriban todas las partes.",
+      "Descarga el resultado como SRT o VTT, o cópialo."
+    ],
+    "faqs": [
+      {
+        "q": "¿El generador de subtítulos es gratis?",
+        "a": "Sí, sin registro y sin marca de agua. Una cuota diaria compartida lo mantiene gratis, así que en un día con mucho uso quizá tengas que volver mañana."
+      },
+      {
+        "q": "¿Qué archivos y duraciones funcionan?",
+        "a": "La mayoría de archivos de vídeo y audio que tu navegador puede reproducir, como MP4, MOV, MKV, WebM, MP3, WAV y M4A, hasta 30 minutos y 300 MB."
+      },
+      {
+        "q": "¿Se sube mi vídeo?",
+        "a": "No. Tu navegador extrae el sonido y solo envía fragmentos cortos de audio para transcribir. Después no se guarda nada."
+      },
+      {
+        "q": "¿Puedo usar el SRT en YouTube?",
+        "a": "Sí. Sube el archivo .srt en YouTube Studio, en Subtítulos. SRT también funciona en Premiere Pro, DaVinci Resolve, CapCut y VLC."
+      }
+    ],
+    "relatedIds": [
+      "speech-to-text",
+      "video-to-audio",
+      "ai-translator"
+    ]
+  },
+  {
+    "id": "ai-translator",
+    "component": "AiTranslator",
+    "name": "Traductor con IA",
+    "title": "Traductor con IA - Traduce gratis entre unos 100 idiomas",
+    "description": "Traducción gratis con IA entre unos 100 idiomas, con un modelo dedicado para inglés a hindi, malayalam, tamil y otros idiomas de la India.",
+    "path": "/ai-translator",
+    "ctaLabel": "Abrir traductor",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Traduce texto gratis entre unos 100 idiomas, como español, inglés, francés, portugués, alemán, italiano, árabe y chino, con el modelo M2M-100 de Meta. Para inglés a idiomas de la India como hindi, malayalam o tamil se usa IndicTrans2, un modelo creado para esos idiomas. Pega hasta 5.000 caracteres, elige los idiomas y copia el resultado.",
+    "categoryId": "communication",
+    "keywords": [
+      "traductor ia",
+      "traductor",
+      "traducir gratis",
+      "traductor español ingles",
+      "traductor online",
+      "traducir texto"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige el idioma de origen y el de destino.",
+      "Escribe o pega tu texto, hasta 5.000 caracteres.",
+      "Pulsa Translate o Ctrl + Enter.",
+      "Copia la traducción o intercambia los idiomas para traducir de vuelta."
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué idiomas admite?",
+        "a": "Unos 100, entre ellos español, inglés, francés, portugués, alemán, italiano, árabe, chino, japonés y muchos idiomas de la India."
+      },
+      {
+        "q": "¿Qué tan precisa es?",
+        "a": "Buena para textos cotidianos y para entender el sentido. Los documentos legales, médicos u oficiales conviene que los revise alguien que domine el idioma."
+      },
+      {
+        "q": "¿Se guarda mi texto?",
+        "a": "No. El texto se envía para traducirlo y no se guarda."
+      }
+    ],
+    "relatedIds": [
+      "subtitle-generator",
+      "text-to-speech",
+      "image-describer"
+    ]
+  },
+  {
+    "id": "image-describer",
+    "component": "ImageDescriber",
+    "name": "Descriptor de imágenes",
+    "title": "Descriptor de imágenes - Generador de texto alternativo con IA",
+    "description": "Sube una foto y la IA la describe, escribe el texto alternativo, lee el texto que contiene o responde tus preguntas. Gratis y sin registro.",
+    "path": "/image-describer",
+    "ctaLabel": "Describir imagen",
+    "offlineEnabled": false,
+    "aiPowered": true,
+    "authRequired": false,
+    "detailedDescription": "Descubre qué hay en cualquier imagen. Sube una foto, captura de pantalla o gráfico y la IA escribe un texto alternativo corto, una descripción o una descripción detallada. Con Ask a question puedes preguntar lo que quieras sobre la imagen, por ejemplo qué texto aparece o cuántas personas hay. Las respuestas están en inglés.",
+    "categoryId": "utilities",
+    "keywords": [
+      "describir imagen",
+      "generador de texto alternativo",
+      "imagen a texto",
+      "descripcion de imagenes ia",
+      "alt text"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Sube una imagen (JPG, PNG, WebP o GIF).",
+      "Elige Short para texto alternativo, Description o Detailed.",
+      "O elige Ask a question y escribe tu pregunta sobre la imagen.",
+      "Copia la respuesta para tu web, publicación o notas."
+    ],
+    "faqs": [
+      {
+        "q": "¿Qué es el texto alternativo?",
+        "a": "Una descripción breve de la imagen que leen los lectores de pantalla y usan los buscadores. Con Short obtienes una frase para pegar."
+      },
+      {
+        "q": "¿En qué idioma son las respuestas?",
+        "a": "Las descripciones están en inglés. Puedes traducirlas al español con el Traductor con IA."
+      },
+      {
+        "q": "¿Se guardan mis imágenes?",
+        "a": "No. La imagen se reduce en tu navegador, se envía para describirla y no se guarda."
+      }
+    ],
+    "relatedIds": [
+      "image-generator",
+      "pdf-text-extractor",
+      "image-background-editor"
+    ]
   }
 ]

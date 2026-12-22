@@ -13,6 +13,7 @@ from .views.scam_trends_views import (
     scam_trends_view,
 )
 from .views.birthday_cake_views import birthday_cake_view
+from .views.cloudflare_ai_views import describe_image_view, subtitles_view, translate_view
 from .views.festival_greeting_views import (
     festival_greeting_view,
     festival_options_view,
@@ -32,6 +33,9 @@ urlpatterns = [
     path("scam-trends/weeks/", scam_trend_weeks_view),
     path("scam-trends/weeks/<str:week>/", scam_trend_week_view),
     path("birthday-cake/", birthday_cake_view),
+    path("subtitles/", subtitles_view),
+    path("translate/", translate_view),
+    path("describe-image/", describe_image_view),
     path("festival-greeting/", festival_greeting_view),
     path("festival-greeting/options/", festival_options_view),
     path("festival-greeting/template/<str:festival>/", festival_template_view),
