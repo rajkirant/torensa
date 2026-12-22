@@ -29,7 +29,7 @@ from .views.noise_remove_views import (
     noise_remove_from_r2_view,
     noise_upload_init_view,
 )
-from .views.song_identify_views import song_identify_view, song_preview_download_view
+from .views.song_identify_views import song_identify_view, song_preview_download_view, song_quota_view
 from .views.contact_views import submit_contact_message
 from .views.email_verification_views import (
     verify_email,
@@ -147,6 +147,7 @@ urlpatterns = [
     # Song identifier
     path("song-identify/", song_identify_view),
     path("song-identify/download/", song_preview_download_view),
+    path("song-identify/quota/", song_quota_view),
     # Habit tracker
     path("habits/", habits_view),
     path("habits/<int:habit_id>/", habit_delete_view),

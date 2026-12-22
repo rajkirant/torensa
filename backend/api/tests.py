@@ -1629,3 +1629,55 @@ class StudyNotesApiTests(TestCase):
         self.assertEqual(stars, {"JVM": True, "JIT": True, "GC": False})
         bad = {"groups": [{"name": "Java", "notes": [{"title": "X", "favourite": 1}]}]}
         self.assertEqual(self._send("post", "/api/study-notes/import/", bad).status_code, 400)
+
+
+class SongQuotaTests(TestCase):
+    def _post(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        return Client().post(
+            "/api/song-identify/",
+            {"audio": SimpleUploadedFile("clip.wav", b"RIFFxxxx", content_type="audio/wav")},
+        )
+
+    def _reply(self, status_code, remaining, body=None):
+        from unittest import mock
+
+        return mock.Mock(
+            status_code=status_code,
+            text="{}",
+            json=mock.Mock(return_value=body or {}),
+            headers={
+                "x-ratelimit-requests-limit": "500",
+                "x-ratelimit-requests-remaining": str(remaining),
+                "x-ratelimit-requests-reset": "86400",
+            },
+        )
+
+    def test_reports_remaining_checks_and_stops_when_used_up(self):
+        from unittest import mock
+
+        self.assertEqual(Client().get("/api/song-identify/quota/").json(), {"quota": None})
+        with mock.patch("api.views.song_identify_views.RAPIDAPI_KEY", "k"), mock.patch(
+            "api.views.song_identify_views.requests.post", return_value=self._reply(200, 41)
+        ):
+            response = self._post()
+        self.assertEqual(response.json()["quota"]["remaining"], 41)
+        self.assertEqual(response.json()["quota"]["limit"], 500)
+        self.assertEqual(Client().get("/api/song-identify/quota/").json()["quota"]["remaining"], 41)
+
+        with mock.patch("api.views.song_identify_views.RAPIDAPI_KEY", "k"), mock.patch(
+            "api.views.song_identify_views.requests.post", return_value=self._reply(429, 0)
+        ):
+            used_up = self._post()
+        self.assertEqual(used_up.status_code, 429)
+        self.assertEqual(used_up.json()["code"], "quota_used_up")
+        self.assertTrue(used_up.json()["quota"]["resetAt"])
+
+        # Until the reset, RapidAPI isn't called at all.
+        with mock.patch("api.views.song_identify_views.RAPIDAPI_KEY", "k"), mock.patch(
+            "api.views.song_identify_views.requests.post"
+        ) as call:
+            again = self._post()
+        self.assertEqual(again.status_code, 429)
+        call.assert_not_called()

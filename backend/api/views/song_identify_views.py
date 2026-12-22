@@ -1,10 +1,12 @@
 import logging
 import os
+from datetime import timedelta
 from urllib.parse import quote_plus
 
 import requests
 from django.http import HttpResponse
 from rest_framework import status
+from django.utils import timezone
 from rest_framework.decorators import api_view, parser_classes, permission_classes
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny
@@ -16,6 +18,73 @@ RAPIDAPI_KEY = os.environ.get("RAPIDAPI_KEY", "")
 SHAZAM_API_HOST = "shazam-core.p.rapidapi.com"
 
 MAX_AUDIO_SIZE = 5 * 1024 * 1024  # 5 MB
+
+QUOTA_USED_UP_MESSAGE = "All free song checks for this month have been used. Please come back after the reset."
+
+
+def _int_header(headers, name):
+    try:
+        return int(headers.get(name))
+    except (TypeError, ValueError):
+        return None
+
+
+def _quota_payload(quota):
+    if quota is None or quota.remaining is None:
+        return None
+    return {
+        "limit": quota.limit,
+        "remaining": max(quota.remaining, 0),
+        "resetAt": quota.reset_at.isoformat() if quota.reset_at else None,
+    }
+
+
+def _load_quota():
+    from ..models import SongIdQuota
+
+    try:
+        return SongIdQuota.objects.filter(pk=1).first()
+    except Exception:
+        logger.exception("Could not read the song lookup quota")
+        return None
+
+
+def _save_quota(headers, used_up=False):
+    """Store the allowance RapidAPI reports in its x-ratelimit-requests-* headers."""
+    from ..models import SongIdQuota
+
+    limit = _int_header(headers, "x-ratelimit-requests-limit")
+    remaining = 0 if used_up else _int_header(headers, "x-ratelimit-requests-remaining")
+    reset_seconds = _int_header(headers, "x-ratelimit-requests-reset")
+    if remaining is None and limit is None:
+        return _load_quota()
+    try:
+        quota, _ = SongIdQuota.objects.get_or_create(pk=1)
+        if limit is not None:
+            quota.limit = limit
+        if remaining is not None:
+            quota.remaining = remaining
+        if reset_seconds is not None:
+            quota.reset_at = timezone.now() + timedelta(seconds=reset_seconds)
+        quota.save()
+        return quota
+    except Exception:
+        logger.exception("Could not save the song lookup quota")
+        return None
+
+
+def _quota_used_up(quota):
+    if quota is None or quota.remaining is None or quota.remaining > 0:
+        return False
+    # Once the reset time has passed, try again: RapidAPI will report the new allowance.
+    return quota.reset_at is None or quota.reset_at > timezone.now()
+
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def song_quota_view(request):
+    """How many song checks are left before the allowance resets."""
+    return Response({"quota": _quota_payload(_load_quota())})
 
 
 def _is_audio_url(url: str) -> bool:
@@ -57,6 +126,13 @@ def song_identify_view(request):
             status=status.HTTP_503_SERVICE_UNAVAILABLE,
         )
 
+    quota = _load_quota()
+    if _quota_used_up(quota):
+        return Response(
+            {"error": QUOTA_USED_UP_MESSAGE, "code": "quota_used_up", "quota": _quota_payload(quota)},
+            status=status.HTTP_429_TOO_MANY_REQUESTS,
+        )
+
     try:
         audio_data = audio_file.read()
         content_type = audio_file.content_type or "audio/wav"
@@ -92,9 +168,17 @@ def song_identify_view(request):
 
         print(f"[SongID] Shazam response: status={response.status_code} body={response.text[:1000]}")
 
+        quota = _save_quota(response.headers, used_up=response.status_code == 429)
+
+        if response.status_code == 429:
+            return Response(
+                {"error": QUOTA_USED_UP_MESSAGE, "code": "quota_used_up", "quota": _quota_payload(quota)},
+                status=status.HTTP_429_TOO_MANY_REQUESTS,
+            )
+
         if response.status_code != 200:
             return Response(
-                {"error": "Recognition service returned an error. Please try again."},
+                {"error": "Recognition service returned an error. Please try again.", "quota": _quota_payload(quota)},
                 status=status.HTTP_502_BAD_GATEWAY,
             )
 
@@ -105,7 +189,11 @@ def song_identify_view(request):
 
         if not track:
             return Response(
-                {"match": False, "message": "No song match found. Try recording a longer or clearer clip."},
+                {
+                    "match": False,
+                    "message": "No song match found. Try recording a longer or clearer clip.",
+                    "quota": _quota_payload(quota),
+                },
                 status=status.HTTP_200_OK,
             )
 
@@ -196,6 +284,7 @@ def song_identify_view(request):
                 "cover_art": cover_art,
                 "preview_url": preview_url,
                 "links": links,
+                "quota": _quota_payload(quota),
             },
             status=status.HTTP_200_OK,
         )
