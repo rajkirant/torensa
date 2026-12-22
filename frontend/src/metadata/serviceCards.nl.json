@@ -2924,5 +2924,49 @@
       "pdf-text-extractor",
       "image-background-editor"
     ]
+  },
+  {
+    "id": "transit-visa-checker",
+    "component": "TransitVisaChecker",
+    "name": "Transitvisumchecker",
+    "title": "Transitvisumchecker - Heb ik een transitvisum nodig?",
+    "description": "Kies je paspoort en waar je overstapt en zie of je een transitvisum, ESTA, eTA of NZeTA nodig hebt. 18 grote knooppunten, met officiële bronnen.",
+    "path": "/transit-visa-checker",
+    "ctaLabel": "Transitvisum controleren",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Ontdek of je een visum nodig hebt om alleen over te stappen. Kies je nationaliteit en het land waar je overstapt, en de checker laat zien of je zonder visum in de transitzone kunt blijven, een luchthaventransitvisum nodig hebt, of een ESTA, eTA of NZeTA. Gedekt zijn onder meer het VK, Nederland, Duitsland, Frankrijk, de VS, Canada, Australië, Nieuw-Zeeland, de VAE, Qatar, Singapore, Hongkong en Turkije, met uitzonderingen en links naar officiële pagina's. De resultaten zijn in het Engels.",
+    "categoryId": "utilities",
+    "keywords": [
+      "transitvisum",
+      "luchthaventransitvisum",
+      "overstappen visum",
+      "schiphol transitvisum",
+      "heb ik een transitvisum nodig"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies je nationaliteit.",
+      "Kies het land of de luchthaven waar je overstapt.",
+      "Lees het resultaat: geen visum, een elektronische toestemming of een transitvisum.",
+      "Bekijk de uitzonderingen en voorwaarden en controleer alles bij je luchtvaartmaatschappij."
+    ],
+    "faqs": [
+      {
+        "q": "Wat is airside transit?",
+        "a": "Overstappen zonder door de paspoortcontrole te gaan, in de internationale transitzone. Aparte tickets, een andere luchthaven of terminal, of je bagage ophalen betekent meestal dat je het land binnenkomt."
+      },
+      {
+        "q": "Hoe actueel is dit?",
+        "a": "Elk resultaat toont wanneer de regels voor het laatst zijn gecontroleerd. Dat gebeurt elke twee weken. Controleer de regels altijd bij je luchtvaartmaatschappij."
+      }
+    ],
+    "relatedIds": [
+      "ai-translator",
+      "bmi-calculator",
+      "timer-stopwatch"
+    ]
   }
 ]

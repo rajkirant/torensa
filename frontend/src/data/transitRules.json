@@ -1,0 +1,1709 @@
+{
+ "checked": "2026-12-22",
+ "countries": [
+  {
+   "code": "AF",
+   "name": "Afghanistan"
+  },
+  {
+   "code": "AL",
+   "name": "Albania"
+  },
+  {
+   "code": "DZ",
+   "name": "Algeria"
+  },
+  {
+   "code": "AD",
+   "name": "Andorra"
+  },
+  {
+   "code": "AO",
+   "name": "Angola"
+  },
+  {
+   "code": "AG",
+   "name": "Antigua and Barbuda"
+  },
+  {
+   "code": "AR",
+   "name": "Argentina"
+  },
+  {
+   "code": "AM",
+   "name": "Armenia"
+  },
+  {
+   "code": "AU",
+   "name": "Australia"
+  },
+  {
+   "code": "AT",
+   "name": "Austria"
+  },
+  {
+   "code": "AZ",
+   "name": "Azerbaijan"
+  },
+  {
+   "code": "BS",
+   "name": "Bahamas"
+  },
+  {
+   "code": "BH",
+   "name": "Bahrain"
+  },
+  {
+   "code": "BD",
+   "name": "Bangladesh"
+  },
+  {
+   "code": "BB",
+   "name": "Barbados"
+  },
+  {
+   "code": "BY",
+   "name": "Belarus"
+  },
+  {
+   "code": "BE",
+   "name": "Belgium"
+  },
+  {
+   "code": "BZ",
+   "name": "Belize"
+  },
+  {
+   "code": "BJ",
+   "name": "Benin"
+  },
+  {
+   "code": "BM",
+   "name": "Bermuda"
+  },
+  {
+   "code": "BT",
+   "name": "Bhutan"
+  },
+  {
+   "code": "BO",
+   "name": "Bolivia"
+  },
+  {
+   "code": "BA",
+   "name": "Bosnia and Herzegovina"
+  },
+  {
+   "code": "BW",
+   "name": "Botswana"
+  },
+  {
+   "code": "BR",
+   "name": "Brazil"
+  },
+  {
+   "code": "BN",
+   "name": "Brunei"
+  },
+  {
+   "code": "BG",
+   "name": "Bulgaria"
+  },
+  {
+   "code": "BF",
+   "name": "Burkina Faso"
+  },
+  {
+   "code": "BI",
+   "name": "Burundi"
+  },
+  {
+   "code": "CV",
+   "name": "Cabo Verde"
+  },
+  {
+   "code": "KH",
+   "name": "Cambodia"
+  },
+  {
+   "code": "CM",
+   "name": "Cameroon"
+  },
+  {
+   "code": "CA",
+   "name": "Canada"
+  },
+  {
+   "code": "CF",
+   "name": "Central African Republic"
+  },
+  {
+   "code": "TD",
+   "name": "Chad"
+  },
+  {
+   "code": "CL",
+   "name": "Chile"
+  },
+  {
+   "code": "CN",
+   "name": "China"
+  },
+  {
+   "code": "CO",
+   "name": "Colombia"
+  },
+  {
+   "code": "KM",
+   "name": "Comoros"
+  },
+  {
+   "code": "CR",
+   "name": "Costa Rica"
+  },
+  {
+   "code": "HR",
+   "name": "Croatia"
+  },
+  {
+   "code": "CU",
+   "name": "Cuba"
+  },
+  {
+   "code": "CY",
+   "name": "Cyprus"
+  },
+  {
+   "code": "CZ",
+   "name": "Czechia"
+  },
+  {
+   "code": "CI",
+   "name": "Côte d'Ivoire"
+  },
+  {
+   "code": "CD",
+   "name": "DR Congo"
+  },
+  {
+   "code": "DK",
+   "name": "Denmark"
+  },
+  {
+   "code": "DJ",
+   "name": "Djibouti"
+  },
+  {
+   "code": "DM",
+   "name": "Dominica"
+  },
+  {
+   "code": "DO",
+   "name": "Dominican Republic"
+  },
+  {
+   "code": "EC",
+   "name": "Ecuador"
+  },
+  {
+   "code": "EG",
+   "name": "Egypt"
+  },
+  {
+   "code": "SV",
+   "name": "El Salvador"
+  },
+  {
+   "code": "GQ",
+   "name": "Equatorial Guinea"
+  },
+  {
+   "code": "ER",
+   "name": "Eritrea"
+  },
+  {
+   "code": "EE",
+   "name": "Estonia"
+  },
+  {
+   "code": "SZ",
+   "name": "Eswatini"
+  },
+  {
+   "code": "ET",
+   "name": "Ethiopia"
+  },
+  {
+   "code": "FJ",
+   "name": "Fiji"
+  },
+  {
+   "code": "FI",
+   "name": "Finland"
+  },
+  {
+   "code": "FR",
+   "name": "France"
+  },
+  {
+   "code": "GA",
+   "name": "Gabon"
+  },
+  {
+   "code": "GM",
+   "name": "Gambia"
+  },
+  {
+   "code": "GE",
+   "name": "Georgia"
+  },
+  {
+   "code": "DE",
+   "name": "Germany"
+  },
+  {
+   "code": "GH",
+   "name": "Ghana"
+  },
+  {
+   "code": "GR",
+   "name": "Greece"
+  },
+  {
+   "code": "GD",
+   "name": "Grenada"
+  },
+  {
+   "code": "GT",
+   "name": "Guatemala"
+  },
+  {
+   "code": "GN",
+   "name": "Guinea"
+  },
+  {
+   "code": "GW",
+   "name": "Guinea-Bissau"
+  },
+  {
+   "code": "GY",
+   "name": "Guyana"
+  },
+  {
+   "code": "HT",
+   "name": "Haiti"
+  },
+  {
+   "code": "HN",
+   "name": "Honduras"
+  },
+  {
+   "code": "HK",
+   "name": "Hong Kong (SAR passport)"
+  },
+  {
+   "code": "HU",
+   "name": "Hungary"
+  },
+  {
+   "code": "IS",
+   "name": "Iceland"
+  },
+  {
+   "code": "IN",
+   "name": "India"
+  },
+  {
+   "code": "ID",
+   "name": "Indonesia"
+  },
+  {
+   "code": "IR",
+   "name": "Iran"
+  },
+  {
+   "code": "IQ",
+   "name": "Iraq"
+  },
+  {
+   "code": "IE",
+   "name": "Ireland"
+  },
+  {
+   "code": "IL",
+   "name": "Israel"
+  },
+  {
+   "code": "IT",
+   "name": "Italy"
+  },
+  {
+   "code": "JM",
+   "name": "Jamaica"
+  },
+  {
+   "code": "JP",
+   "name": "Japan"
+  },
+  {
+   "code": "JO",
+   "name": "Jordan"
+  },
+  {
+   "code": "KZ",
+   "name": "Kazakhstan"
+  },
+  {
+   "code": "KE",
+   "name": "Kenya"
+  },
+  {
+   "code": "KI",
+   "name": "Kiribati"
+  },
+  {
+   "code": "XK",
+   "name": "Kosovo"
+  },
+  {
+   "code": "KW",
+   "name": "Kuwait"
+  },
+  {
+   "code": "KG",
+   "name": "Kyrgyzstan"
+  },
+  {
+   "code": "LA",
+   "name": "Laos"
+  },
+  {
+   "code": "LV",
+   "name": "Latvia"
+  },
+  {
+   "code": "LB",
+   "name": "Lebanon"
+  },
+  {
+   "code": "LS",
+   "name": "Lesotho"
+  },
+  {
+   "code": "LR",
+   "name": "Liberia"
+  },
+  {
+   "code": "LY",
+   "name": "Libya"
+  },
+  {
+   "code": "LI",
+   "name": "Liechtenstein"
+  },
+  {
+   "code": "LT",
+   "name": "Lithuania"
+  },
+  {
+   "code": "LU",
+   "name": "Luxembourg"
+  },
+  {
+   "code": "MO",
+   "name": "Macau (SAR passport)"
+  },
+  {
+   "code": "MG",
+   "name": "Madagascar"
+  },
+  {
+   "code": "MW",
+   "name": "Malawi"
+  },
+  {
+   "code": "MY",
+   "name": "Malaysia"
+  },
+  {
+   "code": "MV",
+   "name": "Maldives"
+  },
+  {
+   "code": "ML",
+   "name": "Mali"
+  },
+  {
+   "code": "MT",
+   "name": "Malta"
+  },
+  {
+   "code": "MH",
+   "name": "Marshall Islands"
+  },
+  {
+   "code": "MR",
+   "name": "Mauritania"
+  },
+  {
+   "code": "MU",
+   "name": "Mauritius"
+  },
+  {
+   "code": "MX",
+   "name": "Mexico"
+  },
+  {
+   "code": "FM",
+   "name": "Micronesia"
+  },
+  {
+   "code": "MD",
+   "name": "Moldova"
+  },
+  {
+   "code": "MC",
+   "name": "Monaco"
+  },
+  {
+   "code": "MN",
+   "name": "Mongolia"
+  },
+  {
+   "code": "ME",
+   "name": "Montenegro"
+  },
+  {
+   "code": "MA",
+   "name": "Morocco"
+  },
+  {
+   "code": "MZ",
+   "name": "Mozambique"
+  },
+  {
+   "code": "MM",
+   "name": "Myanmar"
+  },
+  {
+   "code": "NA",
+   "name": "Namibia"
+  },
+  {
+   "code": "NR",
+   "name": "Nauru"
+  },
+  {
+   "code": "NP",
+   "name": "Nepal"
+  },
+  {
+   "code": "NL",
+   "name": "Netherlands"
+  },
+  {
+   "code": "NZ",
+   "name": "New Zealand"
+  },
+  {
+   "code": "NI",
+   "name": "Nicaragua"
+  },
+  {
+   "code": "NE",
+   "name": "Niger"
+  },
+  {
+   "code": "NG",
+   "name": "Nigeria"
+  },
+  {
+   "code": "KP",
+   "name": "North Korea"
+  },
+  {
+   "code": "MK",
+   "name": "North Macedonia"
+  },
+  {
+   "code": "NO",
+   "name": "Norway"
+  },
+  {
+   "code": "OM",
+   "name": "Oman"
+  },
+  {
+   "code": "PK",
+   "name": "Pakistan"
+  },
+  {
+   "code": "PW",
+   "name": "Palau"
+  },
+  {
+   "code": "PS",
+   "name": "Palestine"
+  },
+  {
+   "code": "PA",
+   "name": "Panama"
+  },
+  {
+   "code": "PG",
+   "name": "Papua New Guinea"
+  },
+  {
+   "code": "PY",
+   "name": "Paraguay"
+  },
+  {
+   "code": "PE",
+   "name": "Peru"
+  },
+  {
+   "code": "PH",
+   "name": "Philippines"
+  },
+  {
+   "code": "PL",
+   "name": "Poland"
+  },
+  {
+   "code": "PT",
+   "name": "Portugal"
+  },
+  {
+   "code": "QA",
+   "name": "Qatar"
+  },
+  {
+   "code": "CG",
+   "name": "Republic of the Congo"
+  },
+  {
+   "code": "RO",
+   "name": "Romania"
+  },
+  {
+   "code": "RU",
+   "name": "Russia"
+  },
+  {
+   "code": "RW",
+   "name": "Rwanda"
+  },
+  {
+   "code": "KN",
+   "name": "Saint Kitts and Nevis"
+  },
+  {
+   "code": "LC",
+   "name": "Saint Lucia"
+  },
+  {
+   "code": "VC",
+   "name": "Saint Vincent and the Grenadines"
+  },
+  {
+   "code": "WS",
+   "name": "Samoa"
+  },
+  {
+   "code": "SM",
+   "name": "San Marino"
+  },
+  {
+   "code": "ST",
+   "name": "Sao Tome and Principe"
+  },
+  {
+   "code": "SA",
+   "name": "Saudi Arabia"
+  },
+  {
+   "code": "SN",
+   "name": "Senegal"
+  },
+  {
+   "code": "RS",
+   "name": "Serbia"
+  },
+  {
+   "code": "SC",
+   "name": "Seychelles"
+  },
+  {
+   "code": "SL",
+   "name": "Sierra Leone"
+  },
+  {
+   "code": "SG",
+   "name": "Singapore"
+  },
+  {
+   "code": "SK",
+   "name": "Slovakia"
+  },
+  {
+   "code": "SI",
+   "name": "Slovenia"
+  },
+  {
+   "code": "SB",
+   "name": "Solomon Islands"
+  },
+  {
+   "code": "SO",
+   "name": "Somalia"
+  },
+  {
+   "code": "ZA",
+   "name": "South Africa"
+  },
+  {
+   "code": "KR",
+   "name": "South Korea"
+  },
+  {
+   "code": "SS",
+   "name": "South Sudan"
+  },
+  {
+   "code": "ES",
+   "name": "Spain"
+  },
+  {
+   "code": "LK",
+   "name": "Sri Lanka"
+  },
+  {
+   "code": "SD",
+   "name": "Sudan"
+  },
+  {
+   "code": "SR",
+   "name": "Suriname"
+  },
+  {
+   "code": "SE",
+   "name": "Sweden"
+  },
+  {
+   "code": "CH",
+   "name": "Switzerland"
+  },
+  {
+   "code": "SY",
+   "name": "Syria"
+  },
+  {
+   "code": "TW",
+   "name": "Taiwan"
+  },
+  {
+   "code": "TJ",
+   "name": "Tajikistan"
+  },
+  {
+   "code": "TZ",
+   "name": "Tanzania"
+  },
+  {
+   "code": "TH",
+   "name": "Thailand"
+  },
+  {
+   "code": "TL",
+   "name": "Timor-Leste"
+  },
+  {
+   "code": "TG",
+   "name": "Togo"
+  },
+  {
+   "code": "TO",
+   "name": "Tonga"
+  },
+  {
+   "code": "TT",
+   "name": "Trinidad and Tobago"
+  },
+  {
+   "code": "TN",
+   "name": "Tunisia"
+  },
+  {
+   "code": "TM",
+   "name": "Turkmenistan"
+  },
+  {
+   "code": "TV",
+   "name": "Tuvalu"
+  },
+  {
+   "code": "TR",
+   "name": "Türkiye"
+  },
+  {
+   "code": "UG",
+   "name": "Uganda"
+  },
+  {
+   "code": "UA",
+   "name": "Ukraine"
+  },
+  {
+   "code": "AE",
+   "name": "United Arab Emirates"
+  },
+  {
+   "code": "GB",
+   "name": "United Kingdom"
+  },
+  {
+   "code": "US",
+   "name": "United States"
+  },
+  {
+   "code": "UY",
+   "name": "Uruguay"
+  },
+  {
+   "code": "UZ",
+   "name": "Uzbekistan"
+  },
+  {
+   "code": "VU",
+   "name": "Vanuatu"
+  },
+  {
+   "code": "VA",
+   "name": "Vatican City"
+  },
+  {
+   "code": "VE",
+   "name": "Venezuela"
+  },
+  {
+   "code": "VN",
+   "name": "Vietnam"
+  },
+  {
+   "code": "YE",
+   "name": "Yemen"
+  },
+  {
+   "code": "ZM",
+   "name": "Zambia"
+  },
+  {
+   "code": "ZW",
+   "name": "Zimbabwe"
+  }
+ ],
+ "hubs": [
+  {
+   "id": "uk",
+   "label": "United Kingdom (London Heathrow, Manchester)",
+   "airports": "LHR, MAN",
+   "kind": "list",
+   "airsideVisa": [
+    "AF",
+    "AL",
+    "AO",
+    "BD",
+    "BI",
+    "BW",
+    "BY",
+    "CD",
+    "CG",
+    "CI",
+    "CM",
+    "CN",
+    "CO",
+    "DM",
+    "DZ",
+    "EG",
+    "ER",
+    "ET",
+    "GE",
+    "GH",
+    "GM",
+    "GN",
+    "GW",
+    "HN",
+    "IN",
+    "IQ",
+    "IR",
+    "JM",
+    "JO",
+    "KE",
+    "LB",
+    "LC",
+    "LK",
+    "LR",
+    "LS",
+    "LY",
+    "MD",
+    "MK",
+    "MM",
+    "MN",
+    "MW",
+    "NA",
+    "NG",
+    "NI",
+    "NP",
+    "NR",
+    "PK",
+    "PS",
+    "RS",
+    "RU",
+    "RW",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "SV",
+    "SY",
+    "SZ",
+    "TL",
+    "TR",
+    "TT",
+    "TZ",
+    "UG",
+    "VE",
+    "VN",
+    "VU",
+    "XK",
+    "YE",
+    "ZA",
+    "ZW"
+   ],
+   "visaName": "Direct Airside Transit Visa (DATV)",
+   "exemptions": [
+    "A valid visa for Australia, Canada, New Zealand or the USA (or one used in the last 6 months on the same trip)",
+    "A permanent residence permit from Australia, Canada, New Zealand or the USA (including a US green card)",
+    "An EEA or Swiss residence permit, or an EEA or Swiss category D visa",
+    "Diplomatic or service passport holders of some countries"
+   ],
+   "conditions": [
+    "Airside transit means arriving and leaving by air, with an onward flight from the same airport, without passing UK border control. You can't transit airside to Ireland.",
+    "Visa-free nationalities who stay airside don't need an ETA. If you pass through UK border control, ETA or visa rules for entry apply."
+   ],
+   "landside": "Passing through UK border control (to change airports or collect bags) needs a Visitor in Transit visa if you're a visa national, or an ETA if you're from an ETA country.",
+   "sources": [
+    {
+     "label": "GOV.UK: UK visa requirements for international carriers",
+     "url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers"
+    },
+    {
+     "label": "GOV.UK: Visa to pass through the UK in transit",
+     "url": "https://www.gov.uk/transit-visa"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "germany",
+   "label": "Germany (Frankfurt, Munich, Berlin, Düsseldorf, Hamburg)",
+   "airports": "FRA, MUC, BER, DUS, HAM",
+   "kind": "list",
+   "airsideVisa": [
+    "AF",
+    "BD",
+    "CD",
+    "CU",
+    "ER",
+    "ET",
+    "GH",
+    "IQ",
+    "IR",
+    "JO",
+    "LB",
+    "LK",
+    "ML",
+    "NG",
+    "PK",
+    "SD",
+    "SO",
+    "SS",
+    "SY",
+    "TR"
+   ],
+   "visaName": "airport transit visa (Schengen type A)",
+   "exemptions": [
+    "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+    "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+    "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+    "A UK residence permit (a UK visa does not count)",
+    "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+   ],
+   "conditions": [
+    "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+    "Only Frankfurt, Munich, Berlin Brandenburg, Düsseldorf and Hamburg have international transit areas. Jordanians with a visa for Australia, Israel or New Zealand who connect within 12 hours are exempt."
+   ],
+   "landside": "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities).",
+   "sources": [
+    {
+     "label": "Federal Foreign Office: Transit at a German airport",
+     "url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit-606710"
+    },
+    {
+     "label": "EU Visa Code Handbook, Annex 7B (national lists)",
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "netherlands",
+   "label": "Netherlands (Amsterdam Schiphol)",
+   "airports": "AMS",
+   "kind": "list",
+   "airsideVisa": [
+    "AF",
+    "BD",
+    "CD",
+    "CF",
+    "CU",
+    "ER",
+    "ET",
+    "GH",
+    "GN",
+    "GW",
+    "IQ",
+    "IR",
+    "LK",
+    "MR",
+    "NG",
+    "NP",
+    "PK",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "SY",
+    "TD",
+    "TR",
+    "YE"
+   ],
+   "visaName": "airport transit visa (Schengen type A)",
+   "exemptions": [
+    "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+    "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+    "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+    "A UK residence permit (a UK visa does not count)",
+    "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+   ],
+   "conditions": [
+    "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa."
+   ],
+   "landside": "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities).",
+   "sources": [
+    {
+     "label": "Netherlands Worldwide: Airport transit visa",
+     "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required-transit-netherlands"
+    },
+    {
+     "label": "EU Visa Code Handbook, Annex 7B (national lists)",
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "france",
+   "label": "France (Paris Charles de Gaulle)",
+   "airports": "CDG, ORY",
+   "kind": "list",
+   "airsideVisa": [
+    "AF",
+    "AO",
+    "BD",
+    "BO",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "CU",
+    "DO",
+    "ER",
+    "ET",
+    "GH",
+    "GN",
+    "HT",
+    "IQ",
+    "IR",
+    "LK",
+    "ML",
+    "MR",
+    "NG",
+    "NP",
+    "PH",
+    "PK",
+    "RU",
+    "SD",
+    "SL",
+    "SN",
+    "SO",
+    "SS",
+    "SY",
+    "TD",
+    "TG",
+    "TR",
+    "UZ"
+   ],
+   "visaName": "airport transit visa (Schengen type A)",
+   "exemptions": [
+    "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+    "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+    "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+    "A UK residence permit (a UK visa does not count)",
+    "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+   ],
+   "conditions": [
+    "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+    "Russian citizens only need it when arriving from Armenia, Azerbaijan, Georgia, Ukraine, Belarus, Moldova, Türkiye or Egypt, and Filipino seafarers with a seafarer's ID are exempt. Paris Orly has limited airside connections, so check with your airline."
+   ],
+   "landside": "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities).",
+   "sources": [
+    {
+     "label": "France-Visas: Airport transit visa",
+     "url": "https://france-visas.gouv.fr/en/airport-transit-visa"
+    },
+    {
+     "label": "EU Visa Code Handbook, Annex 7B (national lists)",
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "schengen",
+   "label": "Other Schengen airports (Rome, Madrid, Zurich, Vienna, etc.)",
+   "airports": "FCO, MAD, ZRH, VIE and others",
+   "kind": "list",
+   "airsideVisa": [
+    "AF",
+    "BD",
+    "CD",
+    "ER",
+    "ET",
+    "GH",
+    "IQ",
+    "IR",
+    "LK",
+    "NG",
+    "PK",
+    "SO"
+   ],
+   "visaName": "airport transit visa (Schengen type A)",
+   "exemptions": [
+    "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+    "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+    "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+    "A UK residence permit (a UK visa does not count)",
+    "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+   ],
+   "conditions": [
+    "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+    "This uses the common EU list only. Spain, Italy, Switzerland, Austria and other countries add their own nationalities, so check that country's list too."
+   ],
+   "landside": "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities).",
+   "sources": [
+    {
+     "label": "European Commission: Visa policy (airport transit visa lists)",
+     "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "usa",
+   "label": "United States (any airport)",
+   "airports": "JFK, LAX, SFO, ORD and others",
+   "kind": "usa",
+   "vwp": [
+    "AD",
+    "AT",
+    "AU",
+    "BE",
+    "BN",
+    "CH",
+    "CL",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IL",
+    "IS",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MC",
+    "MT",
+    "NL",
+    "NO",
+    "NZ",
+    "PL",
+    "PT",
+    "QA",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SM",
+    "TW"
+   ],
+   "visaFree": [
+    "CA",
+    "BM"
+   ],
+   "conditions": [
+    "The US has no airside transit area, so every connecting passenger goes through US immigration, even on a short layover."
+   ],
+   "sources": [
+    {
+     "label": "US State Department: Transit visa",
+     "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html"
+    },
+    {
+     "label": "US State Department: Visa Waiver Program",
+     "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "canada",
+   "label": "Canada (Toronto, Vancouver, Montréal, Calgary)",
+   "airports": "YYZ, YVR, YUL, YYC",
+   "kind": "canada",
+   "eta": [
+    "AD",
+    "AE",
+    "AT",
+    "AU",
+    "BB",
+    "BE",
+    "BG",
+    "BN",
+    "BS",
+    "CH",
+    "CL",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HK",
+    "HR",
+    "HU",
+    "IE",
+    "IL",
+    "IS",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MC",
+    "MT",
+    "NL",
+    "NO",
+    "NZ",
+    "PG",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "SB",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SM",
+    "TW",
+    "VA",
+    "WS"
+   ],
+   "etaConditional": [
+    "AG",
+    "AR",
+    "BR",
+    "CR",
+    "ID",
+    "KN",
+    "LC",
+    "MA",
+    "MX",
+    "MY",
+    "PA",
+    "PH",
+    "SC",
+    "TH",
+    "TT",
+    "UY",
+    "VC"
+   ],
+   "twov": [
+    "CN",
+    "ID",
+    "PH",
+    "TH",
+    "TW"
+   ],
+   "conditions": [
+    "A Canadian transit visa covers connections of 48 hours or less between two international flights."
+   ],
+   "sources": [
+    {
+     "label": "IRCC: Transit through Canada",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html"
+    },
+    {
+     "label": "IRCC: Entry requirements by country",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html"
+    },
+    {
+     "label": "IRCC: Transit Without Visa Program",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/without-visa/eligibility.html"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "australia",
+   "label": "Australia (Sydney, Melbourne, Brisbane, Perth)",
+   "airports": "SYD, MEL, BNE, PER",
+   "kind": "australia",
+   "twov": [
+    "AD",
+    "AE",
+    "AR",
+    "AT",
+    "BE",
+    "BG",
+    "BN",
+    "CA",
+    "CH",
+    "CL",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FJ",
+    "FM",
+    "FR",
+    "GB",
+    "GR",
+    "HK",
+    "HR",
+    "HU",
+    "ID",
+    "IE",
+    "IS",
+    "IT",
+    "JP",
+    "KI",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MC",
+    "MH",
+    "MT",
+    "MX",
+    "MY",
+    "NL",
+    "NO",
+    "NR",
+    "NZ",
+    "OM",
+    "PG",
+    "PH",
+    "PL",
+    "PT",
+    "PW",
+    "QA",
+    "RO",
+    "SB",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SM",
+    "TH",
+    "TO",
+    "TV",
+    "TW",
+    "US",
+    "UY",
+    "VA",
+    "VU",
+    "WS",
+    "ZA"
+   ],
+   "conditions": [
+    "Transit without a visa needs all of these: arrive by air, a confirmed onward flight to a third country within 8 hours, documents for your destination, and staying in the transit lounge without clearing immigration.",
+    "Some Australian airports have limited transit facilities, so you may have to clear immigration and need a visa anyway."
+   ],
+   "sources": [
+    {
+     "label": "Home Affairs: Transit without visa",
+     "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771/travellers-eligible-to-transit-without-visa"
+    },
+    {
+     "label": "Home Affairs: Transit visa (subclass 771)",
+     "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "newzealand",
+   "label": "New Zealand (Auckland)",
+   "airports": "AKL",
+   "kind": "newzealand",
+   "transitWaiver": [
+    "BM",
+    "BO",
+    "BS",
+    "CN",
+    "CO",
+    "CR",
+    "EC",
+    "FJ",
+    "FM",
+    "ID",
+    "KI",
+    "MH",
+    "NR",
+    "PA",
+    "PE",
+    "PG",
+    "PH",
+    "PW",
+    "PY",
+    "SB",
+    "TH",
+    "TO",
+    "TV",
+    "VE",
+    "VU",
+    "WS"
+   ],
+   "visaWaiver": [
+    "AD",
+    "AE",
+    "AR",
+    "AT",
+    "BE",
+    "BG",
+    "BH",
+    "BN",
+    "BR",
+    "CA",
+    "CH",
+    "CL",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GR",
+    "HK",
+    "HR",
+    "HU",
+    "IE",
+    "IL",
+    "IS",
+    "IT",
+    "JP",
+    "KR",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MC",
+    "MO",
+    "MT",
+    "MU",
+    "MX",
+    "MY",
+    "NL",
+    "NO",
+    "OM",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "SA",
+    "SC",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "SM",
+    "TW",
+    "US",
+    "UY",
+    "VA"
+   ],
+   "conditions": [
+    "Auckland is the only New Zealand airport where you can transit. You must stay in the transit area for no more than 24 hours.",
+    "Passengers travelling to or from Australia can usually transit with an NZeTA instead of a transit visa."
+   ],
+   "sources": [
+    {
+     "label": "Immigration NZ: Transit visa",
+     "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/transit-visa"
+    },
+    {
+     "label": "Immigration NZ: Transit visa waiver countries",
+     "url": "https://www.immigration.govt.nz/visit/transiting-through-new-zealand/transit-visa-waiver-countries-and-territories/"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "uae",
+   "label": "United Arab Emirates (Dubai, Abu Dhabi)",
+   "airports": "DXB, AUH",
+   "kind": "open",
+   "headline": "No visa needed if you stay in the transit area.",
+   "conditions": [
+    "Your onward flight must leave from the same airport. Connecting between Dubai International (DXB) and Al Maktoum (DWC) means entering the UAE.",
+    "To leave the airport, you need visa-free entry, a visa on arrival, or a 48 or 96 hour transit visa arranged through a UAE airline."
+   ],
+   "sources": [
+    {
+     "label": "UAE Government portal: Transit visa",
+     "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/transit-visa"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "qatar",
+   "label": "Qatar (Doha Hamad)",
+   "airports": "DOH",
+   "kind": "open",
+   "headline": "No visa needed if you stay in the transit area.",
+   "conditions": [
+    "To leave the airport on a layover, check Visit Qatar: many nationalities enter visa-free, and Qatar Airways passengers can get a transit visa for up to 96 hours."
+   ],
+   "sources": [
+    {
+     "label": "Visit Qatar: Visas",
+     "url": "https://visitqatar.com/intl-en/plan-your-trip/visas"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "singapore",
+   "label": "Singapore (Changi)",
+   "airports": "SIN",
+   "kind": "open",
+   "headline": "No visa needed if you stay in the transit area.",
+   "conditions": [
+    "You need your onward boarding pass, or be able to get it at a transfer desk inside the transit area.",
+    "Most low-cost connections, separate tickets and a visit to Jewel mean clearing immigration, where Singapore's entry rules apply."
+   ],
+   "sources": [
+    {
+     "label": "ICA Singapore: Transiting through Singapore",
+     "url": "https://www.ica.gov.sg/enter-transit-depart/transiting-singapore"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "hongkong",
+   "label": "Hong Kong",
+   "airports": "HKG",
+   "kind": "list",
+   "airsideVisa": [
+    "AF",
+    "AO",
+    "BD",
+    "BI",
+    "CD",
+    "CF",
+    "CG",
+    "CI",
+    "CM",
+    "ER",
+    "ET",
+    "GH",
+    "GM",
+    "GW",
+    "IQ",
+    "IR",
+    "KP",
+    "LK",
+    "LR",
+    "LY",
+    "NG",
+    "PK",
+    "RW",
+    "SD",
+    "SL",
+    "SO",
+    "SS",
+    "SY",
+    "SZ",
+    "TG",
+    "YE"
+   ],
+   "visaName": "Hong Kong visa (needed even for airside transit)",
+   "exemptions": [
+    "Diplomatic and official passport holders of some listed countries"
+   ],
+   "conditions": [
+    "Other nationalities can transit airside without a visa as long as they stay in the airport transit area."
+   ],
+   "landside": "Leaving the transit area means entering Hong Kong, where Hong Kong's entry rules apply.",
+   "sources": [
+    {
+     "label": "Hong Kong Immigration Department: Visit and transit visas",
+     "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "turkey",
+   "label": "Türkiye (Istanbul)",
+   "airports": "IST, SAW",
+   "kind": "open",
+   "headline": "Usually no visa if you stay in the transit area.",
+   "exceptions": {
+    "codes": [
+     "AF",
+     "BF",
+     "CM",
+     "GN",
+     "IN",
+     "MR",
+     "NP",
+     "SO",
+     "TD",
+     "YE"
+    ],
+    "text": "If you're flying on to Mexico, Panama, Colombia or Venezuela through Istanbul Airport, you need a free electronic airport transit visa from evisa.gov.tr before you travel."
+   },
+   "conditions": [
+    "Connecting between Istanbul Airport (IST) and Sabiha Gökçen (SAW) means entering Türkiye."
+   ],
+   "sources": [
+    {
+     "label": "Republic of Türkiye e-Visa",
+     "url": "https://www.evisa.gov.tr/en/"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "malaysia",
+   "label": "Malaysia (Kuala Lumpur)",
+   "airports": "KUL",
+   "kind": "open",
+   "headline": "No visa needed if you stay in the transit area for under 24 hours.",
+   "conditions": [
+    "KLIA (Terminal 1) and KLIA2 are separate. Moving between them, or a self-transfer on AirAsia, means clearing immigration, where Malaysia's entry rules apply."
+   ],
+   "sources": [
+    {
+     "label": "Immigration Department of Malaysia",
+     "url": "https://www.imi.gov.my/"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "thailand",
+   "label": "Thailand (Bangkok)",
+   "airports": "BKK, DMK",
+   "kind": "open",
+   "headline": "No visa needed if you stay in the transit area for under 12 hours.",
+   "conditions": [
+    "Longer layovers, or connecting between Suvarnabhumi (BKK) and Don Mueang (DMK), mean entering Thailand under its entry rules (or a transit visa)."
+   ],
+   "sources": [
+    {
+     "label": "Ministry of Foreign Affairs of Thailand: Transit visa",
+     "url": "https://image.mfa.go.th/mfa/0/n3gTFT2TOE/Visa_Requirements/Transit_Visa_(TS).pdf"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "china",
+   "label": "China (Beijing, Shanghai, Guangzhou)",
+   "airports": "PEK, PKX, PVG, CAN",
+   "kind": "open",
+   "headline": "No visa needed for a direct transit of up to 24 hours, staying in the airport.",
+   "conditions": [
+    "The 24-hour rule needs a confirmed onward ticket to a third country or region.",
+    "Citizens of 57 countries can also leave the airport for up to 240 hours (10 days) under the visa-free transit policy, through 65 designated ports."
+   ],
+   "sources": [
+    {
+     "label": "National Immigration Administration: Visa-free transit policies",
+     "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+    }
+   ],
+   "checked": "2026-12-22"
+  },
+  {
+   "id": "japan",
+   "label": "Japan (Tokyo Narita, Haneda, Osaka)",
+   "airports": "NRT, HND, KIX",
+   "kind": "open",
+   "headline": "No visa needed if you stay in the transit area with a same-day connection.",
+   "conditions": [
+    "Leaving the airport, even for a few hours, needs a visa unless your nationality is visa-exempt for Japan."
+   ],
+   "sources": [
+    {
+     "label": "Embassy of Japan: Visa Q&A (transit)",
+     "url": "https://www.hk.emb-japan.go.jp/itpr_en/visa_Q_A.html"
+    }
+   ],
+   "checked": "2026-12-22"
+  }
+ ]
+}

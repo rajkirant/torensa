@@ -5,6 +5,7 @@ import PhotoLibraryIcon from "@mui/icons-material/PhotoLibrary";
 import MenuBookIcon from "@mui/icons-material/MenuBook";
 import TranslateIcon from "@mui/icons-material/Translate";
 import ImageSearchIcon from "@mui/icons-material/ImageSearch";
+import ConnectingAirportsIcon from "@mui/icons-material/ConnectingAirports";
 import QrCodeIcon from "@mui/icons-material/QrCode";
 import ShareIcon from "@mui/icons-material/Share";
 import BarcodeReaderIcon from "@mui/icons-material/BarcodeReader";
@@ -108,4 +109,5 @@ export const toolIcons: Record<string, SvgIconComponent> = {
   "subtitle-generator": SubtitlesIcon,
   "ai-translator": TranslateIcon,
   "image-describer": ImageSearchIcon,
+  "transit-visa-checker": ConnectingAirportsIcon,
 };

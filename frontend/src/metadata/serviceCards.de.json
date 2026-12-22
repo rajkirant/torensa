@@ -2949,5 +2949,49 @@
       "pdf-text-extractor",
       "image-background-editor"
     ]
+  },
+  {
+    "id": "transit-visa-checker",
+    "component": "TransitVisaChecker",
+    "name": "Transitvisum-Checker",
+    "title": "Transitvisum-Checker - Brauche ich ein Transitvisum?",
+    "description": "Wählen Sie Ihren Pass und den Umsteigeort und sehen Sie, ob Sie ein Transitvisum, ESTA, eTA oder NZeTA brauchen. 18 große Drehkreuze, mit offiziellen Quellen.",
+    "path": "/transit-visa-checker",
+    "ctaLabel": "Transitvisum prüfen",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Finden Sie heraus, ob Sie nur zum Umsteigen ein Visum brauchen. Wählen Sie Ihre Staatsangehörigkeit und das Land, in dem Sie umsteigen, und der Checker zeigt, ob Sie ohne Visum im Transitbereich bleiben können, ein Flughafentransitvisum brauchen oder eine ESTA, eTA oder NZeTA. Abgedeckt sind Großbritannien, Deutschland, die Niederlande, Frankreich und weitere Schengen-Staaten, die USA, Kanada, Australien, Neuseeland, die VAE, Katar, Singapur, Hongkong, die Türkei, Malaysia, Thailand, China und Japan, jeweils mit Ausnahmen und Links zu den offiziellen Seiten. Die Ergebnisse sind auf Englisch.",
+    "categoryId": "utilities",
+    "keywords": [
+      "transitvisum",
+      "flughafentransitvisum",
+      "brauche ich ein transitvisum",
+      "umsteigen visum",
+      "transitvisum frankfurt"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Wählen Sie Ihre Staatsangehörigkeit.",
+      "Wählen Sie das Land oder den Flughafen, in dem Sie umsteigen.",
+      "Lesen Sie das Ergebnis: kein Visum, eine elektronische Genehmigung oder ein Transitvisum.",
+      "Prüfen Sie Ausnahmen und Bedingungen und bestätigen Sie alles vor dem Flug bei Ihrer Airline."
+    ],
+    "faqs": [
+      {
+        "q": "Was bedeutet Transit im Transitbereich?",
+        "a": "Umsteigen ohne Passkontrolle, im internationalen Bereich des Flughafens. Getrennte Tickets, Flughafen- oder Terminalwechsel oder das Abholen von Gepäck bedeuten meist eine Einreise."
+      },
+      {
+        "q": "Wie aktuell sind die Angaben?",
+        "a": "Jedes Ergebnis zeigt das Datum der letzten Prüfung anhand der offiziellen Quellen, die alle zwei Wochen wiederholt wird. Bestätigen Sie die Regeln immer bei Ihrer Airline."
+      }
+    ],
+    "relatedIds": [
+      "ai-translator",
+      "bmi-calculator",
+      "timer-stopwatch"
+    ]
   }
 ]
