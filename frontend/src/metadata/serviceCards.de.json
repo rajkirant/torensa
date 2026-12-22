@@ -50,7 +50,7 @@
       "song finden",
       "kostenlos song erkennen"
     ],
-    "isActive": false,
+    "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
       "Spielen Sie den Song ab, den Sie erkennen möchten – aus Lautsprechern, TV, Radio, oder summen bzw. singen Sie ihn einfach.",
