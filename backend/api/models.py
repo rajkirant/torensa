@@ -520,3 +520,16 @@ class ScamTrendSnapshot(models.Model):
 
     def __str__(self):
         return f"{self.edition} scam trends at {self.created_at:%Y-%m-%d %H:%M}"
+
+
+class SongIdQuota(models.Model):
+    """The Song Identifier's shared lookup allowance, as RapidAPI last reported it.
+
+    One row (id=1). Every lookup's response headers update it, so the page can
+    show how many checks are left and when the allowance resets.
+    """
+
+    limit = models.IntegerField(null=True, blank=True)
+    remaining = models.IntegerField(null=True, blank=True)
+    reset_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)

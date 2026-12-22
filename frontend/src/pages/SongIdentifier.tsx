@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -37,6 +37,21 @@ interface SongResult {
   preview_url?: string;
   links?: Record<string, string>;
   message?: string;
+  quota?: SongQuota | null;
+}
+
+// The site's shared allowance of song checks, as the lookup service reports it.
+interface SongQuota {
+  limit: number | null;
+  remaining: number;
+  resetAt: string | null;
+}
+
+function formatResetDate(resetAt: string | null): string {
+  if (!resetAt) return "";
+  const date = new Date(resetAt);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -121,6 +136,21 @@ export default function SongIdentifier() {
   const [identifying, setIdentifying] = useState(false);
   const [result, setResult] = useState<SongResult | null>(null);
   const [elapsed, setElapsed] = useState(0);
+  const [quota, setQuota] = useState<SongQuota | null>(null);
+
+  useEffect(() => {
+    apiFetch("/api/song-identify/quota/")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.quota) setQuota(data.quota);
+      })
+      .catch(() => {});
+  }, []);
+
+  const quotaUsedUp =
+    quota !== null &&
+    quota.remaining <= 0 &&
+    (!quota.resetAt || new Date(quota.resetAt).getTime() > Date.now());
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -174,6 +204,7 @@ export default function SongIdentifier() {
         });
 
         const data: SongResult = await response.json();
+        if (data.quota) setQuota(data.quota);
 
         if (!response.ok) {
           setError((data as any).error || "Identification failed.");
@@ -317,7 +348,7 @@ export default function SongIdentifier() {
         >
           <IconButton
             onClick={listening ? stopListening : startListening}
-            disabled={identifying}
+            disabled={identifying || (quotaUsedUp && !listening)}
             sx={{
               width: 120,
               height: 120,
@@ -365,13 +396,39 @@ export default function SongIdentifier() {
             </Typography>
           )}
 
-          {!listening && !identifying && (
+          {!listening && !identifying && !quotaUsedUp && (
             <Typography
               variant="body2"
               color="text.secondary"
               sx={{ textAlign: "center", maxWidth: 400 }}
             >
               Play a song near your microphone and tap the button to identify it.
+            </Typography>
+          )}
+
+          {quota && !quotaUsedUp && (
+            <Chip
+              size="small"
+              variant="outlined"
+              color={quota.remaining <= 10 ? "warning" : "default"}
+              label={
+                quota.limit
+                  ? `${quota.remaining} of ${quota.limit} free checks left this month`
+                  : `${quota.remaining} free checks left this month`
+              }
+            />
+          )}
+
+          {quotaUsedUp && (
+            <Typography
+              variant="body2"
+              color="warning.main"
+              sx={{ textAlign: "center", maxWidth: 420 }}
+            >
+              All free song checks for this month have been used.{" "}
+              {formatResetDate(quota?.resetAt ?? null)
+                ? `Please come back on ${formatResetDate(quota?.resetAt ?? null)}, when they reset.`
+                : "Please come back next month, when they reset."}
             </Typography>
           )}
         </Box>
