@@ -245,6 +245,26 @@ def translate_view(request):
 # ───────────────────────── Image Describer ─────────────────────────
 
 
+def _moondream_text(result) -> str:
+    """The answer or caption, wherever this model version puts it."""
+    if isinstance(result, str):
+        return result
+    if not isinstance(result, dict):
+        return ""
+    for key in ("answer", "caption", "response", "text", "output"):
+        value = result.get(key)
+        if isinstance(value, str) and value.strip():
+            return value
+        if isinstance(value, dict):
+            nested = _moondream_text(value)
+            if nested:
+                return nested
+    inner = result.get("result")
+    if inner is not None and inner is not result:
+        return _moondream_text(inner)
+    return ""
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def describe_image_view(request):
@@ -273,8 +293,11 @@ def describe_image_view(request):
         result = run_model(MOONDREAM_MODEL, body, timeout=90)
     except CloudflareAIError as exc:
         return _error_response(exc)
-    text = (result.get("answer") or result.get("caption") or "") if isinstance(result, dict) else ""
-    text = str(text).strip()
+    text = str(_moondream_text(result)).strip()
     if not text:
-        return Response({"error": ERROR_FAILED, "code": "moondream_no_text"}, status=status.HTTP_502_BAD_GATEWAY)
+        shape = list(result.keys())[:12] if isinstance(result, dict) else type(result).__name__
+        logger.warning("Moondream returned no text: %s", str(result)[:500])
+        return Response(
+            {"error": ERROR_FAILED, "code": f"moondream_no_text:{shape}"}, status=status.HTTP_502_BAD_GATEWAY
+        )
     return Response({"text": text})
