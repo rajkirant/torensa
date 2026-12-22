@@ -507,6 +507,19 @@ class ImageGenerateTests(TestCase):
         self.assertEqual(ok.status_code, 200)
         self.assertEqual(Image.open(io.BytesIO(base64.b64decode(ok.json()["image"]))).size, (512, 512))
 
+        # An optional size of 1024 returns the full-size image; other sizes give 512.
+        for asked, expected in ((1024, (1024, 1024)), (4096, (512, 512))):
+            client.invoke_model.return_value = {"body": io.BytesIO(json.dumps({"images": [image_b64]}).encode())}
+            with mock.patch.dict("os.environ", {"IMAGE_PROVIDER": "bedrock"}), mock.patch(
+                "boto3.client", return_value=client
+            ):
+                sized = Client().post(
+                    "/ai/image-generate/",
+                    data=json.dumps({"prompt": "a cat", "size": asked}),
+                    content_type="application/json",
+                )
+            self.assertEqual(Image.open(io.BytesIO(base64.b64decode(sized.json()["image"]))).size, expected)
+
         client.invoke_model.side_effect = ClientError({"Error": {"Code": "ValidationException", "Message": "x"}}, "InvokeModel")
         with mock.patch.dict("os.environ", {"IMAGE_PROVIDER": "bedrock"}), mock.patch("boto3.client", return_value=client):
             failed = Client().post("/ai/image-generate/", data=json.dumps({"prompt": "a cat"}), content_type="application/json")

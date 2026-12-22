@@ -48,6 +48,8 @@ ERROR_OPENAI_REQUEST_FAILED = "OpenAI image generation failed."
 
 MAX_PROMPT_LENGTH = 512
 TARGET_IMAGE_SIZE = 512
+# Sizes a caller may ask for; 1024 is the models' native square size.
+ALLOWED_IMAGE_SIZES = {512, 1024}
 
 
 def resize_base64_png(image_b64: str, size: int) -> str:
@@ -77,7 +79,7 @@ class ImageGenerationError(Exception):
         self.details = details
 
 
-def _generate_with_openai(prompt: str) -> tuple[str, str]:
+def _generate_with_openai(prompt: str, size: int = TARGET_IMAGE_SIZE) -> tuple[str, str]:
     api_key = os.getenv(ENV_OPENAI_API_KEY, "").strip()
     if not api_key:
         raise ImageGenerationError(ERROR_OPENAI_NOT_CONFIGURED, "openai_not_configured")
@@ -90,7 +92,7 @@ def _generate_with_openai(prompt: str) -> tuple[str, str]:
         "model": model_id,
         "prompt": prompt,
         "n": 1,
-        "size": f"{TARGET_IMAGE_SIZE}x{TARGET_IMAGE_SIZE}",
+        "size": f"{size}x{size}",
         "quality": quality,
     }
     req = urllib.request.Request(
@@ -117,10 +119,10 @@ def _generate_with_openai(prompt: str) -> tuple[str, str]:
     images = json.loads(raw.decode("utf-8")).get("data", [])
     if not images or not images[0].get("b64_json"):
         raise ImageGenerationError(ERROR_NO_IMAGE, "no_image")
-    return resize_base64_png(images[0]["b64_json"], TARGET_IMAGE_SIZE), model_id
+    return resize_base64_png(images[0]["b64_json"], size), model_id
 
 
-def _generate_with_cloudflare(prompt: str) -> tuple[str, str]:
+def _generate_with_cloudflare(prompt: str, size: int = TARGET_IMAGE_SIZE) -> tuple[str, str]:
     """Cloudflare Workers AI (free daily allowance). Returns (base64 PNG, model id)."""
     account = os.getenv(ENV_CLOUDFLARE_ACCOUNT_ID, "").strip()
     token = os.getenv(ENV_CLOUDFLARE_API_TOKEN, "").strip()
@@ -158,7 +160,7 @@ def _generate_with_cloudflare(prompt: str) -> tuple[str, str]:
         image_b64 = None
     if not image_b64:
         raise ImageGenerationError(ERROR_NO_IMAGE, "cloudflare_no_image")
-    return resize_base64_png(image_b64, TARGET_IMAGE_SIZE), model_id
+    return resize_base64_png(image_b64, size), model_id
 
 
 # Active Stability text-to-image models on Bedrock in us-west-2, tried in this order
@@ -186,7 +188,7 @@ def _invoke_bedrock_image(boto3, model_id: str, region: str, prompt: str) -> str
     return images[0]
 
 
-def _generate_with_bedrock(prompt: str) -> tuple[str, str]:
+def _generate_with_bedrock(prompt: str, size: int = TARGET_IMAGE_SIZE) -> tuple[str, str]:
     image_region = os.getenv(ENV_IMAGE_REGION, "").strip() or DEFAULT_IMAGE_REGION
     model_id = os.getenv(ENV_IMAGE_MODEL_ID, DEFAULT_IMAGE_MODEL_ID).strip() or DEFAULT_IMAGE_MODEL_ID
     try:
@@ -217,29 +219,32 @@ def _generate_with_bedrock(prompt: str) -> tuple[str, str]:
                 logger.warning("Bedrock image model %s in %s unavailable (%s); trying the next one", candidate_model, region, code)
                 continue
             raise last_error from exc
-        return resize_base64_png(image, TARGET_IMAGE_SIZE), candidate_model
+        return resize_base64_png(image, size), candidate_model
     # Every model failed: report each one, so the cause is visible in the response code.
     last_error.code = ",".join(tried)
     raise last_error
 
 
-def generate_image(prompt: str) -> tuple[str, str]:
-    """Generates a square PNG with the configured provider (IMAGE_PROVIDER).
+def generate_image(prompt: str, size: int = TARGET_IMAGE_SIZE) -> tuple[str, str]:
+    """Generates a square PNG of `size` pixels (512 or 1024) with the
+    configured provider (IMAGE_PROVIDER).
 
     Returns (base64 PNG, model id). Raises ImageGenerationError.
     """
     prompt = prompt[:MAX_PROMPT_LENGTH]
+    if size not in ALLOWED_IMAGE_SIZES:
+        size = TARGET_IMAGE_SIZE
     provider = (os.getenv(ENV_IMAGE_PROVIDER, DEFAULT_IMAGE_PROVIDER) or DEFAULT_IMAGE_PROVIDER).strip().lower()
     if provider == "openai":
-        return _generate_with_openai(prompt)
+        return _generate_with_openai(prompt, size)
     if provider == "bedrock":
-        return _generate_with_bedrock(prompt)
+        return _generate_with_bedrock(prompt, size)
     # Cloudflare first; Bedrock is kept as a fallback in case AWS restores access.
     try:
-        return _generate_with_cloudflare(prompt)
+        return _generate_with_cloudflare(prompt, size)
     except ImageGenerationError as cf_error:
         try:
-            return _generate_with_bedrock(prompt)
+            return _generate_with_bedrock(prompt, size)
         except ImageGenerationError as bedrock_error:
             bedrock_error.code = f"{cf_error.code};{bedrock_error.code}"
             raise bedrock_error
@@ -257,8 +262,14 @@ def image_generate_view(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
+    # Optional "size": 512 (default) or 1024, the models' native size.
     try:
-        image_b64, model_id = generate_image(prompt)
+        size = int(payload.get("size") or TARGET_IMAGE_SIZE)
+    except (TypeError, ValueError):
+        size = TARGET_IMAGE_SIZE
+
+    try:
+        image_b64, model_id = generate_image(prompt, size)
     except ImageGenerationError as exc:
         error_payload = {"error": exc.message}
         if settings.DEBUG and exc.details:
