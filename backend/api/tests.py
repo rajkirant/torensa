@@ -517,6 +517,36 @@ class ImageGenerateTests(TestCase):
         self.assertEqual(failed.json(), {"error": ERROR_ASSISTANT_REQUEST_FAILED})
 
 
+    def test_cloudflare_image_then_bedrock_fallback(self):
+        import base64
+        import io
+        import urllib.error
+        from unittest import mock
+
+        from PIL import Image
+
+        jpg = io.BytesIO()
+        Image.new("RGB", (1024, 1024), "pink").save(jpg, format="JPEG")
+        reply = mock.MagicMock()
+        reply.__enter__.return_value.read.return_value = json.dumps(
+            {"success": True, "result": {"image": base64.b64encode(jpg.getvalue()).decode()}}
+        ).encode()
+        env = {"IMAGE_PROVIDER": "", "CLOUDFLARE_ACCOUNT_ID": "acc", "CLOUDFLARE_API_TOKEN": "tok"}
+        with mock.patch.dict("os.environ", env), mock.patch("urllib.request.urlopen", return_value=reply) as call:
+            ok = Client().post("/ai/image-generate/", data=json.dumps({"prompt": "a cake"}), content_type="application/json")
+        self.assertEqual(ok.status_code, 200)
+        self.assertIn("/accounts/acc/ai/run/@cf/black-forest-labs/flux-1-schnell", call.call_args.args[0].full_url)
+        self.assertEqual(Image.open(io.BytesIO(base64.b64decode(ok.json()["image"]))).size, (512, 512))
+
+        quota = urllib.error.HTTPError("https://api.cloudflare.com", 429, "x", {}, io.BytesIO(b"{}"))
+        with mock.patch.dict("os.environ", env), mock.patch("urllib.request.urlopen", side_effect=quota), mock.patch(
+            "api.views.image_generate_views._generate_with_bedrock", return_value=("cGluZw==", "bedrock-model")
+        ), self.assertLogs("api.views.image_generate_views", level="WARNING"):
+            fallback = Client().post("/ai/image-generate/", data=json.dumps({"prompt": "a cake"}), content_type="application/json")
+        self.assertEqual(fallback.status_code, 200)
+        self.assertEqual(fallback.json()["image"], "cGluZw==")
+
+
 class AuthCsrfTests(TestCase):
     def setUp(self):
         self.client = Client(enforce_csrf_checks=True)
