@@ -36,6 +36,10 @@
   "tool": {
     "showAdvanced": "Geavanceerde opties tonen",
     "howToUse": "Hoe te gebruiken",
+    "useCases": "Wanneer gebruik je dit?",
+    "tips": "Tips",
+    "limits": "Beperkingen en aandachtspunten",
+    "privacy": "Privacy",
     "faqs": "Veelgestelde vragen",
     "back": "Terug",
     "relatedTools": "Vergelijkbare tools"

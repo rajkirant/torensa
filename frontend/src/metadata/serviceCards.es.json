@@ -1117,7 +1117,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Elige cuántos UUID quieres generar (de 1 a 100 cada vez).",
+      "Elige cuántos UUID quieres generar (de 1 a 1000 cada vez).",
       "Haz clic en Generar para producir al instante una lista de valores UUID v4 aleatorios.",
       "Activa la opción Mayúsculas si tu sistema requiere formato UUID en mayúsculas.",
       "Activa Quitar guiones si necesitas una cadena hexadecimal compacta de 32 caracteres sin los guiones estándar.",

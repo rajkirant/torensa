@@ -1010,7 +1010,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Kies hoeveel UUID's je wilt genereren (van 1 tot 100 tegelijk).",
+      "Kies hoeveel UUID's je wilt genereren (van 1 tot 1000 tegelijk).",
       "Klik op Genereren om direct een lijst van willekeurige UUID v4-waarden te produceren.",
       "Schakel de optie Hoofdletters in als je systeem het UUID-formaat in hoofdletters vereist.",
       "Schakel Koppeltekens verwijderen in als je een compacte 32-tekens hexadecimale string zonder streepjes nodig hebt.",

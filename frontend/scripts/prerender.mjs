@@ -585,6 +585,16 @@ function toolMain(lang, card) {
       `<h2>${escapeHtml(t(lang, "tool.howToUse"))}</h2><ol>${card.howTo.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`,
     );
   }
+  for (const key of ["useCases", "tips", "limits"]) {
+    if (Array.isArray(card[key]) && card[key].length) {
+      seoParts.push(
+        `<h2>${escapeHtml(t(lang, `tool.${key}`))}</h2><ul>${card[key].map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`,
+      );
+    }
+  }
+  if (typeof card.privacy === "string" && card.privacy.trim()) {
+    seoParts.push(`<h2>${escapeHtml(t(lang, "tool.privacy"))}</h2><p>${escapeHtml(card.privacy)}</p>`);
+  }
   if (Array.isArray(card.faqs) && card.faqs.length) {
     seoParts.push(
       `<h2>${escapeHtml(t(lang, "tool.faqs"))}</h2>${card.faqs.map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join("")}`,

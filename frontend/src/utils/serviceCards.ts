@@ -22,6 +22,10 @@ export type ServiceCardConfig = {
   advancedOptionsEnabled?: boolean;
   aiPowered?: boolean;
   howTo?: string[];
+  useCases?: string[];
+  tips?: string[];
+  limits?: string[];
+  privacy?: string;
   faqs?: Faq[];
   showAds?: boolean;
   /**
