@@ -65,7 +65,7 @@
       },
       {
         "q": "Is this song identifier free to use?",
-        "a": "Yes, this song identifier is completely free. No sign-up, no app download, and no limits. Just open it in your browser and start identifying songs."
+        "a": "Yes, it is free, with no sign-up and no app download. There is a monthly allowance shared by all users, and the page shows how many identifications are left and when it resets."
       },
       {
         "q": "How accurate is the song recognition?",
@@ -1084,7 +1084,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Choose how many UUIDs you want to generate (from 1 to 100 at a time).",
+      "Choose how many UUIDs you want to generate (from 1 to 1000 at a time).",
       "Click Generate to instantly produce a list of random UUID v4 values.",
       "Toggle the Uppercase option if your system requires uppercase UUID format.",
       "Toggle Remove Hyphens if you need a compact 32-character hex string without the standard dashes.",

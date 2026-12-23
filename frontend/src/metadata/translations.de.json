@@ -36,6 +36,10 @@
   "tool": {
     "showAdvanced": "Erweiterte Optionen anzeigen",
     "howToUse": "So funktioniert's",
+    "useCases": "Wann ist das nützlich?",
+    "tips": "Tipps",
+    "limits": "Grenzen und Hinweise",
+    "privacy": "Datenschutz",
     "faqs": "Häufige Fragen",
     "back": "Zurück",
     "relatedTools": "Ähnliche Tools"

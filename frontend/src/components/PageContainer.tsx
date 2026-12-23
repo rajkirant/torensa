@@ -275,6 +275,61 @@ export default function PageContainer({
                   </Box>
                 )}
 
+                {(
+                  [
+                    ["tool.useCases", meta?.useCases],
+                    ["tool.tips", meta?.tips],
+                    ["tool.limits", meta?.limits],
+                  ] as [string, string[] | undefined][]
+                )
+                  .filter(([, items]) => items && items.length > 0)
+                  .map(([key, items]) => (
+                    <Box key={key} sx={{ mb: 4 }}>
+                      <Typography
+                        variant="h6"
+                        component="h2"
+                        fontWeight={700}
+                        gutterBottom
+                        sx={{ fontSize: "1rem", letterSpacing: 0.3 }}
+                      >
+                        {t(key)}
+                      </Typography>
+                      <Box
+                        component="ul"
+                        sx={{ m: 0, pl: "1.4em", display: "flex", flexDirection: "column", gap: 1 }}
+                      >
+                        {items!.map((item, i) => (
+                          <Typography
+                            key={i}
+                            component="li"
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ lineHeight: 1.7 }}
+                          >
+                            {item}
+                          </Typography>
+                        ))}
+                      </Box>
+                    </Box>
+                  ))}
+
+                {meta?.privacy && (
+                  <Box sx={{ mb: 4 }}>
+                    <Typography
+                      variant="h6"
+                      component="h2"
+                      fontWeight={700}
+                      gutterBottom
+                      sx={{ fontSize: "1rem", letterSpacing: 0.3 }}
+                    >
+                      {t("tool.privacy")}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                      {meta.privacy}
+                    </Typography>
+                  </Box>
+                )}
+
                 {meta?.faqs && meta.faqs.length > 0 && (
                   <Box>
                     <Typography

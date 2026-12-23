@@ -17,6 +17,24 @@
   },
   {
     "id": "song-identifier",
+    "useCases": [
+      "Herausfinden, welches Lied gerade im Radio, im Café oder im Laden läuft.",
+      "Musik aus einer Serie, einem Film oder einer Werbung erkennen, während sie läuft.",
+      "Einen Ohrwurm finden, indem Sie die Melodie summen.",
+      "Direkt zum Lied bei Spotify, YouTube Music, Apple Music, Amazon Music oder Deezer springen."
+    ],
+    "tips": [
+      "Halten Sie das Handy möglichst nah an die Musikquelle und vermeiden Sie laute Gespräche im Hintergrund.",
+      "Nehmen Sie einen Abschnitt mit Gesang oder der Hauptmelodie auf. Ruhige Intros sind schwerer zu erkennen.",
+      "Erlauben Sie den Mikrofonzugriff im Browser, wenn Sie danach gefragt werden.",
+      "Beim Summen helfen eine klare Melodie und ein gleichmäßiges Tempo."
+    ],
+    "limits": [
+      "Es gibt ein monatliches kostenloses Kontingent für alle Nutzer zusammen. Die Seite zeigt an, wie viele Erkennungen noch verfügbar sind und wann es zurückgesetzt wird.",
+      "Sehr neue, seltene oder live gespielte Versionen werden nicht immer gefunden.",
+      "Summen funktioniert schlechter als die Originalaufnahme."
+    ],
+    "privacy": "Nur ein kurzer Audioausschnitt wird zur Erkennung an den Musikdienst gesendet. Die Aufnahme wird nicht gespeichert.",
     "component": "SongIdentifier",
     "name": "Song-Erkennung – Welcher Song läuft gerade?",
     "title": "Song-Erkennung – Welcher Song läuft gerade?",
@@ -71,7 +89,7 @@
       },
       {
         "q": "Ist die Song-Erkennung kostenlos?",
-        "a": "Ja, die Song-Erkennung ist vollständig kostenlos. Keine Registrierung, kein App-Download und keine Einschränkungen. Einfach im Browser öffnen und loslegen."
+        "a": "Ja, die Song-Erkennung ist kostenlos, ohne Registrierung und ohne App-Download. Es gibt ein monatliches Kontingent für alle Nutzer zusammen; die Seite zeigt, wie viele Erkennungen noch übrig sind."
       },
       {
         "q": "Wie genau ist die Song-Erkennung?",
@@ -88,6 +106,10 @@
       {
         "q": "Welche Streaming-Links erhalte ich nach der Erkennung?",
         "a": "Nach der Erkennung erhalten Sie direkte Links zum Anhören auf Spotify, YouTube Music, Apple Music, Amazon Music, Deezer und Shazam. Außerdem können Sie einen kurzen Audioclip vorhören und herunterladen."
+      },
+      {
+        "q": "Warum wird mein Lied nicht erkannt?",
+        "a": "Meist ist die Aufnahme zu leise oder zu laut im Hintergrund. Versuchen Sie es näher an der Quelle und mit einem Abschnitt, in dem gesungen wird."
       }
     ]
   },
@@ -218,6 +240,24 @@
   },
   {
     "id": "custom-chatbot-builder",
+    "useCases": [
+      "Einen Kundenservice-Bot für Ihre Website erstellen, der Fragen zu Öffnungszeiten, Lieferung oder Rückgabe beantwortet.",
+      "Neue Mitarbeitende mit einem Bot einarbeiten, der Ihr internes Handbuch kennt.",
+      "FAQs eines Vereins, einer Praxis oder einer Ferienwohnung rund um die Uhr beantworten lassen.",
+      "Produktdokumentation als Fragen-und-Antworten-Assistent zugänglich machen."
+    ],
+    "tips": [
+      "Schreiben Sie die Wissensbasis in klaren, vollständigen Sätzen. Der Bot antwortet nur aus diesem Text, also fehlt ihm, was dort nicht steht.",
+      "Gliedern Sie den Text nach Themen mit Überschriften, zum Beispiel Versand, Zahlung und Rückgabe.",
+      "Testen Sie den Bot mit Fragen, wie echte Kunden sie stellen würden, und ergänzen Sie die Wissensbasis bei Lücken.",
+      "Nehmen Sie eine Kontaktmöglichkeit in den Text auf, damit der Bot auf eine echte Person verweisen kann."
+    ],
+    "limits": [
+      "Der Bot beantwortet nur Fragen aus Ihrer Wissensbasis. Er durchsucht weder das Internet noch Ihre Website automatisch.",
+      "Für das Erstellen und Verwalten von Bots ist ein Konto nötig. Das kostenlose Konto umfasst einen Bot.",
+      "Besucher Ihres Bots sind auf 20 Nachrichten pro Sitzung begrenzt, um Missbrauch zu verhindern."
+    ],
+    "privacy": "Ihre Wissensbasis wird in Ihrem Konto gespeichert, damit der Bot antworten kann. Fragen von Besuchern werden zur Beantwortung an das KI-Modell gesendet. Nehmen Sie keine vertraulichen Daten wie Passwörter oder Kundendaten in die Wissensbasis auf.",
     "component": "Chatbot/CustomChatbotBuilder",
     "name": "KI-Chatbot-Builder – Chatbot aus eigenem Text trainieren",
     "title": "Eigener Chatbot-Builder",
@@ -284,11 +324,33 @@
       {
         "q": "Kann ich die Wissensbasis nach der Erstellung aktualisieren?",
         "a": "Ja. Klicken Sie auf das Bearbeiten-Symbol (Stift) eines Bots, um Name oder Wissensbasis jederzeit zu ändern. Änderungen werden sofort bei der nächsten Nachricht wirksam."
+      },
+      {
+        "q": "Kann der Bot auf Deutsch antworten?",
+        "a": "Ja. Wenn Ihre Wissensbasis auf Deutsch ist und Besucher auf Deutsch fragen, antwortet der Bot auf Deutsch."
       }
     ]
   },
   {
     "id": "text-to-qr",
+    "useCases": [
+      "Einen Link zu Ihrer Website, Speisekarte oder Bewertungsseite auf Flyer, Plakate oder Visitenkarten drucken.",
+      "WLAN-Zugangsdaten, Kontaktinformationen oder eine kurze Nachricht schnell aufs Handy übertragen.",
+      "Veranstaltungen: Anmeldeformular oder Programm per QR-Code am Eingang verlinken.",
+      "Produkte und Verpackungen mit einer Anleitung oder einem Video verbinden."
+    ],
+    "tips": [
+      "Kürzere Inhalte ergeben einfachere Codes, die sich auch aus größerer Entfernung und bei schlechtem Licht zuverlässig scannen lassen.",
+      "Testen Sie den fertigen Code vor dem Druck mit mindestens zwei verschiedenen Handys.",
+      "Drucken Sie den Code nicht kleiner als etwa 2 x 2 cm und lassen Sie einen hellen Rand um ihn herum frei.",
+      "Ein Logo in der Mitte sieht gut aus, verdeckt aber Teile des Codes. Halten Sie es klein und prüfen Sie danach die Lesbarkeit."
+    ],
+    "limits": [
+      "Die erzeugten Codes sind statisch: Der Inhalt steckt im Code selbst und lässt sich nach dem Druck nicht mehr ändern.",
+      "Es gibt keine Scan-Statistik. Wenn Sie Aufrufe zählen möchten, verwenden Sie einen Link mit Kampagnen-Parametern.",
+      "Sehr lange Texte machen den Code dicht und schwer lesbar."
+    ],
+    "privacy": "Der QR-Code wird vollständig in Ihrem Browser erstellt. Ihr Text, Ihr Link und ein hochgeladenes Logo verlassen Ihr Gerät nicht.",
     "component": "TextToQr",
     "name": "Text-zu-QR-Code-Generator",
     "title": "Text-zu-QR-Code-Generator – QR-Codes kostenlos erstellen",
@@ -341,11 +403,37 @@
       {
         "q": "Gibt es eine Begrenzung für die Textlänge?",
         "a": "Ein QR-Code kann bis zu etwa 4.296 alphanumerische Zeichen speichern. Längere Inhalte erzeugen jedoch einen dichteren Code. Bei URLs und kurzen Texten unter 200 Zeichen ist die Scan-Qualität immer ausgezeichnet."
+      },
+      {
+        "q": "Laufen die QR-Codes irgendwann ab?",
+        "a": "Nein. Statische QR-Codes enthalten den Inhalt direkt und funktionieren, solange der verlinkte Inhalt existiert."
+      },
+      {
+        "q": "Kann ich den QR-Code kommerziell verwenden?",
+        "a": "Ja. Die heruntergeladenen PNG-Dateien gehören Ihnen und können ohne Einschränkung gedruckt und verwendet werden."
       }
     ]
   },
   {
     "id": "barcode-generator",
+    "useCases": [
+      "Etiketten für Lager, Regale oder Inventar mit Code 128 oder Code 39 erstellen.",
+      "EAN-13- oder UPC-A-Codes für Produkte darstellen, deren Nummer Sie bereits besitzen.",
+      "Barcodes für Bibliotheken, Vereine oder Veranstaltungstickets drucken.",
+      "Testcodes für Kassensysteme oder Scanner-Apps erzeugen."
+    ],
+    "tips": [
+      "Code 128 ist die flexibelste Wahl für interne Etiketten, weil er Buchstaben, Ziffern und Sonderzeichen kompakt codiert.",
+      "Bei EAN-13 und UPC-A wird die letzte Ziffer als Prüfziffer berechnet. Prüfen Sie, ob Ihre Nummer vollständig und korrekt ist.",
+      "Drucken Sie Barcodes in Schwarz auf Weiß und mit ausreichender Breite. Zu schmale Balken sind die häufigste Ursache für Lesefehler.",
+      "Lassen Sie links und rechts einen leeren Rand, die sogenannte Ruhezone. Ohne sie erkennen viele Scanner den Code nicht."
+    ],
+    "limits": [
+      "Das Tool erzeugt nur das Bild des Barcodes. Offizielle EAN- oder UPC-Nummern für den Handel müssen Sie bei GS1 beantragen.",
+      "Zweidimensionale Codes wie QR oder Data Matrix werden hier nicht unterstützt. Für QR-Codes gibt es ein eigenes Tool.",
+      "Jeder Barcode wird einzeln erstellt. Für hunderte Etiketten ist eine Etikettensoftware mit Serienfunktion besser geeignet."
+    ],
+    "privacy": "Barcodes werden direkt in Ihrem Browser gezeichnet und als PNG gespeichert. Ihre Nummern werden nicht übertragen.",
     "component": "BarcodeGenerator",
     "name": "Barcode-Generator",
     "title": "Barcode-Generator – Barcodes kostenlos online erstellen",
@@ -401,6 +489,14 @@
       {
         "q": "Funktioniert das auch offline?",
         "a": "Ja. Die Barcode-Erstellung erfolgt vollständig im Browser ohne Serveraufrufe. Sobald die Seite geladen ist, funktioniert es ohne Internetverbindung."
+      },
+      {
+        "q": "Brauche ich für EAN-Codes eine Lizenz?",
+        "a": "Um Produkte im Handel zu verkaufen, brauchen Sie eine bei GS1 registrierte Nummer. Für interne Zwecke wie Lager oder Inventar können Sie eigene Nummern verwenden."
+      },
+      {
+        "q": "Welches Format ist für Versandetiketten üblich?",
+        "a": "Code 128 ist im Versand und in der Logistik am weitesten verbreitet."
       }
     ]
   },
@@ -466,6 +562,24 @@
   },
   {
     "id": "image-format-converter",
+    "useCases": [
+      "WEBP-Bilder aus dem Internet in JPG oder PNG umwandeln, damit ältere Programme sie öffnen können.",
+      "Fotos als WEBP speichern, damit Ihre Website schneller lädt.",
+      "PNG mit transparentem Hintergrund für Logos und Grafiken erzeugen.",
+      "Ein Bild in das Format bringen, das ein Upload-Formular verlangt."
+    ],
+    "tips": [
+      "JPG eignet sich für Fotos, PNG für Grafiken mit klaren Kanten, Text oder Transparenz.",
+      "Beim Umwandeln von PNG mit Transparenz in JPG wird der transparente Bereich weiß, weil JPG keine Transparenz kennt.",
+      "WEBP ist bei gleicher Qualität meist deutlich kleiner als JPG und PNG und wird von allen aktuellen Browsern unterstützt.",
+      "Mehrfaches Umwandeln zwischen JPG-Dateien verschlechtert die Qualität. Arbeiten Sie möglichst mit dem Original."
+    ],
+    "limits": [
+      "Es wird jeweils ein Bild umgewandelt. Für viele Dateien laden Sie diese nacheinander hoch.",
+      "HEIC-Fotos vom iPhone werden hier nicht unterstützt. Dafür gibt es den HEIC-zu-JPG-Konverter.",
+      "Die Bildgröße bleibt gleich. Zum Verkleinern verwenden Sie den Bildkompressor oder das Zuschneide-Tool."
+    ],
+    "privacy": "Die Umwandlung erfolgt direkt in Ihrem Browser. Ihre Bilder werden nicht hochgeladen.",
     "component": "ImageFormatConverter",
     "name": "Bildformat-Konverter",
     "title": "Bildformat-Konverter – JPG PNG WebP kostenlos konvertieren",
@@ -522,6 +636,14 @@
       {
         "q": "Kann ich mehrere Bilder gleichzeitig konvertieren?",
         "a": "Die aktuelle Version konvertiert jeweils ein Bild. Für die Stapelkonvertierung laden Sie die Dateien nacheinander hoch."
+      },
+      {
+        "q": "Wie öffne ich WEBP-Bilder auf meinem Computer?",
+        "a": "Aktuelle Browser und die meisten Bildprogramme öffnen WEBP. Wenn nicht, wandeln Sie das Bild hier in JPG oder PNG um."
+      },
+      {
+        "q": "Bleiben die Metadaten erhalten?",
+        "a": "Nein. Beim Umwandeln werden EXIF-Daten wie Kamera und Aufnahmeort in der Regel entfernt, was auch Ihre Privatsphäre schützt."
       }
     ]
   },
@@ -775,6 +897,24 @@
   },
   {
     "id": "invoice-generator",
+    "useCases": [
+      "Rechnungen als Freiberufler, Kleinunternehmer oder für einen Nebenverdienst schreiben, ohne eine Buchhaltungssoftware zu kaufen.",
+      "Quittungen für private Verkäufe oder Vereinsbeiträge ausstellen.",
+      "Eine einmalige Rechnung schnell erstellen, wenn Ihr übliches System gerade nicht verfügbar ist.",
+      "Angebote mit Positionen, Steuern und Rabatten übersichtlich darstellen."
+    ],
+    "tips": [
+      "Prüfen Sie die Pflichtangaben Ihres Landes. In Deutschland gehören unter anderem Steuernummer oder USt-IdNr., Rechnungsnummer, Leistungsdatum und Ihre vollständige Anschrift auf die Rechnung.",
+      "Als Kleinunternehmer ohne Umsatzsteuer setzen Sie den Steuersatz auf 0 und fügen den passenden Hinweis in den Notizen ein.",
+      "Vergeben Sie fortlaufende Rechnungsnummern und notieren Sie sie, denn sie dürfen nicht doppelt vorkommen.",
+      "Ihre Absenderdaten bleiben im Browser gespeichert. So geht die nächste Rechnung schneller."
+    ],
+    "limits": [
+      "Das Tool erstellt PDF-Rechnungen, aber keine E-Rechnungen im Format XRechnung oder ZUGFeRD, die für bestimmte Geschäfte in Deutschland zunehmend Pflicht sind.",
+      "Es gibt keine Buchhaltung, Mahnungen oder Kundenverwaltung.",
+      "Die gespeicherten Daten liegen nur in diesem Browser. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind sie nicht mehr vorhanden."
+    ],
+    "privacy": "Alle Rechnungsdaten bleiben in Ihrem Browser und werden nicht an einen Server gesendet. Das PDF wird direkt auf Ihrem Gerät erstellt.",
     "component": "InvoiceGenerator",
     "name": "Rechnungs- / Beleg-Generator",
     "title": "Rechnungs- & Beleg-Generator – Kostenlos Online erstellen",
@@ -829,11 +969,33 @@
       {
         "q": "Kann ich neben Rechnungen auch Belege erstellen?",
         "a": "Ja. Das Tool eignet sich auch für Belege. Kennzeichnen Sie das Dokument im Titelfeld als Beleg und tragen Sie statt eines Fälligkeitsdatums ein Zahlungsdatum ein."
+      },
+      {
+        "q": "Ist eine PDF-Rechnung in Deutschland gültig?",
+        "a": "Für Privatkunden ja. Zwischen Unternehmen wird in Deutschland schrittweise die strukturierte E-Rechnung Pflicht. Prüfen Sie, was für Ihr Geschäft gilt, oder fragen Sie Ihren Steuerberater."
       }
     ]
   },
   {
     "id": "text-diff-checker",
+    "useCases": [
+      "Zwei Versionen eines Vertrags, Angebots oder Textes vergleichen und sofort sehen, was geändert wurde.",
+      "Konfigurationsdateien vor und nach einer Änderung gegenüberstellen.",
+      "Prüfen, ob eine Übersetzung oder Korrektur nur die gewünschten Stellen verändert hat.",
+      "Code-Schnipsel vergleichen, wenn gerade kein Versionskontrollsystem zur Hand ist."
+    ],
+    "tips": [
+      "Fügen Sie die ältere Version links und die neuere rechts ein. Dann entsprechen Hinzufügungen und Löschungen der zeitlichen Reihenfolge.",
+      "Unterschiedliche Zeilenumbrüche oder Leerzeichen am Zeilenende erscheinen als Änderungen. Bereinigen Sie die Texte bei Bedarf vorher.",
+      "Bei langen Absätzen hilft es, Sätze auf eigene Zeilen zu setzen. So wird jede Änderung genauer angezeigt.",
+      "Kopieren Sie Text aus Word oder PDF zuerst in einen einfachen Editor, um unsichtbare Formatierungszeichen zu entfernen."
+    ],
+    "limits": [
+      "Der Vergleich arbeitet zeilenweise. Eine geänderte Zeile wird als Ganzes markiert.",
+      "Formatierungen wie Fett, Farben oder Tabellen aus Word-Dokumenten werden nicht verglichen, nur der reine Text.",
+      "Für ganze Projektordner ist ein Versionskontrollsystem wie Git besser geeignet."
+    ],
+    "privacy": "Beide Texte bleiben in Ihrem Browser. Es wird nichts hochgeladen, sodass Sie auch vertrauliche Dokumente vergleichen können.",
     "component": "TextDiffChecker",
     "name": "Text-Unterschiede prüfen",
     "title": "Text-Unterschiede prüfen – Zwei Texte online vergleichen",
@@ -887,6 +1049,14 @@
       {
         "q": "Kann ich damit auch Code vergleichen?",
         "a": "Ja. Der Diff funktioniert für jeden Plain-Text, einschließlich Quellcode. Er zeigt, welche Zeilen hinzugefügt, entfernt oder geändert wurden – ähnlich wie ein Git-Diff."
+      },
+      {
+        "q": "Kann ich zwei Word-Dokumente vergleichen?",
+        "a": "Kopieren Sie den Text beider Dokumente in die Felder. Formatierungen werden ignoriert, inhaltliche Änderungen werden angezeigt."
+      },
+      {
+        "q": "Werden meine Texte gespeichert?",
+        "a": "Nein. Der Vergleich findet nur im Browser statt, und nach dem Schließen der Seite ist nichts mehr vorhanden."
       }
     ]
   },
@@ -950,6 +1120,24 @@
   },
   {
     "id": "spring-boot-log-analyzer",
+    "useCases": [
+      "Nach einem Absturz oder fehlgeschlagenen Deployment schnell den ersten Fehler in langen Logs finden.",
+      "Verschachtelte Exceptions mit mehreren Caused by-Ebenen bis zur eigentlichen Ursache verfolgen.",
+      "Logs nach Correlation-ID gruppieren, um eine einzelne Anfrage über Threads hinweg zu verfolgen.",
+      "Einen strukturierten JSON-Bericht für ein Ticket oder die Übergabe an Kollegen erstellen."
+    ],
+    "tips": [
+      "Der erste Fehler im Log ist oft wichtiger als der letzte. Spätere Exceptions sind häufig nur Folgefehler.",
+      "Fügen Sie das Log ab dem Start der Anwendung ein. Fehler beim Hochfahren, etwa fehlende Beans oder Datenbankverbindungen, stehen ganz am Anfang.",
+      "Wenn Ihre Anwendung MDC oder Correlation-IDs schreibt, lassen sich zusammengehörige Zeilen deutlich besser zuordnen.",
+      "Entfernen Sie vor dem Teilen des Berichts Passwörter, Tokens und personenbezogene Daten aus den Logzeilen."
+    ],
+    "limits": [
+      "Das Tool ist auf das Standardformat von Spring Boot mit Logback und Log4j2 abgestimmt. Stark angepasste Formate werden möglicherweise nur teilweise erkannt.",
+      "Es analysiert Muster und Stacktraces, kennt aber nicht Ihren Code. Die vorgeschlagene Ursache ist ein Hinweis, kein Beweis.",
+      "Sehr große Logdateien brauchen viel Arbeitsspeicher im Browser. Kürzen Sie sie bei Bedarf auf den relevanten Zeitraum."
+    ],
+    "privacy": "Die Analyse läuft vollständig in Ihrem Browser. Ihre Logs, die oft interne Adressen und Daten enthalten, werden nicht hochgeladen.",
     "component": "SpringBootLogAnalyzer",
     "name": "Spring-Boot-Log-Analyzer",
     "title": "Spring-Boot-Log-Analyzer – Java-Logs online debuggen",
@@ -1000,11 +1188,37 @@
       {
         "q": "Kann ich den Report teilen?",
         "a": "Ja. Sie können den JSON-Bericht exportieren und mit Ihrem Team teilen, um die Analyse nachzuvollziehen."
+      },
+      {
+        "q": "Funktioniert das Tool auch mit JSON-Logs?",
+        "a": "Das Tool ist für das klassische Textformat optimiert. Strukturierte JSON-Logs werden nur eingeschränkt ausgewertet."
+      },
+      {
+        "q": "Was ist eine Correlation-ID?",
+        "a": "Eine eindeutige Kennung, die einer Anfrage beim Eintreffen zugewiesen und in jede Logzeile geschrieben wird. So lassen sich alle Zeilen einer Anfrage wiederfinden."
       }
     ]
   },
   {
     "id": "cron-generator-validator",
+    "useCases": [
+      "Zeitpläne für Backups, Berichte oder Aufräumjobs auf Linux-Servern einrichten.",
+      "Scheduler in Frameworks konfigurieren, zum Beispiel Spring @Scheduled mit 6-Feld-Ausdrücken.",
+      "Einen bestehenden Cron-Ausdruck aus einer Konfiguration verstehen, bevor Sie ihn ändern.",
+      "Prüfen, wann ein Job tatsächlich das nächste Mal läuft, bevor Sie ihn produktiv schalten."
+    ],
+    "tips": [
+      "Klassisches Cron hat 5 Felder: Minute, Stunde, Tag, Monat, Wochentag. Spring und Quartz verwenden zusätzlich ein Sekundenfeld am Anfang.",
+      "Kontrollieren Sie die Vorschau der nächsten Ausführungen. Sie zeigt sofort, ob Ihr Ausdruck das tut, was Sie meinen.",
+      "Cron-Jobs laufen in der Zeitzone des Servers. Bei Sommer- und Winterzeit können Läufe um 2 oder 3 Uhr ausfallen oder doppelt auftreten.",
+      "Beschreiben Sie den Zeitplan auf Englisch oder Deutsch in einfachen Worten, etwa jeden Werktag um 7:30, und prüfen Sie das Ergebnis der KI immer in der Vorschau."
+    ],
+    "limits": [
+      "Erweiterungen einzelner Systeme, etwa L, W oder # in Quartz, werden nicht überall gleich unterstützt. Prüfen Sie die Dokumentation Ihres Schedulers.",
+      "Die KI-Funktion braucht eine Internetverbindung. Manuelles Erstellen und Prüfen funktioniert ohne KI.",
+      "Das Tool plant keine Jobs selbst, es hilft nur beim Schreiben des Ausdrucks."
+    ],
+    "privacy": "Manuell erstellte Ausdrücke werden im Browser geprüft. Wenn Sie die KI-Erstellung verwenden, wird nur Ihre kurze Beschreibung zur Verarbeitung gesendet. Geben Sie dort keine vertraulichen Daten ein.",
     "component": "CronExpressionBuilder",
     "name": "KI‑Cron‑Generator + Validator",
     "title": "KI‑Cron‑Ausdruck-Generator & Validator Online",
@@ -1071,6 +1285,24 @@
   },
   {
     "id": "jwt-encoder-decoder",
+    "useCases": [
+      "Prüfen, welche Claims ein Login-Token enthält, zum Beispiel Benutzer-ID, Rollen oder Ablaufzeit.",
+      "Fehlersuche, wenn eine API ein Token ablehnt: Ist es abgelaufen, fehlt eine Rolle oder stimmt der Aussteller nicht?",
+      "Testtokens mit HS256 oder HS512 für lokale Entwicklung und automatisierte Tests erstellen.",
+      "Verstehen, wie JWTs aufgebaut sind, etwa beim Einarbeiten in ein neues Projekt."
+    ],
+    "tips": [
+      "Die Zeitangaben exp, iat und nbf sind Sekunden seit 1970. Achten Sie darauf, nicht Millisekunden einzutragen, sonst liegt das Ablaufdatum weit in der Zukunft.",
+      "Ein dekodiertes Token ist nicht verschlüsselt: Jeder, der es hat, kann Header und Payload lesen. Speichern Sie keine Geheimnisse darin.",
+      "Verwenden Sie zum Signieren lange, zufällige Schlüssel. Kurze Schlüssel bei HS256 lassen sich mit Rechenaufwand erraten.",
+      "Wenn eine Prüfung fehlschlägt, vergleichen Sie zuerst Algorithmus und Schlüssel, danach die Uhrzeit des Servers."
+    ],
+    "limits": [
+      "Zum Erstellen werden die symmetrischen Verfahren HS256 und HS512 unterstützt. Asymmetrische Verfahren wie RS256 werden nicht signiert.",
+      "Verschlüsselte Tokens (JWE) können nicht entschlüsselt werden.",
+      "Verwenden Sie für Tests keine echten Produktionstokens mit gültigen Berechtigungen, wenn Sie sie nicht unbedingt brauchen."
+    ],
+    "privacy": "Dekodieren, Bearbeiten und Signieren passieren vollständig in Ihrem Browser. Tokens und Schlüssel werden an keinen Server gesendet.",
     "component": "JwtTool/JwtTool",
     "name": "JWT‑Encoder / Decoder",
     "title": "JWT‑Encoder & Decoder – JWT-Tokens online analysieren",
@@ -1116,11 +1348,33 @@
       {
         "q": "Kann ich damit Tokens für Produktion erzeugen?",
         "a": "Das Tool ist für Entwicklung, Tests und Debugging gedacht. Für Produktion sollten JWTs serverseitig mit einer vertrauenswürdigen Library und sicherem Secret‑Management erzeugt werden."
+      },
+      {
+        "q": "Ist es sicher, ein JWT hier einzufügen?",
+        "a": "Das Token bleibt auf Ihrem Gerät. Trotzdem gilt: Ein gültiges Token ist wie ein Schlüssel. Fügen Sie Produktionstokens nur ein, wenn es nötig ist, und lassen Sie sie danach ablaufen."
       }
     ]
   },
   {
     "id": "uuid-generator",
+    "useCases": [
+      "Eindeutige IDs für Datenbankeinträge, wenn Sie keine fortlaufenden Nummern verwenden möchten, die Rückschlüsse auf die Anzahl Ihrer Datensätze erlauben.",
+      "Testdaten für APIs, Unit-Tests oder Seed-Skripte, bei denen Sie viele gültige IDs auf einmal brauchen.",
+      "Dateinamen, Upload-Schlüssel oder Bestellnummern, die nicht erraten werden sollen.",
+      "Korrelations-IDs für Logs, damit Sie eine Anfrage über mehrere Dienste hinweg verfolgen können."
+    ],
+    "tips": [
+      "Legen Sie die Anzahl fest und kopieren Sie alle Werte mit einem Klick, statt einzeln zu generieren.",
+      "Ohne Bindestriche ist eine UUID 32 Zeichen lang. Das passt gut in URLs oder Systeme mit festen Feldlängen.",
+      "Großbuchstaben sind nur eine Darstellungsfrage. Viele Systeme vergleichen UUIDs ohne Rücksicht auf Groß- und Kleinschreibung, aber prüfen Sie das bei Ihrer Datenbank.",
+      "Speichern Sie UUIDs in Datenbanken möglichst im nativen UUID-Typ statt als Text. Das spart Platz und beschleunigt Indizes."
+    ],
+    "limits": [
+      "Das Tool erzeugt UUID Version 4, also zufällige IDs. Sie enthalten weder Zeitstempel noch Rechnernamen.",
+      "Zufällige UUIDs sind nicht sortierbar. Wenn Einträge nach Erstellzeit sortiert sein sollen, brauchen Sie ein zusätzliches Datumsfeld.",
+      "Eine UUID ist eindeutig, aber kein Geheimnis. Verwenden Sie sie nicht als Passwort oder als einzigen Schutz für private Links."
+    ],
+    "privacy": "Alle UUIDs werden direkt in Ihrem Browser mit dem kryptografischen Zufallsgenerator Ihres Geräts erzeugt. Nichts wird an einen Server gesendet oder gespeichert, und das Tool funktioniert nach dem Laden auch offline.",
     "component": "UuidGenerator",
     "name": "UUID‑Generator",
     "title": "UUID‑Generator – Eindeutige IDs kostenlos online erstellen",
@@ -1135,7 +1389,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Wählen Sie, wie viele UUIDs Sie erzeugen möchten (1 bis 100).",
+      "Wählen Sie, wie viele UUIDs Sie erzeugen möchten (1 bis 1000).",
       "Klicken Sie auf Generieren, um sofort eine Liste zufälliger UUID‑v4‑Werte zu erhalten.",
       "Aktivieren Sie Großbuchstaben, wenn Ihr System das verlangt.",
       "Aktivieren Sie Bindestriche entfernen, wenn Sie eine kompakte 32‑Zeichen‑Hex‑UUID benötigen.",
@@ -1231,6 +1485,24 @@
   },
   {
     "id": "api-forge",
+    "useCases": [
+      "Schnell einen REST-Endpunkt testen, ohne Postman oder ein anderes Programm zu installieren.",
+      "Prüfen, ob eine API mit einem Bearer-Token die erwarteten Daten liefert.",
+      "Request-Bodies in JSON ausprobieren, bevor Sie den Aufruf im eigenen Code einbauen.",
+      "Kollegen zeigen, wie ein Aufruf mit Headern und Parametern aufgebaut ist."
+    ],
+    "tips": [
+      "Wenn eine Anfrage mit einem CORS-Fehler scheitert, blockiert der Browser die Antwort. Die API muss Ihre Herkunft erlauben, oder Sie testen sie von einem Server aus.",
+      "Setzen Sie bei JSON-Bodies den Header Content-Type: application/json, sonst interpretiert der Server die Daten womöglich falsch.",
+      "Verwenden Sie für Tests eigene Testzugänge mit begrenzten Rechten statt Ihrer Produktionsschlüssel.",
+      "Achten Sie auf den Statuscode: 401 bedeutet fehlende oder falsche Anmeldung, 403 fehlende Berechtigung, 404 eine falsche Adresse."
+    ],
+    "limits": [
+      "Weil die Anfragen direkt aus dem Browser kommen, gelten die CORS-Regeln. APIs ohne CORS-Freigabe können nicht getestet werden.",
+      "Es gibt keine Testskripte, Umgebungsvariablen oder Sammlungen wie in Desktop-Programmen.",
+      "Interne Adressen, die Ihr Browser nicht erreicht, sind auch hier nicht erreichbar."
+    ],
+    "privacy": "Die Anfragen gehen direkt von Ihrem Browser an die API, die Sie aufrufen, ohne Umweg über Torensa. Tokens und Antworten werden bei uns nicht gespeichert.",
     "component": "ApiForge",
     "name": "Torensa API Forge",
     "title": "Torensa API Forge – REST-APIs online testen & erstellen",
@@ -1277,6 +1549,14 @@
       {
         "q": "Kann ich API Forge für GraphQL verwenden?",
         "a": "Ja. GraphQL nutzt HTTP‑POST mit JSON‑Body (query und variables). Tragen Sie den Endpoint ein, setzen Sie Content‑Type auf application/json und fügen Sie die Query im Body ein."
+      },
+      {
+        "q": "Warum funktioniert meine Anfrage in Postman, aber nicht hier?",
+        "a": "Postman unterliegt nicht den CORS-Regeln des Browsers. Wenn die API Ihrem Browser keine Freigabe erteilt, blockiert er die Antwort."
+      },
+      {
+        "q": "Kann ich Dateien hochladen?",
+        "a": "Das Tool ist für JSON- und Text-Bodies gedacht. Für Datei-Uploads mit multipart/form-data ist ein Desktop-Werkzeug besser geeignet."
       }
     ]
   },
@@ -1415,6 +1695,24 @@
   },
   {
     "id": "image-generator",
+    "useCases": [
+      "Illustrationen für Blogartikel, Präsentationen oder Social-Media-Beiträge erstellen.",
+      "Ideen für Logos, Poster oder Einladungen visualisieren, bevor Sie einen Designer beauftragen.",
+      "Hintergrundbilder und Stimmungsbilder für Projekte erzeugen.",
+      "Mit Kindern Fantasiebilder zu einer Geschichte gestalten."
+    ],
+    "tips": [
+      "Beschreiben Sie Motiv, Stil, Licht und Perspektive, zum Beispiel: Aquarell eines Leuchtturms bei Sonnenuntergang, weiches Licht, Blick vom Strand.",
+      "Englische Beschreibungen liefern oft genauere Ergebnisse als deutsche.",
+      "Wenn das Ergebnis nicht passt, ändern Sie die Beschreibung schrittweise, statt ganz neu anzufangen.",
+      "Schrift im Bild gelingt KI-Modellen oft schlecht. Fügen Sie Text besser später in einem Bildprogramm hinzu."
+    ],
+    "limits": [
+      "Es gibt ein tägliches kostenloses Kontingent für alle Nutzer. Ist es aufgebraucht, können Sie am nächsten Tag weitermachen.",
+      "Bilder realer Personen, Marken oder urheberrechtlich geschützter Figuren werden nicht zuverlässig oder gar nicht erzeugt.",
+      "Jede Erzeugung liefert ein neues Bild. Ein bestimmtes Ergebnis lässt sich nicht exakt wiederholen."
+    ],
+    "privacy": "Ihre Beschreibung wird zur Bilderzeugung an das KI-Modell gesendet. Geben Sie keine persönlichen oder vertraulichen Informationen ein.",
     "component": "AiImageGenerator",
     "name": "KI‑Bildgenerator",
     "title": "KI‑Bildgenerator – Bilder mit KI online erstellen",
@@ -1466,6 +1764,10 @@
       {
         "q": "Wie lange dauert die Generierung?",
         "a": "In der Regel nur wenige Sekunden, abhängig von Komplexität und Serverauslastung."
+      },
+      {
+        "q": "Darf ich die Bilder kommerziell nutzen?",
+        "a": "Prüfen Sie vor einer kommerziellen Nutzung die geltenden Regeln für KI-Bilder in Ihrem Land. Für private Zwecke, Präsentationen und Ideen können Sie die Bilder frei verwenden."
       }
     ]
   },
@@ -1518,6 +1820,24 @@
   },
   {
     "id": "festival-greeting",
+    "useCases": [
+      "Weihnachts- oder Neujahrsgrüße an Familie und Freunde per WhatsApp schicken, die mehr sind als ein Standard-Sticker.",
+      "Kollegen oder Kunden einen persönlichen Gruß mit Namen senden.",
+      "Ein eigenes Familienfoto in einen festlichen, animierten Gruß verwandeln.",
+      "Diwali-Grüße für Freunde und Familie erstellen."
+    ],
+    "tips": [
+      "Kurze Nachrichten wirken im animierten GIF am besten. Zwei bis drei Zeilen sind auf dem Handy gut lesbar.",
+      "Fügen Sie den Namen der Person hinzu. Persönliche Grüße werden deutlich lieber angesehen und weitergeleitet.",
+      "Verwenden Sie für eigene Fotos ein helles Bild im Hochformat. Dunkle oder sehr kleine Fotos verlieren in der Animation an Wirkung.",
+      "Senden Sie den Gruß in großen Gruppen lieber einzeln oder an Menschen, die sich darüber freuen. Viele gleiche Nachrichten können als lästig empfunden werden."
+    ],
+    "limits": [
+      "Aktuell gibt es Vorlagen für Weihnachten, Neujahr und Diwali.",
+      "Das Ergebnis ist ein GIF. Musik oder Ton sind nicht möglich.",
+      "Für die Erstellung ist eine Internetverbindung nötig, weil das GIF auf unserem Server erzeugt wird."
+    ],
+    "privacy": "Ihr Text und ein optionales Foto werden nur zum Erstellen des GIFs an unseren Server gesendet und nicht dauerhaft gespeichert oder veröffentlicht.",
     "component": "FestivalGreeting",
     "name": "Festtagsgrüße Generator",
     "title": "Festtagsgrüße Generator – Animierte Diwali-, Weihnachts- und mehr Grüße",
@@ -1565,11 +1885,34 @@
       {
         "q": "Kann ich mein eigenes Foto verwenden?",
         "a": "Ja. Klicken Sie auf „Use your own photo“ und wählen Sie ein JPG, PNG oder WebP. Breite Fotos werden quadratisch zugeschnitten, und der Text kann oben oder unten stehen. Ihr Foto wird nur für das GIF verwendet und nicht gespeichert."
+      },
+      {
+        "q": "Wie verschicke ich das GIF per WhatsApp?",
+        "a": "Laden Sie das GIF herunter und senden Sie es in WhatsApp über das Büroklammer-Symbol als Bild. Auf dem Handy können Sie es auch direkt teilen."
       }
     ]
   },
   {
     "id": "pdf-text-extractor",
+    "useCases": [
+      "Text aus einem gescannten Brief, Bescheid oder Vertrag kopieren, statt ihn abzutippen.",
+      "Inhalte aus PDF-Rechnungen oder Berichten in eine Tabelle oder E-Mail übernehmen.",
+      "Lange PDFs durchsuchbar machen, indem Sie den Text als TXT-Datei speichern.",
+      "Zitate aus wissenschaftlichen Artikeln oder Handbüchern übernehmen."
+    ],
+    "tips": [
+      "Öffnen Sie das Tool auf der deutschen Seite. Dann erkennt die Texterkennung bei Scans deutsche Wörter und Umlaute besser.",
+      "Gute Scans liefern bessere Ergebnisse: gerade ausgerichtet, scharf und mit mindestens 200 DPI.",
+      "Bei digitalen PDFs wird der Text direkt gelesen und ist fehlerfrei. Die Texterkennung wird nur bei gescannten Seiten verwendet.",
+      "Prüfen Sie Zahlen, Beträge und Namen nach der Texterkennung, denn einzelne Zeichen können falsch erkannt werden."
+    ],
+    "limits": [
+      "Passwortgeschützte PDFs müssen vorher entsperrt werden.",
+      "Handschrift wird kaum erkannt. Die Texterkennung ist für gedruckten Text gedacht.",
+      "Tabellen werden als Text ausgegeben. Spalten und Zellen bleiben dabei nicht immer erhalten.",
+      "Lange gescannte Dokumente brauchen Zeit, weil jede Seite einige Sekunden verarbeitet wird."
+    ],
+    "privacy": "Ihr PDF verlässt Ihr Gerät nicht. Text und Texterkennung werden im Browser verarbeitet. Beim ersten Scan werden nur die Erkennungsdaten für die Sprache einmalig heruntergeladen.",
     "component": "PdfTextExtractor",
     "name": "PDF‑Text‑Extractor (OCR)",
     "title": "PDF‑Text‑Extractor (OCR) – Text aus PDF online extrahieren",
@@ -1623,11 +1966,34 @@
       {
         "q": "Kann ich Text aus passwortgeschützten PDFs extrahieren?",
         "a": "Passwortgeschützte (verschlüsselte) PDFs müssen vor dem Upload entsperrt werden. Das Tool fragt keine Passwörter ab."
+      },
+      {
+        "q": "Warum enthält der Text seltsame Zeichen?",
+        "a": "Bei gescannten Seiten kann die Texterkennung einzelne Buchstaben verwechseln, vor allem bei unscharfen oder schiefen Scans. Ein besserer Scan behebt das meist."
       }
     ]
   },
   {
     "id": "excel-to-csv",
+    "useCases": [
+      "Eine Excel-Tabelle als CSV exportieren, um sie in eine Datenbank, ein CRM oder einen Onlineshop zu importieren.",
+      "Eine CSV-Datei aus einem anderen System in Excel weiterverarbeiten.",
+      "Tabellendaten als JSON für Webanwendungen, APIs oder Testdaten bereitstellen.",
+      "JSON aus einer API in eine Tabelle umwandeln, um es zu prüfen oder weiterzugeben."
+    ],
+    "tips": [
+      "Die CSV-Datei verwendet das Komma als Trennzeichen. Wenn deutsches Excel beim Öffnen alles in eine Spalte schreibt, importieren Sie die Datei über Daten > Aus Text/CSV und wählen Sie Komma.",
+      "Prüfen Sie Umlaute nach dem Import. Wenn ä, ö oder ü falsch erscheinen, öffnen Sie die Datei mit UTF-8-Codierung.",
+      "Für JSON sollte die erste Zeile der Tabelle Spaltennamen enthalten. Sie werden zu den Feldnamen der Objekte.",
+      "Zahlen mit führenden Nullen, etwa Postleitzahlen, formatiert Excel gern um. Speichern Sie solche Spalten als Text."
+    ],
+    "limits": [
+      "Formeln, Farben, Diagramme und Formatierungen gehen bei CSV und JSON verloren. Übernommen werden nur die Werte.",
+      "Bei Excel-Dateien mit mehreren Blättern wird das erste Blatt umgewandelt. Unterstützt wird das moderne Format .xlsx, nicht das alte .xls.",
+      "Sehr große Dateien brauchen entsprechend viel Arbeitsspeicher im Browser.",
+      "CSV-Dateien zum Hochladen müssen durch Kommas getrennt sein. Mit Semikolon getrennte Dateien aus deutschem Excel speichern Sie besser direkt als .xlsx."
+    ],
+    "privacy": "Die Umwandlung läuft komplett in Ihrem Browser. Ihre Tabellen werden nicht hochgeladen, was besonders bei Kunden- oder Finanzdaten wichtig ist.",
     "component": "DataFormatConverter",
     "name": "Datenformat‑Konverter",
     "title": "Datenformat‑Konverter – CSV JSON XML kostenlos konvertieren",
@@ -1681,6 +2047,14 @@
       {
         "q": "Ist das Tool kostenlos?",
         "a": "Ja, der Datenformat‑Konverter ist komplett kostenlos und erfordert kein Konto."
+      },
+      {
+        "q": "Warum erscheinen meine Umlaute falsch?",
+        "a": "Meist liegt es an der Zeichencodierung. Öffnen Sie die CSV in Excel über Daten > Aus Text/CSV und wählen Sie UTF-8."
+      },
+      {
+        "q": "Kann ich JSON wieder in Excel umwandeln?",
+        "a": "Ja. Laden Sie die JSON-Datei hoch und wählen Sie Excel als Ziel. Verschachtelte Objekte werden dabei als JSON-Text in eine Zelle geschrieben."
       }
     ]
   },
@@ -1775,6 +2149,24 @@
   },
   {
     "id": "video-to-audio",
+    "useCases": [
+      "Den Ton eines Vortrags, Interviews oder Webinars als MP3 speichern, um ihn unterwegs anzuhören.",
+      "Musik oder Geräusche aus eigenen Videos für ein Schnittprojekt verwenden.",
+      "Audio für eine Transkription vorbereiten, zum Beispiel mit unserem Untertitel-Generator.",
+      "Sprachaufnahmen aus Handyvideos herauslösen."
+    ],
+    "tips": [
+      "Wählen Sie MP3 für kleine Dateien zum Anhören und WAV, wenn Sie das Audio weiter bearbeiten möchten.",
+      "Kürzen Sie lange Videos vorher, wenn Sie nur einen Ausschnitt brauchen. Das spart Zeit beim Hochladen.",
+      "Eine stabile WLAN-Verbindung beschleunigt den Upload großer Dateien deutlich.",
+      "Prüfen Sie nach dem Download kurz Anfang und Ende der Audiodatei."
+    ],
+    "limits": [
+      "Dateien bis 100 MB werden unterstützt.",
+      "Die Umwandlung erfolgt auf unserem Server und braucht deshalb eine Internetverbindung.",
+      "Verwenden Sie nur Videos, an denen Sie die Rechte haben, oder Inhalte für den privaten Gebrauch."
+    ],
+    "privacy": "Ihr Video wird nur für die Umwandlung hochgeladen und direkt danach gelöscht. Wir speichern weder das Video noch die Audiodatei.",
     "component": "VideoToAudio",
     "name": "Video‑zu‑MP3/WAV",
     "title": "Video‑zu‑MP3/WAV‑Konverter – Audio kostenlos extrahieren",
@@ -1814,6 +2206,10 @@
       {
         "q": "Wird meine Datei auf dem Server gespeichert?",
         "a": "Nein. Dateien werden in einem temporären Verzeichnis verarbeitet und unmittelbar nach der Konvertierung gelöscht."
+      },
+      {
+        "q": "Kann ich Audio aus YouTube-Videos extrahieren?",
+        "a": "Nein. Das Tool arbeitet mit Videodateien, die Sie selbst hochladen. Inhalte von Plattformen wie YouTube werden nicht heruntergeladen."
       }
     ]
   },
@@ -1932,6 +2328,24 @@
   },
   {
     "id": "habit-tracker",
+    "useCases": [
+      "Gute Gewohnheiten aufbauen, etwa täglich lesen, Sport treiben, Wasser trinken oder früh schlafen gehen.",
+      "Vorsätze für das neue Jahr sichtbar verfolgen, statt sie nach zwei Wochen zu vergessen.",
+      "Lern- oder Übungsroutinen festhalten, zum Beispiel Vokabeln oder ein Musikinstrument.",
+      "Mit Punkten wichtigere Gewohnheiten stärker gewichten als kleine."
+    ],
+    "tips": [
+      "Beginnen Sie mit drei bis fünf Gewohnheiten. Zu viele auf einmal führen schnell dazu, dass man aufgibt.",
+      "Vergeben Sie mehr Punkte für schwierige Gewohnheiten, so lohnt sich der Aufwand sichtbar.",
+      "Haken Sie jeden Abend zur gleichen Zeit ab. Ein fester Zeitpunkt macht das Abhaken selbst zur Gewohnheit.",
+      "Achten Sie auf den Verlauf der letzten 14 Tage statt auf einzelne verpasste Tage."
+    ],
+    "limits": [
+      "Für das Speichern ist ein kostenloses Torensa-Konto nötig.",
+      "Ohne Internetverbindung können keine Einträge gespeichert werden.",
+      "Das Diagramm zeigt die letzten 14 Tage. Langfristige Auswertungen sind nicht vorgesehen."
+    ],
+    "privacy": "Ihre Gewohnheiten und Einträge werden in Ihrem Konto gespeichert, damit Sie sie auf jedem Gerät sehen. Sie sind nur für Sie sichtbar.",
     "component": "HabitTracker",
     "name": "Gewohnheiten‑Tracker",
     "title": "Gewohnheiten‑Tracker – Tägliche Ziele online verfolgen",
@@ -1976,6 +2390,10 @@
       {
         "q": "Setzt sich das Diagramm zurück?",
         "a": "Das Diagramm zeigt immer die letzten 14 Tage. Ältere Daten bleiben gespeichert und können bei Bedarf später angesehen werden."
+      },
+      {
+        "q": "Kann ich eine Gewohnheit nachträglich abhaken?",
+        "a": "Der Tracker ist für das tägliche Abhaken gedacht. Am besten tragen Sie Ihre Gewohnheiten am selben Tag ein."
       }
     ]
   },
@@ -2376,6 +2794,25 @@
   },
   {
     "id": "pdf-builder",
+    "useCases": [
+      "Ein kurzes Schreiben, eine Bestätigung oder eine Notiz schnell als PDF erstellen, ohne Word zu installieren.",
+      "Anleitungen, Checklisten oder Hausregeln für Ferienwohnungen und Vereine gestalten.",
+      "Dokumente mit Überschriften, Listen und Hervorhebungen auf einem fremden oder öffentlichen Computer schreiben, ohne Spuren zu hinterlassen.",
+      "Einfache Angebote oder Informationsblätter in A4 oder Letter vorbereiten."
+    ],
+    "tips": [
+      "Nutzen Sie Überschriften H1 bis H3 für eine klare Gliederung. Das macht auch lange Dokumente gut lesbar.",
+      "Wählen Sie das Seitenformat vor dem Export. In Deutschland ist A4 Standard, in den USA Letter.",
+      "Mit den üblichen Tastenkürzeln wie Strg+B für Fett und Strg+I für Kursiv schreiben Sie schneller.",
+      "Vergeben Sie einen aussagekräftigen Dateinamen, bevor Sie das PDF herunterladen."
+    ],
+    "limits": [
+      "Das Tool erstellt neue PDFs. Vorhandene PDF-Dateien können hier nicht bearbeitet werden.",
+      "Die Seiten werden als Bild in das PDF eingefügt. Der Text sieht scharf aus, lässt sich im PDF aber nicht markieren oder durchsuchen.",
+      "Es gibt keine Funktionen für Tabellen, Bilder oder Kopf- und Fußzeilen. Für aufwendige Layouts eignet sich ein Textverarbeitungsprogramm besser.",
+      "Der Text wird nicht automatisch gespeichert, wenn Sie die Seite schließen. Exportieren Sie Ihr PDF rechtzeitig."
+    ],
+    "privacy": "Schreiben und Exportieren passieren vollständig in Ihrem Browser. Der Inhalt Ihres Dokuments wird nie an einen Server gesendet, und das Tool funktioniert nach dem Laden auch offline.",
     "component": "PdfBuilder",
     "name": "PDF-Builder – Dokumente online erstellen und als PDF herunterladen",
     "title": "PDF-Builder",
@@ -2434,6 +2871,10 @@
       {
         "q": "Kann ich Tastenkürzel für die Formatierung verwenden?",
         "a": "Ja – Standardkürzel funktionieren im Editor: Strg+B für Fett, Strg+I für Kursiv, Strg+U für Unterstreichen, Strg+Z zum Rückgängigmachen und Strg+Y zum Wiederholen."
+      },
+      {
+        "q": "Kann ich das PDF später weiter bearbeiten?",
+        "a": "Das exportierte PDF ist fertig. Bewahren Sie den Text auf, wenn Sie später Änderungen planen, oder erstellen Sie das Dokument neu."
       }
     ]
   },
