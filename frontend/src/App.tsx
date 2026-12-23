@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo } from "react";
+import footer from "./metadata/footer.json";
 import {
   NavLink,
   Link,
@@ -64,6 +65,9 @@ import {
   type ServiceCardConfig,
   getActiveServiceCards,
 } from "./utils/serviceCards";
+
+// Icons for the footer's social links (metadata/footer.json names them).
+const SOCIAL_ICONS = { GitHub: GitHubIcon, Facebook: FacebookIcon };
 
 const ToolChatWidget = React.lazy(
   () => import("./components/chat/ToolChatWidget"),
@@ -474,33 +478,21 @@ export default function App({ themeName, setThemeName }: AppProps) {
       <footer style={footerStyle(theme)}>
         <div style={footerInner}>
           <div style={footerLinksRow}>
-            <a
-              href="https://github.com/rajkirant/torensa"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={footerLinkStyle(theme)}
-              aria-label="Torensa GitHub"
-            >
-              <GitHubIcon sx={{ fontSize: 24, color: "inherit" }} />
-            </a>
-            <a
-              href="https://www.facebook.com/tryTorensa"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={footerLinkStyle(theme)}
-              aria-label="Torensa Facebook"
-            >
-              <FacebookIcon sx={{ fontSize: 24, color: "inherit" }} />
-            </a>
-            {/* <a
-              href="https://www.linkedin.com/in/rajkirant/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={footerLinkStyle(theme)}
-              aria-label="Raj Kiran LinkedIn"
-            >
-              <LinkedInIcon sx={{ fontSize: 24, color: "inherit" }} />
-            </a> */}
+            {footer.social.map((item) => {
+              const Icon = SOCIAL_ICONS[item.icon as keyof typeof SOCIAL_ICONS];
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={footerLinkStyle(theme)}
+                  aria-label={item.label}
+                >
+                  {Icon && <Icon sx={{ fontSize: 24, color: "inherit" }} />}
+                </a>
+              );
+            })}
           </div>
           <div
             style={{
@@ -510,56 +502,19 @@ export default function App({ themeName, setThemeName }: AppProps) {
               justifyContent: "center",
             }}
           >
-            <Link
-              to="/guides"
-              style={{
-                fontSize: 13,
-                color: theme.header.textMuted,
-                textDecoration: "none",
-              }}
-            >
-              Guides
-            </Link>
-            <Link
-              to={langPath("/about")}
-              style={{
-                fontSize: 13,
-                color: theme.header.textMuted,
-                textDecoration: "none",
-              }}
-            >
-              {t("footer.about")}
-            </Link>
-            <Link
-              to={langPath("/privacy")}
-              style={{
-                fontSize: 13,
-                color: theme.header.textMuted,
-                textDecoration: "none",
-              }}
-            >
-              {t("footer.privacy")}
-            </Link>
-            <Link
-              to={langPath("/terms")}
-              style={{
-                fontSize: 13,
-                color: theme.header.textMuted,
-                textDecoration: "none",
-              }}
-            >
-              {t("footer.terms")}
-            </Link>
-            <Link
-              to={langPath("/donate")}
-              style={{
-                fontSize: 13,
-                color: theme.header.textMuted,
-                textDecoration: "none",
-              }}
-            >
-              Donate
-            </Link>
+            {footer.links.map((item) => (
+              <Link
+                key={item.path}
+                to={item.localized === false ? item.path : langPath(item.path)}
+                style={{
+                  fontSize: 13,
+                  color: theme.header.textMuted,
+                  textDecoration: "none",
+                }}
+              >
+                {item.labelKey ? t(item.labelKey) : item.label}
+              </Link>
+            ))}
           </div>
           <div
             style={{
@@ -570,17 +525,19 @@ export default function App({ themeName, setThemeName }: AppProps) {
           >
             © {new Date().getFullYear()} Torensa. {t("footer.rights")}
           </div>
-          <div style={{ marginTop: 12 }}>
-            <a href="https://fazier.com" target="_blank" rel="noopener">
-              <img
-                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
-                width={200}
-                alt="Fazier badge"
-                loading="lazy"
-                style={{ height: "auto", display: "inline-block" }}
-              />
-            </a>
-          </div>
+          {footer.badges.map((badge) => (
+            <div key={badge.href} style={{ marginTop: 12 }}>
+              <a href={badge.href} target="_blank" rel="noopener">
+                <img
+                  src={badge.src}
+                  width={badge.width}
+                  alt={badge.alt}
+                  loading="lazy"
+                  style={{ height: "auto", display: "inline-block" }}
+                />
+              </a>
+            </div>
+          ))}
         </div>
       </footer>
       <Suspense fallback={null}>

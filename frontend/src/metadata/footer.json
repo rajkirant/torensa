@@ -1,0 +1,21 @@
+{
+  "social": [
+    { "href": "https://github.com/rajkirant/torensa", "label": "Torensa GitHub", "icon": "GitHub" },
+    { "href": "https://www.facebook.com/tryTorensa", "label": "Torensa Facebook", "icon": "Facebook" }
+  ],
+  "links": [
+    { "path": "/guides", "label": "Guides", "localized": false },
+    { "path": "/about", "labelKey": "footer.about" },
+    { "path": "/privacy", "labelKey": "footer.privacy" },
+    { "path": "/terms", "labelKey": "footer.terms" },
+    { "path": "/donate", "label": "Donate" }
+  ],
+  "badges": [
+    {
+      "href": "https://fazier.com",
+      "src": "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light",
+      "alt": "Fazier badge",
+      "width": 200
+    }
+  ]
+}
