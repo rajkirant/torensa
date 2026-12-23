@@ -20,7 +20,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import { apiFetch } from "../utils/api";
 
 type Level = "high" | "medium" | "info" | "good";
-type Signal = { level: Level; text: string };
+type Signal = { level: Level; text: string; attribution?: "ahrefs" };
+type Authority = { domain: string; domainRating: number; source: string; sourceUrl: string } | null;
 type Result = {
   url: string;
   host: string;
@@ -36,6 +37,8 @@ type Result = {
     registrar?: string | null;
     error?: string;
   };
+  authority?: Authority;
+  finalAuthority?: Authority;
   finalRegistration?: { domain?: string; found: boolean; ageDays?: number | null; created?: string | null } | null;
   ssl: {
     valid: boolean;
@@ -68,6 +71,17 @@ function ageText(days?: number | null) {
   if (days < 60) return `${days} days`;
   if (days < 730) return `${Math.round(days / 30)} months`;
   return `${(days / 365).toFixed(1)} years`;
+}
+
+function AhrefsCredit() {
+  return (
+    <>
+      Domain Rating by{" "}
+      <Link href="https://ahrefs.com/" target="_blank" rel="noopener">
+        Ahrefs
+      </Link>
+    </>
+  );
 }
 
 function Row({ label, value }: { label: string; value?: React.ReactNode }) {
@@ -172,7 +186,14 @@ export default function WebsiteChecker() {
                 {result.signals.map((s, i) => (
                   <Stack key={i} direction="row" spacing={1} alignItems="flex-start">
                     <Box sx={{ pt: "2px" }}>{LEVEL_ICON[s.level]}</Box>
-                    <Typography variant="body2">{s.text}</Typography>
+                    <Typography variant="body2">
+                      {s.text}
+                      {s.attribution === "ahrefs" && (
+                        <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 0.75 }}>
+                          (<AhrefsCredit />)
+                        </Typography>
+                      )}
+                    </Typography>
                   </Stack>
                 ))}
               </Stack>
@@ -190,8 +211,36 @@ export default function WebsiteChecker() {
                 ) : (
                   <Typography variant="body2" color="text.secondary">{result.registration.error}</Typography>
                 )}
+                {result.authority && (
+                  <Row
+                    label="Domain Rating"
+                    value={
+                      <>
+                        {result.authority.domainRating} of 100{" "}
+                        <Typography component="span" variant="caption" color="text.secondary">
+                          (<AhrefsCredit />)
+                        </Typography>
+                      </>
+                    }
+                  />
+                )}
                 {result.finalRegistration && (
-                  <Row label="Destination" value={`${result.finalRegistration.domain}: ${ageText(result.finalRegistration.ageDays)} old`} />
+                  <Row
+                    label="Destination"
+                    value={
+                      <>
+                        {`${result.finalRegistration.domain}: ${ageText(result.finalRegistration.ageDays)} old`}
+                        {result.finalAuthority && (
+                          <>
+                            {`, Domain Rating ${result.finalAuthority.domainRating} of 100 `}
+                            <Typography component="span" variant="caption" color="text.secondary">
+                              (<AhrefsCredit />)
+                            </Typography>
+                          </>
+                        )}
+                      </>
+                    }
+                  />
                 )}
               </Section>
 

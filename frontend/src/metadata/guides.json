@@ -9,7 +9,7 @@
     "toolIds": ["website-checker", "nz-scam-checker", "scam-detector"],
     "intro": "Fake online shops and phishing pages look more convincing every year. Many copy a real brand's logo, colours and product photos exactly, so the look of a page tells you very little. What scammers cannot easily fake are the facts behind the site: how old the domain is, who it really belongs to and where its links lead. This guide walks through the checks that catch most scam sites, in the order we would do them, with examples of what to look for in New Zealand.",
     "blocks": [
-      { "type": "tool", "toolId": "website-checker", "text": "Short on time? Paste the link into our free Website Checker. It looks up the domain age, certificate, redirects and lookalike warnings for you without you opening the site." },
+      { "type": "tool", "toolId": "website-checker", "text": "Short on time? Paste the link into our free Website Checker. It looks up the domain age, Domain Rating, certificate, redirects and lookalike warnings for you without you opening the site." },
       { "type": "h2", "text": "1. Read the address, not the page" },
       { "type": "p", "text": "Before anything else, look at the web address in your browser's address bar. The part that matters is the **registered domain**: the words just before the ending, such as **anz.co.nz** in **secure.anz.co.nz/login**. Everything to the left of it can be set by whoever owns the domain, so **anz.co.nz.account-verify.top** belongs to **account-verify.top**, not to ANZ." },
       { "type": "p", "text": "Scammers rely on people reading from the left. Common tricks include:" },

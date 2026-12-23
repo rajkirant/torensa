@@ -1796,7 +1796,8 @@ class WebsiteCheckTests(TestCase):
                 mock.patch.object(w, "dns_info", return_value={"a": [], "ns": [], "mx": ["10 mx.example."], "spf": "v=spf1 -all", "dmarc": "v=DMARC1; p=reject"}), \
                 mock.patch.object(w, "ssl_info", return_value={"valid": True, "issuedDaysAgo": 300}), \
                 mock.patch.object(w, "redirect_chain", return_value={"hops": [{"url": url, "status": 200}], "finalUrl": url, "title": None, "error": None}):
-            return APIClient().post("/api/website-check/", {"url": url}, format="json")
+            with mock.patch.object(w, "authority", return_value=None):
+                return APIClient().post("/api/website-check/", {"url": url}, format="json")
 
     def test_new_lookalike_site_is_high_risk(self):
         res = self._post("https://anz-secure-login.top/verify", 3)
@@ -1815,3 +1816,41 @@ class WebsiteCheckTests(TestCase):
 
         res = APIClient().post("/api/website-check/", {}, format="json")
         self.assertEqual(res.status_code, 400)
+
+
+class WebsiteCheckAuthorityTests(TestCase):
+    """Ahrefs Domain Rating: parsing, graceful failure and attribution flag."""
+
+    def setUp(self):
+        from .views import website_check_views as w
+        w._dr_cache.clear()
+
+    def test_no_key_skips(self):
+        from .views import website_check_views as w
+        with patch.dict(os.environ, {"AHREFS_API_KEY": ""}):
+            self.assertIsNone(w.domain_rating("example.com"))
+
+    def test_parses_response(self):
+        import io
+        from .views import website_check_views as w
+        body = json.dumps({"domain_rating": {"license": "x", "targets": [{"target": "example.com", "domain_rating": 92.4}]}}).encode()
+        class Resp(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        with patch.dict(os.environ, {"AHREFS_API_KEY": "k"}), patch.object(w.urllib.request, "urlopen", return_value=Resp(body)) as op:
+            info = w.authority("example.com")
+            w.authority("example.com")  # cached
+        self.assertEqual(info["domainRating"], 92)
+        self.assertEqual(op.call_count, 1)
+
+    def test_failure_returns_none(self):
+        from .views import website_check_views as w
+        with patch.dict(os.environ, {"AHREFS_API_KEY": "k"}), patch.object(w.urllib.request, "urlopen", side_effect=OSError("429")):
+            self.assertIsNone(w.authority("example.com"))
+
+    def test_signal_has_attribution(self):
+        from .views import website_check_views as w
+        signals = w.build_signals("example.com", "example.com", "com", {"found": True, "ageDays": 4000}, {"valid": True}, {"mx": ["x"], "dmarc": "v"}, {"hops": [], "finalUrl": "https://example.com"}, "https", None, {"domain": "example.com", "domainRating": 92})
+        dr = [s for s in signals if s.get("attribution") == "ahrefs"]
+        self.assertEqual(len(dr), 1)
+        self.assertEqual(dr[0]["level"], "good")

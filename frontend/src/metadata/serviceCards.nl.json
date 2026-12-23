@@ -3166,13 +3166,13 @@
     "component": "WebsiteChecker",
     "name": "Website Checker",
     "title": "Is deze website betrouwbaar? Gratis nepwebsite checker",
-    "description": "Controleer of een website nep is voordat je koopt of inlogt: leeftijd van het domein, registrar, SSL-certificaat, doorverwijzingen en merkimitatie.",
+    "description": "Controleer of een website nep is voordat je koopt of inlogt: leeftijd van het domein, registrar, Domain Rating, SSL-certificaat, doorverwijzingen en merkimitatie.",
     "path": "/website-checker",
     "ctaLabel": "Website controleren",
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Plak een link en zie wanneer het domein is geregistreerd, of het HTTPS-certificaat geldig is, waar de link echt naartoe gaat en of het adres een bank of merk nadoet. Je krijgt een duidelijke risicobeoordeling zonder de link zelf te openen. De uitleg is in het Engels.",
+    "detailedDescription": "Plak een link en zie wanneer het domein is geregistreerd, of het HTTPS-certificaat geldig is, waar de link echt naartoe gaat en of het adres een bank of merk nadoet. Je krijgt een duidelijke risicobeoordeling zonder de link zelf te openen. Je ziet ook de Domain Rating van Ahrefs, een score van 0 tot 100 voor hoeveel gevestigde websites naar de site linken. De uitleg is in het Engels.",
     "categoryId": "utilities",
     "keywords": [
       "is deze website betrouwbaar",
@@ -3196,6 +3196,10 @@
       {
         "q": "Moet ik de link openen?",
         "a": "Nee, onze server controleert de site voor je."
+      },
+      {
+        "q": "Wat is Domain Rating?",
+        "a": "Een score van 0 tot 100 van Ahrefs die laat zien hoeveel gevestigde websites naar een site linken. Banken, grote winkels en bekende merken scoren meestal hoog. Een lage score is normaal voor kleine of nieuwe sites, dus de checker ziet het als informatie, niet als waarschuwing op zich. Alleen de domeinnaam wordt naar Ahrefs gestuurd."
       }
     ],
     "relatedIds": [
