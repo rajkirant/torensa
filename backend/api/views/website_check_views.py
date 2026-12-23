@@ -631,12 +631,12 @@ def authority(domain: str) -> dict | None:
 def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict, dns_data: dict, chain: dict, scheme: str, final_reg: dict | None = None, auth: dict | None = None, final_auth: dict | None = None) -> list[dict]:
     signals: list[dict] = []
 
-    def add(level: str, text: str):
-        signals.append({"level": level, "text": text})
+    def add(level: str, text: str, points: int = 0):
+        signals.append({"level": level, "text": text, "points": points})
 
     try:
         ipaddress.ip_address(host)
-        add("high", "The link uses a bare IP address instead of a name. Real businesses almost never do this.")
+        add("high", "The link uses a bare IP address instead of a name. Real businesses almost never do this.", -40)
     except ValueError:
         pass
 
@@ -644,15 +644,15 @@ def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict
         age = info.get("ageDays")
         if age is not None:
             if age < 30:
-                add("high", f"{subject} was registered only {age} days ago. Most scam sites are brand new.")
+                add("high", f"{subject} was registered only {age} days ago. Most scam sites are brand new.", -30)
             elif age < 180:
-                add("medium", f"{subject} is young: registered {age} days ago.")
+                add("medium", f"{subject} is young: registered {age} days ago.", -15)
             elif age >= 365 * 2:
-                add("good", f"{subject} has existed for about {age // 365} years.")
+                add("good", f"{subject} has existed for about {age // 365} years.", 20 if age >= 365 * 5 else 15)
             else:
-                add("info", f"{subject} is about {age // 30} months old.")
+                add("info", f"{subject} is about {age // 30} months old.", 5)
         elif not info.get("found"):
-            add("info", f"Registration details for {subject.lower()} are hidden or unavailable, so its age is unknown.")
+            add("info", f"Registration details for {subject.lower()} are hidden or unavailable, so its age is unknown.", -5)
 
     age = reg.get("ageDays")
     if domain not in SHORTENERS and not _is_ip(host):
@@ -665,11 +665,11 @@ def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict
             return
         dr = info["domainRating"]
         if dr >= 30:
-            signals.append({"level": "good", "text": f"{subject} is linked from many established websites: Domain Rating {dr} of 100.", "attribution": "ahrefs"})
+            signals.append({"level": "good", "text": f"{subject} is linked from many established websites: Domain Rating {dr} of 100.", "attribution": "ahrefs", "points": 15 if dr >= 50 else 10})
         elif dr >= 10:
-            signals.append({"level": "info", "text": f"{subject} has some links from other websites: Domain Rating {dr} of 100.", "attribution": "ahrefs"})
+            signals.append({"level": "info", "text": f"{subject} has some links from other websites: Domain Rating {dr} of 100.", "attribution": "ahrefs", "points": 3})
         else:
-            signals.append({"level": "info", "text": f"Few or no other websites link to {subject.lower()}: Domain Rating {dr} of 100. That is normal for a small or new site, but unusual for a big shop, bank or brand.", "attribution": "ahrefs"})
+            signals.append({"level": "info", "text": f"Few or no other websites link to {subject.lower()}: Domain Rating {dr} of 100. That is normal for a small or new site, but unusual for a big shop, bank or brand.", "attribution": "ahrefs", "points": -5})
 
     if domain not in SHORTENERS:
         authority_signal(auth, "The domain")
@@ -680,35 +680,35 @@ def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict
     host_wo_suffix = host[: -len(suffix) - 1] if host.endswith("." + suffix) else host
     for brand, official in BRANDS.items():
         if domain not in official and mentions_brand(host_wo_suffix, brand):
-            add("high", f"The address mentions \"{brand}\" but is not one of its official sites ({', '.join(sorted(official))}). This is a common phishing trick.")
+            add("high", f"The address mentions \"{brand}\" but is not one of its official sites ({', '.join(sorted(official))}). This is a common phishing trick.", -40)
             break
 
     if "xn--" in host:
-        add("high", "The address uses special characters that can imitate another site's name (punycode).")
+        add("high", "The address uses special characters that can imitate another site's name (punycode).", -30)
     if labels.count("-") >= 3 or len(host) > 50:
-        add("medium", "The address is unusually long or has many hyphens.")
+        add("medium", "The address is unusually long or has many hyphens.", -10)
     if suffix.split(".")[-1] in RISKY_TLDS:
-        add("medium", f"The .{suffix} ending is cheap and often used by short-lived scam sites.")
+        add("medium", f"The .{suffix} ending is cheap and often used by short-lived scam sites.", -10)
     if domain in SHORTENERS:
-        add("medium", "This is a link shortener, which hides the real destination. Check the final address below.")
+        add("medium", "This is a link shortener, which hides the real destination. Check the final address below.", -5)
 
     if ssl_data.get("valid"):
         issued = ssl_data.get("issuedDaysAgo")
-        add("info", f"The connection is encrypted (HTTPS). This protects data in transit but does not prove the site is honest.")
+        add("info", f"The connection is encrypted (HTTPS). This protects data in transit but does not prove the site is honest.", 5)
         if issued is not None and issued < 7 and (age is None or age < 90):
-            add("medium", "The security certificate was issued in the last week.")
+            add("medium", "The security certificate was issued in the last week.", -10)
     else:
-        add("high" if scheme == "https" else "medium", f"No valid HTTPS certificate: {str(ssl_data.get('error', 'not available')).rstrip('.')}.")
+        add("high" if scheme == "https" else "medium", f"No valid HTTPS certificate: {str(ssl_data.get('error', 'not available')).rstrip('.')}.", -25 if scheme == "https" else -15)
 
     final_host = urlsplit(chain.get("finalUrl") or "").hostname or host
     final_domain, _ = _registrable(final_host)
     if final_domain != domain and chain.get("hops") and len(chain["hops"]) > 1:
-        add("medium" if domain not in SHORTENERS else "info", f"The link sends you to a different site: {final_domain}.")
+        add("medium" if domain not in SHORTENERS else "info", f"The link sends you to a different site: {final_domain}.", 0 if domain in SHORTENERS else -10)
 
     if not dns_data.get("mx"):
-        add("info", "The domain has no email (MX) records, so it cannot receive email.")
+        add("info", "The domain has no email (MX) records, so it cannot receive email.", -3)
     elif dns_data.get("dmarc"):
-        add("good", "The domain publishes email anti-spoofing records (SPF/DMARC).")
+        add("good", "The domain publishes email anti-spoofing records (SPF/DMARC).", 5)
 
     return signals
 
@@ -722,6 +722,21 @@ def verdict(signals: list[dict]) -> str:
     if mediums >= 2 or (mediums and not goods):
         return "caution"
     return "low"
+
+
+def trust_score(signals: list[dict], level: str) -> int:
+    """0 to 100, starting from 50 and adding each signal's points.
+
+    Capped by the verdict so the number never contradicts it: any high-risk
+    signal keeps the score at 35 or below, a "be careful" verdict at 65.
+    """
+    score = 50 + sum(int(s.get("points", 0)) for s in signals)
+    score = max(0, min(100, score))
+    if level == "high":
+        score = min(score, 35)
+    elif level == "caution":
+        score = min(score, 65)
+    return score
 
 
 # --------------------------------------------------------------------------- view
@@ -769,12 +784,14 @@ def website_check_view(request):
     if _is_ip(host):
         reg = {"found": False, "error": "This link is a bare IP address, so there is no domain registration."}
     signals = build_signals(host, domain, suffix, reg, ssl_data, dns_data, chain, parts.scheme, final_reg, auth, final_auth)
+    level = verdict(signals)
     return Response(
         {
             "url": url,
             "host": host,
             "domain": domain,
-            "verdict": verdict(signals),
+            "verdict": level,
+            "score": trust_score(signals, level),
             "signals": signals,
             "registration": reg,
             "finalRegistration": final_reg,

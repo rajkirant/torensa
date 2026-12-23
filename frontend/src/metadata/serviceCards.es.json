@@ -3241,6 +3241,10 @@
       {
         "q": "¿Qué es el Domain Rating?",
         "a": "Una puntuación de 0 a 100, calculada por Ahrefs, que indica cuántas webs consolidadas enlazan a un sitio. Bancos, grandes tiendas y marcas conocidas suelen tener valores altos. Un valor bajo es normal en sitios pequeños o nuevos, así que el verificador lo trata como información y no como una alerta por sí solo. A Ahrefs solo se envía el nombre del dominio."
+      },
+      {
+        "q": "¿Qué es la puntuación de confianza?",
+        "a": "Un número de 0 a 100 que resume todas las comprobaciones. Empieza en 50 y cada hallazgo suma o resta puntos: un dominio antiguo, un Domain Rating alto y un certificado válido suman, mientras que un dominio recién creado, un nombre que imita una marca o la falta de certificado restan. Cualquier advertencia grave deja la puntuación en 35 o menos. Los puntos aparecen junto a cada hallazgo, así que puedes ver exactamente por qué un sitio obtiene su puntuación."
       }
     ],
     "relatedIds": [

@@ -3200,6 +3200,10 @@
       {
         "q": "Wat is Domain Rating?",
         "a": "Een score van 0 tot 100 van Ahrefs die laat zien hoeveel gevestigde websites naar een site linken. Banken, grote winkels en bekende merken scoren meestal hoog. Een lage score is normaal voor kleine of nieuwe sites, dus de checker ziet het als informatie, niet als waarschuwing op zich. Alleen de domeinnaam wordt naar Ahrefs gestuurd."
+      },
+      {
+        "q": "Wat is de betrouwbaarheidsscore?",
+        "a": "Een getal van 0 tot 100 dat alle controles samenvat. Het begint bij 50 en elke bevinding telt punten op of trekt ze af: een oud domein, een sterke Domain Rating en een geldig certificaat leveren punten op, terwijl een gloednieuw domein, een nagemaakte merknaam of een ontbrekend certificaat punten kosten. Bij een ernstige waarschuwing blijft de score op 35 of lager. De punten staan naast elke bevinding, zodat je precies ziet waarom een site die score krijgt."
       }
     ],
     "relatedIds": [

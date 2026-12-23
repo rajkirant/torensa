@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
+import CircularProgress from "@mui/material/CircularProgress";
 import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
@@ -20,13 +21,14 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import { apiFetch } from "../utils/api";
 
 type Level = "high" | "medium" | "info" | "good";
-type Signal = { level: Level; text: string; attribution?: "ahrefs" };
+type Signal = { level: Level; text: string; attribution?: "ahrefs"; points?: number };
 type Authority = { domain: string; domainRating: number; source: string; sourceUrl: string } | null;
 type Result = {
   url: string;
   host: string;
   domain: string;
   verdict: "high" | "caution" | "low";
+  score?: number;
   signals: Signal[];
   registration: {
     found: boolean;
@@ -81,6 +83,35 @@ function AhrefsCredit() {
         Ahrefs
       </Link>
     </>
+  );
+}
+
+const SCORE_COLOR = { high: "error", caution: "warning", low: "success" } as const;
+
+function ScoreDial({ score, verdict }: { score: number; verdict: Result["verdict"] }) {
+  const color = SCORE_COLOR[verdict];
+  return (
+    <Box sx={{ position: "relative", display: "inline-flex", flexShrink: 0 }} role="img" aria-label={`Trust score ${score} out of 100`}>
+      <CircularProgress variant="determinate" value={100} size={84} thickness={5} sx={{ color: "action.hover", position: "absolute" }} />
+      <CircularProgress variant="determinate" value={Math.max(score, 2)} size={84} thickness={5} color={color} />
+      <Box sx={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+        <Typography sx={{ fontWeight: 800, fontSize: 26, lineHeight: 1 }} color={`${color}.main`}>{score}</Typography>
+        <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>of 100</Typography>
+      </Box>
+    </Box>
+  );
+}
+
+function PointsChip({ points }: { points?: number }) {
+  if (!points) return null;
+  return (
+    <Chip
+      size="small"
+      variant="outlined"
+      color={points > 0 ? "success" : "error"}
+      label={points > 0 ? `+${points}` : `\u2212${Math.abs(points)}`}
+      sx={{ ml: 1, height: 20, fontSize: 12, verticalAlign: "middle" }}
+    />
   );
 }
 
@@ -173,12 +204,20 @@ export default function WebsiteChecker() {
 
         {result && v && (
           <Stack spacing={2}>
-            <Alert severity={v.severity} variant="outlined" sx={{ borderRadius: 2 }}>
-              <Typography sx={{ fontWeight: 700 }}>{v.title}</Typography>
-              <Typography variant="body2">{v.body}</Typography>
-              <Typography variant="caption" color="text.secondary">
-                {result.domain} · checked {new Date(result.checkedAt).toLocaleString()}
-              </Typography>
+            <Alert severity={v.severity} variant="outlined" icon={false} sx={{ borderRadius: 2, "& .MuiAlert-message": { width: "100%" } }}>
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ xs: "flex-start", sm: "center" }}>
+                {typeof result.score === "number" && <ScoreDial score={result.score} verdict={result.verdict} />}
+                <Box>
+                  {typeof result.score === "number" && (
+                    <Typography variant="overline" color="text.secondary" sx={{ lineHeight: 1.5 }}>Trust score</Typography>
+                  )}
+                  <Typography sx={{ fontWeight: 700 }}>{v.title}</Typography>
+                  <Typography variant="body2">{v.body}</Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {result.domain} · checked {new Date(result.checkedAt).toLocaleString()}
+                  </Typography>
+                </Box>
+              </Stack>
             </Alert>
 
             <Section title="What we found">
@@ -193,9 +232,15 @@ export default function WebsiteChecker() {
                           (<AhrefsCredit />)
                         </Typography>
                       )}
+                      <PointsChip points={s.points} />
                     </Typography>
                   </Stack>
                 ))}
+                {typeof result.score === "number" && (
+                  <Typography variant="caption" color="text.secondary">
+                    The trust score starts at 50 and adds or takes away the points shown next to each finding. Any serious warning keeps it at 35 or below.
+                  </Typography>
+                )}
               </Stack>
             </Section>
 

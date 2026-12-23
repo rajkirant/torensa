@@ -3387,7 +3387,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Paste any link to see the facts scammers try to hide. The checker looks up when the domain was registered and by which registrar, whether its HTTPS certificate is valid, where the link really redirects, whether it can send and receive email, and whether the address imitates a bank or brand such as ANZ, IRD, NZ Post or PayPal. You get a clear risk rating and plain-English reasons, without opening the link yourself. It also shows the site's Domain Rating by Ahrefs, a 0 to 100 score for how many established websites link to it.",
+    "detailedDescription": "Paste any link to see the facts scammers try to hide. The checker looks up when the domain was registered and by which registrar, whether its HTTPS certificate is valid, where the link really redirects, whether it can send and receive email, and whether the address imitates a bank or brand such as ANZ, IRD, NZ Post or PayPal. You get a 0 to 100 trust score, a clear risk rating and plain-English reasons, without opening the link yourself. It also shows the site's Domain Rating by Ahrefs, a 0 to 100 score for how many established websites link to it.",
     "categoryId": "utilities",
     "keywords": [
       "is this website legit",
@@ -3428,6 +3428,10 @@
       {
         "q": "What is Domain Rating?",
         "a": "A score from 0 to 100, calculated by Ahrefs, for how strong a website's backlinks are: how many established websites link to it. Banks, big shops and well-known brands usually score high. A low score is normal for small or new sites, so the checker treats it as information, not as a warning on its own. Only the domain name is sent to Ahrefs."
+      },
+      {
+        "q": "What is the trust score?",
+        "a": "A number from 0 to 100 that sums up the checks. It starts at 50, and each finding adds or takes away points: an old domain, a strong Domain Rating and a valid certificate add points, while a brand new domain, a lookalike brand name or a missing certificate take them away. Any serious warning keeps the score at 35 or below. The points are shown next to each finding, so you can see exactly why a site got its score."
       }
     ],
     "relatedIds": [

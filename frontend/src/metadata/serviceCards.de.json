@@ -3683,6 +3683,10 @@
       {
         "q": "Was ist das Domain Rating?",
         "a": "Ein Wert von 0 bis 100 von Ahrefs, der zeigt, wie viele etablierte Websites auf eine Seite verlinken. Banken, große Shops und bekannte Marken haben meist hohe Werte. Ein niedriger Wert ist bei kleinen oder neuen Seiten normal und gilt daher nur als Hinweis, nicht allein als Warnung. An Ahrefs wird nur der Domainname gesendet."
+      },
+      {
+        "q": "Was ist der Vertrauenswert?",
+        "a": "Eine Zahl von 0 bis 100, die alle Prüfungen zusammenfasst. Sie beginnt bei 50, und jeder Befund gibt Punkte dazu oder zieht welche ab: Eine alte Domain, ein hohes Domain Rating und ein gültiges Zertifikat bringen Punkte, eine ganz neue Domain, ein nachgeahmter Markenname oder ein fehlendes Zertifikat kosten Punkte. Bei einer ernsten Warnung bleibt der Wert bei höchstens 35. Die Punkte stehen neben jedem Befund, sodass Sie genau sehen, wie der Wert zustande kommt."
       }
     ],
     "relatedIds": [
