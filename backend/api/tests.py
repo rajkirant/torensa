@@ -1854,3 +1854,31 @@ class WebsiteCheckAuthorityTests(TestCase):
         dr = [s for s in signals if s.get("attribution") == "ahrefs"]
         self.assertEqual(len(dr), 1)
         self.assertEqual(dr[0]["level"], "good")
+
+
+class WebsiteCheckScoreTests(TestCase):
+    """0 to 100 trust score: sums signal points and never contradicts the verdict."""
+
+    def _score(self, host, domain, suffix, age, dr=None, ssl=True):
+        from .views import website_check_views as w
+        auth = {"domain": domain, "domainRating": dr} if dr is not None else None
+        signals = w.build_signals(host, domain, suffix, {"found": True, "ageDays": age}, {"valid": ssl, "error": "x"}, {"mx": ["x"], "dmarc": "v"}, {"hops": [], "finalUrl": f"https://{host}"}, "https", None, auth)
+        level = w.verdict(signals)
+        return w.trust_score(signals, level), level
+
+    def test_established_site_scores_high(self):
+        score, level = self._score("example.com", "example.com", "com", 4000, dr=92)
+        self.assertEqual(level, "low")
+        self.assertGreaterEqual(score, 85)
+
+    def test_new_brand_lookalike_scores_low(self):
+        score, level = self._score("anz-secure-login.top", "anz-secure-login.top", "top", 5)
+        self.assertEqual(level, "high")
+        self.assertLessEqual(score, 10)
+
+    def test_score_capped_by_verdict(self):
+        from .views import website_check_views as w
+        signals = [{"level": "high", "text": "x", "points": 0}, {"level": "good", "text": "y", "points": 40}]
+        self.assertEqual(w.trust_score(signals, "high"), 35)
+        self.assertEqual(w.trust_score(signals, "caution"), 65)
+        self.assertEqual(w.trust_score([{"level": "info", "text": "z", "points": -90}], "low"), 0)
