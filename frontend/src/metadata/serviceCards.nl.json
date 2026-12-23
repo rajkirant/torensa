@@ -2968,5 +2968,197 @@
       "bmi-calculator",
       "timer-stopwatch"
     ]
+  },
+  {
+    "id": "pdf-compressor",
+    "component": "PdfCompressor",
+    "name": "PDF Comprimeren",
+    "title": "PDF comprimeren - PDF verkleinen gratis",
+    "description": "Maak PDF's kleiner voor e-mail en uploads. Verliesvrij of lichte, gemiddelde of sterke compressie. In je browser, zonder upload.",
+    "path": "/pdf-compressor",
+    "ctaLabel": "PDF comprimeren",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Verklein PDF's voor e-maillimieten en uploadformulieren. Verliesvrij houdt tekst selecteerbaar, de andere niveaus zetten pagina's om in geoptimaliseerde JPEG's. Je bestand verlaat je apparaat niet.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf comprimeren",
+      "pdf verkleinen",
+      "pdf kleiner maken",
+      "pdf grootte verkleinen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies je PDF.",
+      "Kies een niveau.",
+      "Klik op PDF comprimeren.",
+      "Download de kleinere PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Wordt mijn PDF geüpload?",
+        "a": "Nee, alles gebeurt in je browser."
+      }
+    ],
+    "relatedIds": [
+      "pdf-splitter",
+      "image-pdf-to-pdf",
+      "sign-pdf"
+    ]
+  },
+  {
+    "id": "sign-pdf",
+    "component": "SignPdf",
+    "name": "PDF Ondertekenen",
+    "title": "PDF online ondertekenen - gratis en zonder upload",
+    "description": "Onderteken een PDF in je browser. Teken, typ of upload je handtekening, plaats hem, voeg naam en datum toe en download.",
+    "path": "/sign-pdf",
+    "ctaLabel": "PDF ondertekenen",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Vul en onderteken PDF's zonder printer. Je document blijft op je apparaat.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf ondertekenen",
+      "handtekening toevoegen pdf",
+      "pdf online tekenen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies je PDF.",
+      "Teken, typ of upload je handtekening.",
+      "Plaats en schaal hem.",
+      "Download de ondertekende PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Wordt mijn document geüpload?",
+        "a": "Nee, alles blijft in je browser."
+      }
+    ],
+    "relatedIds": [
+      "pdf-compressor",
+      "pdf-builder",
+      "invoice-generator"
+    ]
+  },
+  {
+    "id": "passport-photo-maker",
+    "component": "PassportPhotoMaker",
+    "name": "Pasfoto Maker",
+    "title": "Pasfoto en visumfoto maker - 35x45 mm, 2x2 inch",
+    "description": "Snijd je foto bij tot officiële pas- en visumformaten voor Schengen, VK, VS, India, Canada, Australië en Nieuw-Zeeland.",
+    "path": "/passport-photo-maker",
+    "ctaLabel": "Pasfoto maken",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Maak van een foto een pas- of visumfoto op het juiste formaat, digitaal of als 10x15 printvel.",
+    "categoryId": "utilities",
+    "keywords": [
+      "pasfoto maken",
+      "pasfoto zelf maken",
+      "visumfoto",
+      "35x45 foto"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies land en document.",
+      "Upload een foto recht van voren.",
+      "Zoom en verschuif tot je hoofd in de hulplijn past.",
+      "Download de foto of het printvel."
+    ],
+    "faqs": [
+      {
+        "q": "Wordt mijn foto geüpload?",
+        "a": "Nee, alles gebeurt in je browser."
+      }
+    ],
+    "relatedIds": [
+      "transit-visa-checker",
+      "image-background-editor",
+      "image-crop-tool"
+    ]
+  },
+  {
+    "id": "video-compressor",
+    "component": "VideoCompressor",
+    "name": "Video Comprimeren",
+    "title": "Video comprimeren - videobestand gratis verkleinen",
+    "description": "Comprimeer MP4, MOV en WEBM naar een kleinere MP4. Kies 1080p, 720p of 480p. Op je apparaat, zonder upload.",
+    "path": "/video-compressor",
+    "ctaLabel": "Video comprimeren",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Maak video's klein genoeg voor WhatsApp en e-mail, met de encoder van je browser.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video comprimeren",
+      "video verkleinen",
+      "mp4 comprimeren"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies een video.",
+      "Kies resolutie en kwaliteit.",
+      "Klik op Video comprimeren.",
+      "Download de MP4."
+    ],
+    "faqs": [
+      {
+        "q": "Wordt mijn video geüpload?",
+        "a": "Nee, compressie gebeurt in je browser."
+      }
+    ],
+    "relatedIds": [
+      "video-to-gif",
+      "video-to-audio",
+      "image-compressor"
+    ]
+  },
+  {
+    "id": "video-to-gif",
+    "component": "VideoToGif",
+    "name": "Video naar GIF",
+    "title": "Video naar GIF - MP4 naar GIF gratis",
+    "description": "Maak van een stukje video een geanimeerde GIF. Kies begin, einde, framerate en breedte. In je browser.",
+    "path": "/video-to-gif",
+    "ctaLabel": "GIF maken",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Maak GIF's tot 15 seconden van MP4, MOV of WEBM, direct in je browser.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video naar gif",
+      "mp4 naar gif",
+      "gif maken"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Kies een video.",
+      "Kies het fragment.",
+      "Kies framerate en breedte.",
+      "Maak en download de GIF."
+    ],
+    "faqs": [
+      {
+        "q": "Hoe lang mag de GIF zijn?",
+        "a": "Tot 15 seconden."
+      }
+    ],
+    "relatedIds": [
+      "video-compressor",
+      "video-to-audio",
+      "image-format-converter"
+    ]
   }
 ]

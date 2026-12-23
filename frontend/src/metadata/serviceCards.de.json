@@ -2993,5 +2993,213 @@
       "bmi-calculator",
       "timer-stopwatch"
     ]
+  },
+  {
+    "id": "pdf-compressor",
+    "component": "PdfCompressor",
+    "name": "PDF Komprimieren",
+    "title": "PDF Komprimieren - PDF Dateigröße kostenlos verkleinern",
+    "description": "PDFs für E-Mail und Upload verkleinern. Verlustfrei oder leichte, mittlere oder starke Kompression. Läuft im Browser, ohne Upload.",
+    "path": "/pdf-compressor",
+    "ctaLabel": "PDF komprimieren",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Verkleinern Sie PDFs für E-Mail-Limits und Upload-Formulare. Der verlustfreie Modus behält auswählbaren Text. Die anderen Stufen wandeln Seiten in optimierte JPEG-Bilder um, ideal für Scans. Die Datei verlässt nie Ihr Gerät.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf komprimieren",
+      "pdf verkleinern",
+      "pdf dateigröße reduzieren",
+      "pdf kleiner machen"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "PDF auswählen.",
+      "Stufe wählen.",
+      "Auf PDF komprimieren klicken.",
+      "Neue Größe prüfen und herunterladen."
+    ],
+    "faqs": [
+      {
+        "q": "Wird mein PDF hochgeladen?",
+        "a": "Nein. Alles läuft in Ihrem Browser."
+      },
+      {
+        "q": "Warum ist Text nicht mehr auswählbar?",
+        "a": "Die starken Stufen wandeln Seiten in Bilder um. Nutzen Sie Verlustfrei für auswählbaren Text."
+      }
+    ],
+    "relatedIds": [
+      "pdf-splitter",
+      "image-pdf-to-pdf",
+      "sign-pdf"
+    ]
+  },
+  {
+    "id": "sign-pdf",
+    "component": "SignPdf",
+    "name": "PDF Unterschreiben",
+    "title": "PDF online unterschreiben - kostenlos und ohne Upload",
+    "description": "Unterschreiben Sie PDFs im Browser. Unterschrift zeichnen, tippen oder hochladen, platzieren, Name und Datum ergänzen und herunterladen.",
+    "path": "/sign-pdf",
+    "ctaLabel": "PDF unterschreiben",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Füllen und unterschreiben Sie PDF-Dokumente ohne Drucker. Zeichnen Sie mit Maus oder Finger, tippen Sie Ihren Namen in Handschrift oder laden Sie ein Bild hoch. Ihr Dokument bleibt auf Ihrem Gerät.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf unterschreiben",
+      "pdf online unterschreiben",
+      "unterschrift in pdf einfügen",
+      "pdf signieren"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "PDF auswählen.",
+      "Unterschrift zeichnen, tippen oder hochladen.",
+      "Platzieren und Größe anpassen.",
+      "Signiertes PDF herunterladen."
+    ],
+    "faqs": [
+      {
+        "q": "Ist das rechtsverbindlich?",
+        "a": "Es ist eine sichtbare elektronische Unterschrift, keine zertifikatsbasierte digitale Signatur. Prüfen Sie, was der Empfänger verlangt."
+      },
+      {
+        "q": "Wird mein Dokument hochgeladen?",
+        "a": "Nein, alles bleibt im Browser."
+      }
+    ],
+    "relatedIds": [
+      "pdf-compressor",
+      "pdf-builder",
+      "invoice-generator"
+    ]
+  },
+  {
+    "id": "passport-photo-maker",
+    "component": "PassportPhotoMaker",
+    "name": "Passfoto Generator",
+    "title": "Passfoto und Visumfoto Generator - 35x45 mm, 2x2 Zoll",
+    "description": "Schneiden Sie Fotos auf offizielle Pass- und Visumgrößen zu: Schengen, UK, USA, Indien, Kanada, Australien, Neuseeland. Digital oder als 10x15 Druckbogen.",
+    "path": "/passport-photo-maker",
+    "ctaLabel": "Passfoto erstellen",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Machen Sie aus einem Foto ein Pass- oder Visumfoto in der richtigen Größe. Land wählen, zoomen und verschieben, bis der Kopf in der Hilfslinie liegt. Laden Sie ein digitales JPEG oder einen 10x15 Druckbogen herunter.",
+    "categoryId": "utilities",
+    "keywords": [
+      "passfoto generator",
+      "passfoto selbst machen",
+      "biometrisches passbild",
+      "visumfoto",
+      "35x45 foto"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Land und Dokument wählen.",
+      "Frontales Foto hochladen.",
+      "Zoomen und verschieben, bis der Kopf zur Hilfslinie passt.",
+      "Foto oder Druckbogen herunterladen."
+    ],
+    "faqs": [
+      {
+        "q": "Wird mein Foto hochgeladen?",
+        "a": "Nein, alles passiert im Browser."
+      },
+      {
+        "q": "Gilt das für deutsche Ausweise?",
+        "a": "Deutsche Ausweise brauchen ein Foto vom Fotografen oder der Behörde. Das Tool ist für Visa und andere Länder gedacht."
+      }
+    ],
+    "relatedIds": [
+      "transit-visa-checker",
+      "image-background-editor",
+      "image-crop-tool"
+    ]
+  },
+  {
+    "id": "video-compressor",
+    "component": "VideoCompressor",
+    "name": "Video Komprimieren",
+    "title": "Video komprimieren - Videogröße kostenlos im Browser verkleinern",
+    "description": "MP4, MOV und WEBM zu kleinerem MP4 komprimieren. 1080p, 720p oder 480p wählen. Läuft auf Ihrem Gerät, ohne Upload.",
+    "path": "/video-compressor",
+    "ctaLabel": "Video komprimieren",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Verkleinern Sie Videos für WhatsApp, E-Mail und Upload-Limits. Das Video wird mit dem Encoder Ihres Browsers in H.264 MP4 umgewandelt und nie hochgeladen.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video komprimieren",
+      "video verkleinern",
+      "mp4 komprimieren",
+      "videogröße reduzieren"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Video auswählen.",
+      "Auflösung und Qualität wählen.",
+      "Auf Video komprimieren klicken.",
+      "MP4 herunterladen."
+    ],
+    "faqs": [
+      {
+        "q": "Wird mein Video hochgeladen?",
+        "a": "Nein, die Komprimierung läuft im Browser."
+      }
+    ],
+    "relatedIds": [
+      "video-to-gif",
+      "video-to-audio",
+      "image-compressor"
+    ]
+  },
+  {
+    "id": "video-to-gif",
+    "component": "VideoToGif",
+    "name": "Video zu GIF",
+    "title": "Video in GIF umwandeln - MP4 zu GIF kostenlos",
+    "description": "Machen Sie aus einem Videoausschnitt ein animiertes GIF. Start, Ende, Bildrate und Breite wählen. Im Browser, ohne Upload.",
+    "path": "/video-to-gif",
+    "ctaLabel": "GIF erstellen",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Erstellen Sie animierte GIFs aus MP4-, MOV- oder WEBM-Clips bis 15 Sekunden, direkt im Browser.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video zu gif",
+      "mp4 zu gif",
+      "gif erstellen",
+      "video in gif umwandeln"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Video auswählen.",
+      "Ausschnitt wählen.",
+      "Bildrate und Breite wählen.",
+      "GIF erstellen und herunterladen."
+    ],
+    "faqs": [
+      {
+        "q": "Wie lang darf das GIF sein?",
+        "a": "Bis zu 15 Sekunden."
+      }
+    ],
+    "relatedIds": [
+      "video-compressor",
+      "video-to-audio",
+      "image-format-converter"
+    ]
   }
 ]

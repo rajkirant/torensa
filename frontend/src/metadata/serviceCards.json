@@ -3128,5 +3128,252 @@
       "bmi-calculator",
       "timer-stopwatch"
     ]
+  },
+  {
+    "id": "pdf-compressor",
+    "component": "PdfCompressor",
+    "name": "PDF Compressor",
+    "title": "PDF Compressor - Reduce PDF File Size Free",
+    "description": "Make PDFs smaller for email and upload forms. Choose lossless or light, medium or strong compression. Runs in your browser, no uploads.",
+    "path": "/pdf-compressor",
+    "ctaLabel": "Compress PDF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Shrink a PDF so it fits email limits and upload forms. Lossless mode rewrites the file structure and keeps text selectable. Light, medium and strong modes turn each page into an optimised JPEG at 150, 120 or 96 DPI, which works best for scans and photo heavy documents. You see the before and after size, and the file never leaves your device.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf compressor",
+      "compress pdf",
+      "reduce pdf size",
+      "shrink pdf",
+      "pdf size reducer",
+      "compress pdf to 1mb",
+      "make pdf smaller"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Drop your PDF or click to choose it.",
+      "Pick a level: Lossless keeps text selectable, Light, Medium and Strong give bigger savings.",
+      "Click Compress PDF and wait for the pages to finish.",
+      "Check the new size and download the compressed PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Is my PDF uploaded?",
+        "a": "No. The PDF is processed by your browser with PDF.js and pdf-lib. Nothing is sent to a server."
+      },
+      {
+        "q": "Why can I not select text after compressing?",
+        "a": "Light, Medium and Strong turn pages into images to get big savings. Use Lossless if you need selectable text."
+      },
+      {
+        "q": "Why is the file not smaller?",
+        "a": "Some PDFs are already well optimised. Try a stronger level, or keep your original."
+      }
+    ],
+    "relatedIds": [
+      "pdf-splitter",
+      "image-pdf-to-pdf",
+      "sign-pdf"
+    ]
+  },
+  {
+    "id": "sign-pdf",
+    "component": "SignPdf",
+    "name": "Sign PDF",
+    "title": "Sign PDF Online Free - Draw, Type or Upload a Signature",
+    "description": "Sign a PDF in your browser. Draw, type or upload your signature, drag it into place, add your name and the date, then download. No account, no uploads.",
+    "path": "/sign-pdf",
+    "ctaLabel": "Sign PDF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Fill and sign PDF documents without printing. Draw your signature with a mouse, finger or stylus, type it in a handwriting style, or upload an image. Place it on any page, resize it, add text such as your printed name and today's date, and download the signed PDF. Your document stays on your device the whole time.",
+    "categoryId": "documents",
+    "keywords": [
+      "sign pdf",
+      "sign pdf online free",
+      "fill and sign pdf",
+      "add signature to pdf",
+      "electronic signature pdf",
+      "e sign pdf"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Drop the PDF you need to sign.",
+      "Draw, type or upload your signature.",
+      "Click Place signature, then drag it where it belongs and adjust its size.",
+      "Optionally add your name or today's date.",
+      "Download the signed PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Is this a legally binding signature?",
+        "a": "It adds a visual electronic signature, which many organisations accept for everyday forms. It is not a certificate based digital signature, so check what the recipient needs."
+      },
+      {
+        "q": "Is my document uploaded?",
+        "a": "No. The PDF is read and saved entirely in your browser."
+      },
+      {
+        "q": "Can I sign on a phone?",
+        "a": "Yes. Draw the signature with your finger and drag it into place on the page."
+      }
+    ],
+    "relatedIds": [
+      "pdf-compressor",
+      "pdf-builder",
+      "invoice-generator"
+    ]
+  },
+  {
+    "id": "passport-photo-maker",
+    "component": "PassportPhotoMaker",
+    "name": "Passport Photo Maker",
+    "title": "Passport and Visa Photo Maker - NZ, UK, US, India, Schengen Sizes",
+    "description": "Crop your photo to official passport and visa sizes for NZ, Australia, UK, US, India, Canada and Schengen. Download a digital photo or a 6x4 print sheet.",
+    "path": "/passport-photo-maker",
+    "ctaLabel": "Make Passport Photo",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Turn a photo taken at home into a passport or visa photo at the right size. Pick the country and document, then zoom and drag until your head lines up with the guide for that country's chin to crown rules. Download a single high resolution JPEG for online applications, or a 6x4 inch print sheet with several copies to print at a photo shop. Presets cover New Zealand, Australia, the UK, the US 2x2 inch, India, Canada and Schengen visas, each with a link to the official rules.",
+    "categoryId": "utilities",
+    "keywords": [
+      "passport photo maker",
+      "passport size photo",
+      "visa photo maker",
+      "nz passport photo",
+      "india passport photo size",
+      "2x2 photo maker",
+      "35x45 photo",
+      "schengen visa photo"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Pick the country and document.",
+      "Upload a clear, front facing photo against a plain light wall.",
+      "Zoom and drag so the top of your head touches the line and your chin sits in the blue band.",
+      "Download the digital photo, or the 6x4 print sheet to print at a photo shop."
+    ],
+    "faqs": [
+      {
+        "q": "Which sizes are supported?",
+        "a": "35 x 45 mm (NZ, Australia, UK, India, Schengen, Canada visa), 2 x 2 inch (US, India OCI and many Indian missions) and 50 x 70 mm (Canada passport)."
+      },
+      {
+        "q": "Will my photo be accepted?",
+        "a": "The tool gets the size and framing right, but lighting, expression, background and glasses are up to you. Always check the official rules linked for your country."
+      },
+      {
+        "q": "Is my photo uploaded?",
+        "a": "No. Cropping and resizing happen in your browser."
+      }
+    ],
+    "relatedIds": [
+      "transit-visa-checker",
+      "image-background-editor",
+      "image-crop-tool"
+    ]
+  },
+  {
+    "id": "video-compressor",
+    "component": "VideoCompressor",
+    "name": "Video Compressor",
+    "title": "Video Compressor - Reduce Video File Size Free in Your Browser",
+    "description": "Compress MP4, MOV and WEBM videos to a smaller MP4. Choose 1080p, 720p or 480p and the quality. Runs on your device, nothing is uploaded.",
+    "path": "/video-compressor",
+    "ctaLabel": "Compress Video",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Make videos small enough for WhatsApp, email and upload limits. Choose the resolution and a quality level and the video is re encoded to H.264 MP4 using your browser's built in hardware encoder. Large files stay private because they are never uploaded. Works best in recent Chrome, Edge and Safari.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video compressor",
+      "compress video",
+      "reduce video size",
+      "compress mp4",
+      "video size reducer",
+      "compress video for whatsapp",
+      "compress video for email"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Drop a video file.",
+      "Choose a resolution such as 720p.",
+      "Choose High, Balanced or Smallest quality.",
+      "Click Compress video and wait for it to finish.",
+      "Preview and download the MP4."
+    ],
+    "faqs": [
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. Compression uses WebCodecs in your browser, so the video never leaves your device."
+      },
+      {
+        "q": "Which browsers work?",
+        "a": "Recent Chrome, Edge and Safari 17 or newer. Firefox support depends on your system."
+      },
+      {
+        "q": "Is there a size limit?",
+        "a": "There is no fixed limit, but very large videos need enough memory on your device."
+      }
+    ],
+    "relatedIds": [
+      "video-to-gif",
+      "video-to-audio",
+      "image-compressor"
+    ]
+  },
+  {
+    "id": "video-to-gif",
+    "component": "VideoToGif",
+    "name": "Video to GIF",
+    "title": "Video to GIF Converter - Make a GIF from MP4 Free",
+    "description": "Turn a short part of any video into an animated GIF. Pick the start and end, frame rate and width. Made in your browser, no uploads.",
+    "path": "/video-to-gif",
+    "ctaLabel": "Make GIF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Create animated GIFs from MP4, MOV or WEBM clips. Choose up to 15 seconds with the range slider, set 5, 10 or 15 frames per second and a width of 320, 480 or 640 pixels, and the GIF is built in your browser with a tuned colour palette for each frame. Preview it and download.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video to gif",
+      "mp4 to gif",
+      "gif maker",
+      "make gif from video",
+      "convert video to gif",
+      "mov to gif"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Drop a video file.",
+      "Drag the slider to choose the start and end of the clip.",
+      "Pick the frame rate and width.",
+      "Click Make GIF, preview it, then download."
+    ],
+    "faqs": [
+      {
+        "q": "How long can the GIF be?",
+        "a": "Up to 15 seconds. GIFs get large quickly, so shorter clips and smaller widths work best."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. Frames are captured and encoded in your browser."
+      }
+    ],
+    "relatedIds": [
+      "video-compressor",
+      "video-to-audio",
+      "image-format-converter"
+    ]
   }
 ]
