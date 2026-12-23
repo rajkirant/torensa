@@ -1099,6 +1099,38 @@ for (const page of pages) {
   counts[page.lang] = (counts[page.lang] ?? 0) + 1;
 }
 
+// dist/404.html: CloudFront answers every URL that has no file in S3 with
+// this page and a real 404 status. The static content is the app's 404 page
+// (with noindex), for crawlers that don't run JavaScript. The guard below
+// hides it as soon as JavaScript runs, because routes without a prerendered
+// file (such as /login or /chatbot/:id) are still drawn by React.
+{
+  const notFoundPage = {
+    lang: "en",
+    path: "/404",
+    head: {
+      lang: "en",
+      path: "/404",
+      title: seo.notFound.title,
+      description: seo.notFound.description,
+      jsonLd: [],
+      noindex: true,
+    },
+    main: notFoundMain("en"),
+    listAllTools: false,
+  };
+  const html = render(shell, notFoundPage)
+    .replace(/\s*<link data-rh="true" rel="canonical"[^>]*>/, "")
+    .replace(
+      pathGuard("/404"),
+      () => `<script data-cfasync="false">document.documentElement.classList.add("pr-off")</script>`,
+    );
+  if (html.includes('rel="canonical"') || !html.includes("noindex,nofollow")) {
+    throw new Error("dist/404.html must have noindex and no canonical link");
+  }
+  await writeFile(join(distDir, "404.html"), html, "utf-8");
+}
+
 console.log(
   `Prerendered ${pages.length} pages (${Object.entries(counts)
     .map(([lang, n]) => `${lang}: ${n}`)
