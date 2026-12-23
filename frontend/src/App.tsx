@@ -570,6 +570,17 @@ export default function App({ themeName, setThemeName }: AppProps) {
           >
             © {new Date().getFullYear()} Torensa. {t("footer.rights")}
           </div>
+          <div style={{ marginTop: 12 }}>
+            <a href="https://fazier.com" target="_blank" rel="noopener">
+              <img
+                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
+                width={200}
+                alt="Fazier badge"
+                loading="lazy"
+                style={{ height: "auto", display: "inline-block" }}
+              />
+            </a>
+          </div>
         </div>
       </footer>
       <Suspense fallback={null}>

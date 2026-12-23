@@ -445,6 +445,7 @@ function siteFooter(lang, path, { listAllTools }) {
     `</div>`,
     `<div class="pr-flinks">${link("/guides", "Guides")}${footerLink("/about", t(lang, "footer.about"))}${footerLink("/privacy", t(lang, "footer.privacy"))}${footerLink("/terms", t(lang, "footer.terms"))}${footerLink("/donate", "Donate")}</div>`,
     `<div class="pr-copy">© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</div>`,
+    `<div style="margin-top:12px"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" width="200" alt="Fazier badge" loading="lazy" style="height:auto"></a></div>`,
     `<div class="pr-seo">${allTools}<p>${otherLanguages}</p></div>`,
     `</div></footer>`,
   ].join("");
