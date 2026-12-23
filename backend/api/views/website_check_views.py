@@ -190,6 +190,14 @@ def _resolve_public(host: str, port: int) -> list[str]:
     return ips
 
 
+def _is_ip(host: str) -> bool:
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        return False
+
+
 def _registrable(host: str) -> tuple[str, str]:
     """Return (registrable domain, public suffix)."""
     if _EXTRACT is not None:
@@ -562,7 +570,7 @@ def redirect_chain(url: str) -> dict:
 # --------------------------------------------------------------------------- signals
 
 
-def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict, dns_data: dict, chain: dict, scheme: str) -> list[dict]:
+def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict, dns_data: dict, chain: dict, scheme: str, final_reg: dict | None = None) -> list[dict]:
     signals: list[dict] = []
 
     def add(level: str, text: str):
@@ -574,18 +582,25 @@ def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict
     except ValueError:
         pass
 
+    def age_signals(info: dict, subject: str):
+        age = info.get("ageDays")
+        if age is not None:
+            if age < 30:
+                add("high", f"{subject} was registered only {age} days ago. Most scam sites are brand new.")
+            elif age < 180:
+                add("medium", f"{subject} is young: registered {age} days ago.")
+            elif age >= 365 * 2:
+                add("good", f"{subject} has existed for about {age // 365} years.")
+            else:
+                add("info", f"{subject} is about {age // 30} months old.")
+        elif not info.get("found"):
+            add("info", f"Registration details for {subject.lower()} are hidden or unavailable, so its age is unknown.")
+
     age = reg.get("ageDays")
-    if age is not None:
-        if age < 30:
-            add("high", f"The domain was registered only {age} days ago. Most scam sites are brand new.")
-        elif age < 180:
-            add("medium", f"The domain is young: registered {age} days ago.")
-        elif age >= 365 * 2:
-            add("good", f"The domain has existed for about {age // 365} years.")
-        else:
-            add("info", f"The domain is about {age // 30} months old.")
-    elif not reg.get("found"):
-        add("info", "Registration details are hidden or unavailable, so the domain's age is unknown.")
+    if domain not in SHORTENERS and not _is_ip(host):
+        age_signals(reg, "The domain")
+    if final_reg is not None:
+        age_signals(final_reg, f"The destination site ({final_reg.get('domain')})")
 
     labels = domain.split(".")[0]
     host_wo_suffix = host[: -len(suffix) - 1] if host.endswith("." + suffix) else host
@@ -609,7 +624,7 @@ def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict
         if issued is not None and issued < 7 and (age is None or age < 90):
             add("medium", "The security certificate was issued in the last week.")
     else:
-        add("high" if scheme == "https" else "medium", f"No valid HTTPS certificate: {ssl_data.get('error', 'not available')}.")
+        add("high" if scheme == "https" else "medium", f"No valid HTTPS certificate: {str(ssl_data.get('error', 'not available')).rstrip('.')}.")
 
     final_host = urlsplit(chain.get("finalUrl") or "").hostname or host
     final_domain, _ = _registrable(final_host)
@@ -664,7 +679,15 @@ def website_check_view(request):
         ssl_data = f_ssl.result()
         chain = f_chain.result()
 
-    signals = build_signals(host, domain, suffix, reg, ssl_data, dns_data, chain, parts.scheme)
+    final_host = (urlsplit(chain.get("finalUrl") or "").hostname or host).lower()
+    final_domain, _ = _registrable(final_host)
+    final_reg = None
+    if final_domain != domain and not _is_ip(final_host):
+        final_reg = {**domain_info(final_domain), "domain": final_domain}
+
+    if _is_ip(host):
+        reg = {"found": False, "error": "This link is a bare IP address, so there is no domain registration."}
+    signals = build_signals(host, domain, suffix, reg, ssl_data, dns_data, chain, parts.scheme, final_reg)
     return Response(
         {
             "url": url,
@@ -673,6 +696,7 @@ def website_check_view(request):
             "verdict": verdict(signals),
             "signals": signals,
             "registration": reg,
+            "finalRegistration": final_reg,
             "ssl": ssl_data,
             "dns": dns_data,
             "redirects": chain,

@@ -36,6 +36,7 @@ type Result = {
     registrar?: string | null;
     error?: string;
   };
+  finalRegistration?: { domain?: string; found: boolean; ageDays?: number | null; created?: string | null } | null;
   ssl: {
     valid: boolean;
     issuer?: string | null;
@@ -188,6 +189,9 @@ export default function WebsiteChecker() {
                   </>
                 ) : (
                   <Typography variant="body2" color="text.secondary">{result.registration.error}</Typography>
+                )}
+                {result.finalRegistration && (
+                  <Row label="Destination" value={`${result.finalRegistration.domain}: ${ageText(result.finalRegistration.ageDays)} old`} />
                 )}
               </Section>
 
