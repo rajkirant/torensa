@@ -63,6 +63,8 @@ export const NotFound = lazyPage(() => import("../pages/NotFound"));
 export const ChatbotPlans = lazyPage(() => import("../pages/Chatbot/ChatbotPlans"));
 export const ChatbotWindow = lazyPage(() => import("../pages/Chatbot/ChatbotWindow"));
 export const Donate = lazyPage(() => import("../pages/Donate"));
+export const Guides = lazyPage(() => import("../pages/Guides"));
+export const GuidePage = lazyPage(() => import("../pages/GuidePage"));
 
 /** Routes under each language prefix that are not tools. */
 export const staticRoutes: { path: string; component: LazyPage }[] = [
@@ -151,6 +153,10 @@ export function preloadPage(pathname: string): Promise<void> {
   let page: LazyPage | undefined;
   if (path.startsWith("/chatbot/")) {
     page = ChatbotWindow;
+  } else if (pathname === "/guides" || pathname.replace(/\/+$/, "") === "/guides") {
+    page = Guides;
+  } else if (pathname.startsWith("/guides/")) {
+    page = GuidePage;
   } else {
     page =
       staticRoutes.find((route) => `/${route.path}` === path)?.component ??

@@ -1,0 +1,211 @@
+[
+  {
+    "slug": "how-to-check-if-a-website-is-a-scam",
+    "title": "How to Check if a Website Is a Scam (NZ Guide)",
+    "h1": "How to check if a website is a scam",
+    "description": "Ten checks that reveal fake shops and phishing sites before you pay or log in: domain age, lookalike addresses, the padlock myth, payment red flags and where to report scams in New Zealand.",
+    "updated": "2026-12-24",
+    "readMinutes": 8,
+    "toolIds": ["website-checker", "nz-scam-checker", "scam-detector"],
+    "intro": "Fake online shops and phishing pages look more convincing every year. Many copy a real brand's logo, colours and product photos exactly, so the look of a page tells you very little. What scammers cannot easily fake are the facts behind the site: how old the domain is, who it really belongs to and where its links lead. This guide walks through the checks that catch most scam sites, in the order we would do them, with examples of what to look for in New Zealand.",
+    "blocks": [
+      { "type": "tool", "toolId": "website-checker", "text": "Short on time? Paste the link into our free Website Checker. It looks up the domain age, certificate, redirects and lookalike warnings for you without you opening the site." },
+      { "type": "h2", "text": "1. Read the address, not the page" },
+      { "type": "p", "text": "Before anything else, look at the web address in your browser's address bar. The part that matters is the **registered domain**: the words just before the ending, such as **anz.co.nz** in **secure.anz.co.nz/login**. Everything to the left of it can be set by whoever owns the domain, so **anz.co.nz.account-verify.top** belongs to **account-verify.top**, not to ANZ." },
+      { "type": "p", "text": "Scammers rely on people reading from the left. Common tricks include:" },
+      { "type": "ul", "items": [
+        "Adding words to a brand: **anz-secure-login.com**, **nzpost-delivery.info**, **ird-refund-nz.com**.",
+        "Swapping letters that look alike: **paypa1.com** (a number one), **rn** in place of **m**.",
+        "Using a different ending: **trademe.co** or **trademe.shop** in place of **trademe.co.nz**.",
+        "Hiding the address behind a link shortener such as bit.ly, so you cannot see the destination until you tap."
+      ]},
+      { "type": "p", "text": "If a message claims to be from your bank, IRD, NZ Post or a delivery company, type the company's address yourself or use its app instead of tapping the link. NZ Post, for example, says its links only go to nzpost.co.nz or its own short link nzp.st." },
+      { "type": "h2", "text": "2. Check how old the domain is" },
+      { "type": "p", "text": "This is the single most useful check. Scam shops and phishing pages are usually blocked within days or weeks, so scammers keep registering new domains. A shop claiming to have served New Zealanders since 2015 whose domain was registered last month is almost certainly lying." },
+      { "type": "table", "head": ["Domain age", "What it suggests"], "rows": [
+        ["Under 30 days", "High risk. Be very wary of paying or logging in."],
+        ["1 to 6 months", "Treat with caution, especially for big discounts or urgent requests."],
+        ["Several years", "A good sign, but not proof. Old domains can be bought or hacked."]
+      ]},
+      { "type": "p", "text": "You can find a domain's registration date with a WHOIS or RDAP lookup. Our [Website Checker](/website-checker) does this automatically, including for .nz domains, and shows the registrar and the expiry date too." },
+      { "type": "h2", "text": "3. Don't trust the padlock on its own" },
+      { "type": "p", "text": "The padlock (HTTPS) only means the connection between you and the site is encrypted, so nobody in between can read what you type. It says nothing about who is on the other end. Security certificates are free and issued automatically within minutes, and most phishing sites now have one. No padlock on a page asking for a password or card number is a clear warning sign; a padlock is simply the minimum." },
+      { "type": "p", "text": "One useful detail: if a site's certificate was issued in the last few days and the domain is also brand new, the whole site was probably set up very recently." },
+      { "type": "h2", "text": "4. Follow where the link really goes" },
+      { "type": "p", "text": "Links in texts and emails often pass through one or more redirects before landing on the final page. A link that starts on a familiar looking address can end somewhere completely different. Before you open a link from a message you were not expecting, check the full redirect chain. The Website Checker lists every step and the final address, so you can see the destination without visiting it." },
+      { "type": "h2", "text": "5. Look for the pressure tactics" },
+      { "type": "p", "text": "Scam sites and the messages that lead to them follow a pattern. Be suspicious when a site or message:" },
+      { "type": "ul", "items": [
+        "Creates urgency: a parcel will be returned today, an account will be closed, a fine doubles tomorrow.",
+        "Offers prices that are far too good, such as designer goods at 80 percent off or sold out items suddenly in stock.",
+        "Asks for small payments to release something bigger: a customs fee, a redelivery charge, a refund processing fee.",
+        "Asks you to log in through a link to fix a problem with your account."
+      ]},
+      { "type": "h2", "text": "6. Check how you are asked to pay" },
+      { "type": "p", "text": "Legitimate shops accept credit cards or established payment services that offer buyer protection. Scam shops often push you towards bank transfers, cryptocurrency, gift cards or money transfer apps, because those payments are hard to reverse. If a checkout only offers direct bank transfer, or the card option conveniently fails and you are offered a transfer instead, stop." },
+      { "type": "h2", "text": "7. Test the contact details" },
+      { "type": "ul", "items": [
+        "Is there a physical address? Search it on a map. Scam shops often list a residential house or a made up street.",
+        "Is there a New Zealand phone number that someone actually answers?",
+        "Does the company name match a real business? You can search the NZ Companies Office register for free.",
+        "Is the only contact method a web form or a free email address?"
+      ]},
+      { "type": "h2", "text": "8. Look for real reviews, off the site" },
+      { "type": "p", "text": "Reviews on the shop's own website prove nothing, since they can be invented. Search for the shop's name together with words like scam, review or complaint, and check independent review sites and social media comments. Be wary of brand new social media pages and ads with comments switched off." },
+      { "type": "h2", "text": "9. Check the email setup (for messages claiming to be from a company)" },
+      { "type": "p", "text": "Real companies publish email security records called SPF and DMARC that help stop others sending email in their name. A domain that has no email records at all, yet claims to be a bank or courier contacting you by email, is a red flag. The Website Checker shows whether these records exist." },
+      { "type": "h2", "text": "10. When in doubt, go the long way round" },
+      { "type": "p", "text": "Close the page and reach the company another way: type the address you know, use the official app or call the number on your card or bill. This one habit defeats almost every phishing site, however convincing it looks." },
+      { "type": "h2", "text": "What to do if you already paid or logged in" },
+      { "type": "ol", "items": [
+        "If you entered card or bank details, call your bank straight away. The faster they know, the better your chance of stopping or reversing the payment.",
+        "If you entered a password, change it on the real site and anywhere else you use the same password. Turn on two-step verification.",
+        "Report the scam to Netsafe online or on 0508 638 723. Netsafe takes reports of every kind of scam, whether or not you lost money.",
+        "Forward scam text messages to 7726, the free Department of Internal Affairs spam shortcode.",
+        "For hacked accounts and other cyber security incidents, you can also report to the National Cyber Security Centre (NCSC), which now runs the services CERT NZ used to provide."
+      ]},
+      { "type": "tool", "toolId": "nz-scam-checker", "text": "Got a suspicious text or email as well? Paste it into the NZ Scam Checker to see which scam pattern it matches and what to do next." }
+    ],
+    "faqs": [
+      { "q": "Is a website safe if it has a padlock?", "a": "No. The padlock means the connection is encrypted, not that the business is honest. Most phishing sites have a valid certificate because certificates are free and automatic." },
+      { "q": "How can I see when a website was created?", "a": "Look up the domain's registration date with a WHOIS or RDAP lookup. Torensa's Website Checker shows the date and age for you, including for .nz domains." },
+      { "q": "Where do I report a scam website in New Zealand?", "a": "Report it to Netsafe (netsafe.org.nz or 0508 638 723). Forward scam text messages to 7726. If you paid, contact your bank first." },
+      { "q": "Can an old website still be a scam?", "a": "Yes. Domains can be bought, expired domains can be re-registered and real sites can be hacked. Domain age lowers the risk but never removes it, so combine it with the other checks." }
+    ],
+    "sources": [
+      { "label": "Netsafe: report a scam", "url": "https://netsafe.org.nz/" },
+      { "label": "Department of Internal Affairs: report TXT spam to 7726", "url": "https://www.dia.govt.nz/Digital-Safety-Report-TXT-Spam" },
+      { "label": "NCSC: CERT NZ and NCSC integration", "url": "https://www.ncsc.govt.nz/news/reporting-cyber-incidents-now-easier-with-the-completed-integration-of-cert-nz-and-the-ncsc/" },
+      { "label": "NZ Post: scams and fraud", "url": "https://nzpost.co.nz/contact-support/scams-and-fraud" },
+      { "label": "NZ Companies Office register", "url": "https://app.companiesoffice.govt.nz/companies/app/ui/pages/companies/search" }
+    ]
+  },
+  {
+    "slug": "passport-photo-size-by-country",
+    "title": "Passport Photo Size by Country: NZ, UK, US, Australia, Canada, India and Schengen",
+    "h1": "Passport and visa photo size rules by country",
+    "description": "Official passport and visa photo sizes compared: 35 x 45 mm, 2 x 2 inch and 50 x 70 mm, head height rules, digital photo requirements for NZ online applications, and the mistakes that get photos rejected.",
+    "updated": "2026-12-24",
+    "readMinutes": 7,
+    "toolIds": ["passport-photo-maker", "transit-visa-checker", "image-background-editor"],
+    "intro": "A rejected passport photo can delay an application by weeks, and most rejections come down to a handful of avoidable problems: the wrong size, the head too small or too large in the frame, shadows, or a busy background. The sizes differ more than people expect. The UK and New Zealand use 35 x 45 mm, the United States uses a 2 x 2 inch square and Canadian passports need a tall 50 x 70 mm photo. This guide compares the official rules side by side and explains how to take a photo at home that meets them.",
+    "blocks": [
+      { "type": "tool", "toolId": "passport-photo-maker", "text": "Our free Passport Photo Maker crops your photo to each country's size with a head guide, and makes a digital file or a 6 x 4 inch print sheet. Your photo never leaves your device." },
+      { "type": "h2", "text": "Photo sizes at a glance" },
+      { "type": "table", "head": ["Country or document", "Photo size", "Head height (chin to crown)", "Background"], "rows": [
+        ["New Zealand passport (online)", "Digital, 3:4 ratio, 900 to 4500 px wide", "No figure given; leave a gap around the head and show the shoulders", "Plain and light"],
+        ["United Kingdom passport and visa", "35 x 45 mm", "29 to 34 mm", "Plain cream or light grey"],
+        ["United States passport and visa", "2 x 2 inches (51 x 51 mm)", "1 to 1 3/8 inches (25 to 35 mm)", "White or off-white"],
+        ["Australia passport", "35 to 40 mm wide, 45 to 50 mm high", "32 to 36 mm", "Plain white or light grey"],
+        ["Canada passport", "50 x 70 mm", "31 to 36 mm", "Plain white or light coloured"],
+        ["Canada visitor visa", "At least 35 x 45 mm", "31 to 36 mm", "Plain white or light coloured"],
+        ["Schengen visa", "35 x 45 mm", "Face about 70 to 80 percent of the photo height", "Light and plain"],
+        ["India passport", "35 x 45 mm (check your application page)", "Face centred and clearly visible", "Plain white"]
+      ]},
+      { "type": "p", "text": "Rules change from time to time and some consulates add their own requirements, so always confirm on the official page for your application before printing. The sources at the end of this guide link to each one." },
+      { "type": "h2", "text": "New Zealand: digital photos for online applications" },
+      { "type": "p", "text": "Most New Zealand passport applications are made online, and the photo is uploaded as a file rather than printed. The Department of Internal Affairs asks for a colour **JPG** with a **3:4 aspect ratio**, **900 to 4500 pixels wide** and **1200 to 6000 pixels high**, between **250 KB and 5 MB**, taken within the last six months." },
+      { "type": "p", "text": "Two rules catch many people out. **Selfies are not accepted**, so ask someone else to take the photo, standing about 1.5 metres away with the camera at your eye level. And **no filters, beauty modes or AI editing** are allowed, which includes the automatic smoothing some phone cameras apply in portrait mode. DIA also offers an online photo checker you can use before you start the application." },
+      { "type": "h2", "text": "What 'head height' means" },
+      { "type": "p", "text": "Head height is measured from the bottom of the chin to the top of the head (the crown), including hair. It is the measurement most often wrong in home made photos: people tend to stand too far away, which makes the head too small, or crop too tightly, which cuts off the top of the hair. A 29 to 34 mm head on a 45 mm tall UK photo means the head fills roughly two thirds to three quarters of the height." },
+      { "type": "p", "text": "The Passport Photo Maker draws a line for the top of the head and a band for the chin, set to each country's range, so you can zoom and drag until your face sits inside them." },
+      { "type": "h2", "text": "How to take a passport photo at home" },
+      { "type": "ol", "items": [
+        "Stand about half a metre in front of a plain, light wall with no pictures, patterns or shadows behind you.",
+        "Face a window or use soft, even light from the front. Avoid overhead lights that throw shadows under the eyes and nose.",
+        "Ask someone to take the photo from about 1.5 metres away, with the camera at your eye level. Do not use the front camera at arm's length.",
+        "Look straight at the camera with a neutral expression, mouth closed and eyes open. Keep hair away from your eyes.",
+        "Remove glasses if you can. The US no longer accepts glasses at all, and other countries reject any glare or tinted lenses.",
+        "Take several shots, pick the sharpest, and crop it to the right size with the head guide."
+      ]},
+      { "type": "h2", "text": "Printing at the right size" },
+      { "type": "p", "text": "If your application needs printed photos, the cheapest option is usually to print a standard 6 x 4 inch (10 x 15 cm) photo containing several copies, then cut them out. The Passport Photo Maker creates this sheet for you at 300 DPI. When ordering the print, choose **no cropping** or **fit to page** so the photo shop does not resize it, then measure one photo with a ruler before cutting. Note that Canadian passport photos must be taken and printed by a commercial photographer, and New Zealand does not accept scans of printed photos for online applications." },
+      { "type": "h2", "text": "The most common reasons photos are rejected" },
+      { "type": "ul", "items": [
+        "Head too small or too large for the frame, or the top of the head cropped off.",
+        "Shadows on the face or on the background behind the head.",
+        "A background that is not plain: a patterned wall, a door frame or another person.",
+        "Glare on glasses, or tinted or thick framed glasses.",
+        "Smiling with teeth showing, or the head tilted.",
+        "Edited, filtered or smoothed images, including phone beauty modes.",
+        "A blurry or low resolution file, or a photo older than six months."
+      ]},
+      { "type": "tool", "toolId": "transit-visa-checker", "text": "Travelling through Singapore, Dubai, Doha or another hub? Check whether you need a transit visa for your passport with the Transit Visa Checker." }
+    ],
+    "faqs": [
+      { "q": "What size is a passport photo in New Zealand?", "a": "For online applications, New Zealand needs a digital JPG with a 3:4 ratio, 900 to 4500 pixels wide, 1200 to 6000 pixels high and 250 KB to 5 MB. Printed photos for paper applications should be printed by a photographer." },
+      { "q": "Is a 2 x 2 inch photo the same as 35 x 45 mm?", "a": "No. 2 x 2 inches is a 51 mm square used by the United States and some Indian missions. 35 x 45 mm is a smaller, taller rectangle used by the UK, the Schengen area, Australia and many others." },
+      { "q": "Can I take my passport photo with my phone?", "a": "Usually yes, as long as someone else takes it from about 1.5 metres away, the lighting is even and no filters or beauty modes are used. New Zealand specifically rejects selfies." },
+      { "q": "Can I wear glasses in a passport photo?", "a": "The US does not allow glasses. New Zealand allows clear prescription glasses without glare, but not tinted or thick framed ones. Removing them avoids most problems." }
+    ],
+    "sources": [
+      { "label": "NZ Passports: check your photo meets the technical requirements", "url": "https://www.passports.govt.nz/passport-photos/check-your-photo-meets-the-technical-requirements" },
+      { "label": "GOV.UK: photos for passports", "url": "https://www.gov.uk/photos-for-passports/photo-requirements" },
+      { "label": "US State Department: passport photos", "url": "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" },
+      { "label": "Australian Passport Office: passport photos", "url": "https://www.passports.gov.au/passport-photos" },
+      { "label": "Government of Canada: passport photos", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" },
+      { "label": "Passport Seva (India)", "url": "https://www.passportindia.gov.in/" }
+    ]
+  },
+  {
+    "slug": "how-to-compress-a-pdf-for-email",
+    "title": "How to Compress a PDF for Email or Upload Limits",
+    "h1": "How to compress a PDF for email or an upload form",
+    "description": "Why PDFs get so big, the real email attachment limits for Gmail and Outlook, and how to shrink a PDF without making it unreadable, including when to choose lossless or image compression.",
+    "updated": "2026-12-24",
+    "readMinutes": 6,
+    "toolIds": ["pdf-compressor", "pdf-splitter", "image-compressor"],
+    "intro": "You scan a few pages for a job application or an insurance claim and the PDF comes out at 30 MB, far too big to email or upload. The good news is that most large PDFs can be shrunk dramatically. The trick is knowing why the file is big in the first place, because that decides which kind of compression will work and what you give up in return.",
+    "blocks": [
+      { "type": "tool", "toolId": "pdf-compressor", "text": "Use the free PDF Compressor to shrink a PDF in your browser. Your document is never uploaded, which matters for IDs, payslips and contracts." },
+      { "type": "h2", "text": "Why is my PDF so big?" },
+      { "type": "p", "text": "Text takes up almost no space in a PDF. A 50 page report that is only text is often well under 1 MB. Size comes from **images**, and a scanned document is nothing but images: each page is a photo of the paper. A phone scan or a scanner set to 600 DPI in full colour can easily produce 2 to 5 MB per page." },
+      { "type": "p", "text": "Other common causes are high resolution photos pasted into a Word document before saving as PDF, embedded fonts, and files that have been edited and saved many times, which can leave old unused data inside." },
+      { "type": "h2", "text": "How big is too big? Common limits" },
+      { "type": "table", "head": ["Where it is going", "Typical limit"], "rows": [
+        ["Gmail (personal)", "25 MB per email, attachments included"],
+        ["Outlook (classic app, Outlook.com or Gmail account)", "20 MB per email"],
+        ["Outlook business (Exchange) accounts", "Often 10 MB by default, set by the organisation"],
+        ["Online application and upload forms", "Frequently 2 MB, 5 MB or 10 MB per file; check the form"]
+      ]},
+      { "type": "p", "text": "There is a catch with email. Attachments are encoded as text when they are sent, which makes them about a third bigger. So a file that looks like 20 MB on your computer takes up around 27 MB inside the email, and Gmail's 25 MB limit fits only about 18 MB of actual files. To be safe, aim for **under 15 MB** for email, and well under the stated limit for upload forms." },
+      { "type": "h2", "text": "Two ways to compress a PDF" },
+      { "type": "h3", "text": "Lossless: tidy the file, change nothing you can see" },
+      { "type": "p", "text": "Lossless compression rewrites the file's internal structure more efficiently and removes unused data. Text stays sharp and selectable, links keep working and nothing changes visually. The saving is usually modest, often 5 to 30 percent, and can be close to zero for a PDF that is already efficient. Try this first for documents that are mostly text." },
+      { "type": "h3", "text": "Image compression: big savings for scans" },
+      { "type": "p", "text": "For scans and photo heavy documents, the way to make a big difference is to store each page as a smaller image: a lower resolution and a more efficient JPEG quality. Going from a 600 DPI colour scan to 120 DPI can cut the size by 80 percent or more while staying perfectly readable on screen. The trade off is that text becomes part of the image, so it can no longer be selected or searched." },
+      { "type": "table", "head": ["Level", "Resolution", "Best for"], "rows": [
+        ["Light", "150 DPI", "Documents you may print, or with small text"],
+        ["Medium", "120 DPI", "Most scans for email and forms: a good balance"],
+        ["Strong", "96 DPI", "Hitting a strict size limit; check small print stays readable"]
+      ]},
+      { "type": "h2", "text": "Step by step" },
+      { "type": "ol", "items": [
+        "Open the [PDF Compressor](/pdf-compressor) and drop in your file.",
+        "If it is mostly typed text, choose Lossless first. If it is a scan or full of photos, start with Medium.",
+        "Compress, then check the new size and open the result. Zoom in on the smallest text, such as dates, reference numbers and signatures.",
+        "If it is still too big, try Strong. If text became hard to read, go back to Light.",
+        "Still too big? Split the PDF into two files with the PDF Splitter and send them separately, or remove pages the recipient does not need."
+      ]},
+      { "type": "h2", "text": "Tips to keep files small from the start" },
+      { "type": "ul", "items": [
+        "Scan documents at 150 to 200 DPI. 300 DPI is only needed for archiving or professional printing.",
+        "Scan text documents in greyscale or black and white rather than full colour.",
+        "In Word or Google Docs, compress pictures before exporting to PDF.",
+        "Use 'Save as PDF' or 'Export' rather than printing to PDF from a scanned image, which can double the size."
+      ]},
+      { "type": "h2", "text": "Is it safe to compress private documents online?" },
+      { "type": "p", "text": "Many online compressors upload your file to their servers. For passports, payslips, bank statements and contracts, that is worth avoiding. Torensa's PDF Compressor works entirely in your browser using your own device, so the document never leaves your computer or phone. You can even disconnect from the internet after the page loads and it still works." }
+    ],
+    "faqs": [
+      { "q": "How do I make a PDF smaller than 2 MB?", "a": "For a scanned document, use image compression at Medium or Strong. A few pages at 96 to 120 DPI usually come in well under 2 MB. If it is still too big, split the file or remove pages." },
+      { "q": "Will compressing a PDF reduce the quality?", "a": "Lossless compression does not change anything you can see. Image compression lowers the resolution of each page, which is rarely noticeable on screen at Light or Medium but can make very small print harder to read at Strong." },
+      { "q": "Why can't I select text after compressing?", "a": "Image compression turns each page into a picture to save space. Use the Lossless level if you need selectable or searchable text." },
+      { "q": "What is the maximum attachment size for Gmail?", "a": "25 MB per email. Because attachments grow by about a third when sent, that fits roughly 18 MB of files. Gmail offers a Google Drive link for anything bigger." }
+    ],
+    "sources": [
+      { "label": "Microsoft Support: attachment size limits in Outlook", "url": "https://support.microsoft.com/topic/8c698842-b462-4a4c-8d53-5c5dd04f77ef" },
+      { "label": "Gmail Help: attachment size limits", "url": "https://support.google.com/mail/answer/6584" }
+    ]
+  }
+]

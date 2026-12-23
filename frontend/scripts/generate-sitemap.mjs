@@ -381,6 +381,22 @@ async function main() {
   }
   const weekRoutes = await readScamWeekRoutes();
 
+  // Guides (English only), dated by each guide's "updated" field.
+  const guides = JSON.parse(
+    await readFile(path.join(projectRoot, "src", "metadata", "guides.json"), "utf-8"),
+  );
+  const guideDates = new Map();
+  for (const guide of guides) {
+    guideDates.set(`/guides/${guide.slug}`, guide.updated);
+  }
+  if (guides.length) {
+    guideDates.set("/guides", guides.map((g) => g.updated).sort().at(-1));
+  }
+  for (const route of guideDates.keys()) {
+    routeToComponent.set(route, route === "/guides" ? "Guides" : "GuidePage");
+    englishOnlyRoutes.add(route);
+  }
+
   const sortedRoutes = [...routeToComponent.keys(), ...weekRoutes.keys()].sort((a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;
@@ -396,6 +412,10 @@ async function main() {
   const lastmodMap = new Map();
   await Promise.all(
     sortedRoutes.map(async (route) => {
+      if (guideDates.has(route)) {
+        lastmodMap.set(route, guideDates.get(route));
+        return;
+      }
       if (weekRoutes.has(route)) {
         lastmodMap.set(route, weekRoutes.get(route) || fallbackLastmod);
         return;

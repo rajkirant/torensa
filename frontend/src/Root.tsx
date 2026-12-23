@@ -21,6 +21,8 @@ import {
 
 import {
   staticRoutes,
+  Guides,
+  GuidePage,
   toolComponentMap,
   NotFound,
   ChatbotWindow,
@@ -83,6 +85,10 @@ function RootRoutes({
                 {staticRoutes.map(({ path, component: Component }) => (
                   <Route key={path} path={path} element={<Component />} />
                 ))}
+
+                {/* Guides are English only. */}
+                {!prefix && <Route path="guides" element={<Guides />} />}
+                {!prefix && <Route path="guides/:slug" element={<GuidePage />} />}
 
                 {/* Cover Letter Tailor became part of Cover Letter Builder. */}
                 <Route

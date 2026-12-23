@@ -511,6 +511,16 @@ export default function App({ themeName, setThemeName }: AppProps) {
             }}
           >
             <Link
+              to="/guides"
+              style={{
+                fontSize: 13,
+                color: theme.header.textMuted,
+                textDecoration: "none",
+              }}
+            >
+              Guides
+            </Link>
+            <Link
               to={langPath("/about")}
               style={{
                 fontSize: 13,
