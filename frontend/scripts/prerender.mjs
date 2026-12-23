@@ -930,6 +930,54 @@ function retiredToolPages() {
   return pages;
 }
 
+// ── App-only routes linked from every page (header and footer) ──
+//
+// /login, /signup, /donate and the tools that need an account are drawn by
+// React. Without a file here CloudFront answers them with 404.html and a 404
+// status, so crawlers saw a broken link in the header of every page. These
+// small pages return 200; the guard hides them as soon as React runs. All but
+// the English donate page are noindex, so they stay out of search results.
+
+function simpleMain(title, body) {
+  return `<div class="pr-seo pr-text"><h1>${escapeHtml(title)}</h1>${paragraphs([body])}</div>`;
+}
+
+function appRoutePages() {
+  const pages = [];
+  const donate = {
+    title: "Make a one-time donation",
+    body: "Torensa is built and maintained by a small team. Every donation helps cover hosting, AI inference costs, and keeps the tools free for everyone.",
+  };
+  for (const lang of LANGUAGES) {
+    for (const path of ["/login", "/signup", "/donate"]) {
+      const meta = seo.routes[path]?.[lang] ?? seo.routes[path]?.en;
+      const main =
+        path === "/donate"
+          ? simpleMain(donate.title, donate.body)
+          : simpleMain(meta.title.split(" | ")[0], meta.description);
+      pages.push({
+        lang,
+        path,
+        head: { lang, path, title: meta.title, description: meta.description, jsonLd: [], noindex: !(path === "/donate" && lang === "en") },
+        main,
+        listAllTools: false,
+      });
+    }
+    for (const card of content[lang].cards) {
+      if (!isActive(card) || !card.authRequired) continue;
+      if (typeof card.path !== "string" || !card.path.startsWith("/")) continue;
+      pages.push({
+        lang,
+        path: card.path,
+        head: { lang, path: card.path, title: `${card.title} | Torensa`, description: card.description, jsonLd: [], noindex: true },
+        main: simpleMain(card.title, card.description),
+        listAllTools: false,
+      });
+    }
+  }
+  return pages;
+}
+
 // ── Guides (pages/Guides.tsx and pages/GuidePage.tsx), English only ──
 //
 // The same guides.json drives the React pages; keep the block types and the
@@ -1238,6 +1286,7 @@ function buildPages() {
   }
   pages.push(...scamTrendsPages());
   pages.push(...retiredToolPages());
+  pages.push(...appRoutePages());
   pages.push(...guidePages());
   return pages;
 }
