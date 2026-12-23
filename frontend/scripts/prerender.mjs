@@ -39,6 +39,7 @@ async function readJson(filePath) {
 const seo = await readJson(join(metadataDir, "seo.json"));
 const categories = await readJson(join(metadataDir, "categories.json"));
 const guides = await readJson(join(metadataDir, "guides.json"));
+const footer = await readJson(join(metadataDir, "footer.json"));
 
 const SITE_URL = seo.siteUrl;
 const LANGUAGES = seo.languages;
@@ -440,12 +441,20 @@ function siteFooter(lang, path, { listAllTools }) {
   return [
     `<footer class="pr-foot"><div class="pr-foot-in">`,
     `<div class="pr-social">`,
-    `<a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Torensa GitHub">${icon("GitHub")}</a>`,
-    `<a href="https://www.facebook.com/tryTorensa" target="_blank" rel="noopener noreferrer" aria-label="Torensa Facebook">${icon("Facebook")}</a>`,
+    footer.social
+      .map((item) => `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.label)}">${icon(item.icon)}</a>`)
+      .join(""),
     `</div>`,
-    `<div class="pr-flinks">${link("/guides", "Guides")}${footerLink("/about", t(lang, "footer.about"))}${footerLink("/privacy", t(lang, "footer.privacy"))}${footerLink("/terms", t(lang, "footer.terms"))}${footerLink("/donate", "Donate")}</div>`,
+    `<div class="pr-flinks">${footer.links
+      .map((item) => {
+        const label = item.labelKey ? t(lang, item.labelKey) : item.label;
+        return item.localized === false ? link(item.path, label) : footerLink(item.path, label);
+      })
+      .join("")}</div>`,
     `<div class="pr-copy">© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</div>`,
-    `<div style="margin-top:12px"><a href="https://fazier.com" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" width="200" alt="Fazier badge" loading="lazy" style="height:auto"></a></div>`,
+    footer.badges
+      .map((badge) => `<div style="margin-top:12px"><a href="${escapeHtml(badge.href)}" target="_blank" rel="noopener"><img src="${escapeHtml(badge.src)}" width="${badge.width}" alt="${escapeHtml(badge.alt)}" loading="lazy" style="height:auto"></a></div>`)
+      .join(""),
     `<div class="pr-seo">${allTools}<p>${otherLanguages}</p></div>`,
     `</div></footer>`,
   ].join("");
