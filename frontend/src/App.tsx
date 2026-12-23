@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo } from "react";
-import footer from "./metadata/footer.json";
+import footerData from "./metadata/footer.json";
+import { footerAttrs, type Attrs } from "./utils/footerAttrs";
 import {
   NavLink,
   Link,
@@ -65,6 +66,14 @@ import {
   type ServiceCardConfig,
   getActiveServiceCards,
 } from "./utils/serviceCards";
+
+type FooterConfig = {
+  attrs?: Attrs;
+  social: { href: string; label: string; icon: string; attrs?: Attrs }[];
+  links: { path: string; label?: string; labelKey?: string; localized?: boolean; attrs?: Attrs }[];
+  badges: { href: string; src: string; alt: string; width: number; attrs?: Attrs; imgAttrs?: Attrs }[];
+};
+const footer = footerData as unknown as FooterConfig;
 
 // Icons for the footer's social links (metadata/footer.json names them).
 const SOCIAL_ICONS = { GitHub: GitHubIcon, Facebook: FacebookIcon };
@@ -475,7 +484,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
         </main>
       </div>
 
-      <footer style={footerStyle(theme)}>
+      <footer {...footerAttrs(footer.attrs, { style: footerStyle(theme) })}>
         <div style={footerInner}>
           <div style={footerLinksRow}>
             {footer.social.map((item) => {
@@ -483,11 +492,13 @@ export default function App({ themeName, setThemeName }: AppProps) {
               return (
                 <a
                   key={item.href}
+                  {...footerAttrs(item.attrs, {
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    style: footerLinkStyle(theme),
+                    "aria-label": item.label,
+                  })}
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={footerLinkStyle(theme)}
-                  aria-label={item.label}
                 >
                   {Icon && <Icon sx={{ fontSize: 24, color: "inherit" }} />}
                 </a>
@@ -505,6 +516,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
             {footer.links.map((item) => (
               <Link
                 key={item.path}
+                {...footerAttrs(item.attrs)}
                 to={item.localized === false ? item.path : langPath(item.path)}
                 style={{
                   fontSize: 13,
@@ -527,12 +539,10 @@ export default function App({ themeName, setThemeName }: AppProps) {
           </div>
           {footer.badges.map((badge) => (
             <div key={badge.href} style={{ marginTop: 12 }}>
-              <a href={badge.href} target="_blank" rel="noopener">
+              <a {...footerAttrs(badge.attrs, { target: "_blank", rel: "noopener" })} href={badge.href}>
                 <img
+                  {...footerAttrs(badge.imgAttrs, { width: badge.width, alt: badge.alt, loading: "lazy" })}
                   src={badge.src}
-                  width={badge.width}
-                  alt={badge.alt}
-                  loading="lazy"
                   style={{ height: "auto", display: "inline-block" }}
                 />
               </a>

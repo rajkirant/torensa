@@ -423,9 +423,26 @@ function siteHeader(lang, path) {
   ].join("");
 }
 
+// Extra attributes from footer.json ("attrs", "imgAttrs"); same rules as
+// src/utils/footerAttrs.ts. `base` holds the defaults, which "attrs" can
+// override ("class" is appended).
+function footerAttrs(attrs, base = {}) {
+  const out = { ...base };
+  for (const [name, value] of Object.entries(attrs ?? {})) {
+    const key = name.trim();
+    const lower = key.toLowerCase();
+    if (!key || lower.startsWith("on") || ["style", "href", "src"].includes(lower)) continue;
+    if (!["string", "number", "boolean"].includes(typeof value)) continue;
+    if (lower === "class" && out.class) out.class = `${out.class} ${value}`;
+    else out[key] = value;
+  }
+  return Object.entries(out)
+    .filter(([, value]) => value !== false)
+    .map(([key, value]) => (value === true ? ` ${key}` : ` ${key}="${escapeHtml(String(value))}"`))
+    .join("");
+}
+
 function siteFooter(lang, path, { listAllTools }) {
-  const footerLink = (to, label) =>
-    link(withLanguagePrefix(to, lang), label);
   const otherLanguages = languagesWithPage(path)
     .map((alt) =>
       link(
@@ -439,21 +456,22 @@ function siteFooter(lang, path, { listAllTools }) {
     ? `<nav aria-label="${escapeHtml(t(lang, "footer.allTools"))}"><h2>${escapeHtml(t(lang, "footer.allTools"))}</h2>${toolList(lang, publicTools(lang), false)}</nav>`
     : "";
   return [
-    `<footer class="pr-foot"><div class="pr-foot-in">`,
+    `<footer${footerAttrs(footer.attrs, { class: "pr-foot" })}><div class="pr-foot-in">`,
     `<div class="pr-social">`,
     footer.social
-      .map((item) => `<a href="${escapeHtml(item.href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.label)}">${icon(item.icon)}</a>`)
+      .map((item) => `<a href="${escapeHtml(item.href)}"${footerAttrs(item.attrs, { target: "_blank", rel: "noopener noreferrer", "aria-label": item.label })}>${icon(item.icon)}</a>`)
       .join(""),
     `</div>`,
     `<div class="pr-flinks">${footer.links
       .map((item) => {
         const label = item.labelKey ? t(lang, item.labelKey) : item.label;
-        return item.localized === false ? link(item.path, label) : footerLink(item.path, label);
+        const href = item.localized === false ? item.path : withLanguagePrefix(item.path, lang);
+        return `<a href="${escapeHtml(href)}"${footerAttrs(item.attrs)}>${escapeHtml(label)}</a>`;
       })
       .join("")}</div>`,
     `<div class="pr-copy">© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</div>`,
     footer.badges
-      .map((badge) => `<div style="margin-top:12px"><a href="${escapeHtml(badge.href)}" target="_blank" rel="noopener"><img src="${escapeHtml(badge.src)}" width="${badge.width}" alt="${escapeHtml(badge.alt)}" loading="lazy" style="height:auto"></a></div>`)
+      .map((badge) => `<div style="margin-top:12px"><a href="${escapeHtml(badge.href)}"${footerAttrs(badge.attrs, { target: "_blank", rel: "noopener" })}><img src="${escapeHtml(badge.src)}"${footerAttrs(badge.imgAttrs, { width: badge.width, alt: badge.alt, loading: "lazy" })} style="height:auto"></a></div>`)
       .join(""),
     `<div class="pr-seo">${allTools}<p>${otherLanguages}</p></div>`,
     `</div></footer>`,
