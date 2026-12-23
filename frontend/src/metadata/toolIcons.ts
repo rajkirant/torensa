@@ -6,6 +6,10 @@ import MenuBookIcon from "@mui/icons-material/MenuBook";
 import TranslateIcon from "@mui/icons-material/Translate";
 import ImageSearchIcon from "@mui/icons-material/ImageSearch";
 import ConnectingAirportsIcon from "@mui/icons-material/ConnectingAirports";
+import DrawIcon from "@mui/icons-material/Draw";
+import PortraitIcon from "@mui/icons-material/Portrait";
+import VideoSettingsIcon from "@mui/icons-material/VideoSettings";
+import GifBoxIcon from "@mui/icons-material/GifBox";
 import QrCodeIcon from "@mui/icons-material/QrCode";
 import ShareIcon from "@mui/icons-material/Share";
 import BarcodeReaderIcon from "@mui/icons-material/BarcodeReader";
@@ -110,4 +114,9 @@ export const toolIcons: Record<string, SvgIconComponent> = {
   "ai-translator": TranslateIcon,
   "image-describer": ImageSearchIcon,
   "transit-visa-checker": ConnectingAirportsIcon,
+  "pdf-compressor": CompressIcon,
+  "sign-pdf": DrawIcon,
+  "passport-photo-maker": PortraitIcon,
+  "video-compressor": VideoSettingsIcon,
+  "video-to-gif": GifBoxIcon,
 };

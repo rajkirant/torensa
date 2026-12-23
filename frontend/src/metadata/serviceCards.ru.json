@@ -2976,5 +2976,196 @@
       "bmi-calculator",
       "timer-stopwatch"
     ]
+  },
+  {
+    "id": "pdf-compressor",
+    "component": "PdfCompressor",
+    "name": "Сжать PDF",
+    "title": "Сжать PDF - уменьшить размер PDF бесплатно",
+    "description": "Уменьшите PDF для почты и форм загрузки. Без потерь или лёгкое, среднее, сильное сжатие. В браузере, без загрузки.",
+    "path": "/pdf-compressor",
+    "ctaLabel": "Сжать PDF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Уменьшите PDF под лимиты почты и форм. Режим без потерь сохраняет выделяемый текст, остальные превращают страницы в оптимизированные JPEG. Файл не покидает ваше устройство.",
+    "categoryId": "documents",
+    "keywords": [
+      "сжать pdf",
+      "уменьшить размер pdf",
+      "сжатие pdf онлайн"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Выберите PDF.",
+      "Выберите уровень.",
+      "Нажмите Сжать PDF.",
+      "Скачайте сжатый файл."
+    ],
+    "faqs": [
+      {
+        "q": "Загружается ли мой PDF?",
+        "a": "Нет, всё происходит в браузере."
+      }
+    ],
+    "relatedIds": [
+      "pdf-splitter",
+      "image-pdf-to-pdf",
+      "sign-pdf"
+    ]
+  },
+  {
+    "id": "sign-pdf",
+    "component": "SignPdf",
+    "name": "Подписать PDF",
+    "title": "Подписать PDF онлайн бесплатно",
+    "description": "Подпишите PDF в браузере. Нарисуйте, напечатайте или загрузите подпись, разместите её, добавьте имя и дату и скачайте.",
+    "path": "/sign-pdf",
+    "ctaLabel": "Подписать PDF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Заполняйте и подписывайте PDF без принтера. Документ остаётся на вашем устройстве.",
+    "categoryId": "documents",
+    "keywords": [
+      "подписать pdf",
+      "подпись в pdf",
+      "подписать pdf онлайн"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Выберите PDF.",
+      "Создайте подпись.",
+      "Разместите её и измените размер.",
+      "Скачайте подписанный PDF."
+    ],
+    "faqs": [
+      {
+        "q": "Загружается ли документ?",
+        "a": "Нет, всё остаётся в браузере."
+      }
+    ],
+    "relatedIds": [
+      "pdf-compressor",
+      "pdf-builder",
+      "invoice-generator"
+    ]
+  },
+  {
+    "id": "passport-photo-maker",
+    "component": "PassportPhotoMaker",
+    "name": "Фото на паспорт",
+    "title": "Фото на паспорт и визу онлайн - 35x45 мм, 2x2 дюйма",
+    "description": "Обрежьте фото под официальные размеры паспорта и визы: Шенген, Великобритания, США, Индия, Канада, Австралия, Новая Зеландия.",
+    "path": "/passport-photo-maker",
+    "ctaLabel": "Сделать фото",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Сделайте из фото снимок на паспорт или визу нужного размера, в цифровом виде или на листе 10x15 для печати.",
+    "categoryId": "utilities",
+    "keywords": [
+      "фото на паспорт",
+      "фото на визу",
+      "фото 35x45",
+      "фото на шенген"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Выберите страну и документ.",
+      "Загрузите фото анфас.",
+      "Подгоните масштаб и положение по шаблону.",
+      "Скачайте фото или лист для печати."
+    ],
+    "faqs": [
+      {
+        "q": "Загружается ли фото?",
+        "a": "Нет, всё происходит в браузере."
+      }
+    ],
+    "relatedIds": [
+      "transit-visa-checker",
+      "image-background-editor",
+      "image-crop-tool"
+    ]
+  },
+  {
+    "id": "video-compressor",
+    "component": "VideoCompressor",
+    "name": "Сжать видео",
+    "title": "Сжать видео - уменьшить размер видео бесплатно",
+    "description": "Сожмите MP4, MOV и WEBM в меньший MP4. Выберите 1080p, 720p или 480p. На вашем устройстве, без загрузки.",
+    "path": "/video-compressor",
+    "ctaLabel": "Сжать видео",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Уменьшайте видео для мессенджеров и почты с помощью встроенного кодировщика браузера.",
+    "categoryId": "utilities",
+    "keywords": [
+      "сжать видео",
+      "уменьшить размер видео",
+      "сжать mp4"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Выберите видео.",
+      "Выберите разрешение и качество.",
+      "Нажмите Сжать видео.",
+      "Скачайте MP4."
+    ],
+    "faqs": [
+      {
+        "q": "Загружается ли видео?",
+        "a": "Нет, сжатие идёт в браузере."
+      }
+    ],
+    "relatedIds": [
+      "video-to-gif",
+      "video-to-audio",
+      "image-compressor"
+    ]
+  },
+  {
+    "id": "video-to-gif",
+    "component": "VideoToGif",
+    "name": "Видео в GIF",
+    "title": "Видео в GIF - конвертировать MP4 в GIF бесплатно",
+    "description": "Сделайте анимированный GIF из фрагмента видео. Выберите начало, конец, частоту кадров и ширину.",
+    "path": "/video-to-gif",
+    "ctaLabel": "Создать GIF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Создавайте GIF длиной до 15 секунд из MP4, MOV или WEBM прямо в браузере.",
+    "categoryId": "utilities",
+    "keywords": [
+      "видео в gif",
+      "mp4 в gif",
+      "создать gif"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Выберите видео.",
+      "Выберите фрагмент.",
+      "Выберите частоту кадров и ширину.",
+      "Создайте и скачайте GIF."
+    ],
+    "faqs": [
+      {
+        "q": "Какой длины может быть GIF?",
+        "a": "До 15 секунд."
+      }
+    ],
+    "relatedIds": [
+      "video-compressor",
+      "video-to-audio",
+      "image-format-converter"
+    ]
   }
 ]

@@ -3007,5 +3007,198 @@
       "bmi-calculator",
       "timer-stopwatch"
     ]
+  },
+  {
+    "id": "pdf-compressor",
+    "component": "PdfCompressor",
+    "name": "Comprimir PDF",
+    "title": "Comprimir PDF - Reducir el tamaño de un PDF gratis",
+    "description": "Haz tus PDF más pequeños para correo y formularios. Sin pérdida o compresión ligera, media o fuerte. En tu navegador, sin subir archivos.",
+    "path": "/pdf-compressor",
+    "ctaLabel": "Comprimir PDF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Reduce un PDF para cumplir límites de correo y formularios. El modo sin pérdida mantiene el texto seleccionable; los demás convierten las páginas en JPEG optimizados, ideal para escaneos. El archivo nunca sale de tu dispositivo.",
+    "categoryId": "documents",
+    "keywords": [
+      "comprimir pdf",
+      "reducir tamaño pdf",
+      "pdf mas pequeño",
+      "compresor pdf"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige tu PDF.",
+      "Elige un nivel.",
+      "Pulsa Comprimir PDF.",
+      "Descarga el PDF comprimido."
+    ],
+    "faqs": [
+      {
+        "q": "¿Se sube mi PDF?",
+        "a": "No, todo ocurre en tu navegador."
+      }
+    ],
+    "relatedIds": [
+      "pdf-splitter",
+      "image-pdf-to-pdf",
+      "sign-pdf"
+    ]
+  },
+  {
+    "id": "sign-pdf",
+    "component": "SignPdf",
+    "name": "Firmar PDF",
+    "title": "Firmar PDF online gratis - dibuja, escribe o sube tu firma",
+    "description": "Firma un PDF en tu navegador. Dibuja, escribe o sube tu firma, colócala, añade nombre y fecha y descarga. Sin cuenta ni subidas.",
+    "path": "/sign-pdf",
+    "ctaLabel": "Firmar PDF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Rellena y firma documentos PDF sin imprimir. Tu documento se queda en tu dispositivo.",
+    "categoryId": "documents",
+    "keywords": [
+      "firmar pdf",
+      "firmar pdf online",
+      "agregar firma a pdf",
+      "firma electronica pdf"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige el PDF.",
+      "Dibuja, escribe o sube tu firma.",
+      "Colócala y ajusta el tamaño.",
+      "Descarga el PDF firmado."
+    ],
+    "faqs": [
+      {
+        "q": "¿Se sube mi documento?",
+        "a": "No, todo se queda en tu navegador."
+      }
+    ],
+    "relatedIds": [
+      "pdf-compressor",
+      "pdf-builder",
+      "invoice-generator"
+    ]
+  },
+  {
+    "id": "passport-photo-maker",
+    "component": "PassportPhotoMaker",
+    "name": "Foto de pasaporte",
+    "title": "Creador de fotos de pasaporte y visado - 35x45 mm, 2x2 pulgadas",
+    "description": "Recorta tu foto a los tamaños oficiales de pasaporte y visado de EE. UU., Reino Unido, Schengen, India, Canadá, Australia y Nueva Zelanda.",
+    "path": "/passport-photo-maker",
+    "ctaLabel": "Crear foto de pasaporte",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Convierte una foto en una foto de pasaporte o visado del tamaño correcto, digital o en hoja de 10x15 para imprimir.",
+    "categoryId": "utilities",
+    "keywords": [
+      "foto de pasaporte",
+      "foto para visa",
+      "foto 2x2",
+      "foto tamaño pasaporte"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige país y documento.",
+      "Sube una foto de frente.",
+      "Ajusta zoom y posición según la guía.",
+      "Descarga la foto o la hoja para imprimir."
+    ],
+    "faqs": [
+      {
+        "q": "¿Se sube mi foto?",
+        "a": "No, todo ocurre en tu navegador."
+      }
+    ],
+    "relatedIds": [
+      "transit-visa-checker",
+      "image-background-editor",
+      "image-crop-tool"
+    ]
+  },
+  {
+    "id": "video-compressor",
+    "component": "VideoCompressor",
+    "name": "Comprimir video",
+    "title": "Comprimir video - Reducir el tamaño de un video gratis",
+    "description": "Comprime MP4, MOV y WEBM a un MP4 más pequeño. Elige 1080p, 720p o 480p. En tu dispositivo, sin subir nada.",
+    "path": "/video-compressor",
+    "ctaLabel": "Comprimir video",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Haz videos lo bastante pequeños para WhatsApp y correo, con el codificador de tu navegador.",
+    "categoryId": "utilities",
+    "keywords": [
+      "comprimir video",
+      "reducir tamaño video",
+      "comprimir mp4"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige un video.",
+      "Elige resolución y calidad.",
+      "Pulsa Comprimir video.",
+      "Descarga el MP4."
+    ],
+    "faqs": [
+      {
+        "q": "¿Se sube mi video?",
+        "a": "No, la compresión ocurre en tu navegador."
+      }
+    ],
+    "relatedIds": [
+      "video-to-gif",
+      "video-to-audio",
+      "image-compressor"
+    ]
+  },
+  {
+    "id": "video-to-gif",
+    "component": "VideoToGif",
+    "name": "Video a GIF",
+    "title": "Convertir video a GIF - MP4 a GIF gratis",
+    "description": "Convierte un fragmento de video en un GIF animado. Elige inicio, fin, fotogramas y ancho. En tu navegador.",
+    "path": "/video-to-gif",
+    "ctaLabel": "Crear GIF",
+    "offlineEnabled": true,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Crea GIF de hasta 15 segundos a partir de MP4, MOV o WEBM, en tu navegador.",
+    "categoryId": "utilities",
+    "keywords": [
+      "video a gif",
+      "mp4 a gif",
+      "crear gif"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Elige un video.",
+      "Elige el fragmento.",
+      "Elige fotogramas y ancho.",
+      "Crea y descarga el GIF."
+    ],
+    "faqs": [
+      {
+        "q": "¿Cuánto puede durar el GIF?",
+        "a": "Hasta 15 segundos."
+      }
+    ],
+    "relatedIds": [
+      "video-compressor",
+      "video-to-audio",
+      "image-format-converter"
+    ]
   }
 ]
