@@ -3160,5 +3160,48 @@
       "video-to-audio",
       "image-format-converter"
     ]
+  },
+  {
+    "id": "website-checker",
+    "component": "WebsiteChecker",
+    "name": "Website Checker",
+    "title": "Is deze website betrouwbaar? Gratis nepwebsite checker",
+    "description": "Controleer of een website nep is voordat je koopt of inlogt: leeftijd van het domein, registrar, SSL-certificaat, doorverwijzingen en merkimitatie.",
+    "path": "/website-checker",
+    "ctaLabel": "Website controleren",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Plak een link en zie wanneer het domein is geregistreerd, of het HTTPS-certificaat geldig is, waar de link echt naartoe gaat en of het adres een bank of merk nadoet. Je krijgt een duidelijke risicobeoordeling zonder de link zelf te openen. De uitleg is in het Engels.",
+    "categoryId": "utilities",
+    "keywords": [
+      "is deze website betrouwbaar",
+      "nepwebsite checken",
+      "webwinkel checken",
+      "phishing link controleren"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Plak het adres of de link.",
+      "Klik op Website controleren.",
+      "Lees de risicobeoordeling.",
+      "Bij risico geen gegevens invullen en melden."
+    ],
+    "faqs": [
+      {
+        "q": "Waarom is de leeftijd van een domein belangrijk?",
+        "a": "Nepwinkels gebruiken meestal domeinen die pas dagen of weken oud zijn."
+      },
+      {
+        "q": "Moet ik de link openen?",
+        "a": "Nee, onze server controleert de site voor je."
+      }
+    ],
+    "relatedIds": [
+      "nz-scam-checker",
+      "scam-detector",
+      "scam-trends"
+    ]
   }
 ]

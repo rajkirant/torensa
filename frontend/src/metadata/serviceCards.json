@@ -3375,5 +3375,61 @@
       "video-to-audio",
       "image-format-converter"
     ]
+  },
+  {
+    "id": "website-checker",
+    "component": "WebsiteChecker",
+    "name": "Website Legitimacy Checker",
+    "title": "Is This Website Legit? Free Website Scam Checker",
+    "description": "Check if a website is a scam before you buy or log in. See its domain age, owner registrar, SSL certificate, redirects and lookalike brand warnings.",
+    "path": "/website-checker",
+    "ctaLabel": "Check Website",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Paste any link to see the facts scammers try to hide. The checker looks up when the domain was registered and by which registrar, whether its HTTPS certificate is valid, where the link really redirects, whether it can send and receive email, and whether the address imitates a bank or brand such as ANZ, IRD, NZ Post or PayPal. You get a clear risk rating and plain-English reasons, without opening the link yourself.",
+    "categoryId": "utilities",
+    "keywords": [
+      "is this website legit",
+      "website scam checker",
+      "check if website is safe",
+      "domain age checker",
+      "fake website checker",
+      "phishing link checker",
+      "whois lookup",
+      "is this site a scam"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Paste the website address or the full link from the message or ad.",
+      "Click Check website.",
+      "Read the risk rating and the reasons, starting with domain age.",
+      "Check where the link really goes and whether the certificate is valid.",
+      "If it looks risky, do not enter passwords or card details, and report it."
+    ],
+    "faqs": [
+      {
+        "q": "Why does domain age matter?",
+        "a": "Most scam shops and phishing pages use domains registered days or weeks earlier, because they get blocked quickly. A domain that is years old is a good sign, though not proof."
+      },
+      {
+        "q": "Does the padlock (HTTPS) mean a site is safe?",
+        "a": "No. HTTPS only means the connection is encrypted. Scam sites get free certificates too, so the checker treats it as information, not a safety rating."
+      },
+      {
+        "q": "Do I have to open the link?",
+        "a": "No. Our server looks the site up, so you never visit it yourself."
+      },
+      {
+        "q": "Can it prove a site is safe?",
+        "a": "No tool can. It shows warning signs. Always check reviews, contact details and use a payment method with buyer protection."
+      }
+    ],
+    "relatedIds": [
+      "nz-scam-checker",
+      "scam-detector",
+      "scam-trends"
+    ]
   }
 ]

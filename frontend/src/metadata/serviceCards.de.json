@@ -3201,5 +3201,49 @@
       "video-to-audio",
       "image-format-converter"
     ]
+  },
+  {
+    "id": "website-checker",
+    "component": "WebsiteChecker",
+    "name": "Website-Check",
+    "title": "Ist diese Website seriös? Kostenloser Fake-Shop-Check",
+    "description": "Prüfen Sie vor dem Kauf oder Login, ob eine Website betrügerisch ist: Domain-Alter, Registrar, SSL-Zertifikat, Weiterleitungen und Markenimitation.",
+    "path": "/website-checker",
+    "ctaLabel": "Website prüfen",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Fügen Sie einen Link ein und sehen Sie, wann die Domain registriert wurde, ob das HTTPS-Zertifikat gültig ist, wohin der Link wirklich führt und ob die Adresse eine Bank oder Marke imitiert. Sie erhalten eine klare Risikobewertung, ohne den Link selbst zu öffnen. Die Hinweise sind auf Englisch.",
+    "categoryId": "utilities",
+    "keywords": [
+      "website seriös prüfen",
+      "fake shop check",
+      "domain alter prüfen",
+      "phishing link prüfen",
+      "ist diese seite seriös"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Adresse oder Link einfügen.",
+      "Auf Website prüfen klicken.",
+      "Risikobewertung und Gründe lesen.",
+      "Bei Risiko keine Daten eingeben und melden."
+    ],
+    "faqs": [
+      {
+        "q": "Warum ist das Domain-Alter wichtig?",
+        "a": "Betrügerische Shops nutzen meist Domains, die erst Tage oder Wochen alt sind."
+      },
+      {
+        "q": "Muss ich den Link öffnen?",
+        "a": "Nein, unser Server prüft die Seite für Sie."
+      }
+    ],
+    "relatedIds": [
+      "nz-scam-checker",
+      "scam-detector",
+      "scam-trends"
+    ]
   }
 ]

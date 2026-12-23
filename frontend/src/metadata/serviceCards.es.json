@@ -3200,5 +3200,49 @@
       "video-to-audio",
       "image-format-converter"
     ]
+  },
+  {
+    "id": "website-checker",
+    "component": "WebsiteChecker",
+    "name": "Verificador de sitios web",
+    "title": "¿Es fiable esta web? Verificador gratis de páginas falsas",
+    "description": "Comprueba si una web es una estafa antes de comprar o iniciar sesión: antigüedad del dominio, registrador, certificado SSL, redirecciones e imitación de marcas.",
+    "path": "/website-checker",
+    "ctaLabel": "Comprobar web",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Pega un enlace y verás cuándo se registró el dominio, si el certificado HTTPS es válido, adónde lleva realmente el enlace y si la dirección imita a un banco o marca. Obtienes una valoración de riesgo clara sin abrir el enlace. Los detalles están en inglés.",
+    "categoryId": "utilities",
+    "keywords": [
+      "es fiable esta web",
+      "comprobar pagina web estafa",
+      "verificar web falsa",
+      "antiguedad dominio",
+      "comprobar enlace phishing"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Pega la dirección o el enlace.",
+      "Pulsa Comprobar web.",
+      "Lee la valoración de riesgo.",
+      "Si parece arriesgada, no introduzcas datos y denúnciala."
+    ],
+    "faqs": [
+      {
+        "q": "¿Por qué importa la antigüedad del dominio?",
+        "a": "Las tiendas falsas suelen usar dominios registrados hace días o semanas."
+      },
+      {
+        "q": "¿Tengo que abrir el enlace?",
+        "a": "No, nuestro servidor revisa la web por ti."
+      }
+    ],
+    "relatedIds": [
+      "nz-scam-checker",
+      "scam-detector",
+      "scam-trends"
+    ]
   }
 ]
