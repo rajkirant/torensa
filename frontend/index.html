@@ -4,15 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" />
-    <!-- Google AdSense: the meta tag and script let AdSense verify and review
-         the site; ads only show once the account is approved and Auto ads are
-         turned on. -->
+    <!-- Google AdSense: the meta tag lets AdSense verify the site. The
+         AdSense script (about 400 KB with its consent script) loads with the
+         Google tag below, on the first tap, scroll or key press or 4 seconds
+         after load, so it doesn't block the page while it starts. Ads only
+         show once the account is approved and Auto ads are turned on. -->
     <meta name="google-adsense-account" content="ca-pub-7466905660040122" />
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7466905660040122"
-      crossorigin="anonymous"
-    ></script>
     <!-- scripts/prerender.mjs writes each page's first screen into #root,
          drawn like the app, so visitors see it before the JavaScript arrives;
          the app then replaces it. It only comes in the light theme, so it is
@@ -42,7 +39,7 @@
       href="https://api.torensa.com"
       crossorigin="use-credentials"
     />
-    <!-- Google tag and Microsoft Clarity. Their scripts (over 500 KB) load
+    <!-- Google tag, Microsoft Clarity and AdSense. Their scripts (over 900 KB) load
          after the page, on the visitor's first tap, scroll or key press, or
          4 seconds after the page has loaded, so they don't slow down the
          page while it starts. gtag() and clarity() queue calls until then.
@@ -66,10 +63,11 @@
         var events = ["pointerdown", "keydown", "scroll", "touchstart"];
         var options = { capture: true, passive: true };
         var loaded = false;
-        function addScript(src) {
+        function addScript(src, crossOrigin) {
           var script = document.createElement("script");
           script.async = true;
           script.src = src;
+          if (crossOrigin) script.crossOrigin = crossOrigin;
           document.head.appendChild(script);
         }
         function load() {
@@ -83,6 +81,10 @@
             addScript("https://www.googletagmanager.com/gtag/js?id=GT-MBG4SVRW");
           }
           addScript("https://www.clarity.ms/tag/w5if9va4bm");
+          addScript(
+            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7466905660040122",
+            "anonymous",
+          );
         }
         events.forEach(function (name) {
           addEventListener(name, load, options);
