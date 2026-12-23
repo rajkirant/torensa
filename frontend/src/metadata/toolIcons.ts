@@ -10,6 +10,7 @@ import DrawIcon from "@mui/icons-material/Draw";
 import PortraitIcon from "@mui/icons-material/Portrait";
 import VideoSettingsIcon from "@mui/icons-material/VideoSettings";
 import GifBoxIcon from "@mui/icons-material/GifBox";
+import TravelExploreIcon from "@mui/icons-material/TravelExplore";
 import QrCodeIcon from "@mui/icons-material/QrCode";
 import ShareIcon from "@mui/icons-material/Share";
 import BarcodeReaderIcon from "@mui/icons-material/BarcodeReader";
@@ -119,4 +120,5 @@ export const toolIcons: Record<string, SvgIconComponent> = {
   "passport-photo-maker": PortraitIcon,
   "video-compressor": VideoSettingsIcon,
   "video-to-gif": GifBoxIcon,
+  "website-checker": TravelExploreIcon,
 };

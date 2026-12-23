@@ -11,6 +11,7 @@ from .views.email_views import (
     list_contact_groups,
 )
 from .views.string_crypto_views import string_crypto_view
+from .views.website_check_views import website_check_view
 from .views.image_bg_remove_views import remove_background_view
 from .views.doc_convert_views import word_to_pdf_view, pdf_to_word_view, excel_to_pdf_view, pdf_extract_text_view
 from .views.subtitle_download_views import subtitle_download_view
@@ -192,4 +193,6 @@ urlpatterns = [
     # Donations
     path("donations/config/", donation_config_view),
     path("donations/intent/", donation_intent_view),
+    # Website Legitimacy Checker
+    path("website-check/", website_check_view),
 ]

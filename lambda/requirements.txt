@@ -1,1 +1,3 @@
 mangum
+dnspython>=2.6.0
+tldextract>=5.1.0

@@ -1755,3 +1755,63 @@ class CloudflareToolTests(TestCase):
             r = self._post("/ai/describe-image/", {"image": image, "mode": "question", "question": "What breed?"})
         self.assertEqual(r.status_code, 429)
         self.assertIn("tomorrow", r.json()["error"])
+
+
+class WebsiteCheckTests(TestCase):
+    """Website Legitimacy Checker: parsing, SSRF guard and verdicts (network mocked)."""
+
+    def test_normalise_url(self):
+        from .views import website_check_views as w
+
+        self.assertEqual(w.normalise_url("example.com"), "https://example.com")
+        self.assertIsNone(w.normalise_url("not a url"))
+        self.assertIsNone(w.normalise_url("ftp://example.com"))
+        self.assertIsNone(w.normalise_url("localhost"))
+
+    def test_private_addresses_are_blocked(self):
+        from .views import website_check_views as w
+
+        with self.assertRaises(PermissionError):
+            w._resolve_public("127.0.0.1", 80)
+        with self.assertRaises(PermissionError):
+            w._resolve_public("169.254.169.254", 80)
+
+    def test_parse_nz_whois(self):
+        from .views import website_check_views as w
+
+        text = "domain_name: example.co.nz\nregistrar_name: Example Registrar Ltd\ndomain_datecreated: 2003-05-01T10:00:00+12:00\ndomain_datebilleduntil: 2027-05-01T10:00:00+12:00\n"
+        parsed = w.parse_whois(text)
+        self.assertEqual(parsed["registrar"], "Example Registrar Ltd")
+        self.assertEqual(parsed["created"].year, 2003)
+        self.assertEqual(parsed["expires"].year, 2027)
+
+    def _post(self, url, reg_age):
+        from unittest import mock
+        from rest_framework.test import APIClient
+        from .views import website_check_views as w
+
+        w._rate.clear()
+        reg = {"found": True, "ageDays": reg_age, "created": "2026-12-20", "registrar": "X"}
+        with mock.patch.object(w, "domain_info", return_value=reg), \
+                mock.patch.object(w, "dns_info", return_value={"a": [], "ns": [], "mx": ["10 mx.example."], "spf": "v=spf1 -all", "dmarc": "v=DMARC1; p=reject"}), \
+                mock.patch.object(w, "ssl_info", return_value={"valid": True, "issuedDaysAgo": 300}), \
+                mock.patch.object(w, "redirect_chain", return_value={"hops": [{"url": url, "status": 200}], "finalUrl": url, "title": None, "error": None}):
+            return APIClient().post("/api/website-check/", {"url": url}, format="json")
+
+    def test_new_lookalike_site_is_high_risk(self):
+        res = self._post("https://anz-secure-login.top/verify", 3)
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["verdict"], "high")
+        texts = " ".join(s["text"] for s in res.json()["signals"])
+        self.assertIn("anz", texts)
+        self.assertIn("3 days", texts)
+
+    def test_old_site_is_low_risk(self):
+        res = self._post("https://example.com", 4000)
+        self.assertEqual(res.json()["verdict"], "low")
+
+    def test_missing_url(self):
+        from rest_framework.test import APIClient
+
+        res = APIClient().post("/api/website-check/", {}, format="json")
+        self.assertEqual(res.status_code, 400)
