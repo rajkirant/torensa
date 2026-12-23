@@ -110,6 +110,15 @@ export default function Contact() {
         </p>
       </header>
 
+      <section style={{ maxWidth: 700, margin: "32px auto 0", lineHeight: 1.7 }}>
+        {(["story", "what", "privacy", "funding"] as const).map((key) => (
+          <div key={key} style={{ marginBottom: 20 }}>
+            <h2 style={{ fontSize: "1.25rem", marginBottom: 6 }}>{t(`about.${key}Title`)}</h2>
+            <p style={{ margin: 0 }}>{t(`about.${key}`)}</p>
+          </div>
+        ))}
+      </section>
+
       {/* CONTACT FORM */}
       <section
         style={{

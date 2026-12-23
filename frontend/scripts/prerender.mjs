@@ -632,7 +632,11 @@ function paragraphs(values) {
 function staticMain(lang, path) {
   const tr = content[lang].t;
   if (path === "/about") {
-    return `<div class="pr-seo pr-text"><h1>${escapeHtml(t(lang, "about.title"))}</h1>${paragraphs([tr.about?.subtitle, `${t(lang, "about.missionLabel")} ${t(lang, "about.mission")}`])}</div>`;
+    const sections = ["story", "what", "privacy", "funding"]
+      .filter((key) => tr.about?.[key])
+      .map((key) => `<h2>${escapeHtml(t(lang, `about.${key}Title`))}</h2>${paragraphs([tr.about[key]])}`)
+      .join("");
+    return `<div class="pr-seo pr-text"><h1>${escapeHtml(t(lang, "about.title"))}</h1>${paragraphs([tr.about?.subtitle, `${t(lang, "about.missionLabel")} ${t(lang, "about.mission")}`])}${sections}</div>`;
   }
   const key = path === "/privacy" ? "privacy" : "terms";
   return `<div class="pr-seo pr-text"><h1>${escapeHtml(t(lang, `${key}.title`))}</h1><p>${escapeHtml(t(lang, `${key}.lastUpdated`))}</p>${paragraphs(Object.values(tr.pages?.[key] ?? {}))}</div>`;
