@@ -38,6 +38,7 @@ async function readJson(filePath) {
 
 const seo = await readJson(join(metadataDir, "seo.json"));
 const categories = await readJson(join(metadataDir, "categories.json"));
+const guides = await readJson(join(metadataDir, "guides.json"));
 
 const SITE_URL = seo.siteUrl;
 const LANGUAGES = seo.languages;
@@ -442,7 +443,7 @@ function siteFooter(lang, path, { listAllTools }) {
     `<a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="Torensa GitHub">${icon("GitHub")}</a>`,
     `<a href="https://www.facebook.com/tryTorensa" target="_blank" rel="noopener noreferrer" aria-label="Torensa Facebook">${icon("Facebook")}</a>`,
     `</div>`,
-    `<div class="pr-flinks">${footerLink("/about", t(lang, "footer.about"))}${footerLink("/privacy", t(lang, "footer.privacy"))}${footerLink("/terms", t(lang, "footer.terms"))}${footerLink("/donate", "Donate")}</div>`,
+    `<div class="pr-flinks">${link("/guides", "Guides")}${footerLink("/about", t(lang, "footer.about"))}${footerLink("/privacy", t(lang, "footer.privacy"))}${footerLink("/terms", t(lang, "footer.terms"))}${footerLink("/donate", "Donate")}</div>`,
     `<div class="pr-copy">© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</div>`,
     `<div class="pr-seo">${allTools}<p>${otherLanguages}</p></div>`,
     `</div></footer>`,
@@ -590,6 +591,12 @@ function toolMain(lang, card) {
     );
   }
   if (lang === "en" && card.id === SCAM_TRENDS_ID) seoParts.push(scamTrendsLinks("global"));
+  const toolGuides = lang === "en" ? guides.filter((guide) => guide.toolIds.includes(card.id)) : [];
+  if (toolGuides.length) {
+    seoParts.push(
+      `<h2>Read the guide</h2><ul>${toolGuides.map((guide) => `<li>${link(`/guides/${guide.slug}`, guide.h1)}</li>`).join("")}</ul>`,
+    );
+  }
   const related = relatedTools(lang, card);
   if (related.length) {
     seoParts.push(
@@ -885,6 +892,146 @@ function retiredToolPages() {
   return pages;
 }
 
+// ── Guides (pages/Guides.tsx and pages/GuidePage.tsx), English only ──
+//
+// The same guides.json drives the React pages; keep the block types and the
+// inline markup ([text](href) and **bold**) in step with utils/guides.ts.
+
+function guideInline(value) {
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  let out = "";
+  let last = 0;
+  let match;
+  while ((match = pattern.exec(value)) !== null) {
+    out += escapeHtml(value.slice(last, match.index));
+    if (match[1] !== undefined) {
+      const external = !match[2].startsWith("/");
+      out += `<a href="${escapeHtml(match[2])}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(match[1])}</a>`;
+    } else {
+      out += `<strong>${escapeHtml(match[3])}</strong>`;
+    }
+    last = pattern.lastIndex;
+  }
+  return out + escapeHtml(value.slice(last));
+}
+
+const englishCardById = new Map(content.en.cards.map((card) => [card.id, card]));
+
+function guideBlock(block) {
+  switch (block.type) {
+    case "h2":
+    case "h3":
+      return `<${block.type}>${escapeHtml(block.text)}</${block.type}>`;
+    case "p":
+      return `<p>${guideInline(block.text)}</p>`;
+    case "ul":
+    case "ol":
+      return `<${block.type}>${block.items.map((item) => `<li>${guideInline(item)}</li>`).join("")}</${block.type}>`;
+    case "table":
+      return `<table><thead><tr>${block.head.map((cell) => `<th>${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${block.rows
+        .map((row) => `<tr>${row.map((cell) => `<td>${guideInline(cell)}</td>`).join("")}</tr>`)
+        .join("")}</tbody></table>`;
+    case "tool": {
+      const card = englishCardById.get(block.toolId);
+      return card ? `<p><strong>${escapeHtml(block.text)}</strong> ${link(card.path, `Open ${card.name}`)}</p>` : "";
+    }
+    default:
+      return "";
+  }
+}
+
+function formatGuideDate(iso) {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-NZ", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function guideMain(guide) {
+  const tools = guide.toolIds.map((id) => englishCardById.get(id)).filter(Boolean);
+  const others = guides.filter((g) => g.slug !== guide.slug);
+  return [
+    `<div class="pr-seo pr-text"><article>`,
+    `<nav class="crumbs" aria-label="Breadcrumb">${link("/", "Home")} › ${link("/guides", "Guides")} › <span>${escapeHtml(guide.h1)}</span></nav>`,
+    `<h1>${escapeHtml(guide.h1)}</h1>`,
+    `<p>Updated ${escapeHtml(formatGuideDate(guide.updated))} · ${guide.readMinutes} min read · By the Torensa team</p>`,
+    `<p>${guideInline(guide.intro)}</p>`,
+    guide.blocks.map(guideBlock).join("\n"),
+    `<h2>Frequently asked questions</h2>${guide.faqs.map((faq) => `<h3>${escapeHtml(faq.q)}</h3><p>${escapeHtml(faq.a)}</p>`).join("")}`,
+    `<h2>Tools mentioned in this guide</h2><ul>${tools.map((card) => `<li>${link(card.path, card.name)}: ${escapeHtml(card.description)}</li>`).join("")}</ul>`,
+    `<h2>Sources</h2><ul>${guide.sources.map((source) => `<li><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.label)}</a></li>`).join("")}</ul>`,
+    others.length ? `<h2>More guides</h2><ul>${others.map((g) => `<li>${link(`/guides/${g.slug}`, g.h1)}</li>`).join("")}</ul>` : "",
+    `</article></div>`,
+  ].join("\n");
+}
+
+const GUIDES_TITLE = "Guides: Scams, Travel Photos and Documents";
+const GUIDES_DESCRIPTION =
+  "Practical, plain-English guides from Torensa: how to check if a website is a scam, passport photo sizes by country, and how to shrink PDFs for email.";
+
+function guidePages() {
+  const pages = [
+    {
+      lang: "en",
+      path: "/guides",
+      head: { lang: "en", path: "/guides", title: `${GUIDES_TITLE} | Torensa`, description: GUIDES_DESCRIPTION, jsonLd: [] },
+      main: `<div class="pr-seo pr-text"><h1>Guides</h1><p>Practical guides to the everyday problems our tools solve, written in plain English and checked against official sources.</p>${guides
+        .map((g) => `<h2>${link(`/guides/${g.slug}`, g.h1)}</h2><p>${escapeHtml(g.description)} (${g.readMinutes} min read)</p>`)
+        .join("")}</div>`,
+      listAllTools: true,
+      preload: ["src/pages/Guides.tsx"],
+    },
+  ];
+  for (const guide of guides) {
+    const path = `/guides/${guide.slug}`;
+    const url = `${SITE_URL}${path}`;
+    pages.push({
+      lang: "en",
+      path,
+      head: {
+        lang: "en",
+        path,
+        title: `${guide.title} | Torensa`,
+        description: guide.description,
+        jsonLd: [
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: guide.h1,
+            description: guide.description,
+            datePublished: guide.updated,
+            dateModified: guide.updated,
+            mainEntityOfPage: url,
+            inLanguage: "en",
+            author: { "@type": "Organization", name: "Torensa", url: SITE_URL },
+            publisher: { "@type": "Organization", name: "Torensa", logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.svg` } },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: guide.faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+              { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
+              { "@type": "ListItem", position: 3, name: guide.h1, item: url },
+            ],
+          },
+        ],
+      },
+      main: guideMain(guide),
+      listAllTools: true,
+      preload: ["src/pages/GuidePage.tsx"],
+    });
+  }
+  return pages;
+}
+
 // ── Code preloading ─────────────────────────────────────────────────
 //
 // main.tsx loads the current page's code (and a non-English page's language
@@ -1053,6 +1200,7 @@ function buildPages() {
   }
   pages.push(...scamTrendsPages());
   pages.push(...retiredToolPages());
+  pages.push(...guidePages());
   return pages;
 }
 

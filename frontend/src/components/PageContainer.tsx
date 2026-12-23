@@ -32,6 +32,7 @@ import {
 } from "../utils/serviceCards";
 import { useTranslation } from "react-i18next";
 import ReviewSection from "./ReviewSection";
+import { guidesForTool } from "../utils/guides";
 
 // Adsterra banner disabled.
 // function HighPerformanceAd() {
@@ -322,6 +323,31 @@ export default function PageContainer({
                     ))}
                   </Box>
                 )}
+              </Box>
+            )}
+            {language === "en" && guidesForTool(meta?.id).length > 0 && (
+              <Box component="aside" aria-label="Guides" sx={{ mb: 3 }}>
+                <Typography
+                  variant="h6"
+                  component="h2"
+                  fontWeight={700}
+                  gutterBottom
+                  sx={{ fontSize: "1rem", letterSpacing: 0.3, mb: 1 }}
+                >
+                  Read the guide
+                </Typography>
+                {guidesForTool(meta?.id).map((guide) => (
+                  <Typography key={guide.slug} variant="body2" sx={{ mb: 0.5 }}>
+                    <Box
+                      component={RouterLink}
+                      to={`/guides/${guide.slug}`}
+                      sx={{ color: "primary.main", fontWeight: 600 }}
+                    >
+                      {guide.h1}
+                    </Box>
+                    {` (${guide.readMinutes} min read)`}
+                  </Typography>
+                ))}
               </Box>
             )}
             {relatedTools.length > 0 && (

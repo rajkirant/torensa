@@ -37,7 +37,7 @@ const OG_LOCALES = seo.ogLocales as Record<LanguageCode, string>;
 
 // Pages that set their own title and meta tags. The Scam Trend Tracker's
 // New Zealand and weekly pages build theirs from the week's data.
-const SELF_MANAGED_PREFIXES = ["/chatbot/", "/scam-trends/"];
+const SELF_MANAGED_PREFIXES = ["/chatbot/", "/scam-trends/", "/guides"];
 
 // Utility pages that should not be indexed by search engines or evaluated by ad networks
 const NOINDEX_PATHS = new Set(seo.noIndexRoutes);
