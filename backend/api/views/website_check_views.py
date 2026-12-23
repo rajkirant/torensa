@@ -14,6 +14,7 @@ from __future__ import annotations
 import html
 import ipaddress
 import json
+import os
 import re
 import socket
 import ssl
@@ -567,10 +568,67 @@ def redirect_chain(url: str) -> dict:
     return {"hops": hops, "finalUrl": hops[-1]["url"] if hops else url, "title": title, "error": error}
 
 
+# --------------------------------------------------------------------------- domain authority (Ahrefs)
+#
+# Ahrefs' free Domain Rating endpoint (no API units used; a free account's API
+# key in AHREFS_API_KEY). Its licence requires the attribution "Domain Rating
+# by Ahrefs", with Ahrefs linked to https://ahrefs.com/, next to the number
+# wherever it is shown, so the frontend renders that beside every DR figure.
+# Without a key, or if Ahrefs fails or rate limits us, the check is skipped.
+
+AHREFS_DR_URL = "https://api.ahrefs.com/v3/public/domain-rating-free"
+AHREFS_CACHE_SECONDS = 24 * 3600
+_dr_cache: dict[str, tuple[float, float | None]] = {}
+_dr_lock = threading.Lock()
+
+
+def domain_rating(domain: str) -> float | None:
+    key = os.getenv("AHREFS_API_KEY", "").strip()
+    if not key or not domain:
+        return None
+    now = time.time()
+    with _dr_lock:
+        cached = _dr_cache.get(domain)
+        if cached and now - cached[0] < AHREFS_CACHE_SECONDS:
+            return cached[1]
+    value = None
+    try:
+        req = urllib.request.Request(
+            AHREFS_DR_URL,
+            data=json.dumps({"targets": [domain]}).encode(),
+            headers={
+                "Authorization": f"Bearer {key}",
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "User-Agent": USER_AGENT,
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=5) as resp:  # noqa: S310 (fixed https host)
+            data = json.loads(resp.read(200_000).decode("utf-8", "replace"))
+        targets = (data.get("domain_rating") or {}).get("targets") or []
+        if targets and isinstance(targets[0].get("domain_rating"), (int, float)):
+            value = float(targets[0]["domain_rating"])
+    except Exception:  # noqa: BLE001
+        return None  # not cached, so a temporary failure is retried next time
+    with _dr_lock:
+        if len(_dr_cache) > 5000:
+            _dr_cache.clear()
+        _dr_cache[domain] = (now, value)
+    return value
+
+
+def authority(domain: str) -> dict | None:
+    dr = domain_rating(domain)
+    if dr is None:
+        return None
+    return {"domain": domain, "domainRating": round(dr), "source": "Ahrefs", "sourceUrl": "https://ahrefs.com/"}
+
+
 # --------------------------------------------------------------------------- signals
 
 
-def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict, dns_data: dict, chain: dict, scheme: str, final_reg: dict | None = None) -> list[dict]:
+def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict, dns_data: dict, chain: dict, scheme: str, final_reg: dict | None = None, auth: dict | None = None, final_auth: dict | None = None) -> list[dict]:
     signals: list[dict] = []
 
     def add(level: str, text: str):
@@ -601,6 +659,22 @@ def build_signals(host: str, domain: str, suffix: str, reg: dict, ssl_data: dict
         age_signals(reg, "The domain")
     if final_reg is not None:
         age_signals(final_reg, f"The destination site ({final_reg.get('domain')})")
+
+    def authority_signal(info: dict | None, subject: str):
+        if not info:
+            return
+        dr = info["domainRating"]
+        if dr >= 30:
+            signals.append({"level": "good", "text": f"{subject} is linked from many established websites: Domain Rating {dr} of 100.", "attribution": "ahrefs"})
+        elif dr >= 10:
+            signals.append({"level": "info", "text": f"{subject} has some links from other websites: Domain Rating {dr} of 100.", "attribution": "ahrefs"})
+        else:
+            signals.append({"level": "info", "text": f"Few or no other websites link to {subject.lower()}: Domain Rating {dr} of 100. That is normal for a small or new site, but unusual for a big shop, bank or brand.", "attribution": "ahrefs"})
+
+    if domain not in SHORTENERS:
+        authority_signal(auth, "The domain")
+    if final_auth is not None:
+        authority_signal(final_auth, f"The destination site ({final_auth.get('domain')})")
 
     labels = domain.split(".")[0]
     host_wo_suffix = host[: -len(suffix) - 1] if host.endswith("." + suffix) else host
@@ -669,7 +743,8 @@ def website_check_view(request):
     host = parts.hostname.rstrip(".").lower()
     domain, suffix = _registrable(host)
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        f_auth = pool.submit(authority, domain) if not _is_ip(host) else None
         f_reg = pool.submit(domain_info, domain)
         f_dns = pool.submit(dns_info, domain)
         f_ssl = pool.submit(ssl_info, host)
@@ -678,16 +753,22 @@ def website_check_view(request):
         dns_data = f_dns.result()
         ssl_data = f_ssl.result()
         chain = f_chain.result()
+        auth = f_auth.result() if f_auth else None
 
     final_host = (urlsplit(chain.get("finalUrl") or "").hostname or host).lower()
     final_domain, _ = _registrable(final_host)
     final_reg = None
+    final_auth = None
     if final_domain != domain and not _is_ip(final_host):
-        final_reg = {**domain_info(final_domain), "domain": final_domain}
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f_final_reg = pool.submit(domain_info, final_domain)
+            f_final_auth = pool.submit(authority, final_domain)
+            final_reg = {**f_final_reg.result(), "domain": final_domain}
+            final_auth = f_final_auth.result()
 
     if _is_ip(host):
         reg = {"found": False, "error": "This link is a bare IP address, so there is no domain registration."}
-    signals = build_signals(host, domain, suffix, reg, ssl_data, dns_data, chain, parts.scheme, final_reg)
+    signals = build_signals(host, domain, suffix, reg, ssl_data, dns_data, chain, parts.scheme, final_reg, auth, final_auth)
     return Response(
         {
             "url": url,
@@ -697,6 +778,8 @@ def website_check_view(request):
             "signals": signals,
             "registration": reg,
             "finalRegistration": final_reg,
+            "authority": auth,
+            "finalAuthority": final_auth,
             "ssl": ssl_data,
             "dns": dns_data,
             "redirects": chain,

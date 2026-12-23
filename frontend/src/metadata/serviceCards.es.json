@@ -3206,13 +3206,13 @@
     "component": "WebsiteChecker",
     "name": "Verificador de sitios web",
     "title": "¿Es fiable esta web? Verificador gratis de páginas falsas",
-    "description": "Comprueba si una web es una estafa antes de comprar o iniciar sesión: antigüedad del dominio, registrador, certificado SSL, redirecciones e imitación de marcas.",
+    "description": "Comprueba si una web es una estafa antes de comprar o iniciar sesión: antigüedad del dominio, registrador, Domain Rating, certificado SSL, redirecciones e imitación de marcas.",
     "path": "/website-checker",
     "ctaLabel": "Comprobar web",
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Pega un enlace y verás cuándo se registró el dominio, si el certificado HTTPS es válido, adónde lleva realmente el enlace y si la dirección imita a un banco o marca. Obtienes una valoración de riesgo clara sin abrir el enlace. Los detalles están en inglés.",
+    "detailedDescription": "Pega un enlace y verás cuándo se registró el dominio, si el certificado HTTPS es válido, adónde lleva realmente el enlace y si la dirección imita a un banco o marca. Obtienes una valoración de riesgo clara sin abrir el enlace. También muestra el Domain Rating de Ahrefs, una puntuación de 0 a 100 según cuántas webs consolidadas enlazan al sitio. Los detalles están en inglés.",
     "categoryId": "utilities",
     "keywords": [
       "es fiable esta web",
@@ -3237,6 +3237,10 @@
       {
         "q": "¿Tengo que abrir el enlace?",
         "a": "No, nuestro servidor revisa la web por ti."
+      },
+      {
+        "q": "¿Qué es el Domain Rating?",
+        "a": "Una puntuación de 0 a 100, calculada por Ahrefs, que indica cuántas webs consolidadas enlazan a un sitio. Bancos, grandes tiendas y marcas conocidas suelen tener valores altos. Un valor bajo es normal en sitios pequeños o nuevos, así que el verificador lo trata como información y no como una alerta por sí solo. A Ahrefs solo se envía el nombre del dominio."
       }
     ],
     "relatedIds": [
