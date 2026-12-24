@@ -803,8 +803,8 @@
         "a": "Nein. Das Zuschneiden erfolgt vollständig lokal in Ihrem Browser über die Canvas API. Ihr Bild wird nicht hochgeladen."
       },
       {
-        "q": "Kann ich auf ein bestimmtes Seitenverhältnis zuschneiden?",
-        "a": "Ja. Sie können die Auswahl auf gängige Seitenverhältnisse wie 1:1 (Quadrat), 16:9 oder 4:3 beschränken – nützlich für Social Media und Banner."
+        "q": "Kann ich auf eine genaue Größe oder ein Seitenverhältnis zuschneiden?",
+        "a": "Nicht über Voreinstellungen. Position, Breite und Höhe stellen Sie mit den Schiebereglern in Pixeln ein. Für ein Quadrat wählen Sie gleiche Breite und Höhe, etwa 1080 x 1080, für 16:9 zum Beispiel 1920 x 1080."
       },
       {
         "q": "Welche Ausgabeformate sind verfügbar?",

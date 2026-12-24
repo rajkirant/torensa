@@ -694,8 +694,8 @@
         "a": "No. Todo el recorte se realiza localmente en tu navegador con la API Canvas. Tu imagen nunca se sube a ningún lugar."
       },
       {
-        "q": "¿Puedo recortar a una relación de aspecto específica?",
-        "a": "Sí. Puedes restringir la selección a relaciones de aspecto comunes como 1:1 (cuadrado), 16:9 o 4:3, útiles para redes sociales y banners."
+        "q": "¿Puedo recortar a un tamaño exacto o una relación de aspecto?",
+        "a": "No con proporciones predefinidas. Ajustas la posición, el ancho y el alto en píxeles con los controles deslizantes. Para un cuadrado usa el mismo ancho y alto, por ejemplo 1080 x 1080, y para 16:9, por ejemplo, 1920 x 1080."
       },
       {
         "q": "¿Qué formatos de salida están disponibles?",

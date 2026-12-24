@@ -71,7 +71,7 @@
       },
       {
         "q": "Is de nummerherkenner gratis te gebruiken?",
-        "a": "Ja, deze nummerherkenner is volledig gratis. Geen registratie, geen app-download en geen beperkingen. Open het gewoon in je browser en begin met herkennen."
+        "a": "Ja, het is gratis, zonder account en zonder app. Er is een maandelijks tegoed dat alle gebruikers delen, en de pagina laat zien hoeveel herkenningen er nog over zijn en wanneer het tegoed weer aanvult."
       },
       {
         "q": "Hoe nauwkeurig is de nummerherkenning?",
@@ -210,6 +210,24 @@
   },
   {
     "id": "custom-chatbot-builder",
+    "useCases": [
+      "Een klantenservicebot voor je website maken die vragen over openingstijden, verzending of retouren beantwoordt.",
+      "Nieuwe collega's inwerken met een bot die je interne handboek kent.",
+      "Veelgestelde vragen van een vereniging, praktijk of vakantiewoning de klok rond laten beantwoorden.",
+      "Productdocumentatie toegankelijk maken als vraag-en-antwoordassistent."
+    ],
+    "tips": [
+      "Schrijf de kennisbasis in duidelijke, volledige zinnen. De bot antwoordt alleen vanuit deze tekst, dus wat er niet in staat, weet hij niet.",
+      "Deel de tekst op per onderwerp met koppen, bijvoorbeeld verzending, betaling en retour.",
+      "Test de bot met vragen zoals echte klanten ze stellen, en vul de kennisbasis aan waar antwoorden ontbreken.",
+      "Zet een contactmogelijkheid in de tekst, zodat de bot naar een echte persoon kan verwijzen."
+    ],
+    "limits": [
+      "De bot beantwoordt alleen vragen uit je kennisbasis. Hij doorzoekt niet zelf het internet of je website.",
+      "Voor het maken en beheren van bots heb je een account nodig. Het gratis account bevat één bot.",
+      "Bezoekers van je bot kunnen 20 berichten per sessie sturen, om misbruik te voorkomen."
+    ],
+    "privacy": "Je kennisbasis wordt in je account opgeslagen, zodat de bot kan antwoorden. Vragen van bezoekers gaan naar het AI-model om ze te beantwoorden. Zet geen vertrouwelijke gegevens zoals wachtwoorden of klantgegevens in de kennisbasis.",
     "component": "Chatbot/CustomChatbotBuilder",
     "name": "AI Chatbot Builder – Train een chatbot op uw eigen tekst",
     "title": "Aangepaste Chatbot Builder",
@@ -520,6 +538,24 @@
   },
   {
     "id": "image-crop-tool",
+    "useCases": [
+      "Een foto bijsnijden voor een profielfoto, website of webshop.",
+      "Ongewenste randen, mensen of voorwerpen uit een foto weghalen.",
+      "Een schermafbeelding inkorten tot alleen het deel dat je wilt delen.",
+      "Afbeeldingen een vaste afmeting in pixels geven voor sociale media of een nieuwsbrief."
+    ],
+    "tips": [
+      "Stel met de schuifregelaars de positie en de breedte en hoogte in pixels in. Het gekozen formaat zie je meteen in pixels.",
+      "Wil je een vierkant, zet breedte en hoogte dan op hetzelfde aantal pixels, bijvoorbeeld 1080 x 1080.",
+      "Kies PNG voor schermafbeeldingen en logo's, JPEG voor foto's en WEBP voor kleine bestanden op websites.",
+      "Je origineel blijft ongewijzigd. Je kunt de selectie dus zo vaak aanpassen als je wilt voordat je downloadt."
+    ],
+    "limits": [
+      "Er zijn geen vaste beeldverhoudingen om uit te kiezen. Je stelt breedte en hoogte zelf in pixels in.",
+      "Het tool snijdt alleen bij. Draaien, spiegelen of de afbeelding kleiner maken doe je met een ander tool.",
+      "Zeer grote foto's laden langzamer op oudere telefoons."
+    ],
+    "privacy": "Het bijsnijden gebeurt in je browser. Je afbeelding wordt niet geüpload, dus ook privéfoto's blijven op je eigen apparaat.",
     "component": "ImageCropTool",
     "name": "Afbeelding bijsnijden",
     "title": "Afbeelding bijsnijden – Foto's online bijsnijden en schalen",
@@ -556,8 +592,8 @@
         "a": "Nee. Alle bijsnijden wordt lokaal in je browser uitgevoerd via de Canvas API. Je afbeelding wordt nergens geüpload."
       },
       {
-        "q": "Kan ik bijsnijden op een specifieke beeldverhouding?",
-        "a": "Ja. Je kunt de bijsnijdselectie beperken tot gangbare beeldverhoudingen zoals 1:1 (vierkant), 16:9 of 4:3, wat handig is voor sociale media en bannerafbeeldingen."
+        "q": "Kan ik bijsnijden op een exacte maat of beeldverhouding?",
+        "a": "Niet met vaste voorinstellingen. Je stelt positie, breedte en hoogte in pixels in met de schuifregelaars. Voor een vierkant kies je dezelfde breedte en hoogte, bijvoorbeeld 1080 x 1080, en voor 16:9 bijvoorbeeld 1920 x 1080."
       },
       {
         "q": "Welke uitvoerformaten zijn beschikbaar?",
@@ -705,6 +741,24 @@
   },
   {
     "id": "text-diff-checker",
+    "useCases": [
+      "Twee versies van een contract, offerte of tekst vergelijken en meteen zien wat er veranderd is.",
+      "Configuratiebestanden van voor en na een wijziging naast elkaar zetten.",
+      "Controleren of een vertaling of correctie alleen de bedoelde plekken heeft aangepast.",
+      "Stukjes code vergelijken als je even geen versiebeheer bij de hand hebt."
+    ],
+    "tips": [
+      "Plak de oude versie links en de nieuwe rechts. Dan kloppen toevoegingen en verwijderingen met de volgorde in de tijd.",
+      "Verschillende regeleinden of spaties aan het eind van een regel verschijnen als wijziging. Maak de teksten zo nodig eerst schoon.",
+      "Bij lange alinea's helpt het om zinnen op een eigen regel te zetten. Dan wordt elke wijziging preciezer aangegeven.",
+      "Kopieer tekst uit Word of een PDF eerst naar een eenvoudige editor, om onzichtbare opmaaktekens te verwijderen."
+    ],
+    "limits": [
+      "De vergelijking werkt per regel. Een gewijzigde regel wordt als geheel gemarkeerd.",
+      "Opmaak zoals vet, kleuren of tabellen uit Word wordt niet vergeleken, alleen de platte tekst.",
+      "Voor hele projectmappen is versiebeheer zoals Git geschikter."
+    ],
+    "privacy": "Beide teksten blijven in je browser. Er wordt niets geüpload, dus je kunt ook vertrouwelijke documenten vergelijken.",
     "component": "TextDiffChecker",
     "name": "Tekstverschillen controleren",
     "title": "Tekstverschillen vinden: Twee teksten online vergelijken",
@@ -880,6 +934,24 @@
   },
   {
     "id": "cron-generator-validator",
+    "useCases": [
+      "Schema's instellen voor back-ups, rapporten of opruimtaken op Linux-servers.",
+      "Planners in frameworks configureren, bijvoorbeeld Spring @Scheduled met expressies van 6 velden.",
+      "Een bestaande cron-expressie uit een configuratie begrijpen voordat je hem aanpast.",
+      "Controleren wanneer een taak echt de volgende keer draait, voordat je hem live zet."
+    ],
+    "tips": [
+      "Klassieke cron heeft 5 velden: minuut, uur, dag, maand en weekdag. Spring en Quartz hebben daarvoor nog een veld voor seconden.",
+      "Bekijk het voorbeeld van de volgende uitvoeringen. Dat laat meteen zien of je expressie doet wat je bedoelt.",
+      "Cron-taken draaien in de tijdzone van de server. Rond zomer- en wintertijd kunnen taken om 2 of 3 uur 's nachts overgeslagen worden of dubbel draaien.",
+      "Beschrijf het schema in eenvoudige woorden, zoals elke werkdag om 7:30, en controleer het resultaat van de AI altijd in het voorbeeld."
+    ],
+    "limits": [
+      "Uitbreidingen van afzonderlijke systemen, zoals L, W of # in Quartz, werken niet overal hetzelfde. Controleer de documentatie van je planner.",
+      "De AI-functie heeft een internetverbinding nodig. Handmatig maken en controleren werkt zonder AI.",
+      "Het tool plant zelf geen taken in, het helpt alleen bij het schrijven van de expressie."
+    ],
+    "privacy": "Handmatig gemaakte expressies worden in je browser gecontroleerd. Gebruik je de AI, dan wordt alleen je korte beschrijving verstuurd om te verwerken. Zet daar geen vertrouwelijke gegevens in.",
     "component": "CronExpressionBuilder",
     "name": "AI cron generator + validator",
     "title": "AI cron-expressie generator & validator online",
@@ -946,6 +1018,24 @@
   },
   {
     "id": "jwt-encoder-decoder",
+    "useCases": [
+      "Bekijken welke claims een inlogtoken bevat, bijvoorbeeld gebruikers-ID, rollen of vervaltijd.",
+      "Fouten zoeken als een API een token weigert: is het verlopen, mist er een rol of klopt de uitgever niet?",
+      "Testtokens met HS256 of HS512 maken voor lokale ontwikkeling en geautomatiseerde tests.",
+      "Begrijpen hoe JWT's zijn opgebouwd, bijvoorbeeld als je in een nieuw project begint."
+    ],
+    "tips": [
+      "De tijden exp, iat en nbf zijn seconden sinds 1970. Vul geen milliseconden in, anders ligt de vervaldatum ver in de toekomst.",
+      "Een gedecodeerd token is niet versleuteld: iedereen die het heeft, kan header en payload lezen. Zet er geen geheimen in.",
+      "Gebruik voor het ondertekenen lange, willekeurige sleutels. Korte sleutels bij HS256 zijn met rekenkracht te raden.",
+      "Mislukt een controle, vergelijk dan eerst algoritme en sleutel, en daarna de klok van de server."
+    ],
+    "limits": [
+      "Voor het maken van tokens worden de symmetrische methodes HS256 en HS512 ondersteund. Asymmetrische methodes zoals RS256 worden niet ondertekend.",
+      "Versleutelde tokens (JWE) kunnen niet worden ontsleuteld.",
+      "Gebruik voor tests geen echte productietokens met geldige rechten als dat niet echt nodig is."
+    ],
+    "privacy": "Decoderen, bewerken en ondertekenen gebeuren volledig in je browser. Tokens en sleutels worden naar geen enkele server gestuurd.",
     "component": "JwtTool/JwtTool",
     "name": "JWT encoder / decoder",
     "title": "JWT encoder & decoder – JWT-tokens online analyseren",
@@ -996,6 +1086,24 @@
   },
   {
     "id": "uuid-generator",
+    "useCases": [
+      "Unieke ID's voor databaserecords, als je geen oplopende nummers wilt die verraden hoeveel records je hebt.",
+      "Testdata voor API's, unit tests of seed-scripts waarvoor je veel geldige ID's tegelijk nodig hebt.",
+      "Bestandsnamen, uploadsleutels of bestelnummers die niet te raden mogen zijn.",
+      "Correlatie-ID's in logs, zodat je één verzoek door meerdere services heen kunt volgen."
+    ],
+    "tips": [
+      "Kies het aantal en kopieer alle waarden met één klik, in plaats van ze een voor een te maken.",
+      "Zonder streepjes is een UUID 32 tekens lang. Dat past goed in URL's of in systemen met vaste veldlengtes.",
+      "Hoofdletters zijn alleen weergave. Veel systemen vergelijken UUID's zonder op hoofdletters te letten, maar controleer dat voor je eigen database.",
+      "Sla UUID's in een database bij voorkeur op in het eigen UUID-type in plaats van als tekst. Dat bespaart ruimte en maakt indexen sneller."
+    ],
+    "limits": [
+      "Het tool maakt UUID versie 4, dus willekeurige ID's. Ze bevatten geen tijdstempel en geen computernaam.",
+      "Willekeurige UUID's zijn niet sorteerbaar. Wil je records op aanmaaktijd sorteren, dan heb je een extra datumveld nodig.",
+      "Een UUID is uniek, maar geen geheim. Gebruik hem niet als wachtwoord of als enige beveiliging van een privélink."
+    ],
+    "privacy": "Alle UUID's worden direct in je browser gemaakt met de cryptografische toevalsgenerator van je apparaat. Er wordt niets naar een server gestuurd of opgeslagen, en na het laden werkt het tool ook offline.",
     "component": "UuidGenerator",
     "name": "UUID generator",
     "title": "UUID generator – Unieke ID's online gratis aanmaken",
@@ -1106,6 +1214,24 @@
   },
   {
     "id": "api-forge",
+    "useCases": [
+      "Snel een REST-endpoint testen zonder Postman of een ander programma te installeren.",
+      "Controleren of een API met een Bearer-token de verwachte gegevens teruggeeft.",
+      "Request bodies in JSON uitproberen voordat je de aanroep in je eigen code zet.",
+      "Collega's laten zien hoe een aanroep met headers en parameters is opgebouwd."
+    ],
+    "tips": [
+      "Mislukt een verzoek met een CORS-fout, dan blokkeert de browser het antwoord. De API moet jouw herkomst toestaan, of je test hem vanaf een server.",
+      "Zet bij JSON-bodies de header Content-Type: application/json, anders leest de server de gegevens misschien verkeerd.",
+      "Gebruik voor tests eigen testaccounts met beperkte rechten in plaats van je productiesleutels.",
+      "Let op de statuscode: 401 betekent ontbrekende of verkeerde inlog, 403 ontbrekende rechten en 404 een verkeerd adres."
+    ],
+    "limits": [
+      "Omdat de verzoeken rechtstreeks vanuit de browser komen, gelden de CORS-regels. API's zonder CORS-toestemming kun je niet testen.",
+      "Er zijn geen testscripts, omgevingsvariabelen of collecties zoals in desktopprogramma's.",
+      "Interne adressen die je browser niet kan bereiken, zijn hier ook niet bereikbaar."
+    ],
+    "privacy": "De verzoeken gaan rechtstreeks van je browser naar de API die je aanroept, niet via Torensa. Tokens en antwoorden worden bij ons niet opgeslagen.",
     "component": "ApiForge",
     "name": "Torensa API Forge",
     "title": "Torensa API Forge – REST-API's online testen en bouwen",
@@ -1348,6 +1474,24 @@
   },
   {
     "id": "barcode-generator",
+    "useCases": [
+      "Etiketten voor magazijn, schappen of inventaris maken met Code 128 of Code 39.",
+      "EAN-13- of UPC-A-codes weergeven voor producten waarvan je het nummer al hebt.",
+      "Barcodes printen voor bibliotheken, verenigingen of toegangskaarten.",
+      "Testcodes maken voor kassasystemen of scanner-apps."
+    ],
+    "tips": [
+      "Code 128 is de meest flexibele keuze voor interne etiketten, omdat hij letters, cijfers en tekens compact codeert.",
+      "Bij EAN-13 en UPC-A is het laatste cijfer een controlecijfer. Controleer of je nummer compleet en juist is.",
+      "Print barcodes zwart op wit en breed genoeg. Te smalle streepjes zijn de meest voorkomende oorzaak van leesfouten.",
+      "Laat links en rechts een lege rand vrij, de zogeheten stille zone. Zonder die rand herkennen veel scanners de code niet."
+    ],
+    "limits": [
+      "Het tool maakt alleen de afbeelding van de barcode. Officiële EAN- of UPC-nummers voor de handel vraag je aan bij GS1.",
+      "Tweedimensionale codes zoals QR of Data Matrix worden hier niet ondersteund. Voor QR-codes is er een apart tool.",
+      "Elke barcode wordt afzonderlijk gemaakt. Voor honderden etiketten is etiketsoftware met een reeksfunctie handiger."
+    ],
+    "privacy": "Barcodes worden direct in je browser getekend en als PNG opgeslagen. Je nummers worden niet verstuurd.",
     "component": "BarcodeGenerator",
     "name": "Barcode generator",
     "title": "Barcode generator – Streepjescodes gratis online maken",
@@ -1625,6 +1769,25 @@
   },
   {
     "id": "excel-to-csv",
+    "useCases": [
+      "Een Excel-tabel als CSV exporteren om die in een database, CRM of webshop te importeren.",
+      "Een CSV-bestand uit een ander systeem in Excel verder bewerken.",
+      "Tabelgegevens als JSON klaarzetten voor webapps, API's of testdata.",
+      "JSON uit een API omzetten naar een tabel om het te controleren of te delen."
+    ],
+    "tips": [
+      "Het CSV-bestand gebruikt een komma als scheidingsteken. Zet Nederlandse Excel alles in één kolom, importeer het bestand dan via Gegevens > Van tekst/CSV en kies komma.",
+      "Controleer na het importeren letters als é en ë. Zien ze er vreemd uit, open het bestand dan met UTF-8-codering.",
+      "Voor JSON moet de eerste rij van de tabel kolomnamen bevatten. Die worden de veldnamen van de objecten.",
+      "Getallen met voorloopnullen, zoals postcodes of telefoonnummers, past Excel vaak aan. Sla zulke kolommen op als tekst."
+    ],
+    "limits": [
+      "Formules, kleuren, grafieken en opmaak gaan verloren in CSV en JSON. Alleen de waarden worden overgenomen.",
+      "Bij Excel-bestanden met meerdere bladen wordt het eerste blad omgezet. Het moderne .xlsx-formaat wordt ondersteund, het oude .xls niet.",
+      "Zeer grote bestanden vragen veel werkgeheugen in je browser.",
+      "CSV-bestanden die je uploadt moeten door komma's gescheiden zijn. Bestanden met puntkomma's uit Nederlandse Excel kun je beter direct als .xlsx opslaan."
+    ],
+    "privacy": "Het omzetten gebeurt volledig in je browser. Je tabellen worden niet geüpload, wat vooral belangrijk is bij klant- of financiële gegevens.",
     "component": "DataFormatConverter",
     "name": "Gegevensbestanden converter",
     "title": "Gegevensbestandconverter – CSV JSON gratis omzetten",
@@ -1879,6 +2042,24 @@
   },
   {
     "id": "text-to-speech",
+    "useCases": [
+      "Een lange tekst, artikel of e-mail laten voorlezen terwijl je iets anders doet.",
+      "De uitspraak van een woord of zin in een andere taal beluisteren.",
+      "Je eigen tekst laten voorlezen om fouten en lopende zinnen te controleren.",
+      "Teksten toegankelijker maken voor mensen die moeite hebben met lezen."
+    ],
+    "tips": [
+      "Kies een stem die bij de taal van je tekst past. Een Engelse stem leest Nederlandse tekst met een vreemde uitspraak.",
+      "Zet de snelheid iets lager voor moeilijke teksten en iets hoger om sneller door bekende stof te gaan.",
+      "Gebruik Pauze en Hervatten om halverwege even te stoppen zonder opnieuw te beginnen.",
+      "Probeer een andere browser als je weinig stemmen ziet. Edge en Chrome hebben vaak meer stemmen dan andere browsers."
+    ],
+    "limits": [
+      "Welke stemmen en talen beschikbaar zijn, hangt af van je browser en besturingssysteem.",
+      "De spraak wordt afgespeeld via je luidsprekers. Downloaden als audiobestand is niet mogelijk.",
+      "Zeer lange teksten kunnen in sommige browsers halverwege stoppen. Lees lange stukken in delen voor."
+    ],
+    "privacy": "Het voorlezen gebeurt met de ingebouwde spraakfunctie van je browser. Je tekst wordt niet naar Torensa gestuurd, en met de stemmen van je systeem werkt het ook offline.",
     "component": "TextToSpeech",
     "name": "Tekst naar spraak converter",
     "title": "Tekst naar spraak converter – Zet tekst om in audio",
@@ -1995,6 +2176,24 @@
   },
   {
     "id": "bmi-calculator",
+    "useCases": [
+      "Snel je BMI berekenen als je met een sportschema of een gezonder eetpatroon begint.",
+      "Je BMI omrekenen als je lengte en gewicht in een ander systeem kent, bijvoorbeeld pond en voet.",
+      "Je voortgang over een paar maanden volgen door de uitkomst af en toe opnieuw te berekenen.",
+      "Begrijpen in welke categorie een BMI-getal valt dat je ergens anders hebt gekregen."
+    ],
+    "tips": [
+      "Weeg jezelf steeds op hetzelfde moment van de dag, bijvoorbeeld 's ochtends voor het ontbijt. Dan kun je de uitkomsten beter vergelijken.",
+      "Kies metrisch voor kilogram en centimeter of imperiaal voor pond, voet en inch. Je hoeft niets zelf om te rekenen.",
+      "Kijk niet alleen naar het getal, maar ook naar je middelomtrek. Die zegt vaak meer over gezondheidsrisico's dan BMI alleen.",
+      "Een kleine verandering van 0,5 BMI is meestal gewone schommeling. Let vooral op de trend over langere tijd."
+    ],
+    "limits": [
+      "BMI houdt geen rekening met spiermassa, botbouw, leeftijd of geslacht. Gespierde sporters krijgen soms een hoge BMI zonder overgewicht.",
+      "De categorieën gelden voor volwassenen. Voor kinderen en tieners gebruiken artsen groeicurves per leeftijd.",
+      "Het tool is geen medisch advies. Bespreek zorgen over je gewicht of gezondheid met je huisarts."
+    ],
+    "privacy": "De berekening gebeurt volledig in je browser. Je lengte en gewicht worden niet verstuurd of opgeslagen, en het tool werkt ook offline.",
     "component": "BmiCalculator",
     "name": "BMI-calculator (kg, cm, lb, ft)",
     "title": "BMI-calculator (kg, cm, lb, ft): Gratis online",
@@ -2358,6 +2557,25 @@
   },
   {
     "id": "pdf-builder",
+    "useCases": [
+      "Snel een korte brief, bevestiging of notitie als PDF maken, zonder Word te installeren.",
+      "Handleidingen, checklists of huisregels voor een vakantiewoning of vereniging opmaken.",
+      "Op een gedeelde of openbare computer een document met koppen en lijsten schrijven.",
+      "Eenvoudige offertes of informatiebladen in A4 of Letter voorbereiden."
+    ],
+    "tips": [
+      "Gebruik koppen H1 tot en met H3 voor een duidelijke indeling. Zo blijven ook lange documenten goed leesbaar.",
+      "Kies het paginaformaat voor het exporteren. In Nederland is A4 de standaard, in de Verenigde Staten Letter.",
+      "Met de gewone sneltoetsen, zoals Ctrl+B voor vet en Ctrl+I voor cursief, schrijf je sneller.",
+      "Geef het bestand een duidelijke naam voordat je de PDF downloadt."
+    ],
+    "limits": [
+      "Het tool maakt nieuwe PDF's. Bestaande PDF-bestanden kun je hier niet bewerken.",
+      "De pagina's worden als afbeelding in de PDF gezet. De tekst ziet er scherp uit, maar je kunt hem in de PDF niet selecteren of doorzoeken.",
+      "Er zijn geen functies voor tabellen, afbeeldingen of kop- en voetteksten. Voor uitgebreide opmaak is een tekstverwerker beter.",
+      "De tekst wordt niet automatisch bewaard als je de pagina sluit. Exporteer je PDF op tijd."
+    ],
+    "privacy": "Schrijven en exporteren gebeuren volledig in je browser. De inhoud van je document wordt nooit naar een server gestuurd, en na het laden werkt het tool ook offline.",
     "component": "PdfBuilder",
     "name": "PDF-Builder – Documenten online maken en als PDF downloaden",
     "title": "PDF-Builder",
