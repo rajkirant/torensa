@@ -40,6 +40,8 @@ const seo = await readJson(join(metadataDir, "seo.json"));
 const categories = await readJson(join(metadataDir, "categories.json"));
 const guides = await readJson(join(metadataDir, "guides.json"));
 const footer = await readJson(join(metadataDir, "footer.json"));
+// Banners at the bottom of the footer (src/components/layout/FooterBanners.tsx).
+const footerBanners = await readJson(join(metadataDir, "footerBanners.json"));
 
 const SITE_URL = seo.siteUrl;
 const LANGUAGES = seo.languages;
@@ -423,7 +425,8 @@ function siteHeader(lang, path) {
   ].join("");
 }
 
-// Extra attributes from footer.json ("attrs", "imgAttrs"); same rules as
+// Extra attributes from footer.json and footerBanners.json ("attrs",
+// "imgAttrs"); same rules as
 // src/utils/footerAttrs.ts. `base` holds the defaults, which "attrs" can
 // override ("class" is appended).
 function footerAttrs(attrs, base = {}) {
@@ -470,7 +473,7 @@ function siteFooter(lang, path, { listAllTools }) {
       })
       .join("")}</div>`,
     `<div class="pr-copy">© ${new Date().getFullYear()} Torensa. ${escapeHtml(t(lang, "footer.rights"))}</div>`,
-    footer.badges
+    footerBanners
       .map((badge) => `<div style="margin-top:12px"><a href="${escapeHtml(badge.href)}"${footerAttrs(badge.attrs, { target: "_blank", rel: "noopener" })}><img src="${escapeHtml(badge.src)}"${footerAttrs(badge.imgAttrs, { width: badge.width, alt: badge.alt, loading: "lazy" })} style="height:auto"></a></div>`)
       .join(""),
     `<div class="pr-seo">${allTools}<p>${otherLanguages}</p></div>`,

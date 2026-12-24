@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 import footerData from "./metadata/footer.json";
 import { footerAttrs, type Attrs } from "./utils/footerAttrs";
+import FooterBanners from "./components/layout/FooterBanners";
 import {
   NavLink,
   Link,
@@ -72,7 +73,6 @@ type FooterConfig = {
   attrs?: Attrs;
   social: { href: string; label: string; icon: string; attrs?: Attrs }[];
   links: { path: string; label?: string; labelKey?: string; localized?: boolean; attrs?: Attrs }[];
-  badges: { href: string; src: string; alt: string; width: number; attrs?: Attrs; imgAttrs?: Attrs }[];
 };
 const footer = footerData as unknown as FooterConfig;
 
@@ -543,17 +543,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
           >
             © {new Date().getFullYear()} Torensa. {t("footer.rights")}
           </div>
-          {footer.badges.map((badge) => (
-            <div key={badge.href} style={{ marginTop: 12 }}>
-              <a {...footerAttrs(badge.attrs, { target: "_blank", rel: "noopener" })} href={badge.href}>
-                <img
-                  {...footerAttrs(badge.imgAttrs, { width: badge.width, alt: badge.alt, loading: "lazy" })}
-                  src={badge.src}
-                  style={{ height: "auto", display: "inline-block" }}
-                />
-              </a>
-            </div>
-          ))}
+          <FooterBanners />
         </div>
       </footer>
       <Suspense fallback={null}>
