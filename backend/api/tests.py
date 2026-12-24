@@ -3,7 +3,7 @@ import os
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
-from django.test import Client, TestCase
+from django.test import Client, SimpleTestCase, TestCase
 from .views.subtitle_download_views import _failure_reason, _vtt_to_srt
 from .views.tool_chat_views import _build_context
 from .models import Habit, HabitLog, StudyGroup, StudyNote, TodoCategory, TodoItem
@@ -1882,3 +1882,34 @@ class WebsiteCheckScoreTests(TestCase):
         self.assertEqual(w.trust_score(signals, "high"), 35)
         self.assertEqual(w.trust_score(signals, "caution"), 65)
         self.assertEqual(w.trust_score([{"level": "info", "text": "z", "points": -90}], "low"), 0)
+
+
+class ExcelValueFormatTests(SimpleTestCase):
+    def _fmt(self, value, number_format):
+        from types import SimpleNamespace
+        from api.views.doc_convert_views import _format_excel_value
+
+        return _format_excel_value(SimpleNamespace(value=value, number_format=number_format))
+
+    def test_currency_and_thousands(self):
+        self.assertEqual(self._fmt(2200, "$#,##0"), "$2,200")
+        self.assertEqual(self._fmt(-50, "£#,##0.00"), "-£50.00")
+        self.assertEqual(self._fmt(1234567, "[$€-x-euro2] #,##0"), "€1,234,567")
+
+    def test_percent_decimals_and_general(self):
+        self.assertEqual(self._fmt(0.153, "0.0%"), "15.3%")
+        self.assertEqual(self._fmt(12.5, '0.00 "kg"'), "12.50 kg")
+        self.assertEqual(self._fmt(3.0, "General"), "3")
+        self.assertEqual(self._fmt("text", "@"), "text")
+
+    def test_dates(self):
+        import datetime
+
+        self.assertEqual(self._fmt(datetime.date(2027, 1, 5), "yyyy-mm-dd"), "05 Jan 2027")
+
+    def test_alpha_byte_is_ignored_for_colours(self):
+        from api.views.doc_convert_views import _excel_color_to_reportlab
+
+        self.assertIsNotNone(_excel_color_to_reportlab("001F4E79"))
+        self.assertIsNotNone(_excel_color_to_reportlab("FF1F4E79"))
+        self.assertIsNone(_excel_color_to_reportlab(None))

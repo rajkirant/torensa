@@ -1,3 +1,4 @@
+import re
 import logging
 import os
 import subprocess
@@ -100,7 +101,11 @@ def _excel_color_to_reportlab(color_value: str):
 
     if not color_value:
         return None
-    if color_value.startswith("FF") and len(color_value) == 8:
+    if not isinstance(color_value, str):
+        return None
+    if len(color_value) == 8:
+        # ARGB. Excel writes FF for the alpha byte, other tools often write 00,
+        # but cell colours are always drawn opaque, so ignore the alpha byte.
         color_value = color_value[2:]
     if len(color_value) != 6:
         return None
@@ -111,6 +116,58 @@ def _excel_color_to_reportlab(color_value: str):
         return colors.Color(r / 255.0, g / 255.0, b / 255.0)
     except ValueError:
         return None
+
+
+_NUMBER_FORMAT_PREFIX_RE = re.compile(r'^[^#0?]*')
+
+
+def _format_excel_value(cell) -> str:
+    """Render a cell value roughly the way Excel shows it.
+
+    Handles the common number formats (thousands separators, fixed decimals,
+    percentages and a currency symbol before or after the number) and dates.
+    Anything unusual falls back to the plain value so nothing is lost.
+    """
+    import datetime as _dt
+
+    value = cell.value
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "TRUE" if value else "FALSE"
+    if isinstance(value, _dt.datetime):
+        if value.hour or value.minute or value.second:
+            return value.strftime("%d %b %Y %H:%M")
+        return value.strftime("%d %b %Y")
+    if isinstance(value, _dt.date):
+        return value.strftime("%d %b %Y")
+    if not isinstance(value, (int, float)):
+        return str(value)
+
+    fmt = (cell.number_format or "General").split(";")[0]
+    if fmt == "General" or not any(ch in fmt for ch in "0#"):
+        if isinstance(value, float) and value.is_integer():
+            return str(int(value))
+        return str(value)
+    try:
+        # Keep currency symbols written as [$€-x] and drop other bracket codes.
+        clean = re.sub(r"\[\$([^-\]]*)[^\]]*\]", r"\1", fmt)
+        clean = re.sub(r'\[[^\]]*\]|"|\\|_.|\*.', "", clean)
+        percent = "%" in clean
+        number = value * 100 if percent else value
+        decimals = 0
+        if "." in clean:
+            after = clean.split(".", 1)[1]
+            decimals = len(re.match(r"[0#]*", after).group(0))
+        thousands = "," in clean.split(".")[0]
+        body = f"{abs(number):,.{decimals}f}" if thousands else f"{abs(number):.{decimals}f}"
+        prefix = _NUMBER_FORMAT_PREFIX_RE.match(clean).group(0).strip()
+        suffix = re.sub(r"^.*[0#]", "", clean).replace("%", "").rstrip()
+        sign = "-" if number < 0 else ""
+        text = f"{sign}{prefix}{body}{suffix}"
+        return f"{text}%" if percent else text
+    except Exception:
+        return str(value)
 
 
 def _convert_excel_to_pdf_with_reportlab(input_path: str, output_path: str) -> None:
@@ -181,7 +238,7 @@ def _convert_excel_to_pdf_with_reportlab(input_path: str, output_path: str) -> N
                 row_data = []
                 for c in range(1, max_col + 1):
                     cell = ws.cell(row=r, column=c)
-                    value = "" if cell.value is None else str(cell.value)
+                    value = _format_excel_value(cell)
                     text = escape(value)
                     wrap = bool(cell.alignment and cell.alignment.wrap_text)
                     if wrap or "\n" in value:
@@ -207,7 +264,13 @@ def _convert_excel_to_pdf_with_reportlab(input_path: str, output_path: str) -> N
             for r in range(1, max_row + 1):
                 dim = ws.row_dimensions.get(r)
                 height = dim.height if dim and dim.height is not None else 15
-                row_heights.append(height)
+                # Leave room for larger fonts so text does not overlap the next row.
+                biggest_font = 0.0
+                for c in range(1, max_col + 1):
+                    font = ws.cell(row=r, column=c).font
+                    if font is not None and font.sz:
+                        biggest_font = max(biggest_font, float(font.sz))
+                row_heights.append(max(height, biggest_font * 1.4))
 
             available_width = pagesize[0] - doc.leftMargin - doc.rightMargin
 
@@ -321,6 +384,18 @@ def _convert_excel_to_pdf_with_reportlab(input_path: str, output_path: str) -> N
                                         (c - start_col, r - 1),
                                         (c - start_col, r - 1),
                                         "Helvetica-Bold",
+                                    )
+                                )
+                            font_color = getattr(cell.font, "color", None)
+                            rgb = getattr(font_color, "rgb", None) if font_color is not None else None
+                            text_color = _excel_color_to_reportlab(rgb) if isinstance(rgb, str) else None
+                            if text_color:
+                                style_cmds.append(
+                                    (
+                                        "TEXTCOLOR",
+                                        (c - start_col, r - 1),
+                                        (c - start_col, r - 1),
+                                        text_color,
                                     )
                                 )
                             if cell.font.sz:
