@@ -1334,6 +1334,30 @@ for (const page of pages) {
   counts[page.lang] = (counts[page.lang] ?? 0) + 1;
 }
 
+// Old URLs that moved. S3 has no server-side redirects, so these small pages
+// redirect with an instant meta refresh, which Google treats like a permanent
+// redirect, plus a canonical to the new URL. Without them the old URLs get a
+// 404 (Search Console showed Cover Letter Tailor as "Page with redirect"
+// while React still handled it).
+const MOVED = { "/cover-letter-tailor": "/cover-letter-builder" };
+for (const [from, to] of Object.entries(MOVED)) {
+  for (const lang of LANGUAGES) {
+    const fromRoute = withLanguagePrefix(from, lang);
+    const toUrl = `${SITE_URL}${withLanguagePrefix(to, lang)}`;
+    const html = `<!DOCTYPE html>
+<html lang="${lang}"><head><meta charset="utf-8">
+<title>Moved</title>
+<link rel="canonical" href="${toUrl}">
+<meta http-equiv="refresh" content="0; url=${toUrl}">
+</head><body><p>This page has moved to <a href="${toUrl}">${toUrl}</a>.</p>
+<script>location.replace(${JSON.stringify(toUrl)})</script></body></html>
+`;
+    const filePath = join(outDir, `${fromRoute.replace(/^\//, "")}.html`);
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, html, "utf-8");
+  }
+}
+
 // dist/404.html: CloudFront answers every URL that has no file in S3 with
 // this page and a real 404 status. The static content is the app's 404 page
 // (with noindex), for crawlers that don't run JavaScript. The guard below
