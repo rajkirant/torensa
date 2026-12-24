@@ -668,8 +668,8 @@
         "a": "No. All cropping is performed locally in your browser using the Canvas API. Your image is never uploaded anywhere."
       },
       {
-        "q": "Can I crop to a specific aspect ratio?",
-        "a": "Yes. You can constrain the crop selection to common aspect ratios like 1:1 (square), 16:9, or 4:3, which is useful for social media and banner graphics."
+        "q": "Can I crop to an exact size or aspect ratio?",
+        "a": "Not with presets. You set the crop position, width and height in pixels with the sliders, so for a square use the same width and height, such as 1080 x 1080, and for 16:9 use sizes like 1920 x 1080."
       },
       {
         "q": "What output formats are available?",
