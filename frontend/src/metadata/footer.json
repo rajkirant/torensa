@@ -1,14 +1,48 @@
 {
   "social": [
-    { "href": "https://github.com/rajkirant/torensa", "label": "Torensa GitHub", "icon": "GitHub" },
-    { "href": "https://www.facebook.com/tryTorensa", "label": "Torensa Facebook", "icon": "Facebook" }
+    {
+      "href": "https://github.com/rajkirant/torensa",
+      "label": "Torensa GitHub",
+      "icon": "GitHub"
+    },
+    {
+      "href": "https://www.facebook.com/tryTorensa",
+      "label": "Torensa Facebook",
+      "icon": "Facebook"
+    },
+    {
+      "href": "https://www.linkedin.com/company/torensa",
+      "label": "Torensa LinkedIn",
+      "icon": "LinkedIn"
+    },
+    {
+      "href": "https://www.youtube.com/@tryTorensa",
+      "label": "Torensa YouTube",
+      "icon": "YouTube"
+    }
   ],
   "links": [
-    { "path": "/guides", "label": "Guides", "localized": false },
-    { "path": "/about", "labelKey": "footer.about" },
-    { "path": "/privacy", "labelKey": "footer.privacy" },
-    { "path": "/terms", "labelKey": "footer.terms" },
-    { "path": "/donate", "label": "Donate" }
+    {
+      "path": "/guides",
+      "label": "Guides",
+      "localized": false
+    },
+    {
+      "path": "/about",
+      "labelKey": "footer.about"
+    },
+    {
+      "path": "/privacy",
+      "labelKey": "footer.privacy"
+    },
+    {
+      "path": "/terms",
+      "labelKey": "footer.terms"
+    },
+    {
+      "path": "/donate",
+      "label": "Donate"
+    }
   ],
   "badges": [
     {
