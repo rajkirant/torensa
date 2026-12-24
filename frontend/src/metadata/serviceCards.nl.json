@@ -516,7 +516,7 @@
       },
       {
         "q": "Kan ik niet-opeenvolgende pagina's extraheren?",
-        "a": "Het huidige tool ondersteunt alleen het extraheren van een aaneengesloten paginabereik (beginpagina tot eindpagina). Voor niet-opeenvolgende selecties voer je meerdere extractiebewerkingen uit."
+        "a": "Ja. Typ bereiken en losse pagina's gescheiden door komma's, bijvoorbeeld 1-3,5,8-10, en ze komen samen in één pdf."
       },
       {
         "q": "Wat gebeurt er met bladwijzers en annotaties bij het splitsen?",
