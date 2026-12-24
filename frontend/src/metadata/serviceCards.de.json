@@ -956,7 +956,7 @@
       },
       {
         "q": "Welche Währungen werden unterstützt?",
-        "a": "Sie können jedes Währungssymbol oder jede Währungseinheit im Währungsfeld angeben. Das Tool funktioniert mit USD, EUR, GBP, INR oder jeder anderen Währung."
+        "a": "Wählen Sie GBP, USD, EUR, CAD, AUD, NZD oder INR aus der Währungsliste. Der Code steht im PDF neben jedem Betrag."
       },
       {
         "q": "Kann ich mehrere Steuersätze anwenden?",

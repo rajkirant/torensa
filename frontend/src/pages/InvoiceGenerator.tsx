@@ -67,6 +67,7 @@ const CURRENCY_OPTIONS = [
   { code: "EUR", label: "EUR (€)" },
   { code: "CAD", label: "CAD ($)" },
   { code: "AUD", label: "AUD ($)" },
+  { code: "NZD", label: "NZD ($)" },
   { code: "INR", label: "INR (₹)" },
 ] as const;
 

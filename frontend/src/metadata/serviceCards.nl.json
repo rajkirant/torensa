@@ -723,7 +723,7 @@
       },
       {
         "q": "Welke valuta's worden ondersteund?",
-        "a": "Je kunt elk valutasymbool of elke valutacode opgeven in het valutaveld. Het tool werkt met EUR, USD, GBP, INR of elke andere valuta."
+        "a": "Kies GBP, USD, EUR, CAD, AUD, NZD of INR uit de valutalijst. De code staat in de pdf naast elk bedrag."
       },
       {
         "q": "Kan ik meerdere belastingtarieven toepassen?",

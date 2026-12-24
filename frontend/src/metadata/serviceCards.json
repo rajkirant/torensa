@@ -788,7 +788,7 @@
       },
       {
         "q": "What currencies are supported?",
-        "a": "You can specify any currency symbol or code in the currency field. The tool works with USD, EUR, GBP, INR, or any other currency."
+        "a": "Pick GBP, USD, EUR, CAD, AUD, NZD or INR from the currency list. The code is shown next to every amount on the PDF."
       },
       {
         "q": "Can I apply multiple tax rates?",

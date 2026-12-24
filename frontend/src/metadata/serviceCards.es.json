@@ -814,7 +814,7 @@
       },
       {
         "q": "¿Qué monedas se admiten?",
-        "a": "Puedes especificar cualquier símbolo o código de moneda en el campo correspondiente. La herramienta funciona con USD, EUR, GBP, INR o cualquier otra moneda."
+        "a": "Elige GBP, USD, EUR, CAD, AUD, NZD o INR en la lista de monedas. El código aparece junto a cada importe en el PDF."
       },
       {
         "q": "¿Puedo aplicar varias tasas de impuesto?",
