@@ -10,5 +10,29 @@
     "src": "https://twelve.tools/badge0-light.svg",
     "alt": "Featured on Twelve Tools",
     "width": 122
+  },
+  {
+    "href": "https://startupfa.me/s/torensa?utm_source=torensa.com",
+    "src": "https://startupfa.me/badge?t=small&theme=default",
+    "alt": "Torensa - Featured on Startup Fame",
+    "width": 140
+  },
+  {
+    "href": "https://nicklaunches.com/products/torensa/",
+    "src": "https://nicklaunches.com/badges/featured.png",
+    "alt": "Torensa on Nick Launches",
+    "width": 140
+  },
+  {
+    "href": "https://peerpush.com/p/torensa",
+    "src": "https://peerpush.com/p/torensa/badge.png",
+    "alt": "Torensa on PeerPush",
+    "width": 140
+  },
+  {
+    "href": "https://saasearch.io/product/torensa?utm_source=badge&utm_medium=referral&utm_campaign=featured_badge&ref=saasearch",
+    "src": "https://saasearch.io/api/badge/torensa?theme=light",
+    "alt": "Featured on SaaSearch",
+    "width": 140
   }
 ]

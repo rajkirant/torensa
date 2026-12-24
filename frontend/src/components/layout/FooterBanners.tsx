@@ -2,7 +2,8 @@ import bannersData from "../../metadata/footerBanners.json";
 import { footerAttrs, type Attrs } from "../../utils/footerAttrs";
 
 // Banner images shown at the bottom of the site footer (listing sites such as
-// Fazier and Twelve Tools). Edit metadata/footerBanners.json to add, remove or
+// Fazier, Twelve Tools, Startup Fame, Nick Launches, PeerPush and SaaSearch),
+// in one wrapping row. Edit metadata/footerBanners.json to add, remove or
 // change one; scripts/prerender.mjs reads the same file for the static footer.
 type FooterBanner = {
   href: string;
@@ -17,9 +18,18 @@ const banners = bannersData as unknown as FooterBanner[];
 
 export default function FooterBanners() {
   return (
-    <>
+    <div
+      style={{
+        marginTop: 12,
+        display: "flex",
+        flexWrap: "wrap",
+        gap: 12,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
       {banners.map((banner) => (
-        <div key={banner.href} style={{ marginTop: 12 }}>
+        <div key={banner.href}>
           <a
             {...footerAttrs(banner.attrs, { target: "_blank", rel: "noopener" })}
             href={banner.href}
@@ -36,6 +46,6 @@ export default function FooterBanners() {
           </a>
         </div>
       ))}
-    </>
+    </div>
   );
 }
