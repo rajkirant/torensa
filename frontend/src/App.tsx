@@ -32,6 +32,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import FacebookIcon from "@mui/icons-material/Facebook";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 
 import {
@@ -76,7 +77,12 @@ type FooterConfig = {
 const footer = footerData as unknown as FooterConfig;
 
 // Icons for the footer's social links (metadata/footer.json names them).
-const SOCIAL_ICONS = { GitHub: GitHubIcon, Facebook: FacebookIcon };
+const SOCIAL_ICONS = {
+  GitHub: GitHubIcon,
+  Facebook: FacebookIcon,
+  LinkedIn: LinkedInIcon,
+  YouTube: YouTubeIcon,
+};
 
 const ToolChatWidget = React.lazy(
   () => import("./components/chat/ToolChatWidget"),
