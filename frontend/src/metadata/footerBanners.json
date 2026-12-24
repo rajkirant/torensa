@@ -34,5 +34,23 @@
     "src": "https://saasearch.io/api/badge/torensa?theme=light",
     "alt": "Featured on SaaSearch",
     "width": 140
+  },
+  {
+    "href": "https://www.nexusai-tech.com/?utm_source=nexusai_badge&utm_medium=referral&utm_campaign=verified_listing&utm_content=wk1l837rkhail5m6zje2xnni",
+    "src": "https://www.nexusai-tech.com/nexusai-verification-badge-dark.png",
+    "alt": "Verified on NexusAi",
+    "width": 140
+  },
+  {
+    "href": "https://openhunts.com",
+    "src": "https://cdn.openhunts.com/badges/club.webp",
+    "alt": "OpenHunts Club Member",
+    "width": 140
+  },
+  {
+    "href": "https://apprater.net",
+    "src": "https://apprater.net/badge.svg",
+    "alt": "AppRater, the independent app index",
+    "width": 112
   }
 ]

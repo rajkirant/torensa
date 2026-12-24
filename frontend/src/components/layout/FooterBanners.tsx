@@ -2,7 +2,8 @@ import bannersData from "../../metadata/footerBanners.json";
 import { footerAttrs, type Attrs } from "../../utils/footerAttrs";
 
 // Banner images shown at the bottom of the site footer (listing sites such as
-// Fazier, Twelve Tools, Startup Fame, Nick Launches, PeerPush and SaaSearch),
+// Fazier, Twelve Tools, Startup Fame, Nick Launches, PeerPush, SaaSearch,
+// NexusAi, OpenHunts and AppRater),
 // in one wrapping row. Edit metadata/footerBanners.json to add, remove or
 // change one; scripts/prerender.mjs reads the same file for the static footer.
 type FooterBanner = {
