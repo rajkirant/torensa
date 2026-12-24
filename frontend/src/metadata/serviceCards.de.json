@@ -1596,7 +1596,7 @@
       },
       {
         "q": "Wie groß darf die Datei sein?",
-        "a": "Dateien bis zu 20 MB werden unterstützt."
+        "a": "Dateien bis zu 4 MB werden unterstützt. Größere Dateien vorher verkleinern, zum Beispiel indem Sie die Bilder darin komprimieren."
       },
       {
         "q": "Bleibt die Formatierung erhalten?",
@@ -1645,7 +1645,7 @@
       },
       {
         "q": "Wie groß darf die Datei sein?",
-        "a": "Dateien bis zu 20 MB werden unterstützt."
+        "a": "Dateien bis zu 4 MB werden unterstützt. Größere Dateien vorher verkleinern, zum Beispiel indem Sie die Bilder darin komprimieren."
       },
       {
         "q": "Bleiben Formeln und Diagramme erhalten?",
@@ -1685,7 +1685,7 @@
       },
       {
         "q": "Wie groß darf die Datei sein?",
-        "a": "Dateien bis zu 20 MB werden unterstützt."
+        "a": "Dateien bis zu 4 MB werden unterstützt. Größere Dateien vorher verkleinern, zum Beispiel indem Sie die Bilder darin komprimieren."
       },
       {
         "q": "Bleibt die Formatierung erhalten?",

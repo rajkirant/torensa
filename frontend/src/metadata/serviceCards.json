@@ -1256,7 +1256,7 @@
       },
       {
         "q": "What is the maximum file size?",
-        "a": "Files up to 20 MB are supported."
+        "a": "Files up to 4 MB are supported. For a bigger file, make it smaller first, for example by compressing the pictures in it."
       },
       {
         "q": "Will my formatting be preserved?",
@@ -1304,7 +1304,7 @@
       },
       {
         "q": "What is the maximum file size?",
-        "a": "Files up to 20 MB are supported."
+        "a": "Files up to 4 MB are supported. For a bigger file, make it smaller first, for example by compressing the pictures in it."
       },
       {
         "q": "Will formulas and charts be preserved?",
@@ -1344,7 +1344,7 @@
       },
       {
         "q": "What is the maximum file size?",
-        "a": "Files up to 20 MB are supported."
+        "a": "Files up to 4 MB are supported. For a bigger file, make it smaller first, for example by compressing the pictures in it."
       },
       {
         "q": "Will the formatting be preserved?",

@@ -1317,7 +1317,7 @@
       },
       {
         "q": "Wat is de maximale bestandsgrootte?",
-        "a": "Bestanden tot 20 MB worden ondersteund."
+        "a": "Bestanden tot 4 MB worden ondersteund. Maak grotere bestanden eerst kleiner, bijvoorbeeld door de afbeeldingen erin te comprimeren."
       },
       {
         "q": "Blijft mijn opmaak behouden?",
@@ -1366,7 +1366,7 @@
       },
       {
         "q": "Wat is de maximale bestandsgrootte?",
-        "a": "Bestanden tot 20 MB worden ondersteund."
+        "a": "Bestanden tot 4 MB worden ondersteund. Maak grotere bestanden eerst kleiner, bijvoorbeeld door de afbeeldingen erin te comprimeren."
       },
       {
         "q": "Blijven formules en grafieken behouden?",
@@ -1406,7 +1406,7 @@
       },
       {
         "q": "Wat is de maximale bestandsgrootte?",
-        "a": "Bestanden tot 20 MB worden ondersteund."
+        "a": "Bestanden tot 4 MB worden ondersteund. Maak grotere bestanden eerst kleiner, bijvoorbeeld door de afbeeldingen erin te comprimeren."
       },
       {
         "q": "Blijft de opmaak behouden?",
