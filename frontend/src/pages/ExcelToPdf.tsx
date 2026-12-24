@@ -15,6 +15,9 @@ import downloadBlob from "../utils/downloadBlob";
 const ACCEPT_TYPES =
   ".xls,.xlsx,.xlsm,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
+// Uploads go through AWS Lambda, which rejects request bodies above about 4.5 MB.
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
+
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -47,6 +50,13 @@ export default function ExcelToPdf() {
 
   const handleConvert = async () => {
     if (!file) return;
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError(
+        `This file is ${formatBytes(file.size)}. The limit is 4 MB. Try removing large pictures, or split the workbook into smaller files.`,
+      );
+      setSuccess(null);
+      return;
+    }
 
     setLoading(true);
     setError(null);

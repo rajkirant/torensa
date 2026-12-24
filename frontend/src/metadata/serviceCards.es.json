@@ -1297,7 +1297,7 @@
       },
       {
         "q": "¿Cuál es el tamaño máximo de archivo?",
-        "a": "Se admiten archivos de hasta 20 MB."
+        "a": "Se admiten archivos de hasta 4 MB. Si el archivo es más grande, redúcelo primero, por ejemplo comprimiendo sus imágenes."
       },
       {
         "q": "¿Se preservará mi formato?",
@@ -1345,7 +1345,7 @@
       },
       {
         "q": "¿Cuál es el tamaño máximo de archivo?",
-        "a": "Se admiten archivos de hasta 20 MB."
+        "a": "Se admiten archivos de hasta 4 MB. Si el archivo es más grande, redúcelo primero, por ejemplo comprimiendo sus imágenes."
       },
       {
         "q": "¿Se conservarán las fórmulas y los gráficos?",
@@ -1385,7 +1385,7 @@
       },
       {
         "q": "¿Cuál es el tamaño máximo de archivo?",
-        "a": "Se admiten archivos de hasta 20 MB."
+        "a": "Se admiten archivos de hasta 4 MB. Si el archivo es más grande, redúcelo primero, por ejemplo comprimiendo sus imágenes."
       },
       {
         "q": "¿Se preservará el formato?",
