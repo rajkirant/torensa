@@ -397,6 +397,11 @@ async function main() {
     englishOnlyRoutes.add(route);
   }
 
+  // Donate: indexable in English only (prerender.mjs keeps the translated
+  // copies noindex because the page text is English).
+  routeToComponent.set("/donate", "Donate");
+  englishOnlyRoutes.add("/donate");
+
   const sortedRoutes = [...routeToComponent.keys(), ...weekRoutes.keys()].sort((a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;
