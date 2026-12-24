@@ -17,6 +17,24 @@
   },
   {
     "id": "song-identifier",
+    "useCases": [
+      "Saber qué canción suena en la radio, en una cafetería o en una tienda.",
+      "Reconocer la música de una serie, una película o un anuncio mientras suena.",
+      "Encontrar esa canción que no te sale de la cabeza tarareando la melodía.",
+      "Ir directo a la canción en Spotify, YouTube Music, Apple Music, Amazon Music o Deezer."
+    ],
+    "tips": [
+      "Acerca el móvil a la fuente de la música y evita conversaciones fuertes alrededor.",
+      "Graba una parte con voz o con la melodía principal. Las introducciones suaves cuestan más.",
+      "Permite el acceso al micrófono cuando el navegador lo pida.",
+      "Al tararear, ayuda una melodía clara y un ritmo constante."
+    ],
+    "limits": [
+      "Hay una cuota mensual gratuita compartida por todos los usuarios. La página muestra cuántas identificaciones quedan y cuándo se reinicia.",
+      "Las versiones muy nuevas, poco conocidas o en directo no siempre se encuentran.",
+      "Tararear funciona peor que la grabación original."
+    ],
+    "privacy": "Solo se envía un fragmento corto de audio al servicio de música para reconocerlo. La grabación no se guarda.",
     "component": "SongIdentifier",
     "name": "Identificador de canciones",
     "title": "Identificador de canciones: ¿qué canción suena?",
@@ -65,7 +83,7 @@
       },
       {
         "q": "¿Es gratuito este identificador de canciones?",
-        "a": "Sí, este identificador de canciones es completamente gratuito. Sin registro, sin descargar aplicaciones y sin límites. Solo ábrelo en tu navegador y empieza a identificar canciones."
+        "a": "Sí, es gratis, sin registro y sin descargar aplicaciones. Hay una cuota mensual compartida por todos los usuarios, y la página muestra cuántas identificaciones quedan y cuándo se reinicia."
       },
       {
         "q": "¿Qué tan preciso es el reconocimiento?",
@@ -489,6 +507,22 @@
   },
   {
     "id": "image-pdf-to-pdf",
+    "useCases": [
+      "Juntar fotos de recibos o documentos escaneados en un solo PDF.",
+      "Unir varios PDFs en un único archivo para enviarlo por correo.",
+      "Combinar imágenes y PDFs en el orden que quieras para una solicitud o un trámite.",
+      "Crear un PDF de un álbum de fotos o de un portafolio."
+    ],
+    "tips": [
+      "Arrastra los elementos de la lista para cambiar el orden de las páginas.",
+      "Gira las fotos que se hicieron de lado antes de crear el PDF.",
+      "Activa los números de página si el documento es largo.",
+      "Elige A4 o Letter según el país al que lo envíes."
+    ],
+    "limits": [
+            "Los archivos muy grandes dependen de la memoria de tu dispositivo."
+    ],
+    "privacy": "Todo se procesa en tu navegador. Ningún archivo se sube a un servidor.",
     "component": "imagePdfToPdf",
     "name": "Combinador de imágenes y PDF",
     "title": "Combinador de imágenes y PDF - Une archivos online gratis",
@@ -547,6 +581,22 @@
   },
   {
     "id": "pdf-splitter",
+    "useCases": [
+      "Sacar solo las páginas que necesitas de un contrato o un informe.",
+      "Separar un PDF escaneado con varios documentos en archivos distintos.",
+      "Enviar solo algunas páginas de un PDF largo.",
+      "Dividir un PDF en una página por archivo para subirlas por separado."
+    ],
+    "tips": [
+      "Escribe rangos y páginas sueltas separados por comas, por ejemplo 1-3,5,8-10.",
+      "Usa Un PDF por página (ZIP) para obtener cada página como archivo propio.",
+      "Comprueba el número total de páginas que muestra la herramienta antes de extraer."
+    ],
+    "limits": [
+      "Los PDFs protegidos con contraseña no son compatibles.",
+      "Algunos marcadores o campos de formulario pueden no conservarse."
+    ],
+    "privacy": "El PDF se procesa en tu navegador. Nada se envía a un servidor.",
     "component": "PdfSplitter",
     "name": "Divisor de PDF",
     "title": "Divisor de PDF - Divide PDF en páginas online gratis",
@@ -575,7 +625,7 @@
       },
       {
         "q": "¿Puedo extraer páginas no consecutivas?",
-        "a": "La herramienta actual admite extraer un rango continuo de páginas (página inicial a final). Para selecciones no consecutivas, realiza varias operaciones de extracción."
+        "a": "Sí. Escribe rangos y páginas sueltas separados por comas, por ejemplo 1-3,5,8-10, y se extraen juntas en un solo PDF."
       },
       {
         "q": "¿Qué ocurre con los marcadores y anotaciones del PDF al dividir?",
@@ -597,6 +647,23 @@
   },
   {
     "id": "pdf-to-image",
+    "useCases": [
+      "Convertir la página de un PDF en imagen para publicarla en redes.",
+      "Guardar las páginas de una presentación en PDF como PNG o JPEG.",
+      "Insertar una página de un PDF en un documento o una diapositiva como imagen.",
+      "Crear miniaturas de un documento."
+    ],
+    "tips": [
+      "2x es una buena resolución para pantallas. Usa 3x o 4x para imprimir.",
+      "PNG mantiene la calidad, JPEG ocupa menos y WebP equilibra ambos.",
+      "Escribe páginas como 1-3,5 para convertir solo esas.",
+      "Si eliges varias páginas, se descargan juntas en un ZIP."
+    ],
+    "limits": [
+      "Los PDFs protegidos con contraseña no son compatibles.",
+      "Las resoluciones altas en documentos largos pueden tardar más."
+    ],
+    "privacy": "El PDF se renderiza en tu navegador. Nada sale de tu dispositivo.",
     "component": "PdfToImage",
     "name": "PDF a imagen",
     "title": "Conversor de PDF a imagen: PNG, JPEG o WebP",
@@ -832,6 +899,22 @@
   },
   {
     "id": "text-diff-checker",
+    "useCases": [
+      "Ver qué cambió entre dos versiones de un texto o un artículo.",
+      "Comparar dos versiones de código o de un archivo de configuración.",
+      "Revisar los cambios de un contrato o una plantilla de correo.",
+      "Encontrar diferencias entre dos listas o dos JSON."
+    ],
+    "tips": [
+      "Pega la versión original en el primer cuadro y la nueva en el segundo.",
+      "La comparación distingue mayúsculas y minúsculas.",
+      "Para JSON, dale formato primero con el Formateador de JSON y luego compara."
+    ],
+    "limits": [
+      "Solo compara texto plano, no archivos Word ni PDF.",
+      "Los textos enormes pueden tardar más según tu dispositivo."
+    ],
+    "privacy": "La comparación se hace en tu navegador. Tu texto nunca se envía a ningún servicio.",
     "component": "TextDiffChecker",
     "name": "Comparador de diferencias de texto",
     "title": "Comparador de textos: encuentra las diferencias online",
@@ -1053,6 +1136,23 @@
   },
   {
     "id": "jwt-encoder-decoder",
+    "useCases": [
+      "Leer el contenido de un token JWT mientras depuras un inicio de sesión.",
+      "Comprobar cuándo caduca un token mirando el campo exp.",
+      "Verificar la firma de un token con tu clave secreta HMAC.",
+      "Generar tokens HS256 o HS512 para pruebas."
+    ],
+    "tips": [
+      "Pega el token completo, con sus tres partes separadas por puntos.",
+      "Recuerda que cualquiera puede leer el contenido de un JWT. No pongas contraseñas en él.",
+      "Usa tokens de prueba, no tokens reales de producción.",
+      "Para producción, genera los tokens en el servidor con una librería de confianza."
+    ],
+    "limits": [
+      "Firmas con HS256 y HS512. No admite RS256 ni otros algoritmos de clave pública para firmar.",
+      "Pensado para desarrollo y pruebas, no para uso en producción."
+    ],
+    "privacy": "Todo se decodifica y codifica en tu navegador. Ni el token ni la clave se envían a ninguna parte.",
     "component": "JwtTool/JwtTool",
     "name": "Codificador / decodificador JWT",
     "title": "Codificador y decodificador JWT - Analiza tokens JWT online",
@@ -1501,6 +1601,24 @@
   },
   {
     "id": "festival-greeting",
+    "useCases": [
+      "Enviar una felicitación animada de Navidad o Año Nuevo por WhatsApp.",
+      "Felicitar Diwali a amigos y familia con un GIF personalizado.",
+      "Crear una tarjeta con tu propia foto y un mensaje para alguien especial.",
+      "Preparar un saludo para el grupo del trabajo o de la familia."
+    ],
+    "tips": [
+      "Escribe el nombre de la persona para que el saludo sea más personal.",
+      "Elige entre brillos, fuegos artificiales o confeti.",
+      "Con tu propia foto, puedes poner el texto arriba o abajo.",
+      "En el móvil, usa el botón de WhatsApp para que la animación se vea en el chat."
+    ],
+    "limits": [
+      "Por ahora hay Navidad, Año Nuevo y Diwali.",
+      "El mensaje admite hasta 140 caracteres.",
+      "Las fotos anchas se recortan en formato cuadrado."
+    ],
+    "privacy": "Tu foto solo se usa para crear el GIF y no se guarda.",
     "component": "FestivalGreeting",
     "name": "Generador de saludos festivos",
     "title": "Saludos festivos: GIFs animados de Navidad y Diwali",
@@ -1614,6 +1732,21 @@
   },
   {
     "id": "excel-to-csv",
+    "useCases": [
+      "Convertir una hoja de Excel en CSV para importarla en otra aplicación.",
+      "Pasar un CSV a JSON para usarlo en un proyecto web.",
+      "Convertir un JSON en una hoja de Excel para revisarlo.",
+      "Preparar datos para una base de datos o una herramienta de análisis."
+    ],
+    "tips": [
+            "Las fórmulas se guardan como valores calculados.",
+      "Si tu libro tiene varias hojas, pon primero la que quieras convertir."
+    ],
+    "limits": [
+      "Solo se convierte la primera hoja del archivo de Excel.",
+      "El tamaño máximo depende de la memoria de tu dispositivo."
+    ],
+    "privacy": "Los archivos se leen y convierten en tu navegador. No se suben a ningún servidor.",
     "component": "DataFormatConverter",
     "name": "Conversor de archivos de datos",
     "title": "Conversor de datos: CSV, JSON y XML gratis",
@@ -2401,6 +2534,24 @@
   },
   {
     "id": "scam-detector",
+    "useCases": [
+      "Comprobar un SMS que dice que tu paquete está retenido o que debes pagar algo.",
+      "Analizar lo que te dijo alguien por teléfono que se hacía pasar por tu banco o la policía.",
+      "Revisar un mensaje de WhatsApp del tipo Hola mamá, este es mi nuevo número.",
+      "Ver qué tácticas de presión usa un mensaje antes de responder."
+    ],
+    "tips": [
+      "Pega el mensaje completo, con enlaces y números incluidos.",
+      "Si fue una llamada, escribe lo que dijeron o usa Grabar para dictarlo.",
+      "Nunca pagues ni compartas códigos si el resultado es sospechoso. Llama tú al número oficial.",
+      "En Nueva Zelanda, el Detector de estafas de NZ te dice también dónde denunciarlo."
+    ],
+    "limits": [
+      "La puntuación es una orientación, no una garantía.",
+      "Hasta 4000 caracteres por mensaje.",
+      "No comprueba si un enlace o un número son realmente maliciosos."
+    ],
+    "privacy": "El mensaje se envía al modelo de análisis para una única respuesta y no se guarda en nuestros servidores.",
     "component": "ScamDetector",
     "name": "Detector de mensajes de estafa",
     "title": "Detector de estafas",
@@ -2814,6 +2965,24 @@
   },
   {
     "id": "subtitle-generator",
+    "useCases": [
+      "Poner subtítulos a tus vídeos de YouTube, Instagram o TikTok para que se entiendan sin sonido.",
+      "Crear un archivo SRT o VTT para editar en Premiere Pro, DaVinci Resolve o CapCut.",
+      "Subtitular una clase, una entrevista o un pódcast grabado.",
+      "Traducir los subtítulos al inglés para llegar a más público."
+    ],
+    "tips": [
+      "Elige el idioma hablado si lo sabes. La transcripción es más precisa.",
+      "Un audio limpio, sin música fuerte de fondo, da mejores resultados.",
+      "Revisa nombres propios y términos técnicos antes de publicar.",
+      "Para YouTube, sube el archivo .srt en YouTube Studio, en la sección Subtítulos."
+    ],
+    "limits": [
+      "Archivos de hasta 30 minutos y 300 MB.",
+      "Hace falta un archivo. No funciona con enlaces de YouTube.",
+      "Hay una cuota diaria compartida, así que un día con mucha demanda puede pedirte que lo intentes mañana."
+    ],
+    "privacy": "Tu navegador extrae el sonido y solo envía fragmentos cortos de audio para la transcripción. El vídeo no se sube y no se guarda nada después.",
     "component": "SubtitleGenerator",
     "name": "Generador de subtítulos",
     "title": "Generador de subtítulos automáticos SRT y VTT gratis",
@@ -2869,6 +3038,24 @@
   },
   {
     "id": "ai-translator",
+    "useCases": [
+      "Traducir un mensaje, un correo o una publicación a otro idioma en segundos.",
+      "Pasar textos del inglés al hindi, malayalam, tamil, telugu o bengalí con un modelo pensado para lenguas de la India.",
+      "Entender un texto que te han enviado en un idioma que no conoces.",
+      "Preparar una primera versión de una traducción antes de que la revise un hablante nativo."
+    ],
+    "tips": [
+      "Escribe frases completas y claras. La traducción sale más natural.",
+      "Para asamés, sánscrito, konkani, maithili o bhojpuri, elige el inglés como idioma de origen.",
+      "Usa Ctrl + Enter para traducir sin soltar el teclado.",
+      "Divide los textos largos en partes para revisarlos mejor."
+    ],
+    "limits": [
+      "Hasta 5000 caracteres por traducción.",
+      "Es buena para el día a día, pero los documentos legales, médicos u oficiales deben revisarse por un hablante fluido.",
+      "Algunas lenguas de la India solo están disponibles desde el inglés."
+    ],
+    "privacy": "Tu texto se envía para traducirlo y no se guarda.",
     "component": "AiTranslator",
     "name": "Traductor con IA",
     "title": "Traductor con IA - Traduce gratis entre unos 100 idiomas",
@@ -2918,6 +3105,23 @@
   },
   {
     "id": "image-describer",
+    "useCases": [
+      "Escribir texto alternativo para las imágenes de tu web o tus redes sociales.",
+      "Obtener una descripción detallada de una foto para alguien que no puede verla.",
+      "Leer el texto que aparece en una captura de pantalla, un cartel o un menú.",
+      "Hacer preguntas concretas sobre una imagen, por ejemplo qué objetos aparecen."
+    ],
+    "tips": [
+      "Elige Corto (texto alternativo) para obtener una sola frase lista para pegar.",
+      "Usa Detallado cuando necesites describir la escena completa.",
+      "Con Hacer una pregunta puedes pedir que lea el texto de la imagen.",
+      "Para documentos largos, el Extractor de texto de PDF funciona mejor."
+    ],
+    "limits": [
+      "La IA puede equivocarse con detalles pequeños o con texto borroso.",
+      "Hay una cuota diaria compartida, así que un día con mucha demanda puede pedirte que lo intentes mañana."
+    ],
+    "privacy": "La imagen se reduce en tu navegador, se envía para la descripción y no se guarda.",
     "component": "ImageDescriber",
     "name": "Descriptor de imágenes",
     "title": "Descriptor de imágenes: texto alternativo con IA",
