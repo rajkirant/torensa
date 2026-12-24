@@ -1,6 +1,7 @@
 // Extra HTML attributes for footer elements, set in metadata/footer.json
-// ("attrs" on the footer, a link, a social icon or a badge link; "imgAttrs" on
-// a badge image). scripts/prerender.mjs applies the same rules to the static
+// ("attrs" on the footer, a link or a social icon) and
+// metadata/footerBanners.json ("attrs" on a banner link, "imgAttrs" on its
+// image). scripts/prerender.mjs applies the same rules to the static
 // footer, so keep the two in step. Event handlers (on*), style, href and src
 // are ignored: href and src have their own fields.
 
