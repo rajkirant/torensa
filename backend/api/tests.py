@@ -941,6 +941,41 @@ class ImageBackgroundRemoveTests(TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("error", response.json())
 
+    def test_remove_background_uses_the_preloaded_model(self):
+        import io
+        import sys
+        import types
+        from unittest import mock
+
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from PIL import Image
+
+        from .views import image_bg_remove_views as bg
+
+        buf = io.BytesIO()
+        Image.new("RGBA", (8, 8), (255, 0, 0, 255)).save(buf, format="PNG")
+        calls = {}
+
+        def fake_new_session(name):
+            calls["model"] = name
+            return "session"
+
+        def fake_remove(data, session=None):
+            calls["session"] = session
+            return buf.getvalue()
+
+        fake = types.SimpleNamespace(new_session=fake_new_session, remove=fake_remove)
+        token = self._get_csrf_token()
+        with mock.patch.dict(sys.modules, {"rembg": fake}), mock.patch.object(bg, "_rembg_session", None):
+            response = self.client.post(
+                "/api/remove-background/",
+                data={"image": SimpleUploadedFile("a.png", buf.getvalue(), content_type="image/png")},
+                HTTP_X_CSRFTOKEN=token,
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "image/webp")
+        self.assertEqual(calls, {"model": "u2netp", "session": "session"})
+
 
 class FestivalGreetingTemplateTests(TestCase):
     def test_festival_cards_render_at_full_resolution(self):

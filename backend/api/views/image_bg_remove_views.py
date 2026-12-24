@@ -24,6 +24,20 @@ HEX_COLOR_RE = re.compile(r"^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$")
 logger = logging.getLogger(__name__)
 LAMBDA_MODEL_SRC = Path("/var/task/.u2net")
 LAMBDA_MODEL_DST = Path("/tmp/.u2net")
+# The Lambda image preloads this model (see lambda/Dockerfile). Name it
+# explicitly: newer rembg releases default to the much larger "bria-rmbg"
+# model, which is not in the image and cannot be downloaded in time.
+REMBG_MODEL = "u2netp"
+_rembg_session = None
+
+
+def _get_rembg_session():
+    global _rembg_session
+    if _rembg_session is None:
+        from rembg import new_session
+
+        _rembg_session = new_session(REMBG_MODEL)
+    return _rembg_session
 
 
 def _enforce_csrf(request):
@@ -132,6 +146,8 @@ def remove_background_view(request):
 
     try:
         from rembg import remove
+
+        session = _get_rembg_session()
     except Exception as exc:
         logger.exception("Failed to import rembg in remove_background_view")
         return Response(
@@ -147,7 +163,7 @@ def remove_background_view(request):
         from PIL import Image
 
         input_bytes = image_file.read()
-        png_bytes = remove(input_bytes)
+        png_bytes = remove(input_bytes, session=session)
         fg_img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
 
         if bg_image_file or bg_color:
