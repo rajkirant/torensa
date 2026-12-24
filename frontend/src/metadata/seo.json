@@ -33,16 +33,16 @@
         "description": "Kostenloser KI-Bildgenerator, QR-Code-Generator, PDF zusammenfügen, Bildkompressor, Video-Tools und mehr. Kein Konto nötig, läuft sofort im Browser."
       },
       "nl": {
-        "title": "Torensa: Gratis video-, pdf- en afbeeldingstools online, zonder account",
+        "title": "Torensa: Gratis video-, pdf- en afbeeldingstools online",
         "description": "Gratis AI-afbeeldingsgenerator, QR-codegenerator, pdf samenvoegen, afbeeldingen comprimeren, videotools en meer. Geen account nodig, werkt direct in je browser."
       },
       "es": {
-        "title": "Torensa: Herramientas gratis de vídeo, PDF e imagen online, sin registro",
-        "description": "Generador de imágenes con IA, generador de códigos QR, unir PDF, compresor de imágenes, herramientas de vídeo y más. Sin cuenta, funciona al instante en tu navegador."
+        "title": "Torensa: Herramientas gratis de PDF, vídeo e imagen online",
+        "description": "Herramientas gratis de PDF, imagen, vídeo, códigos QR e IA en un solo sitio. Sin cuenta, funcionan al instante en tu navegador."
       },
       "ru": {
-        "title": "Torensa: бесплатные онлайн-инструменты для видео, PDF и изображений без регистрации",
-        "description": "Бесплатный ИИ-генератор изображений, генератор QR-кодов, объединение PDF, сжатие изображений, видеоинструменты и многое другое. Без аккаунта, работает прямо в браузере."
+        "title": "Torensa: бесплатные онлайн-инструменты для PDF, видео и фото",
+        "description": "Бесплатные инструменты для PDF, изображений, видео, QR-кодов и ИИ в одном месте. Без аккаунта, работают прямо в браузере."
       }
     },
     "/about": {
@@ -96,11 +96,11 @@
       },
       "de": {
         "title": "Nutzungsbedingungen | Torensa",
-        "description": "Die Nutzungsbedingungen für Torensa-Tools: zulässige Nutzung, geistiges Eigentum und Haftung."
+        "description": "Die Nutzungsbedingungen für Torensa-Tools: zulässige Nutzung, geistiges Eigentum, Haftung und wie Sie uns bei Fragen zu den Bedingungen erreichen."
       },
       "nl": {
         "title": "Gebruiksvoorwaarden | Torensa",
-        "description": "De gebruiksvoorwaarden voor Torensa-tools: toegestaan gebruik, intellectueel eigendom en aansprakelijkheid."
+        "description": "De gebruiksvoorwaarden voor Torensa-tools: toegestaan gebruik, intellectueel eigendom, aansprakelijkheid en hoe je ons bereikt met vragen."
       },
       "es": {
         "title": "Términos del servicio | Torensa",
