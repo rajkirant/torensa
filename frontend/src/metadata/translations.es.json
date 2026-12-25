@@ -273,7 +273,9 @@
       "openEarlyConfirm": "¿Abrir el frasco para todos ahora? Todos podrán sacar un propósito enseguida, y no se puede volver a cerrar.",
       "openEarlyYes": "Sí, abrirlo ahora",
       "cancel": "Cancelar",
-      "notOrganiser": "Solo quien creó el frasco puede abrirlo antes."
+      "notOrganiser": "Solo quien creó el frasco puede abrirlo antes.",
+      "refresh": "Actualizar",
+      "refreshed": "Todo al día."
     }
   }
 }

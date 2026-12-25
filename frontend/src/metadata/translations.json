@@ -273,7 +273,9 @@
       "openEarlyConfirm": "Open the jar for everyone now? Everyone can draw straight away, and it can't be closed again.",
       "openEarlyYes": "Yes, open it now",
       "cancel": "Cancel",
-      "notOrganiser": "Only the person who created the jar can open it early."
+      "notOrganiser": "Only the person who created the jar can open it early.",
+      "refresh": "Refresh",
+      "refreshed": "Up to date."
     }
   }
 }

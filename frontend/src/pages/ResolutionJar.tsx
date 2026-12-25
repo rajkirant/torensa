@@ -14,6 +14,7 @@ import LockOpenIcon from "@mui/icons-material/LockOpen";
 import CloseIcon from "@mui/icons-material/Close";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import IosShareIcon from "@mui/icons-material/IosShare";
+import RefreshIcon from "@mui/icons-material/Refresh";
 import SavingsIcon from "@mui/icons-material/Savings";
 
 import PageContainer from "../components/PageContainer";
@@ -182,6 +183,45 @@ export default function ResolutionJar() {
       .catch(() => setError(errorText()))
       .finally(() => setLoading(false));
   }, [code, errorText]);
+
+  // Others add resolutions and the organiser may open the jar early, so the
+  // status is fetched again on Refresh, when the page comes back into view,
+  // and every minute while it's open.
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshJar = useCallback(
+    async (showDone = false) => {
+      if (!code || !local) return;
+      setRefreshing(true);
+      try {
+        const { ok, data } = await post<Jar>(`/api/resolution-jar/${code}/`, { ownerToken: local.ownerToken });
+        if (ok) {
+          setJar(data);
+          setNow(Date.now());
+          if (showDone) setSuccess(t(K + "refreshed"));
+        }
+      } catch {
+        // Offline for a moment: keep what's on screen.
+      } finally {
+        setRefreshing(false);
+      }
+    },
+    [code, local, t],
+  );
+
+  useEffect(() => {
+    if (!code) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refreshJar();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void refreshJar();
+    }, 60000);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.clearInterval(timer);
+    };
+  }, [code, refreshJar]);
 
   const link = code ? `${window.location.origin}${window.location.pathname}#j=${code}` : "";
   const dateFmt = useMemo(
@@ -393,6 +433,15 @@ export default function ResolutionJar() {
                 ? t(K + "openNow")
                 : t(K + "opensIn", { days, hours, minutes, date: revealLabel })}
             </Typography>
+            <Button
+              size="small"
+              startIcon={<RefreshIcon />}
+              onClick={() => refreshJar(true)}
+              disabled={refreshing}
+              sx={{ textTransform: "none" }}
+            >
+              {t(K + "refresh")}
+            </Button>
           </Stack>
 
           {justCreated && (
@@ -418,33 +467,6 @@ export default function ResolutionJar() {
                 {t(K + "calendarHint")}
               </Typography>
             </Stack>
-          )}
-
-          {!isOpen && local?.organiserToken && (
-            <Box sx={{ p: 1.5, borderRadius: 2, border: "1px dashed", borderColor: "divider" }}>
-              {!confirmOpen ? (
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
-                  <Button variant="outlined" startIcon={<LockOpenIcon />} onClick={() => setConfirmOpen(true)} sx={{ textTransform: "none" }}>
-                    {t(K + "openEarly")}
-                  </Button>
-                  <Typography variant="body2" color="text.secondary">
-                    {t(K + "openEarlyHint")}
-                  </Typography>
-                </Stack>
-              ) : (
-                <Stack spacing={1}>
-                  <Typography>{t(K + "openEarlyConfirm")}</Typography>
-                  <Stack direction="row" spacing={1}>
-                    <ActionButton startIcon={<LockOpenIcon />} onClick={openNow}>
-                      {t(K + "openEarlyYes")}
-                    </ActionButton>
-                    <Button onClick={() => setConfirmOpen(false)} sx={{ textTransform: "none" }}>
-                      {t(K + "cancel")}
-                    </Button>
-                  </Stack>
-                </Stack>
-              )}
-            </Box>
           )}
 
           <Divider />
@@ -489,6 +511,34 @@ export default function ResolutionJar() {
           <ActionButton startIcon={<SavingsIcon />} onClick={addResolution} disabled={!text.trim()} sx={{ py: 1.2 }}>
             {t(K + "addButton")}
           </ActionButton>
+
+          {!isOpen && local?.organiserToken && (
+            <Box sx={{ p: 1.5, borderRadius: 2, border: "1px dashed", borderColor: "divider" }}>
+              {!confirmOpen ? (
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
+                  <Button variant="outlined" startIcon={<LockOpenIcon />} onClick={() => setConfirmOpen(true)} sx={{ textTransform: "none" }}>
+                    {t(K + "openEarly")}
+                  </Button>
+                  <Typography variant="body2" color="text.secondary">
+                    {t(K + "openEarlyHint")}
+                  </Typography>
+                </Stack>
+              ) : (
+                <Stack spacing={1}>
+                  <Typography>{t(K + "openEarlyConfirm")}</Typography>
+                  <Stack direction="row" spacing={1}>
+                    <ActionButton startIcon={<LockOpenIcon />} onClick={openNow}>
+                      {t(K + "openEarlyYes")}
+                    </ActionButton>
+                    <Button onClick={() => setConfirmOpen(false)} sx={{ textTransform: "none" }}>
+                      {t(K + "cancel")}
+                    </Button>
+                  </Stack>
+                </Stack>
+              )}
+            </Box>
+          )}
+
 
           <ToolStatusAlerts error={error} success={success} />
 
