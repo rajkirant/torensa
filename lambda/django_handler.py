@@ -171,7 +171,7 @@ def _refresh_clarity():
     from api import clarity
 
     if not clarity.is_configured():
-        return {"ok": True, "skipped": "CLARITY_API_TOKEN is not set on the Lambda yet."}
+        return {"ok": True, "skipped": "The Clarity API token is not in SSM Parameter Store (/torensa/clarity-api-token) yet."}
     try:
         return clarity.refresh()
     except Exception as exc:

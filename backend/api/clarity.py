@@ -6,9 +6,10 @@ task fetches the last 24 hours once per breakdown and stores each response;
 the dashboard reads the stored rows and never calls Clarity itself, except
 for an admin's manual refresh, which is limited to one every few hours.
 
-The token is read from the CLARITY_API_TOKEN environment variable (Clarity:
-Settings > Data Export > Generate new API token). It is never returned to
-the browser.
+The token (Clarity: Settings > Data Export > Generate new API token) is read
+from the SSM Parameter Store SecureString /torensa/clarity-api-token, or the
+CLARITY_API_TOKEN environment variable locally. It is never returned to the
+browser.
 """
 
 from __future__ import annotations
@@ -33,8 +34,31 @@ class ClarityError(Exception):
     pass
 
 
+# Lambda allows only 4 KB of environment variables in total and the token is
+# about 1 KB, so it lives in SSM Parameter Store (a SecureString) instead.
+# CLARITY_API_TOKEN still works for local development.
+SSM_PARAMETER = "/torensa/clarity-api-token"
+_ssm_cache: dict[str, str] = {}
+
+
 def token() -> str:
-    return os.getenv("CLARITY_API_TOKEN", "").strip()
+    value = os.getenv("CLARITY_API_TOKEN", "").strip()
+    if value:
+        return value
+    name = os.getenv("CLARITY_TOKEN_SSM_PARAMETER", SSM_PARAMETER)
+    if name in _ssm_cache:
+        return _ssm_cache[name]
+    try:
+        import boto3
+
+        response = boto3.client("ssm").get_parameter(Name=name, WithDecryption=True)
+        value = (response.get("Parameter", {}).get("Value") or "").strip()
+    except Exception:
+        # Not created yet, or the Lambda role can't read it: treated as not
+        # configured. Not cached, so it works as soon as it's fixed.
+        return ""
+    _ssm_cache[name] = value
+    return value
 
 
 def is_configured() -> bool:
@@ -75,7 +99,7 @@ def refresh(dimensions: list[str] | None = None) -> dict:
     from .models import ClaritySnapshot
 
     if not is_configured():
-        raise ClarityError("CLARITY_API_TOKEN is not set on the backend.")
+        raise ClarityError("The Clarity API token is not set up on the backend yet.")
     day = datetime.now(timezone.utc).date()
     saved, errors = [], {}
     for dimension in dimensions or DIMENSIONS:
