@@ -52,5 +52,11 @@
     "src": "https://apprater.net/badge.svg",
     "alt": "AppRater, the independent app index",
     "width": 112
+  },
+  {
+    "href": "https://tools.launchllama.co/products/torensa",
+    "src": "https://tools.launchllama.co/featured-badge.png?v=2",
+    "alt": "Launch Llama Tools",
+    "width": 140
   }
 ]
