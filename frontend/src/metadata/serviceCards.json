@@ -3439,5 +3439,66 @@
       "scam-detector",
       "scam-trends"
     ]
+  },
+  {
+    "id": "resolution-jar",
+    "component": "ResolutionJar",
+    "name": "New Year's Resolution Jar",
+    "title": "New Year's Resolution Jar - Share Resolutions with Friends Free",
+    "description": "Start a free online resolution jar for family, friends or your team. Everyone adds a resolution anonymously, then each person draws one to cheer on.",
+    "path": "/new-year-resolution-jar",
+    "ctaLabel": "Start a Jar",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "A fun New Year's game for groups. Start a jar, send the link on WhatsApp, and everyone adds a resolution anonymously from their own phone. When the jar opens at midnight on New Year's Day, each person draws someone else's resolution and cheers them on through the year. Nobody needs an account, and only people with the link can see the jar.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "new year resolution jar",
+      "new year's resolutions",
+      "resolution ideas",
+      "new year game",
+      "new year party game",
+      "goal jar",
+      "resolution generator",
+      "new year activity"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Name your jar and choose the day it opens, 1 January by default.",
+      "Click Create the jar.",
+      "Send the link to your family, friends or team with WhatsApp, Share or Copy link.",
+      "Everyone writes a resolution anonymously and puts it in the jar.",
+      "When the jar opens, each person taps Draw a resolution.",
+      "Cheer on the resolution you drew all year."
+    ],
+    "faqs": [
+      {
+        "q": "Is the resolution jar free?",
+        "a": "Yes. It's free, with no sign-up, no app and no email addresses."
+      },
+      {
+        "q": "Can people see who wrote each resolution?",
+        "a": "No. Resolutions are anonymous. Your browser keeps a private key so you can't draw your own, but no name is stored."
+      },
+      {
+        "q": "When does the jar open?",
+        "a": "At midnight on the day you choose, in the organiser's time zone. People can keep adding resolutions before and after."
+      },
+      {
+        "q": "Can I add more than one resolution?",
+        "a": "Yes, up to 5 each, and you can remove your own before the jar opens."
+      },
+      {
+        "q": "How long is the jar kept?",
+        "a": "Jars and their resolutions are deleted 60 days after the jar opens."
+      }
+    ],
+    "relatedIds": [
+      "secret-santa",
+      "festival-greeting",
+      "timer-stopwatch"
+    ]
   }
 ]

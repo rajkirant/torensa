@@ -556,3 +556,32 @@ class ClaritySnapshot(models.Model):
 
     def __str__(self):
         return f"Clarity {self.day} {self.dimension or 'totals'}"
+
+
+class ResolutionJar(models.Model):
+    """A shared New Year's Resolution Jar. Anyone with the link can add a
+    resolution anonymously; from reveal_at, each person draws someone else's.
+    Deleted (with its resolutions) after expires_at."""
+
+    code = models.CharField(max_length=16, unique=True)
+    title = models.CharField(max_length=80)
+    reveal_at = models.DateTimeField()
+    client_ip = models.GenericIPAddressField(null=True, blank=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(db_index=True)
+
+    def __str__(self):
+        return f"{self.code} {self.title}"
+
+
+class JarResolution(models.Model):
+    jar = models.ForeignKey(ResolutionJar, on_delete=models.CASCADE, related_name="resolutions")
+    text = models.CharField(max_length=200)
+    # SHA-256 of a random token kept in the author's browser, so they can't
+    # draw their own resolution. No account or name is stored.
+    owner_hash = models.CharField(max_length=64, db_index=True)
+    client_ip = models.GenericIPAddressField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.jar.code}: {self.text[:30]}"

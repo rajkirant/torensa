@@ -3694,5 +3694,65 @@
       "scam-detector",
       "scam-trends"
     ]
+  },
+  {
+    "id": "resolution-jar",
+    "component": "ResolutionJar",
+    "name": "Vorsätze-Glas für Neujahr",
+    "title": "Vorsätze-Glas für Neujahr - Gute Vorsätze mit Freunden teilen",
+    "description": "Starte ein kostenloses Vorsätze-Glas für Familie, Freunde oder Team. Alle werfen anonym einen Vorsatz ein, dann zieht jeder einen, um ihn anzufeuern.",
+    "path": "/new-year-resolution-jar",
+    "ctaLabel": "Glas starten",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Ein lustiges Neujahrsspiel für Gruppen. Starte ein Glas, schicke den Link per WhatsApp, und alle werfen von ihrem eigenen Handy anonym einen Vorsatz ein. Wenn das Glas um Mitternacht an Neujahr aufgeht, zieht jeder den Vorsatz eines anderen und feuert ihn das ganze Jahr an. Niemand braucht ein Konto, und nur wer den Link hat, sieht das Glas.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "gute vorsätze",
+      "neujahrsvorsätze",
+      "vorsätze glas",
+      "silvester spiel",
+      "neujahr spiel",
+      "vorsätze ideen",
+      "silvesterparty spiel"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Gib dem Glas einen Namen und wähle den Tag, an dem es aufgeht, standardmäßig der 1. Januar.",
+      "Klicke auf „Glas erstellen“.",
+      "Schicke den Link mit WhatsApp, Teilen oder Link kopieren an Familie, Freunde oder Team.",
+      "Alle schreiben anonym einen Vorsatz und werfen ihn ins Glas.",
+      "Wenn das Glas offen ist, tippt jeder auf „Einen Vorsatz ziehen“.",
+      "Feuere den gezogenen Vorsatz das ganze Jahr an."
+    ],
+    "faqs": [
+      {
+        "q": "Ist das Vorsätze-Glas kostenlos?",
+        "a": "Ja. Es ist kostenlos, ohne Anmeldung, ohne App und ohne E-Mail-Adressen."
+      },
+      {
+        "q": "Sieht man, wer welchen Vorsatz geschrieben hat?",
+        "a": "Nein. Die Vorsätze sind anonym. Dein Browser merkt sich einen privaten Schlüssel, damit du nicht deinen eigenen ziehst, aber es wird kein Name gespeichert."
+      },
+      {
+        "q": "Wann geht das Glas auf?",
+        "a": "Um Mitternacht an dem gewählten Tag, in der Zeitzone der Person, die es erstellt hat. Vorsätze können vorher und danach eingeworfen werden."
+      },
+      {
+        "q": "Kann ich mehr als einen Vorsatz einwerfen?",
+        "a": "Ja, bis zu 5 pro Person, und du kannst deine eigenen wieder entfernen."
+      },
+      {
+        "q": "Wie lange wird das Glas gespeichert?",
+        "a": "Gläser und ihre Vorsätze werden 60 Tage nach dem Öffnen gelöscht."
+      }
+    ],
+    "relatedIds": [
+      "secret-santa",
+      "festival-greeting",
+      "timer-stopwatch"
+    ]
   }
 ]
