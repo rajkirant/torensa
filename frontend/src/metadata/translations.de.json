@@ -263,7 +263,17 @@
       "rate": "Heute wurden von dieser Verbindung zu viele Gläser erstellt. Versuche es morgen wieder.",
       "notYet": "Das Glas ist noch nicht offen.",
       "empty": "Es gibt noch keinen fremden Vorsatz zum Ziehen. Bitte die anderen, ihre einzuwerfen.",
-      "genericError": "Etwas ist schiefgelaufen. Prüfe die Angaben und versuche es erneut."
+      "genericError": "Etwas ist schiefgelaufen. Prüfe die Angaben und versuche es erneut.",
+      "calendar": "Zum Kalender hinzufügen",
+      "calendarHint": "Eine Erinnerung auf dem Handy, wenn das Glas aufgeht.",
+      "calendarTitle": "Vorsätze-Glas öffnen: {{title}}",
+      "calendarDescription": "Das Glas ist offen! Ziehe einen Vorsatz und feuere ihn an: {{link}}",
+      "openEarly": "Glas jetzt öffnen",
+      "openEarlyHint": "Nur du siehst das, weil du das Glas erstellt hast.",
+      "openEarlyConfirm": "Das Glas jetzt für alle öffnen? Alle können sofort ziehen, und es lässt sich nicht wieder schließen.",
+      "openEarlyYes": "Ja, jetzt öffnen",
+      "cancel": "Abbrechen",
+      "notOrganiser": "Nur die Person, die das Glas erstellt hat, kann es früher öffnen."
     }
   }
 }

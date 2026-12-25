@@ -263,7 +263,17 @@
       "rate": "Vandaag zijn er te veel potten gemaakt vanaf deze verbinding. Probeer het morgen opnieuw.",
       "notYet": "De pot is nog niet open.",
       "empty": "Er is nog geen voornemen van een ander om te trekken. Vraag de anderen om het hunne toe te voegen.",
-      "genericError": "Er ging iets mis. Controleer de gegevens en probeer het opnieuw."
+      "genericError": "Er ging iets mis. Controleer de gegevens en probeer het opnieuw.",
+      "calendar": "Aan agenda toevoegen",
+      "calendarHint": "Een herinnering op je telefoon als de pot opengaat.",
+      "calendarTitle": "Voornemenspot openen: {{title}}",
+      "calendarDescription": "De pot is open! Trek een voornemen om aan te moedigen: {{link}}",
+      "openEarly": "Pot nu openen",
+      "openEarlyHint": "Alleen jij ziet dit, omdat jij de pot hebt gemaakt.",
+      "openEarlyConfirm": "De pot nu voor iedereen openen? Iedereen kan meteen trekken, en hij kan niet meer dicht.",
+      "openEarlyYes": "Ja, nu openen",
+      "cancel": "Annuleren",
+      "notOrganiser": "Alleen de maker van de pot kan hem eerder openen."
     }
   }
 }

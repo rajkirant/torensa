@@ -566,6 +566,9 @@ class ResolutionJar(models.Model):
     code = models.CharField(max_length=16, unique=True)
     title = models.CharField(max_length=80)
     reveal_at = models.DateTimeField()
+    # SHA-256 of a random key kept only in the organiser's browser; it lets
+    # them open the jar early.
+    organiser_hash = models.CharField(max_length=64, blank=True, default="")
     client_ip = models.GenericIPAddressField(null=True, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField(db_index=True)

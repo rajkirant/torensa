@@ -9,6 +9,8 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import CelebrationIcon from "@mui/icons-material/Celebration";
+import EventIcon from "@mui/icons-material/Event";
+import LockOpenIcon from "@mui/icons-material/LockOpen";
 import CloseIcon from "@mui/icons-material/Close";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import IosShareIcon from "@mui/icons-material/IosShare";
@@ -34,7 +36,7 @@ type Jar = {
   mine?: { id: number; text: string }[];
 };
 
-type Local = { ownerToken: string; drawn?: { id: number; text: string } };
+type Local = { ownerToken: string; organiserToken?: string; drawn?: { id: number; text: string } };
 
 /** The coming New Year: next 1 January, or this year's if it is still January. */
 function newYear(now = new Date()) {
@@ -67,6 +69,42 @@ function saveLocal(code: string, local: Local) {
   } catch {
     // Private browsing: nothing to keep.
   }
+}
+
+/** A calendar file for the moment the jar opens, with a reminder at that time. */
+function downloadCalendar(code: string, start: Date, title: string, description: string, link: string) {
+  const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const esc = (v: string) => v.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+  const end = new Date(start.getTime() + 30 * 60000);
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Torensa//Resolution Jar//EN",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:resolution-jar-${code}@torensa.com`,
+    `DTSTAMP:${stamp(new Date())}`,
+    `DTSTART:${stamp(start)}`,
+    `DTEND:${stamp(end)}`,
+    `SUMMARY:${esc(title)}`,
+    `DESCRIPTION:${esc(description)}`,
+    `URL:${link}`,
+    "BEGIN:VALARM",
+    "TRIGGER:PT0M",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${esc(title)}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "resolution-jar.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function copyText(text: string) {
@@ -109,7 +147,7 @@ export default function ResolutionJar() {
 
   const errorText = useCallback(
     (key?: string) => {
-      const known = ["notFound", "full", "perPerson", "rate", "notYet", "empty"];
+      const known = ["notFound", "full", "perPerson", "rate", "notYet", "empty", "notOrganiser"];
       return t(K + (key && known.includes(key) ? key : "genericError"));
     },
     [t],
@@ -174,8 +212,10 @@ export default function ResolutionJar() {
         setError(errorText(data.error));
         return;
       }
+      const created = data as Jar & { organiserToken?: string };
+      saveLocal(created.code, { ownerToken: randomToken(), organiserToken: created.organiserToken });
       setJustCreated(true);
-      window.location.hash = `j=${data.code}`;
+      window.location.hash = `j=${created.code}`;
     } catch {
       setError(errorText());
     } finally {
@@ -219,6 +259,34 @@ export default function ResolutionJar() {
     const next = { ...local, drawn: { id: data.id, text: data.text } };
     setLocal(next);
     saveLocal(code, next);
+  };
+
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const openNow = async () => {
+    if (!code || !local?.organiserToken) return;
+    setError(null);
+    const { ok, data } = await post<Jar>(`/api/resolution-jar/${code}/open/`, {
+      organiserToken: local.organiserToken,
+      ownerToken: local.ownerToken,
+    }).catch(() => ({ ok: false, status: 0, data: {} as Jar & { error?: string } }));
+    setConfirmOpen(false);
+    if (!ok) {
+      setError(errorText(data.error));
+      return;
+    }
+    setJar(data);
+    setNow(Date.now());
+  };
+
+  const addToCalendar = () => {
+    if (!jar || !code) return;
+    downloadCalendar(
+      code,
+      new Date(jar.revealAt),
+      t(K + "calendarTitle", { title: jar.title }),
+      t(K + "calendarDescription", { link }),
+      link,
+    );
   };
 
   const copyLink = async () => {
@@ -340,6 +408,44 @@ export default function ResolutionJar() {
             </Typography>
             {shareButtons}
           </Box>
+
+          {!isOpen && (
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
+              <Button variant="outlined" startIcon={<EventIcon />} onClick={addToCalendar} sx={{ textTransform: "none" }}>
+                {t(K + "calendar")}
+              </Button>
+              <Typography variant="body2" color="text.secondary">
+                {t(K + "calendarHint")}
+              </Typography>
+            </Stack>
+          )}
+
+          {!isOpen && local?.organiserToken && (
+            <Box sx={{ p: 1.5, borderRadius: 2, border: "1px dashed", borderColor: "divider" }}>
+              {!confirmOpen ? (
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }}>
+                  <Button variant="outlined" startIcon={<LockOpenIcon />} onClick={() => setConfirmOpen(true)} sx={{ textTransform: "none" }}>
+                    {t(K + "openEarly")}
+                  </Button>
+                  <Typography variant="body2" color="text.secondary">
+                    {t(K + "openEarlyHint")}
+                  </Typography>
+                </Stack>
+              ) : (
+                <Stack spacing={1}>
+                  <Typography>{t(K + "openEarlyConfirm")}</Typography>
+                  <Stack direction="row" spacing={1}>
+                    <ActionButton startIcon={<LockOpenIcon />} onClick={openNow}>
+                      {t(K + "openEarlyYes")}
+                    </ActionButton>
+                    <Button onClick={() => setConfirmOpen(false)} sx={{ textTransform: "none" }}>
+                      {t(K + "cancel")}
+                    </Button>
+                  </Stack>
+                </Stack>
+              )}
+            </Box>
+          )}
 
           <Divider />
 

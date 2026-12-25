@@ -263,7 +263,17 @@
       "rate": "Hoy se han creado demasiados frascos desde esta conexión. Inténtalo mañana.",
       "notYet": "El frasco aún no está abierto.",
       "empty": "Todavía no hay propósitos de otras personas para sacar. Pide a los demás que añadan los suyos.",
-      "genericError": "Algo ha fallado. Revisa los datos y vuelve a intentarlo."
+      "genericError": "Algo ha fallado. Revisa los datos y vuelve a intentarlo.",
+      "calendar": "Añadir al calendario",
+      "calendarHint": "Un aviso en tu móvil cuando se abra el frasco.",
+      "calendarTitle": "Abrir el frasco de propósitos: {{title}}",
+      "calendarDescription": "¡El frasco está abierto! Saca un propósito para animarlo: {{link}}",
+      "openEarly": "Abrir el frasco ahora",
+      "openEarlyHint": "Solo tú lo ves, porque creaste el frasco.",
+      "openEarlyConfirm": "¿Abrir el frasco para todos ahora? Todos podrán sacar un propósito enseguida, y no se puede volver a cerrar.",
+      "openEarlyYes": "Sí, abrirlo ahora",
+      "cancel": "Cancelar",
+      "notOrganiser": "Solo quien creó el frasco puede abrirlo antes."
     }
   }
 }
