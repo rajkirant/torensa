@@ -263,7 +263,17 @@
       "rate": "Too many jars from this connection today. Try again tomorrow.",
       "notYet": "The jar isn't open yet.",
       "empty": "There's no one else's resolution to draw yet. Ask the others to add theirs.",
-      "genericError": "Something went wrong. Check the details and try again."
+      "genericError": "Something went wrong. Check the details and try again.",
+      "calendar": "Add to calendar",
+      "calendarHint": "A reminder on your phone when the jar opens.",
+      "calendarTitle": "Open the resolution jar: {{title}}",
+      "calendarDescription": "The jar is open! Draw a resolution to cheer on: {{link}}",
+      "openEarly": "Open the jar now",
+      "openEarlyHint": "Only you see this, because you created the jar.",
+      "openEarlyConfirm": "Open the jar for everyone now? Everyone can draw straight away, and it can't be closed again.",
+      "openEarlyYes": "Yes, open it now",
+      "cancel": "Cancel",
+      "notOrganiser": "Only the person who created the jar can open it early."
     }
   }
 }

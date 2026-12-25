@@ -106,6 +106,7 @@ def create_jar(request):
     if ip and ResolutionJar.objects.filter(client_ip=ip, created_at__gte=now - timedelta(days=1)).count() >= MAX_JARS_PER_IP_PER_DAY:
         return Response({"error": "rate"}, status=status.HTTP_429_TOO_MANY_REQUESTS)
 
+    organiser_token = secrets.token_urlsafe(24)
     for _ in range(5):
         code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(10))
         try:
@@ -113,6 +114,7 @@ def create_jar(request):
                 code=code,
                 title=title,
                 reveal_at=reveal_at,
+                organiser_hash=_hash(organiser_token),
                 client_ip=ip,
                 expires_at=max(reveal_at, now) + KEEP_AFTER_REVEAL,
             )
@@ -121,7 +123,26 @@ def create_jar(request):
             continue
     else:
         return Response({"error": "busy"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
-    return Response(_summary(jar), status=status.HTTP_201_CREATED)
+    return Response({**_summary(jar), "organiserToken": organiser_token}, status=status.HTTP_201_CREATED)
+
+
+@api_view(["POST"])
+@permission_classes([AllowAny])
+def open_jar_now(request, code: str):
+    """The organiser opens the jar early, for everyone."""
+    jar = _jar(code)
+    if not jar:
+        return Response({"error": "notFound"}, status=status.HTTP_404_NOT_FOUND)
+    payload = request.data if isinstance(request.data, dict) else {}
+    token = str(payload.get("organiserToken") or "")
+    if not jar.organiser_hash or not _TOKEN.match(token) or not secrets.compare_digest(_hash(token), jar.organiser_hash):
+        return Response({"error": "notOrganiser"}, status=status.HTTP_403_FORBIDDEN)
+    now = _now()
+    if jar.reveal_at > now:
+        jar.reveal_at = now
+        jar.expires_at = now + KEEP_AFTER_REVEAL
+        jar.save(update_fields=["reveal_at", "expires_at"])
+    return Response(_summary(jar, _owner_hash(payload)))
 
 
 @api_view(["POST"])

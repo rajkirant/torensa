@@ -2,7 +2,7 @@ from django.urls import path
 
 from .views.auth_views import hello, logout_view, login_view, me, signup_view
 from .views.clarity_views import clarity_dashboard, clarity_refresh
-from .views.resolution_jar_views import add_resolution, create_jar, draw_resolution, get_jar, remove_resolution
+from .views.resolution_jar_views import add_resolution, create_jar, draw_resolution, get_jar, open_jar_now, remove_resolution
 from .views.email_views import (
     disconnect_smtp_config,
     gmail_oauth_callback,
@@ -107,6 +107,7 @@ urlpatterns = [
     path("resolution-jar/<str:code>/add/", add_resolution),
     path("resolution-jar/<str:code>/remove/", remove_resolution),
     path("resolution-jar/<str:code>/draw/", draw_resolution),
+    path("resolution-jar/<str:code>/open/", open_jar_now),
     path("logout/", logout_view),
     path("signup/", signup_view),
     path("smtp/list/", list_smtp_configs),
