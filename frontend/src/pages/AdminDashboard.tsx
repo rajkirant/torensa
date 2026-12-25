@@ -252,8 +252,8 @@ export default function AdminDashboard() {
       {notice && <Alert severity="success">{notice}</Alert>}
       {data && !data.configured && (
         <Alert severity="info">
-          Clarity isn't connected yet. In Clarity, open Settings, Data Export, Generate new API token, then add it to the
-          backend Lambda as the CLARITY_API_TOKEN environment variable.
+          Clarity isn't connected yet. In Clarity, open Settings, Data Export, Generate new API token, then save it in AWS
+          Systems Manager Parameter Store as a SecureString named /torensa/clarity-api-token.
         </Alert>
       )}
       {data?.configured && !days.length && (
