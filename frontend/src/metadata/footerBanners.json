@@ -64,5 +64,11 @@
     "src": "https://www.shipnlaunch.com/badges/featured-light.svg",
     "alt": "Featured on ShipNLaunch",
     "width": 140
+  },
+  {
+    "href": "https://www.betterlaunch.co/",
+    "src": "https://www.betterlaunch.co/badge-discover-light.svg",
+    "alt": "Better Launch",
+    "width": 140
   }
 ]
