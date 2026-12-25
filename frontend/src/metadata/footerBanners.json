@@ -58,5 +58,11 @@
     "src": "https://tools.launchllama.co/featured-badge.png?v=2",
     "alt": "Launch Llama Tools",
     "width": 140
+  },
+  {
+    "href": "https://www.shipnlaunch.com/",
+    "src": "https://www.shipnlaunch.com/badges/featured-light.svg",
+    "alt": "Featured on ShipNLaunch",
+    "width": 140
   }
 ]
