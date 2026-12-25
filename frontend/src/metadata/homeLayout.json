@@ -1,5 +1,6 @@
 {
   "pinnedToolIds": [
+    "resolution-jar",
     "secret-santa",
     "image-compressor",
     "heic-to-jpg",
