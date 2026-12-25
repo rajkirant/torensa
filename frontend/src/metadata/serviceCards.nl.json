@@ -3429,5 +3429,64 @@
       "scam-detector",
       "scam-trends"
     ]
+  },
+  {
+    "id": "resolution-jar",
+    "component": "ResolutionJar",
+    "name": "Goede-voornemenspot",
+    "title": "Goede voornemens pot - Deel je voornemens gratis met vrienden",
+    "description": "Start een gratis goede-voornemenspot voor familie, vrienden of je team. Iedereen voegt anoniem een voornemen toe en trekt daarna dat van een ander.",
+    "path": "/new-year-resolution-jar",
+    "ctaLabel": "Pot starten",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Een leuk nieuwjaarsspel voor groepen. Start een pot, stuur de link via WhatsApp, en iedereen voegt vanaf zijn eigen telefoon anoniem een voornemen toe. Als de pot om middernacht op nieuwjaarsdag opengaat, trekt iedereen het voornemen van een ander en moedigt diegene het hele jaar aan. Niemand heeft een account nodig, en alleen wie de link heeft, ziet de pot.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "goede voornemens",
+      "voornemens 2027",
+      "nieuwjaar spel",
+      "oud en nieuw spel",
+      "goede voornemens pot",
+      "voornemens ideeën"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Geef je pot een naam en kies de dag waarop hij opengaat, standaard 1 januari.",
+      "Klik op ‘Pot maken’.",
+      "Stuur de link met WhatsApp, Delen of Link kopiëren naar familie, vrienden of je team.",
+      "Iedereen schrijft anoniem een voornemen en doet het in de pot.",
+      "Als de pot open is, tikt iedereen op ‘Een voornemen trekken’.",
+      "Moedig het getrokken voornemen het hele jaar aan."
+    ],
+    "faqs": [
+      {
+        "q": "Is de voornemenspot gratis?",
+        "a": "Ja. Hij is gratis, zonder account, zonder app en zonder e-mailadressen."
+      },
+      {
+        "q": "Kun je zien wie welk voornemen schreef?",
+        "a": "Nee. Voornemens zijn anoniem. Je browser onthoudt een privésleutel zodat je je eigen voornemen niet trekt, maar er wordt geen naam opgeslagen."
+      },
+      {
+        "q": "Wanneer gaat de pot open?",
+        "a": "Om middernacht op de gekozen dag, in de tijdzone van de maker. Voornemens kunnen ervoor en erna worden toegevoegd."
+      },
+      {
+        "q": "Kan ik meer dan één voornemen toevoegen?",
+        "a": "Ja, maximaal 5 per persoon, en je kunt je eigen voornemens weer verwijderen."
+      },
+      {
+        "q": "Hoe lang blijft de pot bewaard?",
+        "a": "Potten en hun voornemens worden 60 dagen na het openen verwijderd."
+      }
+    ],
+    "relatedIds": [
+      "secret-santa",
+      "festival-greeting",
+      "timer-stopwatch"
+    ]
   }
 ]

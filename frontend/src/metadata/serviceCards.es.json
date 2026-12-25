@@ -3456,5 +3456,64 @@
       "scam-detector",
       "scam-trends"
     ]
+  },
+  {
+    "id": "resolution-jar",
+    "component": "ResolutionJar",
+    "name": "Frasco de propósitos de Año Nuevo",
+    "title": "Frasco de propósitos de Año Nuevo - Comparte propósitos gratis",
+    "description": "Crea gratis un frasco de propósitos para tu familia, amigos o equipo. Todos añaden un propósito anónimo y luego cada uno saca otro para animarlo.",
+    "path": "/new-year-resolution-jar",
+    "ctaLabel": "Crear frasco",
+    "offlineEnabled": false,
+    "aiPowered": false,
+    "authRequired": false,
+    "detailedDescription": "Un juego divertido de Año Nuevo para grupos. Crea un frasco, envía el enlace por WhatsApp y cada persona añade un propósito de forma anónima desde su móvil. Cuando el frasco se abre a medianoche el día de Año Nuevo, cada uno saca el propósito de otra persona y la anima durante todo el año. Nadie necesita cuenta y solo quien tiene el enlace ve el frasco.",
+    "categoryId": "entertainment",
+    "keywords": [
+      "propósitos de año nuevo",
+      "propositos 2027",
+      "juego de nochevieja",
+      "juego año nuevo",
+      "frasco de propósitos",
+      "ideas de propósitos"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Ponle nombre al frasco y elige el día en que se abre, el 1 de enero por defecto.",
+      "Pulsa «Crear el frasco».",
+      "Envía el enlace a tu familia, amigos o equipo con WhatsApp, Compartir o Copiar enlace.",
+      "Cada persona escribe un propósito anónimo y lo echa al frasco.",
+      "Cuando el frasco se abre, cada uno pulsa «Sacar un propósito».",
+      "Anima todo el año al propósito que te ha tocado."
+    ],
+    "faqs": [
+      {
+        "q": "¿El frasco de propósitos es gratis?",
+        "a": "Sí. Es gratis, sin registro, sin app y sin direcciones de correo."
+      },
+      {
+        "q": "¿Se ve quién escribió cada propósito?",
+        "a": "No. Los propósitos son anónimos. Tu navegador guarda una clave privada para que no saques el tuyo, pero no se guarda ningún nombre."
+      },
+      {
+        "q": "¿Cuándo se abre el frasco?",
+        "a": "A medianoche del día que elijas, en la zona horaria de quien lo creó. Se pueden añadir propósitos antes y después."
+      },
+      {
+        "q": "¿Puedo añadir más de un propósito?",
+        "a": "Sí, hasta 5 por persona, y puedes quitar los tuyos."
+      },
+      {
+        "q": "¿Cuánto tiempo se guarda el frasco?",
+        "a": "Los frascos y sus propósitos se borran 60 días después de abrirse."
+      }
+    ],
+    "relatedIds": [
+      "secret-santa",
+      "festival-greeting",
+      "timer-stopwatch"
+    ]
   }
 ]
