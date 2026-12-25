@@ -26,7 +26,8 @@ type DashboardData = {
   snapshots: Snapshot[];
 };
 
-type Row = { label: string; sessions: number; users?: number; bots?: number; pages?: number };
+type Row = { label: string; sessions: number; users?: number; bots?: number; pages?: number; day?: string };
+type SortKey = "day" | "label" | "sessions" | "users" | "bots" | "pages";
 
 const num = (value: unknown) => {
   const n = typeof value === "number" ? value : Number(value);
@@ -91,60 +92,110 @@ function Kpi({ label, value, hint }: { label: string; value: string; hint?: stri
 }
 
 function BreakdownTable({ rows, sessionsLabel = "Sessions" }: { rows: Row[]; sessionsLabel?: string }) {
-  const sorted = [...rows].sort((a, b) => b.sessions - a.sessions).slice(0, 25);
+  const [sortKey, setSortKey] = useState<SortKey>("day");
+  const [desc, setDesc] = useState(true);
+  const [limit, setLimit] = useState(50);
+  const sorted = useMemo(() => {
+    const val = (r: Row) => (sortKey === "label" || sortKey === "day" ? String(r[sortKey] ?? "") : num(r[sortKey]));
+    return [...rows].sort((a, b) => {
+      const x = val(a);
+      const y = val(b);
+      const c = typeof x === "string" ? x.localeCompare(y as string) : (x as number) - (y as number);
+      // Ties: busiest first, so "newest" still lists the top pages of that day first.
+      return (desc ? -c : c) || b.sessions - a.sessions;
+    });
+  }, [rows, sortKey, desc]);
   if (!sorted.length) {
     return <Typography color="text.secondary">No data for this breakdown yet.</Typography>;
   }
+  const shown = sorted.slice(0, limit);
   const detailed = sorted.some((r) => r.users !== undefined);
   const max = Math.max(...sorted.map((r) => r.sessions), 1);
-  const cols = detailed ? [sessionsLabel, "Users", "Bots", "Pages / session"] : [sessionsLabel];
+  const cols: { key: SortKey; label: string; align: "left" | "right" }[] = [
+    { key: "day", label: "Day (UTC)", align: "left" },
+    { key: "label", label: "Name", align: "left" },
+    { key: "sessions", label: sessionsLabel, align: "right" },
+    ...(detailed
+      ? ([
+          { key: "users", label: "Users", align: "right" },
+          { key: "bots", label: "Bots", align: "right" },
+          { key: "pages", label: "Pages / session", align: "right" },
+        ] as const)
+      : []),
+  ];
+  const sortBy = (key: SortKey) => {
+    if (key === sortKey) setDesc(!desc);
+    else {
+      setSortKey(key);
+      setDesc(key !== "label");
+    }
+  };
   return (
-    <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
-      <thead>
-        <tr>
-          {["", ...cols].map((h) => (
-            <Box component="th" key={h} sx={{ textAlign: h ? "right" : "left", p: 0.75, color: "text.secondary", fontWeight: 600 }}>
-              {h}
-            </Box>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {sorted.map((row, i) => (
-          <tr key={i}>
-            <Box component="td" sx={{ p: 0.75, wordBreak: "break-all", position: "relative" }}>
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: "4px auto 4px 0",
-                  width: `${(row.sessions / max) * 100}%`,
-                  bgcolor: "primary.main",
-                  opacity: 0.12,
-                  borderRadius: 1,
-                }}
-              />
-              <Box sx={{ position: "relative" }}>{row.label.replace(/^https?:\/\/(www\.)?torensa\.com/, "") || "/"}</Box>
-            </Box>
-            <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
-              {fmt(row.sessions)}
-            </Box>
-            {detailed && (
-              <>
-                <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
-                  {fmt(row.users)}
+    <>
+      <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+        <thead>
+          <tr>
+            {cols.map((c) => (
+              <Box component="th" key={c.key} sx={{ textAlign: c.align, p: 0.75, color: "text.secondary", fontWeight: 600, whiteSpace: "nowrap" }}>
+                <Box
+                  component="button"
+                  type="button"
+                  onClick={() => sortBy(c.key)}
+                  aria-sort={sortKey === c.key ? (desc ? "descending" : "ascending") : undefined}
+                  sx={{ all: "unset", cursor: "pointer", color: sortKey === c.key ? "text.primary" : "inherit", "&:hover": { textDecoration: "underline" } }}
+                >
+                  {c.label}
+                  {sortKey === c.key ? (desc ? " ↓" : " ↑") : ""}
                 </Box>
-                <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
-                  {fmt(row.bots)}
-                </Box>
-                <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
-                  {fmt(row.pages)}
-                </Box>
-              </>
-            )}
+              </Box>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </Box>
+        </thead>
+        <tbody>
+          {shown.map((row, i) => (
+            <tr key={i}>
+              <Box component="td" sx={{ p: 0.75, whiteSpace: "nowrap", color: "text.secondary" }}>
+                {row.day ?? ""}
+              </Box>
+              <Box component="td" sx={{ p: 0.75, wordBreak: "break-all", position: "relative" }}>
+                <Box
+                  sx={{
+                    position: "absolute",
+                    inset: "4px auto 4px 0",
+                    width: `${(row.sessions / max) * 100}%`,
+                    bgcolor: "primary.main",
+                    opacity: 0.12,
+                    borderRadius: 1,
+                  }}
+                />
+                <Box sx={{ position: "relative" }}>{row.label.replace(/^https?:\/\/(www\.)?torensa\.com/, "") || "/"}</Box>
+              </Box>
+              <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                {fmt(row.sessions)}
+              </Box>
+              {detailed && (
+                <>
+                  <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                    {fmt(row.users)}
+                  </Box>
+                  <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                    {fmt(row.bots)}
+                  </Box>
+                  <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                    {fmt(row.pages)}
+                  </Box>
+                </>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </Box>
+      {sorted.length > limit && (
+        <Button size="small" onClick={() => setLimit(limit + 50)} sx={{ mt: 1, textTransform: "none" }}>
+          Show more ({sorted.length - limit} left)
+        </Button>
+      )}
+    </>
   );
 }
 
@@ -215,18 +266,20 @@ export default function AdminDashboard() {
   }));
   const maxTrend = Math.max(...trend.map((t) => t.sessions), 1);
 
-  const breakdowns = latest
-    ? [
-        { label: "Pages", rows: trafficRows(latest[1]["URL"], "Url", "URL").length ? trafficRows(latest[1]["URL"], "Url", "URL") : listRows(totalsSnap, "PopularPages") },
-        { label: "Countries", rows: listRows(totalsSnap, "Country", "Country/Region") },
-        { label: "Sources", rows: trafficRows(latest[1]["Source"], "Source").length ? trafficRows(latest[1]["Source"], "Source") : listRows(totalsSnap, "ReferrerUrl") },
-        { label: "Referrers", rows: listRows(totalsSnap, "ReferrerUrl") },
-        { label: "Devices", rows: trafficRows(latest[1]["Device"], "Device").length ? trafficRows(latest[1]["Device"], "Device") : listRows(totalsSnap, "Device") },
-        { label: "Browsers", rows: listRows(totalsSnap, "Browser") },
-        { label: "OS", rows: listRows(totalsSnap, "OS") },
-        { label: "Page titles", rows: listRows(totalsSnap, "PageTitle") },
-      ]
-    : [];
+  // Every stored day, each row tagged with its day, so the table can sort by date.
+  const breakdowns = useMemo(() => {
+    const defs: { label: string; rows: (snaps: Record<string, Snapshot>) => Row[] }[] = [
+      { label: "Pages", rows: (d) => (trafficRows(d["URL"], "Url", "URL").length ? trafficRows(d["URL"], "Url", "URL") : listRows(d[""], "PopularPages")) },
+      { label: "Countries", rows: (d) => listRows(d[""], "Country", "Country/Region") },
+      { label: "Sources", rows: (d) => (trafficRows(d["Source"], "Source").length ? trafficRows(d["Source"], "Source") : listRows(d[""], "ReferrerUrl")) },
+      { label: "Referrers", rows: (d) => listRows(d[""], "ReferrerUrl") },
+      { label: "Devices", rows: (d) => (trafficRows(d["Device"], "Device").length ? trafficRows(d["Device"], "Device") : listRows(d[""], "Device")) },
+      { label: "Browsers", rows: (d) => listRows(d[""], "Browser") },
+      { label: "OS", rows: (d) => listRows(d[""], "OS") },
+      { label: "Page titles", rows: (d) => listRows(d[""], "PageTitle") },
+    ];
+    return defs.map((def) => ({ label: def.label, rows: days.flatMap(([day, snaps]) => def.rows(snaps).map((r) => ({ ...r, day }))) }));
+  }, [days]);
 
   const head = (
     <Helmet>
@@ -342,7 +395,10 @@ export default function AdminDashboard() {
               <Tab key={b.label} label={b.label} sx={{ textTransform: "none" }} />
             ))}
           </Tabs>
-          <BreakdownTable rows={breakdowns[tab]?.rows ?? []} sessionsLabel={breakdowns[tab]?.label === "Pages" && !latest[1]["URL"] ? "Visits" : "Sessions"} />
+          <BreakdownTable key={tab} rows={breakdowns[tab]?.rows ?? []} sessionsLabel={breakdowns[tab]?.label === "Pages" && !latest[1]["URL"] ? "Visits" : "Sessions"} />
+          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+            Clarity reports each day as a total, so rows are per day (UTC), not per visit. Click a column to sort.
+          </Typography>
           {trend.length < 2 && (
             <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
               Clarity only keeps the last few days, so history builds up from today: one new day each night.
