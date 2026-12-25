@@ -23,11 +23,13 @@ from datetime import datetime, timedelta, timezone
 
 API_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
 
-# "" = site-wide totals. Five requests a day, leaving five spare.
-DIMENSIONS = ["", "URL", "Country/Region", "Source", "Device"]
+# "" = site-wide totals, which already list countries, browsers, OS, page
+# titles, referrers and popular pages. Clarity ignores "Country/Region" as a
+# breakdown, so it isn't requested. Four requests a day, leaving six spare.
+DIMENSIONS = ["", "URL", "Source", "Device"]
 
-# A manual refresh spends five of the ten daily requests.
-MANUAL_REFRESH_GAP = timedelta(hours=6)
+# A manual refresh spends four of the ten daily requests.
+MANUAL_REFRESH_GAP = timedelta(hours=4)
 
 
 class ClarityError(Exception):
