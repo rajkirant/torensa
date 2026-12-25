@@ -273,7 +273,9 @@
       "openEarlyConfirm": "Das Glas jetzt für alle öffnen? Alle können sofort ziehen, und es lässt sich nicht wieder schließen.",
       "openEarlyYes": "Ja, jetzt öffnen",
       "cancel": "Abbrechen",
-      "notOrganiser": "Nur die Person, die das Glas erstellt hat, kann es früher öffnen."
+      "notOrganiser": "Nur die Person, die das Glas erstellt hat, kann es früher öffnen.",
+      "refresh": "Aktualisieren",
+      "refreshed": "Auf dem neuesten Stand."
     }
   }
 }

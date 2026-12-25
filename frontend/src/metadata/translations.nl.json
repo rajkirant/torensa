@@ -273,7 +273,9 @@
       "openEarlyConfirm": "De pot nu voor iedereen openen? Iedereen kan meteen trekken, en hij kan niet meer dicht.",
       "openEarlyYes": "Ja, nu openen",
       "cancel": "Annuleren",
-      "notOrganiser": "Alleen de maker van de pot kan hem eerder openen."
+      "notOrganiser": "Alleen de maker van de pot kan hem eerder openen.",
+      "refresh": "Vernieuwen",
+      "refreshed": "Bijgewerkt."
     }
   }
 }
