@@ -65,6 +65,7 @@ export const ChatbotWindow = lazyPage(() => import("../pages/Chatbot/ChatbotWind
 export const Donate = lazyPage(() => import("../pages/Donate"));
 export const Guides = lazyPage(() => import("../pages/Guides"));
 export const GuidePage = lazyPage(() => import("../pages/GuidePage"));
+export const AdminDashboard = lazyPage(() => import("../pages/AdminDashboard"));
 
 /** Routes under each language prefix that are not tools. */
 export const staticRoutes: { path: string; component: LazyPage }[] = [

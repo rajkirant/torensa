@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views.auth_views import hello, logout_view, login_view, me, signup_view
+from .views.clarity_views import clarity_dashboard, clarity_refresh
 from .views.email_views import (
     disconnect_smtp_config,
     gmail_oauth_callback,
@@ -98,6 +99,8 @@ urlpatterns = [
     path("send-email/", send_email),
     path("login/", login_view),
     path("me/", me),
+    path("admin-dashboard/clarity/", clarity_dashboard),
+    path("admin-dashboard/clarity/refresh/", clarity_refresh),
     path("logout/", logout_view),
     path("signup/", signup_view),
     path("smtp/list/", list_smtp_configs),

@@ -1,0 +1,105 @@
+"""Microsoft Clarity Data Export, stored for the admin dashboard.
+
+Clarity's API returns only the last 1 to 3 days and allows 10 requests a
+project a day (shared with anything else using the same token). So a daily
+task fetches the last 24 hours once per breakdown and stores each response;
+the dashboard reads the stored rows and never calls Clarity itself, except
+for an admin's manual refresh, which is limited to one every few hours.
+
+The token is read from the CLARITY_API_TOKEN environment variable (Clarity:
+Settings > Data Export > Generate new API token). It is never returned to
+the browser.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+API_URL = "https://www.clarity.ms/export-data/api/v1/project-live-insights"
+
+# "" = site-wide totals. Five requests a day, leaving five spare.
+DIMENSIONS = ["", "URL", "Country/Region", "Source", "Device"]
+
+# A manual refresh spends five of the ten daily requests.
+MANUAL_REFRESH_GAP = timedelta(hours=6)
+
+
+class ClarityError(Exception):
+    pass
+
+
+def token() -> str:
+    return os.getenv("CLARITY_API_TOKEN", "").strip()
+
+
+def is_configured() -> bool:
+    return bool(token())
+
+
+def fetch(dimension: str = "", num_of_days: int = 1) -> list:
+    params = {"numOfDays": str(num_of_days)}
+    if dimension:
+        params["dimension1"] = dimension
+    req = urllib.request.Request(
+        f"{API_URL}?{urllib.parse.urlencode(params)}",
+        headers={
+            "Authorization": f"Bearer {token()}",
+            "Content-Type": "application/json",
+            "User-Agent": "torensa-admin-dashboard",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        reasons = {
+            401: "Clarity rejected the API token (missing, invalid or expired).",
+            403: "The Clarity API token is not allowed to export data.",
+            429: "Clarity's daily limit of 10 requests is used up. Try again tomorrow.",
+        }
+        raise ClarityError(reasons.get(exc.code, f"Clarity returned HTTP {exc.code}.")) from exc
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise ClarityError(f"Could not reach Clarity: {exc}") from exc
+    if not isinstance(data, list):
+        raise ClarityError("Clarity returned an unexpected response.")
+    return data
+
+
+def refresh(dimensions: list[str] | None = None) -> dict:
+    """Fetch the last 24 hours for each breakdown and store it."""
+    from .models import ClaritySnapshot
+
+    if not is_configured():
+        raise ClarityError("CLARITY_API_TOKEN is not set on the backend.")
+    day = datetime.now(timezone.utc).date()
+    saved, errors = [], {}
+    for dimension in dimensions or DIMENSIONS:
+        try:
+            payload = fetch(dimension)
+        except ClarityError as exc:
+            errors[dimension or "totals"] = str(exc)
+            if "daily limit" in str(exc):
+                break
+            continue
+        ClaritySnapshot.objects.update_or_create(
+            day=day, dimension=dimension, defaults={"payload": payload}
+        )
+        saved.append(dimension or "totals")
+    return {"ok": bool(saved) and not errors, "day": day.isoformat(), "saved": saved, "errors": errors}
+
+
+def last_fetched_at():
+    from .models import ClaritySnapshot
+
+    row = ClaritySnapshot.objects.order_by("-fetched_at").first()
+    return row.fetched_at if row else None
+
+
+def manual_refresh_allowed_at():
+    last = last_fetched_at()
+    return last + MANUAL_REFRESH_GAP if last else None

@@ -149,6 +149,8 @@ def login_view(request):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def me(request):
+    from .clarity_views import is_site_admin
+
     csrf_token = get_token(request)
     if request.user.is_authenticated:
         email_verified = EmailVerification.objects.filter(
@@ -162,6 +164,7 @@ def me(request):
                     "username": request.user.username,
                     "email": request.user.email,
                     "email_verified": email_verified,
+                    "is_admin": is_site_admin(request.user),
                 },
             },
             status=status.HTTP_200_OK,

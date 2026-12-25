@@ -533,3 +533,26 @@ class SongIdQuota(models.Model):
     remaining = models.IntegerField(null=True, blank=True)
     reset_at = models.DateTimeField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class ClaritySnapshot(models.Model):
+    """One Microsoft Clarity Data Export response, kept so the admin dashboard
+    has history: the API only returns the last 1 to 3 days and allows 10 calls
+    a project a day.
+
+    dimension is "" for the site-wide totals, or the breakdown it was fetched
+    with ("URL", "Country/Region", "Source", "Device"). payload is Clarity's
+    JSON as returned: a list of {"metricName": ..., "information": [...]}.
+    """
+
+    day = models.DateField(help_text="UTC date the 24 hours ended on")
+    dimension = models.CharField(max_length=40, blank=True, default="")
+    payload = models.JSONField()
+    fetched_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        unique_together = ("day", "dimension")
+        ordering = ["-day", "dimension"]
+
+    def __str__(self):
+        return f"Clarity {self.day} {self.dimension or 'totals'}"
