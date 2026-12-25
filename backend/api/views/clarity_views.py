@@ -65,7 +65,7 @@ def clarity_refresh(request):
     allowed_at = clarity.manual_refresh_allowed_at()
     if allowed_at and datetime.now(timezone.utc) < allowed_at:
         return Response(
-            {"error": "Clarity allows 10 requests a day, so a refresh is limited to one every 6 hours.",
+            {"error": "Clarity allows 10 requests a day, so a refresh is limited to one every 4 hours.",
              "manualRefreshAllowedAt": allowed_at},
             status=status.HTTP_429_TOO_MANY_REQUESTS,
         )

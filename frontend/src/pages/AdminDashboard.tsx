@@ -26,31 +26,51 @@ type DashboardData = {
   snapshots: Snapshot[];
 };
 
-const BREAKDOWNS = [
-  { dimension: "URL", label: "Pages" },
-  { dimension: "Country/Region", label: "Countries" },
-  { dimension: "Source", label: "Sources" },
-  { dimension: "Device", label: "Devices" },
-];
+type Row = { label: string; sessions: number; users?: number; bots?: number; pages?: number };
 
 const num = (value: unknown) => {
   const n = typeof value === "number" ? value : Number(value);
   return Number.isFinite(n) ? n : 0;
 };
 
-const fmt = (value: unknown) => {
+const fmt = (value: unknown, digits = 2) => {
   const n = num(value);
-  return Number.isInteger(n) ? n.toLocaleString() : n.toLocaleString(undefined, { maximumFractionDigits: 2 });
+  return Number.isInteger(n) ? n.toLocaleString() : n.toLocaleString(undefined, { maximumFractionDigits: digits });
 };
 
-/** "totalSessionCount" -> "Total session count". */
-const humanise = (key: string) => {
-  const words = key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ").toLowerCase();
-  return words.charAt(0).toUpperCase() + words.slice(1);
+/** The first of these fields that is present (Clarity's names differ from its docs). */
+const field = (row: Record<string, unknown> | undefined, ...names: string[]) => {
+  for (const n of names) if (row && row[n] !== undefined && row[n] !== null) return row[n];
+  return undefined;
 };
 
-const metric = (snapshot: Snapshot | undefined, name: string) =>
-  snapshot?.payload.find((m) => m.metricName.toLowerCase() === name.toLowerCase());
+const metric = (snapshot: Snapshot | undefined, ...names: string[]) =>
+  snapshot?.payload.find((m) => names.some((n) => m.metricName.toLowerCase() === n.toLowerCase()));
+
+const info = (snapshot: Snapshot | undefined, ...names: string[]) => metric(snapshot, ...names)?.information ?? [];
+
+/** Traffic rows of a breakdown request, keyed by the dimension Clarity echoes back. */
+function trafficRows(snapshot: Snapshot | undefined, ...keys: string[]): Row[] {
+  return info(snapshot, "Traffic")
+    .map((r) => ({
+      label: String(field(r, ...keys) ?? ""),
+      sessions: num(field(r, "totalSessionCount")),
+      users: num(field(r, "distinctUserCount", "distantUserCount")),
+      bots: num(field(r, "totalBotSessionCount")),
+      pages: num(field(r, "pagesPerSessionPercentage", "PagesPerSessionPercentage")),
+    }))
+    .filter((r) => r.label);
+}
+
+/** Simple lists in the totals response: {name, sessionsCount} or {url, visitsCount}. */
+function listRows(snapshot: Snapshot | undefined, ...names: string[]): Row[] {
+  return info(snapshot, ...names)
+    .map((r) => ({
+      label: String(field(r, "name", "url", "Url") ?? ""),
+      sessions: num(field(r, "sessionsCount", "visitsCount", "totalSessionCount")),
+    }))
+    .filter((r) => r.label);
+}
 
 function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
@@ -70,23 +90,19 @@ function Kpi({ label, value, hint }: { label: string; value: string; hint?: stri
   );
 }
 
-function BreakdownTable({ snapshot, dimension }: { snapshot?: Snapshot; dimension: string }) {
-  const rows = useMemo(() => {
-    const traffic = metric(snapshot, "Traffic");
-    return [...(traffic?.information ?? [])]
-      .sort((a, b) => num(b.totalSessionCount) - num(a.totalSessionCount))
-      .slice(0, 20);
-  }, [snapshot]);
-
-  if (!rows.length) {
+function BreakdownTable({ rows, sessionsLabel = "Sessions" }: { rows: Row[]; sessionsLabel?: string }) {
+  const sorted = [...rows].sort((a, b) => b.sessions - a.sessions).slice(0, 25);
+  if (!sorted.length) {
     return <Typography color="text.secondary">No data for this breakdown yet.</Typography>;
   }
-  const max = Math.max(...rows.map((r) => num(r.totalSessionCount)), 1);
+  const detailed = sorted.some((r) => r.users !== undefined);
+  const max = Math.max(...sorted.map((r) => r.sessions), 1);
+  const cols = detailed ? [sessionsLabel, "Users", "Bots", "Pages / session"] : [sessionsLabel];
   return (
     <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
       <thead>
         <tr>
-          {["", "Sessions", "Bots", "Users", "Pages / session"].map((h) => (
+          {["", ...cols].map((h) => (
             <Box component="th" key={h} sx={{ textAlign: h ? "right" : "left", p: 0.75, color: "text.secondary", fontWeight: 600 }}>
               {h}
             </Box>
@@ -94,26 +110,37 @@ function BreakdownTable({ snapshot, dimension }: { snapshot?: Snapshot; dimensio
         </tr>
       </thead>
       <tbody>
-        {rows.map((row, i) => (
+        {sorted.map((row, i) => (
           <tr key={i}>
             <Box component="td" sx={{ p: 0.75, wordBreak: "break-all", position: "relative" }}>
               <Box
                 sx={{
                   position: "absolute",
                   inset: "4px auto 4px 0",
-                  width: `${(num(row.totalSessionCount) / max) * 100}%`,
+                  width: `${(row.sessions / max) * 100}%`,
                   bgcolor: "primary.main",
                   opacity: 0.12,
                   borderRadius: 1,
                 }}
               />
-              <Box sx={{ position: "relative" }}>{String(row[dimension] ?? "(none)")}</Box>
+              <Box sx={{ position: "relative" }}>{row.label.replace(/^https?:\/\/(www\.)?torensa\.com/, "") || "/"}</Box>
             </Box>
-            {["totalSessionCount", "totalBotSessionCount", "distantUserCount", "PagesPerSessionPercentage"].map((k) => (
-              <Box component="td" key={k} sx={{ p: 0.75, textAlign: "right", whiteSpace: "nowrap" }}>
-                {fmt(row[k])}
-              </Box>
-            ))}
+            <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+              {fmt(row.sessions)}
+            </Box>
+            {detailed && (
+              <>
+                <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                  {fmt(row.users)}
+                </Box>
+                <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                  {fmt(row.bots)}
+                </Box>
+                <Box component="td" sx={{ p: 0.75, textAlign: "right" }}>
+                  {fmt(row.pages)}
+                </Box>
+              </>
+            )}
           </tr>
         ))}
       </tbody>
@@ -121,34 +148,16 @@ function BreakdownTable({ snapshot, dimension }: { snapshot?: Snapshot; dimensio
   );
 }
 
-/** Every other metric Clarity returns for the totals, shown as it comes. */
-function OtherMetrics({ snapshot }: { snapshot?: Snapshot }) {
-  const metrics = (snapshot?.payload ?? []).filter((m) => m.metricName !== "Traffic" && m.information?.length);
-  if (!metrics.length) return null;
-  return (
-    <Stack direction="row" flexWrap="wrap" gap={1.5}>
-      {metrics.map((m) => (
-        <Paper key={m.metricName} variant="outlined" sx={{ p: 2, flex: "1 1 220px" }}>
-          <Typography fontWeight={700} gutterBottom>
-            {m.metricName}
-          </Typography>
-          {m.information.slice(0, 8).map((info, i) => (
-            <Box key={i} sx={{ mb: 0.5 }}>
-              {Object.entries(info).map(([k, v]) => (
-                <Typography key={k} variant="body2" sx={{ wordBreak: "break-word" }}>
-                  <Box component="span" color="text.secondary">
-                    {humanise(k)}:
-                  </Box>{" "}
-                  {typeof v === "number" || /^-?\d+(\.\d+)?$/.test(String(v)) ? fmt(v) : String(v)}
-                </Typography>
-              ))}
-            </Box>
-          ))}
-        </Paper>
-      ))}
-    </Stack>
-  );
-}
+/** Share of sessions with a frustration signal, from a {sessionsWithMetricPercentage, subTotal} row. */
+const signal = (snapshot: Snapshot | undefined, name: string) => {
+  const row = info(snapshot, name)[0];
+  return row ? `${fmt(field(row, "sessionsWithMetricPercentage"), 1)}%` : "-";
+};
+
+const signalCount = (snapshot: Snapshot | undefined, name: string) => {
+  const row = info(snapshot, name)[0];
+  return row ? `${fmt(field(row, "subTotal"))} in ${fmt(field(row, "sessionsCount"))} sessions` : undefined;
+};
 
 export default function AdminDashboard() {
   const { user, loading } = useAuth();
@@ -196,12 +205,28 @@ export default function AdminDashboard() {
   }, [data]);
 
   const latest = days.at(-1);
-  const totals = metric(latest?.[1][""], "Traffic")?.information?.[0];
+  const totalsSnap = latest?.[1][""];
+  const totals = info(totalsSnap, "Traffic")[0];
+  const engagement = info(totalsSnap, "EngagementTime")[0];
+  const scroll = info(totalsSnap, "ScrollDepth")[0];
   const trend = days.map(([day, snaps]) => ({
     day,
-    sessions: num(metric(snaps[""], "Traffic")?.information?.[0]?.totalSessionCount),
+    sessions: num(field(info(snaps[""], "Traffic")[0], "totalSessionCount")),
   }));
   const maxTrend = Math.max(...trend.map((t) => t.sessions), 1);
+
+  const breakdowns = latest
+    ? [
+        { label: "Pages", rows: trafficRows(latest[1]["URL"], "Url", "URL").length ? trafficRows(latest[1]["URL"], "Url", "URL") : listRows(totalsSnap, "PopularPages") },
+        { label: "Countries", rows: listRows(totalsSnap, "Country", "Country/Region") },
+        { label: "Sources", rows: trafficRows(latest[1]["Source"], "Source").length ? trafficRows(latest[1]["Source"], "Source") : listRows(totalsSnap, "ReferrerUrl") },
+        { label: "Referrers", rows: listRows(totalsSnap, "ReferrerUrl") },
+        { label: "Devices", rows: trafficRows(latest[1]["Device"], "Device").length ? trafficRows(latest[1]["Device"], "Device") : listRows(totalsSnap, "Device") },
+        { label: "Browsers", rows: listRows(totalsSnap, "Browser") },
+        { label: "OS", rows: listRows(totalsSnap, "OS") },
+        { label: "Page titles", rows: listRows(totalsSnap, "PageTitle") },
+      ]
+    : [];
 
   const head = (
     <Helmet>
@@ -266,10 +291,27 @@ export default function AdminDashboard() {
             Last 24 hours to {latest[0]} (UTC)
           </Typography>
           <Stack direction="row" flexWrap="wrap" gap={1.5}>
-            <Kpi label="Sessions" value={fmt(totals.totalSessionCount)} />
-            <Kpi label="Bot sessions excluded" value={fmt(totals.totalBotSessionCount)} />
-            <Kpi label="Users" value={fmt(totals.distantUserCount)} />
-            <Kpi label="Pages per session" value={fmt(totals.PagesPerSessionPercentage)} />
+            <Kpi label="Sessions" value={fmt(field(totals, "totalSessionCount"))} />
+            <Kpi label="Users" value={fmt(field(totals, "distinctUserCount", "distantUserCount"))} />
+            <Kpi label="Bot sessions excluded" value={fmt(field(totals, "totalBotSessionCount"))} />
+            <Kpi label="Pages per session" value={fmt(field(totals, "pagesPerSessionPercentage", "PagesPerSessionPercentage"))} />
+            {engagement && (
+              <Kpi
+                label="Active time per session"
+                value={`${fmt(field(engagement, "activeTime"), 0)} s`}
+                hint={`of ${fmt(field(engagement, "totalTime"), 0)} s total`}
+              />
+            )}
+            {scroll && <Kpi label="Scroll depth" value={`${fmt(field(scroll, "averageScrollDepth"), 1)}%`} />}
+          </Stack>
+          <Typography fontWeight={700}>Frustration signals (share of sessions)</Typography>
+          <Stack direction="row" flexWrap="wrap" gap={1.5}>
+            <Kpi label="Dead clicks" value={signal(totalsSnap, "DeadClickCount")} hint={signalCount(totalsSnap, "DeadClickCount")} />
+            <Kpi label="Rage clicks" value={signal(totalsSnap, "RageClickCount")} hint={signalCount(totalsSnap, "RageClickCount")} />
+            <Kpi label="Quick backs" value={signal(totalsSnap, "QuickbackClick")} hint={signalCount(totalsSnap, "QuickbackClick")} />
+            <Kpi label="Excessive scrolling" value={signal(totalsSnap, "ExcessiveScroll")} />
+            <Kpi label="Script errors" value={signal(totalsSnap, "ScriptErrorCount")} hint={signalCount(totalsSnap, "ScriptErrorCount")} />
+            <Kpi label="Error clicks" value={signal(totalsSnap, "ErrorClickCount")} />
           </Stack>
         </>
       )}
@@ -296,15 +338,18 @@ export default function AdminDashboard() {
       {latest && (
         <Paper variant="outlined" sx={{ p: 2 }}>
           <Tabs value={tab} onChange={(_, v) => setTab(v)} variant="scrollable" sx={{ mb: 1 }}>
-            {BREAKDOWNS.map((b) => (
-              <Tab key={b.dimension} label={b.label} sx={{ textTransform: "none" }} />
+            {breakdowns.map((b) => (
+              <Tab key={b.label} label={b.label} sx={{ textTransform: "none" }} />
             ))}
           </Tabs>
-          <BreakdownTable snapshot={latest[1][BREAKDOWNS[tab].dimension]} dimension={BREAKDOWNS[tab].dimension} />
+          <BreakdownTable rows={breakdowns[tab]?.rows ?? []} sessionsLabel={breakdowns[tab]?.label === "Pages" && !latest[1]["URL"] ? "Visits" : "Sessions"} />
+          {trend.length < 2 && (
+            <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+              Clarity only keeps the last few days, so history builds up from today: one new day each night.
+            </Typography>
+          )}
         </Paper>
       )}
-
-      {latest && <OtherMetrics snapshot={latest[1][""]} />}
     </PageContainer>
   );
 }

@@ -2,7 +2,7 @@ name: Refresh Clarity
 
 # Stores the last 24 hours of Microsoft Clarity data for the admin dashboard.
 # Clarity's API only returns the last 1 to 3 days and allows 10 requests a
-# project a day; each run uses 5 (totals plus four breakdowns).
+# project a day; each run uses 4 (totals plus page, source and device breakdowns).
 on:
   schedule:
     # 12:05 UTC, so each row covers about one NZ day (1:05 am NZ daylight time).
