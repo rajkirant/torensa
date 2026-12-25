@@ -70,7 +70,16 @@ function routeUrl(route, lang) {
 
 // ── Sitemap XML builders ────────────────────────────────────────────
 
-function buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang) {
+// PR #28 (6 Dec 2026) changed what every URL serves from an empty app shell
+// to prerendered HTML with the page's own text, so no page has been
+// unchanged for crawlers since before then.
+const PRERENDERED_HTML_SINCE = "2026-12-06";
+
+function laterDate(...dates) {
+  return dates.filter(Boolean).sort().at(-1);
+}
+
+function buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang, cardDates) {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -79,7 +88,13 @@ function buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang) {
 
   for (const route of routes) {
     const loc = routeUrl(route, lang);
-    const lastmod = lastmodMap.get(route);
+    // A tool page is drawn from its component and from its own entry in
+    // serviceCards.<lang>.json, so it changed when either of them did.
+    const lastmod = laterDate(
+      lastmodMap.get(route),
+      cardDates?.get(route),
+      PRERENDERED_HTML_SINCE,
+    );
 
     lines.push("  <url>");
     lines.push(`    <loc>${xmlEscape(loc)}</loc>`);
@@ -305,6 +320,67 @@ async function readLanguageCards(lang) {
   return Array.isArray(cards) ? cards : [];
 }
 
+// Date each tool's entry in serviceCards.<lang>.json last changed, from git
+// history: walk the file's commits from newest to oldest and record, for
+// each route, the newest commit after which its entry no longer matches the
+// version before. Translated text lives only in these files, so without this
+// a page rewritten in Dutch kept the date its component last changed.
+async function readCardChangeDates(lang) {
+  const dates = new Map();
+  if (await isShallowRepo()) return dates;
+  const fileName = lang.isDefault
+    ? "serviceCards.json"
+    : `serviceCards.${lang.code}.json`;
+  const relativePath = `src/metadata/${fileName}`;
+  let commits;
+  try {
+    const { stdout } = await execFileAsync(
+      "git",
+      ["-C", projectRoot, "log", "--format=%H %cs", "--", relativePath],
+      { timeout: 20000, maxBuffer: 4 * 1024 * 1024 },
+    );
+    commits = stdout.trim().split("\n").filter(Boolean).map((l) => l.split(" "));
+  } catch {
+    return dates;
+  }
+
+  const entriesAt = async (sha) => {
+    try {
+      const { stdout } = await execFileAsync(
+        "git",
+        ["-C", projectRoot, "show", `${sha}:frontend/${relativePath}`],
+        { timeout: 20000, maxBuffer: 32 * 1024 * 1024 },
+      );
+      const cards = JSON.parse(stdout.replace(/^\uFEFF/, ""));
+      const map = new Map();
+      for (const card of Array.isArray(cards) ? cards : []) {
+        const route = normalizePath(card?.path);
+        if (route) map.set(route, JSON.stringify(card));
+      }
+      return map;
+    } catch {
+      return null;
+    }
+  };
+
+  let newer = await entriesAt(commits[0]?.[0]);
+  if (!newer) return dates;
+  const pending = new Set(newer.keys());
+  for (let i = 0; i < commits.length && pending.size; i++) {
+    const older = i + 1 < commits.length ? await entriesAt(commits[i + 1][0]) : new Map();
+    if (!older) break;
+    for (const route of [...pending]) {
+      if (older.get(route) !== newer.get(route)) {
+        dates.set(route, commits[i][1]);
+        pending.delete(route);
+      }
+    }
+    // Keep comparing against the current text, so a later revert counts.
+    newer = new Map([...newer].filter(([route]) => pending.has(route)));
+  }
+  return dates;
+}
+
 // ── Scam Trend Tracker sub-pages ────────────────────────────────────
 //
 // /scam-trends/nz and a page per finished week (English only). The weeks come
@@ -459,7 +535,8 @@ async function main() {
     const routes = sortedRoutes.filter((route) =>
       routesByLang.get(lang.code).has(route),
     );
-    const xml = buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang);
+    const cardDates = await readCardChangeDates(lang);
+    const xml = buildLanguageSitemapXml(routes, lang, lastmodMap, routesByLang, cardDates);
     const filePath = path.join(publicDir, `sitemap-${lang.code}.xml`);
     writes.push(writeFile(filePath, xml, "utf-8"));
     console.log(`Generated sitemap-${lang.code}.xml with ${routes.length} URLs`);
