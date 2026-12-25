@@ -158,6 +158,26 @@ def _public_cors_headers(event):
     }
 
 
+def _is_refresh_clarity_task(event):
+    # Sent by the "Refresh Clarity" workflow once a day. Never reachable from
+    # a web request.
+    return event.get("torensa_task") == "refresh_clarity" and "requestContext" not in event
+
+
+def _refresh_clarity():
+    import django
+
+    django.setup()
+    from api import clarity
+
+    if not clarity.is_configured():
+        return {"ok": True, "skipped": "CLARITY_API_TOKEN is not set on the Lambda yet."}
+    try:
+        return clarity.refresh()
+    except Exception as exc:
+        return {"ok": False, "error": repr(exc)}
+
+
 def lambda_handler(event, context):
     if _is_health_check(event):
         return _health_response()
@@ -170,6 +190,9 @@ def lambda_handler(event, context):
 
     if _is_trend_weeks_task(event):
         return _scam_trend_weeks()
+
+    if _is_refresh_clarity_task(event):
+        return _refresh_clarity()
 
     path = event.get("rawPath") or event.get("path") or ""
     if _PUBLIC_CHATBOT_RE.match(path) and event.get("requestContext", {}).get("http", {}).get("method") == "OPTIONS":

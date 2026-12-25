@@ -29,6 +29,7 @@ import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import LoginIcon from "@mui/icons-material/Login";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
 import LogoutIcon from "@mui/icons-material/Logout";
+import DashboardIcon from "@mui/icons-material/SpaceDashboard";
 import MenuIcon from "@mui/icons-material/Menu";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -372,6 +373,18 @@ export default function App({ themeName, setThemeName }: AppProps) {
               <span style={userGreetingStyle(headerTextColor)}>
                 {t("nav.greeting", { name: user.username })}
               </span>
+
+              {user.is_admin && (
+                <NavButton
+                  component={NavLink}
+                  to="/dashboard"
+                  startIcon={<DashboardIcon />}
+                  onClick={onClick}
+                  sx={sx}
+                >
+                  Dashboard
+                </NavButton>
+              )}
 
               <NavButton
                 component={NavLink}

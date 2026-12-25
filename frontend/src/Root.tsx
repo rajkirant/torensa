@@ -23,6 +23,7 @@ import {
   staticRoutes,
   Guides,
   GuidePage,
+  AdminDashboard,
   toolComponentMap,
   NotFound,
   ChatbotWindow,
@@ -89,6 +90,9 @@ function RootRoutes({
                 {/* Guides are English only. */}
                 {!prefix && <Route path="guides" element={<Guides />} />}
                 {!prefix && <Route path="guides/:slug" element={<GuidePage />} />}
+
+                {/* Admin only (the page and its API both check), English only. */}
+                {!prefix && <Route path="dashboard" element={<AdminDashboard />} />}
 
                 {/* Cover Letter Tailor became part of Cover Letter Builder. */}
                 <Route

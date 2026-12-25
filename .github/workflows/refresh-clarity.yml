@@ -1,0 +1,50 @@
+name: Refresh Clarity
+
+# Stores the last 24 hours of Microsoft Clarity data for the admin dashboard.
+# Clarity's API only returns the last 1 to 3 days and allows 10 requests a
+# project a day; each run uses 5 (totals plus four breakdowns).
+on:
+  schedule:
+    # 12:05 UTC, so each row covers about one NZ day (1:05 am NZ daylight time).
+    - cron: "5 12 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-clarity
+  cancel-in-progress: false
+
+# Needed for AWS OIDC
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Fetch and store Clarity data
+        run: |
+          aws lambda invoke \
+            --function-name ${{ secrets.LAMBDA_FUNCTION_NAME }} \
+            --cli-binary-format raw-in-base64-out \
+            --cli-read-timeout 300 \
+            --payload '{"torensa_task": "refresh_clarity"}' \
+            clarity-result.json > clarity-invoke.json
+          cat clarity-invoke.json
+          python3 - <<'PY'
+          import json, sys
+          invoke = json.load(open("clarity-invoke.json"))
+          result = json.load(open("clarity-result.json"))
+          print(json.dumps(result, indent=2))
+          if invoke.get("FunctionError") or not result.get("ok"):
+              print("Clarity refresh failed:", result.get("errors") or result.get("error") or result)
+              sys.exit(1)
+          PY
