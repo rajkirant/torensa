@@ -2800,7 +2800,7 @@
       "Ponle nombre al sorteo y, si quieres, un presupuesto y una fecha para el intercambio.",
       "Escribe los nombres de todos, uno por línea.",
       "Si hace falta, añade reglas para quienes no deben tocarse entre sí, como las parejas.",
-      "Pulsa Draw names.",
+      "Pulsa «Hacer el sorteo».",
       "Envía a cada persona su propio enlace con el botón de WhatsApp, Compartir o Copiar enlace.",
       "Cada persona abre su enlace y toca para ver a quién le hace el regalo."
     ],
@@ -2815,11 +2815,11 @@
       },
       {
         "q": "¿Cómo evito que las parejas se toquen entre sí?",
-        "a": "Añade una regla para cada pareja en 'People who shouldn't draw each other'. El sorteo se asegura de que ninguno de los dos le toque al otro."
+        "a": "Añade una regla para cada pareja en «Personas que no deben tocarse entre sí». El sorteo se asegura de que ninguno de los dos le toque al otro."
       },
       {
         "q": "¿Se guardan los nombres en algún sitio?",
-        "a": "No. El sorteo se hace en tu navegador y el resultado de cada persona va solo dentro de su propio enlace. Tu navegador recuerda el último sorteo para que puedas reenviar los enlaces, hasta que pulses Start over."
+        "a": "No. El sorteo se hace en tu navegador y el resultado de cada persona va solo dentro de su propio enlace. Tu navegador recuerda el último sorteo para que puedas reenviar los enlaces, hasta que pulses «Empezar de nuevo»."
       },
       {
         "q": "Alguien ha perdido su enlace. ¿Qué hago?",

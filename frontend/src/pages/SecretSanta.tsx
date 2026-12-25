@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -38,7 +39,10 @@ import {
 } from "../utils/secretSanta";
 
 const STORAGE_KEY = "torensa:secret-santa";
-const DEFAULT_EVENT = "Secret Santa";
+// English default saved by earlier versions; replaced with the page's own
+// language default on load.
+const LEGACY_DEFAULT_EVENT = "Secret Santa";
+const K = "tools.secretSanta.";
 
 type SavedDraw = {
   event: string;
@@ -50,7 +54,7 @@ type SavedDraw = {
 };
 
 const EMPTY_DRAW: SavedDraw = {
-  event: DEFAULT_EVENT,
+  event: "",
   budget: "",
   date: "",
   namesText: "",
@@ -58,13 +62,16 @@ const EMPTY_DRAW: SavedDraw = {
   pairs: null,
 };
 
-function loadSaved(): SavedDraw {
+function loadSaved(defaultEvent: string): SavedDraw {
+  const fresh = { ...EMPTY_DRAW, event: defaultEvent };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY_DRAW;
-    return { ...EMPTY_DRAW, ...(JSON.parse(raw) as Partial<SavedDraw>) };
+    if (!raw) return fresh;
+    const saved = { ...fresh, ...(JSON.parse(raw) as Partial<SavedDraw>) };
+    if (saved.event === LEGACY_DEFAULT_EVENT) saved.event = defaultEvent;
+    return saved;
   } catch {
-    return EMPTY_DRAW;
+    return fresh;
   }
 }
 
@@ -78,12 +85,12 @@ function save(draw: SavedDraw) {
 }
 
 /** "2026-12-20" (from the date picker) -> "Sun, 20 Dec 2026". */
-function formatDate(value?: string) {
+function formatDate(value: string | undefined, locale: string) {
   if (!value) return "";
   const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!match) return value;
   const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(locale, {
     weekday: "short",
     day: "numeric",
     month: "short",
@@ -115,21 +122,21 @@ function RevealView({
   data: RevealData | null;
   onStartOwn: () => void;
 }) {
+  const { t, i18n } = useTranslation();
   const [shown, setShown] = useState(false);
 
   if (!data) {
     return (
       <Stack spacing={2} alignItems="flex-start">
         <Alert severity="error" sx={{ width: "100%" }}>
-          This Secret Santa link is broken or incomplete. Ask the organiser to
-          send it to you again.
+          {t(K + "revealBroken")}
         </Alert>
-        <TransparentButton label="Start your own Secret Santa" onClick={onStartOwn} />
+        <TransparentButton label={t(K + "revealStartOwn")} onClick={onStartOwn} />
       </Stack>
     );
   }
 
-  const date = formatDate(data.date);
+  const date = formatDate(data.date, i18n.language);
 
   return (
     <Stack spacing={2} alignItems="center" sx={{ textAlign: "center", py: 1 }}>
@@ -137,7 +144,7 @@ function RevealView({
         🎅
       </Typography>
       <Typography variant="h5" component="h2" fontWeight={700} data-clarity-mask="true">
-        Hi {data.giver}!
+        {t(K + "revealHi", { name: data.giver })}
       </Typography>
       {data.event && (
         <Typography color="text.secondary" data-clarity-mask="true">
@@ -148,15 +155,14 @@ function RevealView({
       {!shown ? (
         <>
           <Typography>
-            You're someone's Secret Santa. Check nobody is looking at your
-            screen, then tap the button.
+            {t(K + "revealIntro")}
           </Typography>
           <ActionButton
             startIcon={<CardGiftcardIcon />}
             onClick={() => setShown(true)}
             sx={{ px: 3, py: 1.2 }}
           >
-            Show who I'm buying for
+            {t(K + "revealShow")}
           </ActionButton>
         </>
       ) : (
@@ -171,7 +177,7 @@ function RevealView({
             borderColor: "primary.main",
           }}
         >
-          <Typography>You're buying a gift for</Typography>
+          <Typography>{t(K + "revealBuyingFor")}</Typography>
           <Typography
             component="p"
             fontWeight={800}
@@ -180,24 +186,28 @@ function RevealView({
           >
             {data.receiver}
           </Typography>
-          {data.budget && <Typography>Budget: {data.budget}</Typography>}
-          {date && <Typography>Gift exchange: {date}</Typography>}
+          {data.budget && (
+            <Typography>{t(K + "revealBudget", { budget: data.budget })}</Typography>
+          )}
+          {date && <Typography>{t(K + "revealDate", { date })}</Typography>}
           <Typography color="text.secondary" sx={{ mt: 1.5 }}>
-            Keep it secret! 🤫
+            {t(K + "revealKeepSecret")}
           </Typography>
         </Box>
       )}
 
       <Divider flexItem />
       <Typography color="text.secondary">
-        Organising a gift exchange of your own?
+        {t(K + "revealOrganising")}
       </Typography>
-      <TransparentButton label="Start a free Secret Santa draw" onClick={onStartOwn} />
+      <TransparentButton label={t(K + "revealStartFree")} onClick={onStartOwn} />
     </Stack>
   );
 }
 
 export default function SecretSanta() {
+  const { t } = useTranslation();
+  const defaultEvent = t(K + "defaultEvent");
   const [revealToken, setRevealToken] = useState(() =>
     revealTokenFromHash(window.location.hash),
   );
@@ -206,7 +216,7 @@ export default function SecretSanta() {
     [revealToken],
   );
 
-  const [draw, setDraw] = useState<SavedDraw>(loadSaved);
+  const [draw, setDraw] = useState<SavedDraw>(() => loadSaved(defaultEvent));
   const [ruleA, setRuleA] = useState("");
   const [ruleB, setRuleB] = useState("");
   const [showMatches, setShowMatches] = useState(false);
@@ -223,6 +233,19 @@ export default function SecretSanta() {
   useEffect(() => {
     save(draw);
   }, [draw]);
+
+  // The language pack can load after the first render, and the visitor can
+  // switch language: keep an untouched default event name in step.
+  const [lastDefault, setLastDefault] = useState(defaultEvent);
+  useEffect(() => {
+    if (defaultEvent === lastDefault) return;
+    setDraw((current) =>
+      current.event === lastDefault || current.event === LEGACY_DEFAULT_EVENT
+        ? { ...current, event: defaultEvent }
+        : current,
+    );
+    setLastDefault(defaultEvent);
+  }, [defaultEvent, lastDefault]);
 
   const names = useMemo(() => parseNames(draw.namesText), [draw.namesText]);
   const nameSet = useMemo(() => new Set(names), [names]);
@@ -255,30 +278,30 @@ export default function SecretSanta() {
     setSuccess(null);
     setShowMatches(false);
     if (names.length < MIN_PEOPLE) {
-      setError(`Add at least ${MIN_PEOPLE} people, one name per line.`);
+      setError(t(K + "errMinPeople", { count: MIN_PEOPLE }));
       return;
     }
     if (names.length > MAX_PEOPLE) {
-      setError(`A draw can have up to ${MAX_PEOPLE} people.`);
+      setError(t(K + "errMaxPeople", { count: MAX_PEOPLE }));
       return;
     }
     const tooLong = names.find((name) => name.length > MAX_NAME_LENGTH);
     if (tooLong) {
-      setError(`"${tooLong.slice(0, 20)}…" is too long. Keep names under ${MAX_NAME_LENGTH} characters.`);
+      setError(t(K + "errTooLong", { name: tooLong.slice(0, 20), max: MAX_NAME_LENGTH }));
       return;
     }
     const duplicate = findDuplicate(names);
     if (duplicate) {
-      setError(`"${duplicate}" is in the list twice. Add a surname or an initial so everyone is different.`);
+      setError(t(K + "errDuplicate", { name: duplicate }));
       return;
     }
     const pairs = drawSecretSanta(names, rules);
     if (!pairs) {
-      setError("No draw fits all the rules. Remove a rule or add more people, then try again.");
+      setError(t(K + "errNoDraw"));
       return;
     }
     update({ rules, pairs });
-    setSuccess("Names drawn! Now send each person their own link.");
+    setSuccess(t(K + "drawn"));
   };
 
   const linkFor = (giver: string) => {
@@ -295,14 +318,14 @@ export default function SecretSanta() {
   };
 
   const messageFor = (giver: string) => {
-    const event = draw.event.trim() || DEFAULT_EVENT;
-    return `Hi ${giver}! 🎁 Here's your ${event} link. Open it to see who you're buying a gift for, and keep it secret: ${linkFor(giver)}`;
+    const event = draw.event.trim() || defaultEvent;
+    return t(K + "message", { name: giver, event, link: linkFor(giver) });
   };
 
   const copyLink = async (giver: string) => {
     const copied = await copyText(linkFor(giver));
-    setError(copied ? null : "Couldn't copy the link. Try the WhatsApp or Share button instead.");
-    setSuccess(copied ? `Link for ${giver} copied.` : null);
+    setError(copied ? null : t(K + "copyFailed"));
+    setSuccess(copied ? t(K + "linkCopied", { name: giver }) : null);
   };
 
   const shareLink = async (giver: string) => {
@@ -316,12 +339,12 @@ export default function SecretSanta() {
   const copyAllLinks = async () => {
     const lines = names.map((giver) => `${giver}: ${linkFor(giver)}`).join("\n");
     const copied = await copyText(lines);
-    setSuccess(copied ? "All links copied. Send each person only their own link." : null);
-    setError(copied ? null : "Couldn't copy the links.");
+    setSuccess(copied ? t(K + "allCopied") : null);
+    setError(copied ? null : t(K + "allCopyFailed"));
   };
 
   const startOver = () => {
-    setDraw(EMPTY_DRAW);
+    setDraw({ ...EMPTY_DRAW, event: defaultEvent });
     setShowMatches(false);
     setError(null);
     setSuccess(null);
@@ -341,22 +364,22 @@ export default function SecretSanta() {
     <PageContainer maxWidth={720}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <TextField
-          label="Event name"
+          label={t(K + "eventName")}
           value={draw.event}
           onChange={(event) => update({ event: event.target.value.slice(0, 60) })}
           fullWidth
           size="small"
         />
         <TextField
-          label="Budget (optional)"
-          placeholder="$30"
+          label={t(K + "budget")}
+          placeholder={t(K + "budgetPlaceholder")}
           value={draw.budget}
           onChange={(event) => update({ budget: event.target.value.slice(0, 30) })}
           fullWidth
           size="small"
         />
         <TextField
-          label="Gift exchange date (optional)"
+          label={t(K + "date")}
           type="date"
           value={draw.date}
           onChange={(event) => update({ date: event.target.value })}
@@ -368,9 +391,9 @@ export default function SecretSanta() {
 
       <Box data-clarity-mask="true">
         <TextField
-          label="Who's taking part?"
-          placeholder={"Aroha\nBen\nChloe\nDev"}
-          helperText={`One name per line. ${names.length} ${names.length === 1 ? "person" : "people"} so far.`}
+          label={t(K + "participants")}
+          placeholder={t(K + "namesPlaceholder")}
+          helperText={t(K + "namesHelper", { count: names.length })}
           value={draw.namesText}
           onChange={(event) => update({ namesText: event.target.value, pairs: null })}
           multiline
@@ -381,17 +404,17 @@ export default function SecretSanta() {
 
       <Box data-clarity-mask="true">
         <Typography fontWeight={600} gutterBottom>
-          People who shouldn't draw each other (optional)
+          {t(K + "rulesTitle")}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-          For couples, housemates or anyone who'd buy for each other anyway.
+          {t(K + "rulesHint")}
         </Typography>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} alignItems={{ sm: "center" }}>
           <FormControl size="small" fullWidth disabled={names.length < 2}>
-            <InputLabel id="rule-a-label">Person</InputLabel>
+            <InputLabel id="rule-a-label">{t(K + "rulePerson")}</InputLabel>
             <Select
               labelId="rule-a-label"
-              label="Person"
+              label={t(K + "rulePerson")}
               value={nameSet.has(ruleA) ? ruleA : ""}
               onChange={(event) => setRuleA(event.target.value)}
             >
@@ -403,10 +426,10 @@ export default function SecretSanta() {
             </Select>
           </FormControl>
           <FormControl size="small" fullWidth disabled={names.length < 2}>
-            <InputLabel id="rule-b-label">Shouldn't draw</InputLabel>
+            <InputLabel id="rule-b-label">{t(K + "ruleOther")}</InputLabel>
             <Select
               labelId="rule-b-label"
-              label="Shouldn't draw"
+              label={t(K + "ruleOther")}
               value={nameSet.has(ruleB) ? ruleB : ""}
               onChange={(event) => setRuleB(event.target.value)}
             >
@@ -425,7 +448,7 @@ export default function SecretSanta() {
             disabled={!ruleA || !ruleB || ruleA === ruleB}
             sx={{ textTransform: "none", flexShrink: 0 }}
           >
-            Add rule
+            {t(K + "addRule")}
           </Button>
         </Stack>
         {rules.length > 0 && (
@@ -447,7 +470,7 @@ export default function SecretSanta() {
       </Box>
 
       <ActionButton startIcon={<CasinoIcon />} onClick={runDraw} sx={{ py: 1.2 }}>
-        {drawn ? "Draw again" : "Draw names"}
+        {drawn ? t(K + "drawAgain") : t(K + "drawNames")}
       </ActionButton>
 
       <ToolStatusAlerts error={error} success={success} />
@@ -455,8 +478,7 @@ export default function SecretSanta() {
       {drawn && (
         <Stack spacing={2}>
           <Alert severity="info">
-            Send each person only their own link. It opens on their phone and
-            shows just who they're buying for, so you can take part too.
+            {t(K + "sendInfo")}
           </Alert>
 
           <Stack spacing={1.5} data-clarity-mask="true">
@@ -484,11 +506,11 @@ export default function SecretSanta() {
                     onClick={() => copyLink(giver)}
                     sx={{ textTransform: "none" }}
                   >
-                    Copy link
+                    {t(K + "copyLink")}
                   </Button>
                   <WhatsAppShareButton
                     size="small"
-                    label="WhatsApp"
+                    label={t(K + "whatsapp")}
                     onClick={() =>
                       window.open(
                         `https://api.whatsapp.com/send?text=${encodeURIComponent(messageFor(giver))}`,
@@ -505,7 +527,7 @@ export default function SecretSanta() {
                       onClick={() => shareLink(giver)}
                       sx={{ textTransform: "none" }}
                     >
-                      Share
+                      {t(K + "share")}
                     </Button>
                   )}
                 </Stack>
@@ -514,8 +536,8 @@ export default function SecretSanta() {
           </Stack>
 
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
-            <TransparentButton label="Copy all links" onClick={copyAllLinks} />
-            <TransparentButton label="Start over" onClick={startOver} color="inherit" />
+            <TransparentButton label={t(K + "copyAll")} onClick={copyAllLinks} />
+            <TransparentButton label={t(K + "startOver")} onClick={startOver} color="inherit" />
           </Stack>
 
           <Box>
@@ -526,7 +548,7 @@ export default function SecretSanta() {
                   onChange={(event) => setShowMatches(event.target.checked)}
                 />
               }
-              label="Show who's buying for whom (only if you're not taking part)"
+              label={t(K + "showMatches")}
             />
             {showMatches && (
               <Stack spacing={0.5} sx={{ mt: 1 }} data-clarity-mask="true">

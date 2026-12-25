@@ -2834,7 +2834,7 @@
       "Geef je trekking een naam en, als je wilt, een budget en een datum.",
       "Typ de namen van iedereen, één per regel.",
       "Voeg eventueel regels toe voor mensen die elkaar niet mogen trekken, zoals partners.",
-      "Klik op Draw names.",
+      "Klik op ‘Lootjes trekken’.",
       "Stuur iedereen zijn eigen link met de knop WhatsApp, Delen of Link kopiëren.",
       "Iedereen opent zijn link en tikt om te zien voor wie hij een cadeau koopt."
     ],
@@ -2849,11 +2849,11 @@
       },
       {
         "q": "Hoe voorkom ik dat partners elkaar trekken?",
-        "a": "Voeg per stel een regel toe onder 'People who shouldn't draw each other'. De trekking zorgt ervoor dat ze elkaar niet trekken."
+        "a": "Voeg per stel een regel toe onder ‘Mensen die elkaar niet mogen trekken’. De trekking zorgt ervoor dat ze elkaar niet trekken."
       },
       {
         "q": "Worden de namen ergens opgeslagen?",
-        "a": "Nee. De trekking gebeurt in je browser en ieders lootje zit alleen in zijn eigen link. Je browser onthoudt je laatste trekking zodat je links opnieuw kunt sturen, tot je op Start over klikt."
+        "a": "Nee. De trekking gebeurt in je browser en ieders lootje zit alleen in zijn eigen link. Je browser onthoudt je laatste trekking zodat je links opnieuw kunt sturen, tot je op ‘Opnieuw beginnen’ klikt."
       },
       {
         "q": "Iemand is zijn link kwijt. Wat nu?",
