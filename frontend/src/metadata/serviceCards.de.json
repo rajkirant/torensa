@@ -3076,7 +3076,7 @@
       "Gib eurem Wichteln einen Namen und auf Wunsch ein Budget und ein Datum.",
       "Trage die Namen aller ein, einen pro Zeile.",
       "Lege bei Bedarf Regeln fest, wer sich nicht gegenseitig ziehen soll, zum Beispiel Paare.",
-      "Klicke auf Draw names.",
+      "Klicke auf „Namen auslosen“.",
       "Schicke jeder Person ihren eigenen Link über WhatsApp, Teilen oder Link kopieren.",
       "Jede Person öffnet ihren Link und tippt, um zu sehen, wen sie beschenkt."
     ],
@@ -3091,11 +3091,11 @@
       },
       {
         "q": "Wie verhindere ich, dass sich Paare gegenseitig ziehen?",
-        "a": "Lege für jedes Paar eine Regel unter 'People who shouldn't draw each other' an. Die Auslosung sorgt dafür, dass keiner der beiden den anderen zieht."
+        "a": "Lege für jedes Paar eine Regel unter „Wer sich nicht gegenseitig ziehen soll“ an. Die Auslosung sorgt dafür, dass keiner der beiden den anderen zieht."
       },
       {
         "q": "Werden die Namen irgendwo gespeichert?",
-        "a": "Nein. Die Auslosung passiert in deinem Browser, und der Partner jeder Person steckt nur in ihrem eigenen Link. Dein Browser merkt sich die letzte Auslosung, damit du Links erneut senden kannst, bis du auf Start over klickst."
+        "a": "Nein. Die Auslosung passiert in deinem Browser, und der Partner jeder Person steckt nur in ihrem eigenen Link. Dein Browser merkt sich die letzte Auslosung, damit du Links erneut senden kannst, bis du auf „Neu beginnen“ klickst."
       },
       {
         "q": "Jemand hat seinen Link verloren. Was nun?",
