@@ -1313,6 +1313,18 @@
       {
         "q": "Can I convert multi-sheet workbooks?",
         "a": "Yes. LibreOffice exports all sheets into a single PDF, in the same order as your workbook."
+      },
+      {
+        "q": "Which spreadsheet files can I convert?",
+        "a": "Excel workbooks (.xlsx, .xls and .xlsm) up to 4 MB. To convert a CSV file, open it in Excel or Google Sheets and save it as .xlsx first."
+      },
+      {
+        "q": "Why do wide sheets get split across pages?",
+        "a": "PDF pages have a fixed size, so columns that don't fit are moved to the next page. Hiding unused columns, or setting landscape and fit-to-width in Excel before converting, keeps each sheet on fewer pages."
+      },
+      {
+        "q": "Can I convert a PDF back to Excel?",
+        "a": "Not with this tool. For tables in a PDF, try the PDF Text Extractor to copy the data out, then paste it into a spreadsheet."
       }
     ]
   },
@@ -1349,6 +1361,18 @@
       {
         "q": "Will the formatting be preserved?",
         "a": "LibreOffice does its best to reconstruct the layout, but PDF to Word conversion is inherently imperfect — complex layouts may need manual cleanup after conversion."
+      },
+      {
+        "q": "Can I convert a scanned PDF to Word?",
+        "a": "A scanned PDF is a picture of text, so the Word file will mostly contain the page images rather than editable text. To get the words out, use the PDF Text Extractor, which reads scans with text recognition."
+      },
+      {
+        "q": "My PDF is bigger than 4 MB. What can I do?",
+        "a": "Make it smaller with the PDF Compressor (the Lossless level keeps text editable), or split it into parts with the PDF Splitter and convert each part."
+      },
+      {
+        "q": "What kind of file do I get back?",
+        "a": "A .docx file that opens in Microsoft Word, Google Docs, LibreOffice and Pages, so you can edit the text and reuse it."
       }
     ]
   },
@@ -1455,6 +1479,18 @@
       {
         "q": "Can I customise the cake style?",
         "a": "Yes — enter any theme you like, such as 'chocolate', 'floral', 'galaxy', or even 'superhero'."
+      },
+      {
+        "q": "Can I put a name on the cake?",
+        "a": "Yes. Type the name and age, and the AI tries to write them on the cake. Short names work best; check the spelling in the image before you share it."
+      },
+      {
+        "q": "How do I share the cake on WhatsApp?",
+        "a": "Download the PNG, then attach it in a WhatsApp chat like any photo, or use the share button on your phone."
+      },
+      {
+        "q": "Can I use the picture for a printed card?",
+        "a": "Yes, for personal use such as a birthday card or a message. The image is made fresh each time, so press generate again for a different design."
       }
     ]
   },
@@ -1699,6 +1735,18 @@
       {
         "q": "Is my audio stored permanently?",
         "a": "The server uploads audio to a temporary storage location for transcription and then deletes it after processing."
+      },
+      {
+        "q": "Which languages can it transcribe?",
+        "a": "English (US and UK), Spanish (US and Spain), French, German, Italian, Portuguese (Brazil), Hindi and Japanese. Choose the language that is spoken in the recording for the best accuracy."
+      },
+      {
+        "q": "How can I get a more accurate transcript?",
+        "a": "Use a clear recording with one person speaking at a time, little background noise and the microphone close to the speaker. Pick the right language and accent, such as English (UK) for New Zealand or British speakers."
+      },
+      {
+        "q": "Can I transcribe a video?",
+        "a": "Convert it to audio first with the Video to Audio tool, then upload the MP3 or WAV here. To make subtitles for a video, use the Subtitle Generator instead."
       }
     ]
   },
@@ -1735,6 +1783,18 @@
       {
         "q": "Is my file stored on the server?",
         "a": "No. Files are processed in a temporary directory and deleted immediately after conversion."
+      },
+      {
+        "q": "Should I choose MP3 or WAV?",
+        "a": "MP3 is much smaller and fine for music, podcasts and voice notes. WAV is lossless and larger, so choose it if you plan to edit the audio or transcribe it."
+      },
+      {
+        "q": "Can I use this to pull the audio from a screen recording or a lecture?",
+        "a": "Yes. Any video file you have works, such as a phone video, a screen recording or a downloaded lecture. You can then turn the speech into text with the Speech to Text tool."
+      },
+      {
+        "q": "Is the audio quality the same as the video's?",
+        "a": "WAV keeps the original sound exactly. MP3 compresses it slightly, which most people can't hear for speech or normal listening."
       }
     ]
   },
@@ -1781,6 +1841,18 @@
       {
         "q": "Is my audio stored on the server?",
         "a": "No. Files are processed in a temporary directory and deleted immediately after conversion."
+      },
+      {
+        "q": "Which voice effects are there?",
+        "a": "Four presets: Space Captain (a deep voice), Tiny Alien (a chipmunk voice), Husky Man and Old Lady. Try each one on the same recording to hear the difference."
+      },
+      {
+        "q": "Can I record my voice on this page?",
+        "a": "Yes. Press record to use your microphone, or upload an audio file you already have. Your browser will ask for permission to use the microphone the first time."
+      },
+      {
+        "q": "What can I use it for?",
+        "a": "Fun voice messages, character voices for videos and games, or hiding your voice in a recording you share. Please don't use it to pretend to be a real person."
       }
     ]
   },
@@ -3007,6 +3079,18 @@
       {
         "q": "Is my text stored?",
         "a": "No. Your text is sent for translation and not saved."
+      },
+      {
+        "q": "How much text can I translate at once?",
+        "a": "Up to 5,000 characters, about two pages. For a longer document, translate it in parts."
+      },
+      {
+        "q": "Is it good for official documents?",
+        "a": "Use it to understand a text or draft a message. For legal, medical or immigration documents, use a certified translator, as machine translation can miss meaning."
+      },
+      {
+        "q": "Can I translate between two Indian languages?",
+        "a": "Some Indian languages can only be translated to or from English, so you may need two steps: first into English, then into the language you want."
       }
     ],
     "relatedIds": [
@@ -3171,6 +3255,18 @@
       {
         "q": "Why is the file not smaller?",
         "a": "Some PDFs are already well optimised. Try a stronger level, or keep your original."
+      },
+      {
+        "q": "Which compression level should I use?",
+        "a": "Start with Medium. It turns each page into a 120 DPI image, which keeps scans and photos readable while cutting the size a lot. Use Light (150 DPI) for documents with small print, and Strong (96 DPI) only when you must hit a strict size limit."
+      },
+      {
+        "q": "How do I get a PDF under 2 MB for email or an online form?",
+        "a": "Try Medium first and check the new size. If it is still too big, run Strong. Very long scanned documents may need splitting into parts with the PDF Splitter."
+      },
+      {
+        "q": "What does Lossless do?",
+        "a": "It rewrites the file without touching the content, so text stays selectable and nothing loses quality. Savings are usually small, but it is the safe choice for contracts and forms that must stay searchable."
       }
     ],
     "relatedIds": [
@@ -3221,6 +3317,18 @@
       {
         "q": "Can I sign on a phone?",
         "a": "Yes. Draw the signature with your finger and drag it into place on the page."
+      },
+      {
+        "q": "How can I create my signature?",
+        "a": "Draw it with your finger or mouse, type your name and choose a handwriting style, or upload a photo or scan of your signature. A PNG with a transparent background looks most natural."
+      },
+      {
+        "q": "Can I add the date or my name as text?",
+        "a": "Yes. Add any text, or tap Add today's date, then drag it into place on the page just like the signature."
+      },
+      {
+        "q": "Can I sign more than one page?",
+        "a": "Yes. Move between pages and place signatures or text on as many pages as you need before you download the signed PDF."
       }
     ],
     "relatedIds": [
@@ -3323,6 +3431,18 @@
       {
         "q": "Is there a size limit?",
         "a": "There is no fixed limit, but very large videos need enough memory on your device."
+      },
+      {
+        "q": "Which resolution should I pick?",
+        "a": "720p is a good choice for WhatsApp, email and most social apps, and usually cuts the size by more than half. Use 1080p when you want to keep detail, and 480p when the size limit is very small."
+      },
+      {
+        "q": "What format is the compressed video?",
+        "a": "An MP4 file with H.264 video, which plays on almost every phone, computer and website."
+      },
+      {
+        "q": "Why does compressing take a while?",
+        "a": "Your own device does the work, so the speed depends on its processor. A phone or older laptop takes longer than a newer computer, and longer videos take longer to finish."
       }
     ],
     "relatedIds": [
@@ -3368,6 +3488,18 @@
       {
         "q": "Is my video uploaded?",
         "a": "No. Frames are captured and encoded in your browser."
+      },
+      {
+        "q": "How do I make the GIF smaller?",
+        "a": "Pick a shorter part of the video, a lower frame rate (5 or 10 frames per second) and a smaller width (320 or 480 px). Each of these cuts the file size a lot, because a GIF stores every frame as a full picture."
+      },
+      {
+        "q": "Which frame rate should I choose?",
+        "a": "10 frames per second suits most clips and reactions. Use 15 for fast movement, or 5 when the size matters more than smoothness, such as for email."
+      },
+      {
+        "q": "Why does my GIF have fewer colours than the video?",
+        "a": "The GIF format can only show 256 colours per frame, so smooth gradients and skin tones can look slightly banded. For full colour, share the video itself or compress it with the Video Compressor."
       }
     ],
     "relatedIds": [
@@ -3493,6 +3625,18 @@
       {
         "q": "How long is the jar kept?",
         "a": "Jars and their resolutions are deleted 60 days after the jar opens."
+      },
+      {
+        "q": "Do I need to download an app?",
+        "a": "No. The jar works in any web browser on a phone or computer. Share the link in WhatsApp, Messenger or email and everyone adds their resolution on the page."
+      },
+      {
+        "q": "How do we use the jar at a party?",
+        "a": "Start a jar before the night, share the link in your group chat, and let everyone add a resolution. After midnight, each person draws someone else's resolution to cheer them on through the year."
+      },
+      {
+        "q": "Can I use it at work or in a classroom?",
+        "a": "Yes. It works well for team goals or a class activity, because entries are anonymous and nobody needs an account."
       }
     ],
     "relatedIds": [
