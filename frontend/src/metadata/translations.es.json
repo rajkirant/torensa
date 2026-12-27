@@ -386,6 +386,25 @@
       "altName": "Pastel de cumpleaños para {{name}}",
       "alt": "Pastel de cumpleaños",
       "downloadPng": "Descargar PNG"
+    },
+    "pdfCompressor": {
+      "errorNotPdf": "Elige un archivo PDF.",
+      "notSmaller": "Este PDF ya está bien comprimido. El archivo nuevo no es más pequeño, así que conserva el original o prueba un nivel más fuerte.",
+      "done": "Listo. De {{before}} a {{after}} ({{saved}} % menos).",
+      "errorPassword": "Este PDF está protegido con contraseña. Quita la contraseña primero y vuelve a intentarlo.",
+      "errorFailed": "No se pudo comprimir este PDF.",
+      "drop": "Arrastra un PDF aquí o toca para elegirlo",
+      "level": "Nivel de compresión",
+      "level_lossless": "Sin pérdida",
+      "level_light": "Ligero",
+      "level_medium": "Medio",
+      "level_strong": "Fuerte",
+      "losslessHint": "Solo reescribe la estructura del archivo. El texto sigue siendo seleccionable y no se pierde calidad, pero el ahorro suele ser pequeño.",
+      "imageHint": "Convierte cada página en una imagen JPEG a {{dpi}} DPI. Ideal para escaneos y PDF con muchas fotos. El texto dejará de ser seleccionable.",
+      "compress": "Comprimir PDF",
+      "download": "Descargar ({{size}})",
+      "progress": "Página {{done}} de {{total}}",
+      "privacy": "Tu PDF nunca sale de tu dispositivo. Todo se ejecuta en tu navegador."
     }
   }
 }

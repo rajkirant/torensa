@@ -386,6 +386,25 @@
       "altName": "Verjaardagstaart voor {{name}}",
       "alt": "Verjaardagstaart",
       "downloadPng": "PNG downloaden"
+    },
+    "pdfCompressor": {
+      "errorNotPdf": "Kies een PDF-bestand.",
+      "notSmaller": "Deze PDF is al goed gecomprimeerd. Het nieuwe bestand is niet kleiner, dus houd het origineel of kies een sterker niveau.",
+      "done": "Klaar. {{before}} naar {{after}} ({{saved}}% kleiner).",
+      "errorPassword": "Deze PDF is beveiligd met een wachtwoord. Verwijder eerst het wachtwoord en probeer het opnieuw.",
+      "errorFailed": "Deze PDF kon niet worden gecomprimeerd.",
+      "drop": "Sleep een PDF hierheen of tik om te kiezen",
+      "level": "Compressieniveau",
+      "level_lossless": "Verliesvrij",
+      "level_light": "Licht",
+      "level_medium": "Gemiddeld",
+      "level_strong": "Sterk",
+      "losslessHint": "Alleen de bestandsstructuur wordt herschreven. Tekst blijft selecteerbaar en er gaat geen kwaliteit verloren, maar de besparing is meestal klein.",
+      "imageHint": "Elke pagina wordt een JPEG-afbeelding van {{dpi}} DPI. Het beste voor scans en PDF's met veel foto's. De tekst is daarna niet meer selecteerbaar.",
+      "compress": "PDF comprimeren",
+      "download": "Downloaden ({{size}})",
+      "progress": "Pagina {{done}} van {{total}}",
+      "privacy": "Je PDF verlaat nooit je apparaat. Alles draait in je browser."
     }
   }
 }
