@@ -926,5 +926,206 @@
         "url": "https://www.hk.emb-japan.go.jp/itpr_en/visa_Q_A.html"
       }
     ]
+  },
+  {
+    "slug": "how-to-spot-a-scam-text-nz",
+    "title": "How to Spot a Scam Text in New Zealand (NZTA, IRD, NZ Post)",
+    "h1": "How to spot a scam text in New Zealand",
+    "description": "The fake toll, IRD, NZ Post and bank texts doing the rounds in NZ, the real numbers those organisations text from, and what to do if you tapped a link.",
+    "updated": "2026-12-27",
+    "readMinutes": 6,
+    "toolIds": [
+      "nz-scam-checker",
+      "website-checker",
+      "scam-detector"
+    ],
+    "intro": "Scam texts are now one of the most common ways New Zealanders get caught out. They pretend to come from organisations people deal with all the time, such as NZTA, Inland Revenue, NZ Post, NZ Police and the banks, and they usually push you to tap a link and pay a small amount or log in. Banks reported another rise in these messages in December 2026. The good news is that the real organisations follow simple rules about how they text you, so once you know the rules most scam texts are easy to spot.",
+    "blocks": [
+      {
+        "type": "tool",
+        "toolId": "nz-scam-checker",
+        "text": "Got a text you're not sure about? Paste it into our free NZ Scam Checker for an instant read on the warning signs, without tapping the link."
+      },
+      {
+        "type": "h2",
+        "text": "The scam texts doing the rounds"
+      },
+      {
+        "type": "p",
+        "text": "Most scam texts in New Zealand follow a handful of scripts. The details change every few weeks, but the story stays the same:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Unpaid toll (NZTA).** You have an overdue toll or a fine, and must pay through a link within a few days or face court action. This one has circulated since late 2022 and keeps coming back.",
+          "**Tax refund or tax problem (IRD).** You are owed a refund, or need to update your details, through a link to a fake myIR page.",
+          "**Parcel on hold (NZ Post or a courier).** A parcel can't be delivered until you confirm your address or pay a small redelivery fee.",
+          "**Bank security alert.** A payment has been blocked or your account is locked, and you must log in through a link or call a number in the text.",
+          "**Police or fines.** A message claiming to be from NZ Police about a fine or an investigation."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The aim is almost always the same: get you onto a fake website that collects your card number, your internet banking login or a one-time code."
+      },
+      {
+        "type": "h2",
+        "text": "How the real organisations text you"
+      },
+      {
+        "type": "p",
+        "text": "The fastest check is to compare the text with how the organisation really contacts people:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Organisation",
+          "Real texts come from",
+          "Links in texts"
+        ],
+        "rows": [
+          [
+            "Inland Revenue (IRD)",
+            "5678 or 4478 only",
+            "Never. IRD does not put links in texts."
+          ],
+          [
+            "NZTA (tolls, licences, rego)",
+            "3651 only",
+            "Never a link for paying or online transactions."
+          ],
+          [
+            "NZ Post",
+            "A New Zealand short code, never an overseas number",
+            "Only to nzpost.co.nz or its short link nzp.st."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Inland Revenue also says it never sends messages from a \"MyIR Team\", never charges for an IRD number, and gives you due dates rather than \"pay within 24 hours\" style deadlines. If a text breaks any of these rules, it is a scam, however real it looks."
+      },
+      {
+        "type": "p",
+        "text": "Large organisations usually text from short codes of four or five digits. A text from a full mobile number, especially one with an overseas country code, should be treated as a scam. Banks also give the same advice: don't log in through a link in a text. Open your banking app, or type your bank's address yourself, and check there."
+      },
+      {
+        "type": "h2",
+        "text": "Warning signs in any text"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**A link that isn't the organisation's own website.** Look at the part just before the ending: **nzta-tolls.info** or **nzpost.delivery-help.top** are not NZTA or NZ Post.",
+          "**An overseas or unusual number**, or a normal mobile number pretending to be a government department.",
+          "**Urgency and threats**: court action, a cancelled licence or a locked account if you don't act today.",
+          "**A small payment**, such as $2.99 for redelivery. The real goal is your card details, not the fee.",
+          "**Odd spelling, grammar or formatting**, though better-written scams are now common, so don't rely on this alone."
+        ]
+      },
+      {
+        "type": "tool",
+        "toolId": "website-checker",
+        "text": "Want to check a link without opening it? Paste it into our Website Checker. It shows how old the domain is, where the link really goes and whether it imitates a known brand."
+      },
+      {
+        "type": "h2",
+        "text": "What to do with a scam text"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Don't tap the link or reply.** Replying, even with STOP, tells the sender your number is active.",
+          "**Forward the text to 7726.** It's free. 7726 is the Department of Internal Affairs' spam reporting service, and it will reply asking for the number the text came from.",
+          "**Delete the message** once you've forwarded it.",
+          "**If you're not sure it's fake**, contact the organisation yourself using its official website or app, not any number or link in the text."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "If you've already tapped the link or entered details"
+      },
+      {
+        "type": "p",
+        "text": "Act quickly. The sooner you move, the better the chance of stopping any loss:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Call your bank straight away** if you entered card details, your internet banking login or a code, even if you haven't seen any strange payments. Banks can block cards and watch your account.",
+          "**Change the password** of any account you logged into through the link, and anywhere else you use the same password.",
+          "**Report it.** Report the scam to Netsafe at netsafe.org.nz/report. If you've lost money, report it to NZ Police too.",
+          "**Watch for follow-up calls.** Scammers often ring back pretending to be your bank or the police, offering to \"help\" you recover the money. Hang up and call your bank on its official number."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Help someone else stay safe"
+      },
+      {
+        "type": "p",
+        "text": "Older relatives and people new to New Zealand are often targeted, partly because they may not know which organisations text and how. Sharing the three rules in the table above, and the 7726 number, is one of the simplest ways to protect them."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What number does NZTA text from?",
+        "a": "NZTA's genuine text messages come from 3651, and they never include a link for paying or other online transactions. A toll or fine text from any other number, or with a payment link, is a scam."
+      },
+      {
+        "q": "Does IRD send text messages with links?",
+        "a": "No. Inland Revenue only texts from 5678 or 4478 and does not put links in its text messages. Any IRD text with a link is a scam."
+      },
+      {
+        "q": "How do I report a scam text in New Zealand?",
+        "a": "Forward it free of charge to 7726, the Department of Internal Affairs' spam reporting service. It will reply asking for the number the text came from. You can also report scams to Netsafe."
+      },
+      {
+        "q": "I clicked a link in a scam text. What should I do?",
+        "a": "If you only opened the page and entered nothing, close it and delete the text. If you entered card details, banking logins or a code, call your bank immediately, change any passwords you used, and report the scam to Netsafe and, if you lost money, to NZ Police."
+      },
+      {
+        "q": "Is the NZ Post parcel text real?",
+        "a": "NZ Post links only go to nzpost.co.nz or its short link nzp.st. A parcel text that links anywhere else, or asks for a redelivery fee through a link, is a scam."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Inland Revenue: Latest scams",
+        "url": "https://www.ird.govt.nz/managing-my-tax/scams/latest-scams"
+      },
+      {
+        "label": "NZTA: If you've received something suspicious or given your details",
+        "url": "https://nzta.govt.nz/online-services/scams/if-youve-received-something-suspicious-or-given-your-details"
+      },
+      {
+        "label": "NZTA: Example text message scams",
+        "url": "https://nzta.govt.nz/online-services/scams/example-scams/text-message-scams"
+      },
+      {
+        "label": "NZ Post: Scams and fraud",
+        "url": "https://www.nzpost.co.nz/contact-support/scams-and-fraud"
+      },
+      {
+        "label": "Own Your Online (CERT NZ): Scam messages about parcel delivery",
+        "url": "https://www.ownyouronline.govt.nz/news-and-alerts/scam-messages-about-parcel-delivery-on-the-rise-cert-nz/"
+      },
+      {
+        "label": "Department of Internal Affairs: warning on the NZTA toll scam",
+        "url": "https://www.dia.govt.nz/press.nsf/d77da9b523f12931cc256ac5000d19b6/088d8dad4b5c766ccc2589c6000dd0e1!OpenDocument"
+      },
+      {
+        "label": "ANZ: Text message and email phishing scams, December 2026",
+        "url": "https://www.anz.co.nz/banking-with-anz/banking-safely/recognise-scams-fraud/latest-scams/december-2026-text-message-and-email-phishing-scams/"
+      },
+      {
+        "label": "Kiwibank: Latest scams",
+        "url": "https://www.kiwibank.co.nz/help/fraud-scams/latest-scams/"
+      },
+      {
+        "label": "Netsafe: Report a scam",
+        "url": "https://netsafe.org.nz/report"
+      }
+    ]
   }
 ]
