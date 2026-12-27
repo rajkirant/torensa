@@ -364,6 +364,28 @@
       "noImage": "No image selected.",
       "runHint": "Press {{action}} to see the result.",
       "downloadPng": "Download PNG"
+    },
+    "birthdayCake": {
+      "errorFailed": "Could not make the cake image. Please try again.",
+      "errorNoImage": "No image came back. Please try again.",
+      "ready": "Your birthday cake is ready!",
+      "errorNetwork": "Network error. Please try again.",
+      "shareTextName": "Happy Birthday {{name}}! 🎂 Made at https://torensa.com/birthday-cake-generator",
+      "shareText": "Happy Birthday! 🎂 Made at https://torensa.com/birthday-cake-generator",
+      "downloaded": "Image downloaded. Attach it in WhatsApp to share it.",
+      "name": "Name (optional)",
+      "namePlaceholder": "e.g. Sarah",
+      "age": "Age (optional)",
+      "agePlaceholder": "e.g. 30",
+      "theme": "Cake theme (optional)",
+      "themePlaceholder": "e.g. chocolate, floral, galaxy…",
+      "generating": "Making your cake…",
+      "generate": "Make the birthday cake",
+      "hint": "Add a name, age and theme if you like, or leave them blank for a surprise cake. It takes 10 to 30 seconds.",
+      "baking": "Baking your cake… this takes 10 to 30 seconds",
+      "altName": "Birthday cake for {{name}}",
+      "alt": "Birthday cake",
+      "downloadPng": "Download PNG"
     }
   }
 }

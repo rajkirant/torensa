@@ -364,6 +364,28 @@
       "noImage": "Geen afbeelding gekozen.",
       "runHint": "Tik op \"{{action}}\" om het resultaat te zien.",
       "downloadPng": "PNG downloaden"
+    },
+    "birthdayCake": {
+      "errorFailed": "De taartafbeelding kon niet worden gemaakt. Probeer het opnieuw.",
+      "errorNoImage": "Er kwam geen afbeelding terug. Probeer het opnieuw.",
+      "ready": "Je verjaardagstaart is klaar!",
+      "errorNetwork": "Netwerkfout. Probeer het opnieuw.",
+      "shareTextName": "Gefeliciteerd, {{name}}! 🎂 Gemaakt op https://torensa.com/nl/birthday-cake-generator",
+      "shareText": "Gefeliciteerd! 🎂 Gemaakt op https://torensa.com/nl/birthday-cake-generator",
+      "downloaded": "Afbeelding gedownload. Voeg hem toe in WhatsApp om te delen.",
+      "name": "Naam (optioneel)",
+      "namePlaceholder": "bijv. Sanne",
+      "age": "Leeftijd (optioneel)",
+      "agePlaceholder": "bijv. 30",
+      "theme": "Taartthema (optioneel)",
+      "themePlaceholder": "bijv. chocolade, bloemen, sterrenhemel…",
+      "generating": "Je taart wordt gebakken…",
+      "generate": "Verjaardagstaart maken",
+      "hint": "Vul eventueel een naam, leeftijd en thema in, of laat ze leeg voor een verrassingstaart. Het duurt 10 tot 30 seconden.",
+      "baking": "Je taart wordt gebakken… dit duurt 10 tot 30 seconden",
+      "altName": "Verjaardagstaart voor {{name}}",
+      "alt": "Verjaardagstaart",
+      "downloadPng": "PNG downloaden"
     }
   }
 }

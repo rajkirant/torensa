@@ -364,6 +364,28 @@
       "noImage": "No hay ninguna imagen seleccionada.",
       "runHint": "Pulsa «{{action}}» para ver el resultado.",
       "downloadPng": "Descargar PNG"
+    },
+    "birthdayCake": {
+      "errorFailed": "No se pudo crear la imagen del pastel. Inténtalo de nuevo.",
+      "errorNoImage": "No llegó ninguna imagen. Inténtalo de nuevo.",
+      "ready": "¡Tu pastel de cumpleaños está listo!",
+      "errorNetwork": "Error de red. Inténtalo de nuevo.",
+      "shareTextName": "¡Feliz cumpleaños, {{name}}! 🎂 Hecho en https://torensa.com/es/birthday-cake-generator",
+      "shareText": "¡Feliz cumpleaños! 🎂 Hecho en https://torensa.com/es/birthday-cake-generator",
+      "downloaded": "Imagen descargada. Adjúntala en WhatsApp para compartirla.",
+      "name": "Nombre (opcional)",
+      "namePlaceholder": "p. ej. Lucía",
+      "age": "Edad (opcional)",
+      "agePlaceholder": "p. ej. 30",
+      "theme": "Tema del pastel (opcional)",
+      "themePlaceholder": "p. ej. chocolate, flores, galaxia…",
+      "generating": "Horneando tu pastel…",
+      "generate": "Crear pastel de cumpleaños",
+      "hint": "Si quieres, escribe un nombre, una edad y un tema, o déjalos vacíos para un pastel sorpresa. Tarda de 10 a 30 segundos.",
+      "baking": "Horneando tu pastel… tarda de 10 a 30 segundos",
+      "altName": "Pastel de cumpleaños para {{name}}",
+      "alt": "Pastel de cumpleaños",
+      "downloadPng": "Descargar PNG"
     }
   }
 }
