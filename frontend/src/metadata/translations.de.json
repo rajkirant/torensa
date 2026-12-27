@@ -364,6 +364,28 @@
       "noImage": "Kein Bild ausgewählt.",
       "runHint": "Tippen Sie auf „{{action}}“, um das Ergebnis zu sehen.",
       "downloadPng": "PNG herunterladen"
+    },
+    "birthdayCake": {
+      "errorFailed": "Das Tortenbild konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "errorNoImage": "Es kam kein Bild zurück. Bitte versuchen Sie es erneut.",
+      "ready": "Ihre Geburtstagstorte ist fertig!",
+      "errorNetwork": "Netzwerkfehler. Bitte versuchen Sie es erneut.",
+      "shareTextName": "Alles Gute zum Geburtstag, {{name}}! 🎂 Erstellt auf https://torensa.com/de/birthday-cake-generator",
+      "shareText": "Alles Gute zum Geburtstag! 🎂 Erstellt auf https://torensa.com/de/birthday-cake-generator",
+      "downloaded": "Bild heruntergeladen. Hängen Sie es in WhatsApp an, um es zu teilen.",
+      "name": "Name (optional)",
+      "namePlaceholder": "z. B. Anna",
+      "age": "Alter (optional)",
+      "agePlaceholder": "z. B. 30",
+      "theme": "Tortenthema (optional)",
+      "themePlaceholder": "z. B. Schokolade, Blumen, Galaxie…",
+      "generating": "Ihre Torte wird gebacken…",
+      "generate": "Geburtstagstorte erstellen",
+      "hint": "Geben Sie nach Wunsch Name, Alter und Thema ein oder lassen Sie die Felder leer für eine Überraschungstorte. Das dauert 10 bis 30 Sekunden.",
+      "baking": "Ihre Torte wird gebacken… das dauert 10 bis 30 Sekunden",
+      "altName": "Geburtstagstorte für {{name}}",
+      "alt": "Geburtstagstorte",
+      "downloadPng": "PNG herunterladen"
     }
   }
 }

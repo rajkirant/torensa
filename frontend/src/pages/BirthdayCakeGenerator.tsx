@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -12,6 +13,8 @@ import { WhatsAppShareButton } from "../components/buttons/WhatsAppShareButton";
 import FlexWrapRow from "../components/layout/FlexWrapRow";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.birthdayCake.";
 
 const CAKE_THEMES = [
   "chocolate",
@@ -34,6 +37,7 @@ function base64ToBlob(b64: string, mime: string): Blob {
 }
 
 export default function BirthdayCakeGenerator() {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [theme, setTheme] = useState("");
@@ -64,23 +68,23 @@ export default function BirthdayCakeGenerator() {
       const data = await response.json();
 
       if (!response.ok) {
-        setStatusMessage({ error: data.error || "Failed to generate cake image." });
+        setStatusMessage({ error: t(K + "errorFailed") });
         return;
       }
 
       const b64 = (data.image || "").trim();
       if (!b64) {
-        setStatusMessage({ error: "No image returned. Please try again." });
+        setStatusMessage({ error: t(K + "errorNoImage") });
         return;
       }
 
       setImageData(b64);
-      setStatusMessage({ success: "Your birthday cake is ready!" });
+      setStatusMessage({ success: t(K + "ready") });
       setTimeout(() => {
         imageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 100);
     } catch {
-      setStatusMessage({ error: "Network error. Please try again." });
+      setStatusMessage({ error: t(K + "errorNetwork") });
     } finally {
       setLoading(false);
     }
@@ -99,8 +103,8 @@ export default function BirthdayCakeGenerator() {
     const safeName = name.trim() ? name.trim().replace(/\s+/g, "-") : "birthday-cake";
     const fileName = `${safeName}-birthday-cake.png`;
     const text = name.trim()
-      ? `Happy Birthday ${name.trim()}! 🎂 Generated at https://torensa.com/birthday-cake-generator`
-      : `Happy Birthday! 🎂 Generated at https://torensa.com/birthday-cake-generator`;
+      ? t(K + "shareTextName", { name: name.trim() })
+      : t(K + "shareText");
 
     const file = new File([blob], fileName, { type: "image/png" });
     const canShareFiles =
@@ -119,7 +123,7 @@ export default function BirthdayCakeGenerator() {
 
     downloadBlob(blob, fileName);
     setStatusMessage({
-      success: "Image downloaded — attach it in WhatsApp to share.",
+      success: t(K + "downloaded"),
     });
     window.open(
       `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
@@ -140,21 +144,21 @@ export default function BirthdayCakeGenerator() {
 
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
           <TextField
-            label="Name (optional)"
+            label={t(K + "name")}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Sarah"
+            placeholder={t(K + "namePlaceholder")}
             fullWidth
             inputProps={{ maxLength: 60 }}
           />
           <TextField
-            label="Age (optional)"
+            label={t(K + "age")}
             value={age}
             onChange={(e) => {
               const val = e.target.value.replace(/\D/g, "");
               setAge(val);
             }}
-            placeholder="e.g. 30"
+            placeholder={t(K + "agePlaceholder")}
             fullWidth
             inputProps={{ maxLength: 3, inputMode: "numeric" }}
             sx={{ maxWidth: { sm: 160 } }}
@@ -162,19 +166,19 @@ export default function BirthdayCakeGenerator() {
         </Stack>
 
         <TextField
-          label="Cake theme (optional)"
+          label={t(K + "theme")}
           value={theme}
           onChange={(e) => setTheme(e.target.value)}
-          placeholder='e.g. chocolate, floral, galaxy…'
+          placeholder={t(K + "themePlaceholder")}
           fullWidth
           inputProps={{ maxLength: 100 }}
           helperText={
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mt: 0.5 }}>
-              {CAKE_THEMES.map((t) => (
+              {CAKE_THEMES.map((option) => (
                 <Box
-                  key={t}
+                  key={option}
                   component="span"
-                  onClick={() => setTheme(t)}
+                  onClick={() => setTheme(option)}
                   sx={{
                     cursor: "pointer",
                     fontSize: 12,
@@ -187,7 +191,7 @@ export default function BirthdayCakeGenerator() {
                     userSelect: "none",
                   }}
                 >
-                  {t}
+                  {option}
                 </Box>
               ))}
             </Box>
@@ -196,7 +200,7 @@ export default function BirthdayCakeGenerator() {
 
         <FlexWrapRow>
           <TransparentButton
-            label={loading ? "Generating…" : "Generate Birthday Cake"}
+            label={loading ? t(K + "generating") : t(K + "generate")}
             onClick={handleGenerate}
             disabled={!isValid}
             startIcon={loading ? <CircularProgress size={16} color="inherit" /> : undefined}
@@ -205,8 +209,7 @@ export default function BirthdayCakeGenerator() {
 
         {!loading && !imageData && !statusMessage.error && (
           <Typography variant="caption" color="text.secondary">
-            Optionally enter a name, age, and theme — or leave blank for a surprise cake!
-            Generation takes 10–30 seconds.
+            {t(K + "hint")}
           </Typography>
         )}
 
@@ -214,7 +217,7 @@ export default function BirthdayCakeGenerator() {
           <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", py: 4, gap: 2 }}>
             <CircularProgress />
             <Typography variant="body2" color="text.secondary">
-              Baking your cake… this takes 10–30 seconds
+              {t(K + "baking")}
             </Typography>
           </Box>
         )}
@@ -227,7 +230,7 @@ export default function BirthdayCakeGenerator() {
             <Box
               component="img"
               src={`data:image/png;base64,${imageData}`}
-              alt={name ? `Birthday cake for ${name}` : "Birthday cake"}
+              alt={name ? t(K + "altName", { name }) : t(K + "alt")}
               sx={{
                 maxWidth: "100%",
                 maxHeight: 640,
@@ -237,7 +240,7 @@ export default function BirthdayCakeGenerator() {
             />
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, flexWrap: "wrap", justifyContent: "center" }}>
               <TransparentButton
-                label="Download PNG"
+                label={t(K + "downloadPng")}
                 onClick={handleDownload}
                 startIcon={<DownloadIcon />}
               />
