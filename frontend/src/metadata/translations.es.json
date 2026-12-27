@@ -337,6 +337,33 @@
       "open": "Abrir",
       "usedQuality": "Calidad usada: {{value}}",
       "note": "Las imágenes se comprimen en tu navegador y nunca se suben. Los PNG conservan toda la calidad, por lo que se reducen menos que JPG o WebP."
+    },
+    "backgroundEditor": {
+      "errorNoImage": "Primero elige una imagen.",
+      "errorNoBg": "Elige una imagen de fondo.",
+      "errorRemove": "No se pudo quitar el fondo de esta imagen.",
+      "errorChange": "No se pudo cambiar el fondo de esta imagen.",
+      "successRemove": "Fondo eliminado.",
+      "successChange": "Fondo cambiado.",
+      "errorPng": "No se pudo convertir el resultado a PNG para descargarlo.",
+      "actionRemove": "Quitar fondo",
+      "actionChange": "Cambiar fondo",
+      "resultTransparent": "Resultado (PNG transparente)",
+      "result": "Resultado",
+      "question": "¿Qué quieres hacer?",
+      "modeRemove": "Quitar fondo",
+      "modeColor": "Color sólido",
+      "modeImage": "Imagen propia",
+      "bgColor": "Color de fondo:",
+      "dropBg": "Arrastra una imagen de fondo aquí o toca para elegirla",
+      "dropSubject": "Arrastra la foto aquí o toca para elegirla",
+      "hintSmaller": "Para obtener mejores resultados, usa imágenes más pequeñas.",
+      "input": "Entrada: {{size}}",
+      "output": "Salida: {{size}}",
+      "original": "Original",
+      "noImage": "No hay ninguna imagen seleccionada.",
+      "runHint": "Pulsa «{{action}}» para ver el resultado.",
+      "downloadPng": "Descargar PNG"
     }
   }
 }

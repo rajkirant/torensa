@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
@@ -13,6 +14,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import DownloadIcon from "@mui/icons-material/Download";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.backgroundEditor.";
 
 const ACCEPT_TYPES = ".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp";
 
@@ -60,6 +63,7 @@ function webpToPngBlob(webpBlob: Blob): Promise<Blob> {
 }
 
 export default function ImageBackgroundEditor() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [bgMode, setBgMode] = useState<BgMode>("remove");
   const [bgColor, setBgColor] = useState<string>("#ffffff");
@@ -123,11 +127,11 @@ export default function ImageBackgroundEditor() {
 
   const processBackground = async () => {
     if (!file) {
-      setError("Please select an image first.");
+      setError(t(K + "errorNoImage"));
       return;
     }
     if (bgMode === "image" && !bgFile) {
-      setError("Please select a background image.");
+      setError(t(K + "errorNoBg"));
       return;
     }
 
@@ -158,8 +162,8 @@ export default function ImageBackgroundEditor() {
         });
         setError(
           bgMode === "remove"
-            ? "Unable to remove the background for this image."
-            : "Unable to change the background for this image.",
+            ? t(K + "errorRemove")
+            : t(K + "errorChange"),
         );
         return;
       }
@@ -168,14 +172,14 @@ export default function ImageBackgroundEditor() {
       setResultBlob(blob);
       setSuccess(
         bgMode === "remove"
-          ? "Background removed successfully."
-          : "Background changed successfully.",
+          ? t(K + "successRemove")
+          : t(K + "successChange"),
       );
     } catch {
       setError(
         bgMode === "remove"
-          ? "Unable to remove the background for this image."
-          : "Unable to change the background for this image.",
+          ? t(K + "errorRemove")
+          : t(K + "errorChange"),
       );
     } finally {
       setLoading(false);
@@ -188,7 +192,7 @@ export default function ImageBackgroundEditor() {
       const pngBlob = await webpToPngBlob(resultBlob);
       downloadBlob(pngBlob, outputFileName(file.name, bgMode));
     } catch {
-      setError("Failed to convert to PNG for download.");
+      setError(t(K + "errorPng"));
     }
   };
 
@@ -202,10 +206,10 @@ export default function ImageBackgroundEditor() {
   };
 
   const actionLabel =
-    bgMode === "remove" ? "Remove Background" : "Change Background";
+    bgMode === "remove" ? t(K + "actionRemove") : t(K + "actionChange");
 
   const resultLabel =
-    bgMode === "remove" ? "Result (transparent PNG)" : "Result";
+    bgMode === "remove" ? t(K + "resultTransparent") : t(K + "result");
 
   return (
     <PageContainer maxWidth={900}>
@@ -213,7 +217,7 @@ export default function ImageBackgroundEditor() {
         {/* Mode selector */}
         <Box>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-            What do you want to do?
+            {t(K + "question")}
           </Typography>
           <ToggleButtonGroup
             value={bgMode}
@@ -228,9 +232,9 @@ export default function ImageBackgroundEditor() {
             }}
             size="small"
           >
-            <ToggleButton value="remove">Remove BG</ToggleButton>
-            <ToggleButton value="color">Solid Color BG</ToggleButton>
-            <ToggleButton value="image">Custom Image BG</ToggleButton>
+            <ToggleButton value="remove">{t(K + "modeRemove")}</ToggleButton>
+            <ToggleButton value="color">{t(K + "modeColor")}</ToggleButton>
+            <ToggleButton value="image">{t(K + "modeImage")}</ToggleButton>
           </ToggleButtonGroup>
         </Box>
 
@@ -238,7 +242,7 @@ export default function ImageBackgroundEditor() {
         {bgMode === "color" && (
           <Stack direction="row" alignItems="center" spacing={1.5}>
             <Typography variant="body2" color="text.secondary">
-              Background color:
+              {t(K + "bgColor")}
             </Typography>
             <Box
               component="input"
@@ -276,7 +280,7 @@ export default function ImageBackgroundEditor() {
             label={
               bgFile
                 ? bgFile.name
-                : "Drag & drop a background image here, or tap to browse"
+                : t(K + "dropBg")
             }
           />
         )}
@@ -291,19 +295,19 @@ export default function ImageBackgroundEditor() {
           label={
             file
               ? file.name
-              : "Drag & drop the subject image here, or tap to browse"
+              : t(K + "dropSubject")
           }
         />
         <Typography variant="body2" color="text.secondary">
-          For best results, use smaller images.
+          {t(K + "hintSmaller")}
         </Typography>
 
         {file && (
           <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-            <Chip label={`Input: ${formatBytes(file.size)}`} />
+            <Chip label={t(K + "input", { size: formatBytes(file.size) })} />
             {resultBlob && (
               <Chip
-                label={`Output: ${formatBytes(resultBlob.size)}`}
+                label={t(K + "output", { size: formatBytes(resultBlob.size) })}
                 color="success"
               />
             )}
@@ -317,7 +321,7 @@ export default function ImageBackgroundEditor() {
           >
             {actionLabel}
           </ActionButton>
-          <TransparentButton label="Clear" onClick={clearAll} />
+          <TransparentButton label={t("tools.common.clear")} onClick={clearAll} />
         </Box>
 
         <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
@@ -330,18 +334,18 @@ export default function ImageBackgroundEditor() {
             }}
           >
             <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 700 }}>
-              Original
+              {t(K + "original")}
             </Typography>
             {originalUrl ? (
               <Box
                 component="img"
                 src={originalUrl}
-                alt="Original"
+                alt={t(K + "original")}
                 sx={{ width: "100%", maxHeight: 420, objectFit: "contain" }}
               />
             ) : (
               <Typography variant="body2" color="text.secondary">
-                No image selected.
+                {t(K + "noImage")}
               </Typography>
             )}
           </Box>
@@ -373,7 +377,7 @@ export default function ImageBackgroundEditor() {
               />
             ) : (
               <Typography variant="body2" color="text.secondary">
-                Run {actionLabel.toLowerCase()} to preview output.
+                {t(K + "runHint", { action: actionLabel })}
               </Typography>
             )}
           </Box>
@@ -385,7 +389,7 @@ export default function ImageBackgroundEditor() {
               startIcon={<DownloadIcon />}
               onClick={() => void downloadResult()}
             >
-              Download PNG
+              {t(K + "downloadPng")}
             </ActionButton>
           </Box>
         )}

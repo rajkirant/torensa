@@ -337,6 +337,33 @@
       "open": "Öffnen",
       "usedQuality": "Verwendete Qualität: {{value}}",
       "note": "Die Bilder werden in Ihrem Browser komprimiert und nie hochgeladen. PNG-Dateien behalten die volle Qualität und werden daher weniger kleiner als JPG oder WebP."
+    },
+    "backgroundEditor": {
+      "errorNoImage": "Bitte wählen Sie zuerst ein Bild.",
+      "errorNoBg": "Bitte wählen Sie ein Hintergrundbild.",
+      "errorRemove": "Der Hintergrund dieses Bildes konnte nicht entfernt werden.",
+      "errorChange": "Der Hintergrund dieses Bildes konnte nicht geändert werden.",
+      "successRemove": "Hintergrund entfernt.",
+      "successChange": "Hintergrund geändert.",
+      "errorPng": "Das Ergebnis konnte nicht als PNG zum Herunterladen umgewandelt werden.",
+      "actionRemove": "Hintergrund entfernen",
+      "actionChange": "Hintergrund ändern",
+      "resultTransparent": "Ergebnis (transparentes PNG)",
+      "result": "Ergebnis",
+      "question": "Was möchten Sie tun?",
+      "modeRemove": "Hintergrund entfernen",
+      "modeColor": "Einfarbig",
+      "modeImage": "Eigenes Bild",
+      "bgColor": "Hintergrundfarbe:",
+      "dropBg": "Hintergrundbild hierher ziehen oder tippen, um es auszuwählen",
+      "dropSubject": "Foto hierher ziehen oder tippen, um es auszuwählen",
+      "hintSmaller": "Die besten Ergebnisse erzielen Sie mit kleineren Bildern.",
+      "input": "Eingabe: {{size}}",
+      "output": "Ausgabe: {{size}}",
+      "original": "Original",
+      "noImage": "Kein Bild ausgewählt.",
+      "runHint": "Tippen Sie auf „{{action}}“, um das Ergebnis zu sehen.",
+      "downloadPng": "PNG herunterladen"
     }
   }
 }
