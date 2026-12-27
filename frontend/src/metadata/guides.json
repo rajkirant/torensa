@@ -207,5 +207,724 @@
       { "label": "Microsoft Support: attachment size limits in Outlook", "url": "https://support.microsoft.com/topic/8c698842-b462-4a4c-8d53-5c5dd04f77ef" },
       { "label": "Gmail Help: attachment size limits", "url": "https://support.google.com/mail/answer/6584" }
     ]
+  },
+  {
+    "slug": "transit-visa-rules-by-airport",
+    "title": "Do I Need a Transit Visa? Rules at 18 Major Airports",
+    "h1": "Do I need a transit visa? Layover rules at 18 major airports",
+    "description": "Transit visa rules for changing planes in the UK, Europe, the US, Canada, Australia, Auckland, Dubai, Doha, Singapore and more, with a table for common passports.",
+    "updated": "2026-12-27",
+    "readMinutes": 9,
+    "toolIds": [
+      "transit-visa-checker",
+      "passport-photo-maker"
+    ],
+    "intro": "A cheap flight with a stopover can go wrong at the connecting airport if you don't have the right document for that country. Some countries let almost anyone change planes, while others want a visa or an online authorisation even if you never leave the terminal. This guide explains how transit rules work and what you need at 18 of the busiest connecting airports, including the hubs most used on flights from New Zealand.",
+    "blocks": [
+      {
+        "type": "tool",
+        "toolId": "transit-visa-checker",
+        "text": "Want the answer for your passport? Pick your nationality and connecting airport in our free Transit Visa Checker. It uses the same official rules as this guide."
+      },
+      {
+        "type": "h2",
+        "text": "Airside and landside transit"
+      },
+      {
+        "type": "p",
+        "text": "Most transit visa rules depend on whether you stay **airside**. Airside means you land, walk to your next gate and fly out from the same airport without going through immigration. Your bags are checked through to your final destination."
+      },
+      {
+        "type": "p",
+        "text": "You go **landside** when you pass through immigration. That happens if you collect your bags, check in again for a separate ticket, change airports or terminals that are not connected, or leave the airport on a long layover. Landside, the country's normal entry rules apply, so you may need a visitor visa or an electronic authorisation even if the airside rules let you through."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Book connections on **one ticket** where you can. Separate tickets usually mean collecting bags and going landside.",
+          "Check that both flights use the **same airport**. Dubai DXB and DWC, Istanbul IST and SAW, Bangkok BKK and DMK, and Kuala Lumpur KLIA and KLIA2 are separate.",
+          "The **United States** has no airside transit at all, so every connection counts as an entry."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quick table for common passports"
+      },
+      {
+        "type": "p",
+        "text": "What each passport needs to change planes airside at 18 major hubs. \"Depends\" means the answer turns on your route, other visas you hold or how long you wait, so read that hub's section below."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Connecting in",
+          "New Zealand",
+          "India",
+          "China",
+          "Philippines",
+          "Fiji",
+          "South Africa"
+        ],
+        "rows": [
+          [
+            "United Kingdom",
+            "No visa",
+            "Visa needed",
+            "Visa needed",
+            "No visa",
+            "No visa",
+            "Visa needed"
+          ],
+          [
+            "Germany",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Netherlands",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "France (Paris CDG)",
+            "No visa",
+            "No visa",
+            "No visa",
+            "Visa needed",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Other Schengen",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "United States",
+            "ESTA",
+            "Visa needed",
+            "Visa needed",
+            "Visa needed",
+            "Visa needed",
+            "Visa needed"
+          ],
+          [
+            "Canada",
+            "eTA",
+            "Visa needed",
+            "Depends",
+            "Depends",
+            "Visa needed",
+            "Visa needed"
+          ],
+          [
+            "Australia",
+            "Depends",
+            "Visa needed",
+            "Visa needed",
+            "Depends",
+            "Depends",
+            "Depends"
+          ],
+          [
+            "New Zealand (Auckland)",
+            "No visa",
+            "Visa needed",
+            "NZeTA",
+            "NZeTA",
+            "NZeTA",
+            "Visa needed"
+          ],
+          [
+            "UAE (Dubai, Abu Dhabi)",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Qatar (Doha)",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Singapore",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Hong Kong",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Türkiye (Istanbul)",
+            "No visa",
+            "Depends",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Malaysia (Kuala Lumpur)",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Thailand (Bangkok)",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "China",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ],
+          [
+            "Japan",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa",
+            "No visa"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Auckland has one more rule: anyone flying to or from Australia through Auckland can transit with an NZeTA instead of a transit visa, whatever their nationality."
+      },
+      {
+        "type": "p",
+        "text": "Many exemptions apply too. For example, at the UK and Schengen hubs a valid visa or residence permit from certain countries, such as a US visa, can remove the need for an airport transit visa. Each hub's section lists them."
+      },
+      {
+        "type": "h2",
+        "text": "Rules at each hub"
+      },
+      {
+        "type": "h3",
+        "text": "United Kingdom (London Heathrow, Manchester)"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 71 countries need a Direct Airside Transit Visa (DATV) to change planes here, even if they never leave the airport. Everyone else can connect airside without a transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Airside transit means arriving and leaving by air, with an onward flight from the same airport, without passing UK border control. You can't transit airside to Ireland.",
+          "Visa-free nationalities who stay airside don't need an ETA. If you pass through UK border control, ETA or visa rules for entry apply.",
+          "Passing through UK border control (to change airports or collect bags) needs a Visitor in Transit visa if you're a visa national, or an ETA if you're from an ETA country."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You don't need the airport transit visa if you hold:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A valid visa for Australia, Canada, New Zealand or the USA (or one used in the last 6 months on the same trip)",
+          "A permanent residence permit from Australia, Canada, New Zealand or the USA (including a US green card)",
+          "An EEA or Swiss residence permit, or an EEA or Swiss category D visa",
+          "Diplomatic or service passport holders of some countries"
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Germany (Frankfurt, Munich, Berlin, Düsseldorf, Hamburg)"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 20 countries need a airport transit visa (Schengen type A) to change planes here, even if they never leave the airport. Everyone else can connect airside without a transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+          "Only Frankfurt, Munich, Berlin Brandenburg, Düsseldorf and Hamburg have international transit areas. Jordanians with a visa for Australia, Israel or New Zealand who connect within 12 hours are exempt.",
+          "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You don't need the airport transit visa if you hold:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+          "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+          "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+          "A UK residence permit (a UK visa does not count)",
+          "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Netherlands (Amsterdam Schiphol)"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 26 countries need a airport transit visa (Schengen type A) to change planes here, even if they never leave the airport. Everyone else can connect airside without a transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+          "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You don't need the airport transit visa if you hold:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+          "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+          "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+          "A UK residence permit (a UK visa does not count)",
+          "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "France (Paris Charles de Gaulle)"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 36 countries need a airport transit visa (Schengen type A) to change planes here, even if they never leave the airport. Everyone else can connect airside without a transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+          "Russian citizens only need it when arriving from Armenia, Azerbaijan, Georgia, Ukraine, Belarus, Moldova, Türkiye or Egypt, and Filipino seafarers with a seafarer's ID are exempt. Paris Orly has limited airside connections, so check with your airline.",
+          "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You don't need the airport transit visa if you hold:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+          "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+          "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+          "A UK residence permit (a UK visa does not count)",
+          "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Other Schengen airports (Rome, Madrid, Zurich, Vienna, etc.)"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 12 countries need a airport transit visa (Schengen type A) to change planes here, even if they never leave the airport. Everyone else can connect airside without a transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa.",
+          "This uses the common EU list only. Spain, Italy, Switzerland, Austria and other countries add their own nationalities, so check that country's list too.",
+          "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities)."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You don't need the airport transit visa if you hold:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
+          "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
+          "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
+          "A UK residence permit (a UK visa does not count)",
+          "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "United States (any airport)"
+      },
+      {
+        "type": "p",
+        "text": "There is no airside transit in the US. Every connecting passenger goes through US immigration, so you need what you would need to enter: nothing for US and Canadian citizens, an approved ESTA for Visa Waiver Program countries, and a C-1 transit visa or a B-1/B-2 visitor visa for everyone else."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The US has no airside transit area, so every connecting passenger goes through US immigration, even on a short layover."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Canada (Toronto, Vancouver, Montréal, Calgary)"
+      },
+      {
+        "type": "p",
+        "text": "Canada needs either an eTA or a transit visa from most connecting passengers. Visa-exempt nationalities need an eTA. Others need a free Canadian transit visa for connections of 48 hours or less, with exceptions for some people who hold a US visa or a recent Canadian visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A Canadian transit visa covers connections of 48 hours or less between two international flights."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Australia (Sydney, Melbourne, Brisbane, Perth)"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 69 countries can transit without a visa if their onward flight leaves within 8 hours and they stay in the transit lounge. Everyone else needs a transit visa (subclass 771) or another Australian visa, even just to change planes."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Transit without a visa needs all of these: arrive by air, a confirmed onward flight to a third country within 8 hours, documents for your destination, and staying in the transit lounge without clearing immigration.",
+          "Some Australian airports have limited transit facilities, so you may have to clear immigration and need a visa anyway."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "New Zealand (Auckland)"
+      },
+      {
+        "type": "p",
+        "text": "Travellers from visa waiver and transit visa waiver countries can connect in Auckland without a transit visa, but must get an NZeTA before they fly. Australian citizens need neither. Everyone else needs a New Zealand transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Auckland is the only New Zealand airport where you can transit. You must stay in the transit area for no more than 24 hours.",
+          "Passengers travelling to or from Australia can usually transit with an NZeTA instead of a transit visa."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "United Arab Emirates (Dubai, Abu Dhabi)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed if you stay in the transit area."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Your onward flight must leave from the same airport. Connecting between Dubai International (DXB) and Al Maktoum (DWC) means entering the UAE.",
+          "To leave the airport, you need visa-free entry, a visa on arrival, or a 48 or 96 hour transit visa arranged through a UAE airline."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Qatar (Doha Hamad)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed if you stay in the transit area."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "To leave the airport on a layover, check Visit Qatar: many nationalities enter visa-free, and Qatar Airways passengers can get a transit visa for up to 96 hours."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Singapore (Changi)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed if you stay in the transit area."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "You need your onward boarding pass, or be able to get it at a transfer desk inside the transit area.",
+          "Most low-cost connections, separate tickets and a visit to Jewel mean clearing immigration, where Singapore's entry rules apply."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Hong Kong"
+      },
+      {
+        "type": "p",
+        "text": "Citizens of 31 countries need a Hong Kong visa (needed even for airside transit) to change planes here, even if they never leave the airport. Everyone else can connect airside without a transit visa."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Other nationalities can transit airside without a visa as long as they stay in the airport transit area.",
+          "Leaving the transit area means entering Hong Kong, where Hong Kong's entry rules apply."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You don't need the airport transit visa if you hold:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Diplomatic and official passport holders of some listed countries"
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Türkiye (Istanbul)"
+      },
+      {
+        "type": "p",
+        "text": "Usually no visa if you stay in the transit area. If you're flying on to Mexico, Panama, Colombia or Venezuela through Istanbul Airport, you need a free electronic airport transit visa from evisa.gov.tr before you travel."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Connecting between Istanbul Airport (IST) and Sabiha Gökçen (SAW) means entering Türkiye."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Malaysia (Kuala Lumpur)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed if you stay in the transit area for under 24 hours."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "KLIA (Terminal 1) and KLIA2 are separate. Moving between them, or a self-transfer on AirAsia, means clearing immigration, where Malaysia's entry rules apply."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Thailand (Bangkok)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed if you stay in the transit area for under 12 hours."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Longer layovers, or connecting between Suvarnabhumi (BKK) and Don Mueang (DMK), mean entering Thailand under its entry rules (or a transit visa)."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "China (Beijing, Shanghai, Guangzhou)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed for a direct transit of up to 24 hours, staying in the airport."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The 24-hour rule needs a confirmed onward ticket to a third country or region.",
+          "Citizens of 57 countries can also leave the airport for up to 240 hours (10 days) under the visa-free transit policy, through 65 designated ports."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Japan (Tokyo Narita, Haneda, Osaka)"
+      },
+      {
+        "type": "p",
+        "text": "No visa needed if you stay in the transit area with a same-day connection."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Leaving the airport, even for a few hours, needs a visa unless your nationality is visa-exempt for Japan."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Before you fly"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Check the rules for **every** country you connect in, not just your destination.",
+          "Apply early. ESTA, eTA and NZeTA approvals are usually quick but can take up to 72 hours, and transit visas can take weeks.",
+          "Carry proof of your onward flight and any visa or residence permit that gives you an exemption.",
+          "Ask your airline if you are unsure. Airlines check transit documents at check-in and can refuse boarding."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Rules change. We last checked every hub against official government sources on 22 December 2026, but always confirm with the official source or your airline before you travel."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do I need a transit visa if I don't leave the airport?",
+        "a": "Often not, but it depends on the country and your passport. The UK, Schengen countries and Hong Kong require an airport transit visa from some nationalities even if you stay airside. The US has no airside transit, so you always need to meet its entry rules."
+      },
+      {
+        "q": "Do New Zealanders need anything to connect in the United States?",
+        "a": "Yes. New Zealand is in the US Visa Waiver Program, so New Zealand citizens need an approved ESTA even just to change planes in the US."
+      },
+      {
+        "q": "Do I need an NZeTA to transit through Auckland?",
+        "a": "Travellers from visa waiver and transit visa waiver countries need an NZeTA to transit Auckland. Australian and New Zealand citizens don't. Other nationalities need a New Zealand transit visa, and you can stay in the transit area for up to 24 hours."
+      },
+      {
+        "q": "Is a transit visa needed for a layover in Dubai, Doha or Singapore?",
+        "a": "No, as long as you stay in the transit area and fly on from the same airport. If you want to leave the airport, the country's entry rules apply."
+      },
+      {
+        "q": "What if my two flights are on separate tickets?",
+        "a": "You will usually have to collect your bags and check in again, which means going through immigration. In that case you need whatever the country requires for entry, not just transit."
+      }
+    ],
+    "sources": [
+      {
+        "label": "GOV.UK: UK visa requirements for international carriers",
+        "url": "https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers"
+      },
+      {
+        "label": "GOV.UK: Visa to pass through the UK in transit",
+        "url": "https://www.gov.uk/transit-visa"
+      },
+      {
+        "label": "Federal Foreign Office: Transit at a German airport",
+        "url": "https://www.auswaertiges-amt.de/en/visa-service/buergerservice/faq/33-transit-606710"
+      },
+      {
+        "label": "EU Visa Code Handbook, Annex 7B (national lists)",
+        "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
+      },
+      {
+        "label": "Netherlands Worldwide: Airport transit visa",
+        "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required-transit-netherlands"
+      },
+      {
+        "label": "France-Visas: Airport transit visa",
+        "url": "https://france-visas.gouv.fr/en/airport-transit-visa"
+      },
+      {
+        "label": "US State Department: Transit visa",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/other-visa-categories/transit.html"
+      },
+      {
+        "label": "US State Department: Visa Waiver Program",
+        "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html"
+      },
+      {
+        "label": "IRCC: Transit through Canada",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit.html"
+      },
+      {
+        "label": "IRCC: Entry requirements by country",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html"
+      },
+      {
+        "label": "IRCC: Transit Without Visa Program",
+        "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/without-visa/eligibility.html"
+      },
+      {
+        "label": "Home Affairs: Transit without visa",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771/travellers-eligible-to-transit-without-visa"
+      },
+      {
+        "label": "Home Affairs: Transit visa (subclass 771)",
+        "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771"
+      },
+      {
+        "label": "Immigration NZ: Transit visa",
+        "url": "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/transit-visa"
+      },
+      {
+        "label": "Immigration NZ: Transit visa waiver countries",
+        "url": "https://www.immigration.govt.nz/visit/transiting-through-new-zealand/transit-visa-waiver-countries-and-territories/"
+      },
+      {
+        "label": "UAE Government portal: Transit visa",
+        "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/transit-visa"
+      },
+      {
+        "label": "Visit Qatar: Visas",
+        "url": "https://visitqatar.com/intl-en/plan-your-trip/visas"
+      },
+      {
+        "label": "ICA Singapore: Transiting through Singapore",
+        "url": "https://www.ica.gov.sg/enter-transit-depart/transiting-singapore"
+      },
+      {
+        "label": "Hong Kong Immigration Department: Visit and transit visas",
+        "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
+      },
+      {
+        "label": "Republic of Türkiye e-Visa",
+        "url": "https://www.evisa.gov.tr/en/"
+      },
+      {
+        "label": "Immigration Department of Malaysia",
+        "url": "https://www.imi.gov.my/"
+      },
+      {
+        "label": "Ministry of Foreign Affairs of Thailand: Transit visa",
+        "url": "https://image.mfa.go.th/mfa/0/n3gTFT2TOE/Visa_Requirements/Transit_Visa_(TS).pdf"
+      },
+      {
+        "label": "National Immigration Administration: Visa-free transit policies",
+        "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+      },
+      {
+        "label": "Embassy of Japan: Visa Q&A (transit)",
+        "url": "https://www.hk.emb-japan.go.jp/itpr_en/visa_Q_A.html"
+      }
+    ]
   }
 ]
