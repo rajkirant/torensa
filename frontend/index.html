@@ -70,6 +70,21 @@
           if (crossOrigin) script.crossOrigin = crossOrigin;
           document.head.appendChild(script);
         }
+        // AdSense policy: no ads on screens without publisher content, so the
+        // ad script is skipped on sign-in and account screens, the admin
+        // dashboard, embedded chatbots, auto-generated Scam Trends, donation,
+        // error pages and any page marked noindex.
+        function adsAllowed() {
+          var path = location.pathname.replace(/^\/(de|nl|es|ru)(?=\/|$)/, "");
+          if (
+            /^\/(login|signup|verify-email|dashboard|chatbot|chatbot-plans|cover-letter-tailor|donate|scam-trends|to-do|bulk-email|habit-tracker)(\/|$)/.test(
+              path,
+            )
+          )
+            return false;
+          var robots = document.querySelector('meta[name="robots"]');
+          return !(robots && /noindex/i.test(robots.content || ""));
+        }
         function load() {
           if (loaded) return;
           loaded = true;
@@ -81,10 +96,12 @@
             addScript("https://www.googletagmanager.com/gtag/js?id=GT-MBG4SVRW");
           }
           addScript("https://www.clarity.ms/tag/w5if9va4bm");
-          addScript(
-            "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7466905660040122",
-            "anonymous",
-          );
+          if (adsAllowed()) {
+            addScript(
+              "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7466905660040122",
+              "anonymous",
+            );
+          }
         }
         events.forEach(function (name) {
           addEventListener(name, load, options);
