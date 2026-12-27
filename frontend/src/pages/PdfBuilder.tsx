@@ -47,7 +47,7 @@ const PAGE_SIZES: Record<PageSize, { width: number; height: number; label: strin
   legal:  { width: 816,  height: 1344, label: "Legal" },
 };
 
-const INITIAL_HTML = `<h1 style="text-align:center">Document Title</h1><p>Start typing your document here. Use the toolbar above to apply formatting — bold, italic, underline, lists, alignment, font size, and more.</p><p><br></p>`;
+const INITIAL_HTML = `<h2 style="text-align:center;font-size:2em">Document Title</h2><p>Start typing your document here. Use the toolbar above to apply formatting — bold, italic, underline, lists, alignment, font size, and more.</p><p><br></p>`;
 
 function execFmt(command: string, value?: string) {
   document.execCommand(command, false, value);

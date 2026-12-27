@@ -205,7 +205,7 @@ export default function ImageBackgroundEditor() {
     bgMode === "remove" ? "Remove Background" : "Change Background";
 
   const resultLabel =
-    bgMode === "remove" ? "Result (Transparent WebP)" : "Result";
+    bgMode === "remove" ? "Result (transparent PNG)" : "Result";
 
   return (
     <PageContainer maxWidth={900}>
