@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import JSZip from "jszip";
 
 import Alert from "@mui/material/Alert";
@@ -25,6 +26,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import ProgressStatusBlock from "../components/tools/ProgressStatusBlock";
 import downloadBlob from "../utils/downloadBlob";
 import supportsCanvasMime from "../utils/supportsCanvasMime";
+
+const K = "tools.imageCompressor.";
 
 type OutputFormat = "image/jpeg" | "image/webp" | "image/png";
 
@@ -219,6 +222,7 @@ async function encodeWithSpec(
 }
 
 export default function ImageCompressor() {
+  const { t } = useTranslation();
   const [files, setFiles] = useState<File[]>([]);
   const [results, setResults] = useState<ResultItem[]>([]);
   const [busy, setBusy] = useState(false);
@@ -302,11 +306,9 @@ export default function ImageCompressor() {
 
     try {
       if (files.length === 0)
-        throw new Error("Please select at least one image.");
+        throw new Error(t(K + "errorNone"));
       if (files.length > 50)
-        throw new Error(
-          "Please compress 50 images or fewer at a time (browser memory safety).",
-        );
+        throw new Error(t(K + "errorTooMany"));
 
       const out: ResultItem[] = [];
 
@@ -317,9 +319,7 @@ export default function ImageCompressor() {
           ? spec.chooseFormat.format
           : normalizeOutputFormat(file.type);
         if (!supportsCanvasMime(outputMime)) {
-          throw new Error(
-            `${outputMime} export is not supported by this browser.`,
-          );
+          throw new Error(t(K + "errorFormat", { format: outputMime }));
         }
 
         const effectiveSpec: CompressSpec =
@@ -354,7 +354,7 @@ export default function ImageCompressor() {
 
       setResults(out);
     } catch (e: any) {
-      setError(e?.message ?? "Compression failed");
+      setError(e?.message ?? t(K + "errorFailed"));
     } finally {
       setBusy(false);
     }
@@ -401,25 +401,26 @@ export default function ImageCompressor() {
           >
             <Chip
               sx={{ width: { xs: "100%", sm: "auto" } }}
-              label={`${files.length} selected`}
+              label={t(K + "selected", { count: files.length })}
             />
             <Chip
               sx={{ width: { xs: "100%", sm: "auto" } }}
-              label={`Total: ${formatBytes(totalBefore)}`}
+              label={t(K + "total", { size: formatBytes(totalBefore) })}
             />
             <Chip
               sx={{ width: { xs: "100%", sm: "auto" } }}
-              label={`After: ${formatBytes(totalAfter)}`}
+              label={t(K + "after", { size: formatBytes(totalAfter) })}
             />
             <Chip
               sx={{ width: { xs: "100%", sm: "auto" } }}
               color={savingsPct > 0 ? "success" : "default"}
               label={
                 totalBefore > 0
-                  ? `Saved: ${formatBytes(
-                      Math.max(0, totalBefore - totalAfter),
-                    )} (${savingsPct.toFixed(1)}%)`
-                  : "Saved: —"
+                  ? t(K + "saved", {
+                      size: formatBytes(Math.max(0, totalBefore - totalAfter)),
+                      pct: savingsPct.toFixed(1),
+                    })
+                  : t(K + "savedNone")
               }
             />
           </Box>
@@ -440,11 +441,11 @@ export default function ImageCompressor() {
             variant="h6"
             sx={{ fontWeight: 700, whiteSpace: "nowrap" }}
           >
-            1) Upload
+            {t(K + "stepUpload")}
           </Typography>
 
           <TransparentButton
-            label="Clear"
+            label={t("tools.common.clear")}
             startIcon={<DeleteIcon />}
             onClick={clearAll}
             disabled={busy || (files.length === 0 && results.length === 0)}
@@ -459,7 +460,7 @@ export default function ImageCompressor() {
           onClear={clearAll}
           clearDisabled={busy || (files.length === 0 && results.length === 0)}
           fileType="image"
-          label="Drag & drop images here, or tap to browse"
+          label={t(K + "dropImages")}
         />
       </Stack>
 
@@ -470,7 +471,7 @@ export default function ImageCompressor() {
         <>
           <Stack spacing={1.5}>
             <Typography variant="h6" sx={{ fontWeight: 700 }}>
-              Selected images
+              {t(K + "selectedImages")}
             </Typography>
 
             <Grid container spacing={2}>
@@ -529,7 +530,7 @@ export default function ImageCompressor() {
       {/* 2) Choose output */}
       <Stack spacing={1.75}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          2) Choose output
+          {t(K + "stepOutput")}
         </Typography>
 
         {/* Quality */}
@@ -540,13 +541,13 @@ export default function ImageCompressor() {
             alignItems="center"
           >
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Quality
+              {t(K + "quality")}
             </Typography>
             <Chip
               size="small"
               label={
                 spec.target.enabled
-                  ? "Disabled (Target size)"
+                  ? t(K + "qualityDisabled")
                   : `${Math.round(spec.quality * 100)}`
               }
             />
@@ -567,8 +568,7 @@ export default function ImageCompressor() {
 
           {!spec.chooseFormat.enabled && (
             <Typography variant="caption" color="text.secondary">
-              Output format defaults to the original file type (e.g., JPG stays
-              JPG). Note: PNG ignores quality.
+              {t(K + "formatHint")}
             </Typography>
           )}
         </Stack>
@@ -581,7 +581,7 @@ export default function ImageCompressor() {
       {/* 3) Compress & download */}
       <Stack spacing={1.5}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          3) Compress & download
+          {t(K + "stepCompress")}
         </Typography>
 
         <Box
@@ -599,7 +599,7 @@ export default function ImageCompressor() {
             onClick={compressAll}
             disabled={busy || files.length === 0}
           >
-            {busy ? "Compressing..." : "Compress"}
+            {busy ? t(K + "compressing") : t(K + "compress")}
           </ActionButton>
 
           <ActionButton
@@ -624,16 +624,16 @@ export default function ImageCompressor() {
       {/* Results */}
       <Stack spacing={1.5}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          Results
+          {t(K + "results")}
         </Typography>
 
         {results.length === 0 ? (
           <Box sx={{ py: 4, textAlign: "center", color: "text.secondary" }}>
             <Typography sx={{ fontWeight: 650 }}>
-              No compressed images yet.
+              {t(K + "noResults")}
             </Typography>
             <Typography variant="body2" sx={{ mt: 1 }}>
-              Upload images above, then press <b>Compress</b>.
+              {t(K + "noResultsHint")}
             </Typography>
           </Box>
         ) : (
@@ -681,17 +681,17 @@ export default function ImageCompressor() {
                       >
                         <Chip
                           size="small"
-                          label={`Before ${formatBytes(r.file.size)}`}
+                          label={t(K + "before", { size: formatBytes(r.file.size) })}
                         />
                         <Chip
                           size="small"
-                          label={`After ${formatBytes(r.outputBlob.size)}`}
+                          label={t(K + "afterItem", { size: formatBytes(r.outputBlob.size) })}
                         />
                         <Chip size="small" label={`${r.width}×${r.height}`} />
                         <Chip
                           size="small"
                           color={pct > 0 ? "success" : "default"}
-                          label={`Saved ${pct.toFixed(1)}%`}
+                          label={t(K + "savedItem", { pct: pct.toFixed(1) })}
                         />
                         <Chip
                           size="small"
@@ -713,16 +713,16 @@ export default function ImageCompressor() {
                             downloadBlob(r.outputBlob, r.outputName)
                           }
                         >
-                          Download
+                          {t("tools.common.download")}
                         </ActionButton>
 
-                        <Tooltip title="Open file in a new tab">
+                        <Tooltip title={t(K + "openTab")}>
                           <IconButton
                             component="a"
                             href={r.outputUrl}
                             target="_blank"
                             rel="noreferrer"
-                            aria-label="Open"
+                            aria-label={t(K + "open")}
                           >
                             ↗
                           </IconButton>
@@ -735,7 +735,7 @@ export default function ImageCompressor() {
                           color="text.secondary"
                           sx={{ display: "block", mt: 1 }}
                         >
-                          Used quality: {Math.round(r.usedQuality * 100)}
+                          {t(K + "usedQuality", { value: Math.round(r.usedQuality * 100) })}
                         </Typography>
                       )}
                     </CardContent>
@@ -747,9 +747,7 @@ export default function ImageCompressor() {
         )}
 
         <Typography variant="caption" color="text.secondary">
-          Note: This client-only version uses Canvas encoding. PNG “true
-          compression” (palette/quantization) and universal AVIF export can be
-          added later using WASM codecs (still no backend).
+          {t(K + "note")}
         </Typography>
       </Stack>
     </PageContainer>

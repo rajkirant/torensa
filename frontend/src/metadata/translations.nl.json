@@ -305,6 +305,38 @@
       "outputSize": "Bestandsgrootte: {{size}}",
       "updating": "Voorbeeld wordt bijgewerkt…",
       "previewHint": "Het voorbeeld verschijnt automatisch zodra je een afbeelding kiest."
+    },
+    "imageCompressor": {
+      "errorNone": "Kies minstens één afbeelding.",
+      "errorTooMany": "Comprimeer maximaal 50 afbeeldingen tegelijk.",
+      "errorFormat": "Deze browser kan {{format}} niet exporteren.",
+      "errorFailed": "Comprimeren is mislukt.",
+      "selected_one": "{{count}} gekozen",
+      "selected_other": "{{count}} gekozen",
+      "total": "Totaal: {{size}}",
+      "after": "Daarna: {{size}}",
+      "saved": "Bespaard: {{size}} ({{pct}}%)",
+      "savedNone": "Bespaard: nog niets",
+      "stepUpload": "1) Uploaden",
+      "dropImages": "Sleep afbeeldingen hierheen of tik om te bladeren",
+      "selectedImages": "Gekozen afbeeldingen",
+      "stepOutput": "2) Kies de uitvoer",
+      "quality": "Kwaliteit",
+      "qualityDisabled": "Uit (doelgrootte)",
+      "formatHint": "Het bestandstype blijft hetzelfde, dus een JPG blijft een JPG. Bij PNG doet de kwaliteitsinstelling niets.",
+      "stepCompress": "3) Comprimeren en downloaden",
+      "compressing": "Bezig met comprimeren…",
+      "compress": "Comprimeren",
+      "results": "Resultaten",
+      "noResults": "Nog geen gecomprimeerde afbeeldingen.",
+      "noResultsHint": "Upload hierboven afbeeldingen en tik op Comprimeren.",
+      "before": "Voor {{size}}",
+      "afterItem": "Na {{size}}",
+      "savedItem": "{{pct}}% bespaard",
+      "openTab": "Bestand openen in een nieuw tabblad",
+      "open": "Openen",
+      "usedQuality": "Gebruikte kwaliteit: {{value}}",
+      "note": "Afbeeldingen worden in je browser gecomprimeerd en nooit geüpload. PNG-bestanden behouden de volledige kwaliteit en worden daardoor minder klein dan JPG of WebP."
     }
   }
 }
