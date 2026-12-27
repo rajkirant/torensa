@@ -337,6 +337,33 @@
       "open": "Openen",
       "usedQuality": "Gebruikte kwaliteit: {{value}}",
       "note": "Afbeeldingen worden in je browser gecomprimeerd en nooit geüpload. PNG-bestanden behouden de volledige kwaliteit en worden daardoor minder klein dan JPG of WebP."
+    },
+    "backgroundEditor": {
+      "errorNoImage": "Kies eerst een afbeelding.",
+      "errorNoBg": "Kies een achtergrondafbeelding.",
+      "errorRemove": "De achtergrond van deze afbeelding kon niet worden verwijderd.",
+      "errorChange": "De achtergrond van deze afbeelding kon niet worden gewijzigd.",
+      "successRemove": "Achtergrond verwijderd.",
+      "successChange": "Achtergrond gewijzigd.",
+      "errorPng": "Het resultaat kon niet naar PNG worden omgezet om te downloaden.",
+      "actionRemove": "Achtergrond verwijderen",
+      "actionChange": "Achtergrond wijzigen",
+      "resultTransparent": "Resultaat (transparante PNG)",
+      "result": "Resultaat",
+      "question": "Wat wil je doen?",
+      "modeRemove": "Achtergrond verwijderen",
+      "modeColor": "Effen kleur",
+      "modeImage": "Eigen afbeelding",
+      "bgColor": "Achtergrondkleur:",
+      "dropBg": "Sleep een achtergrondafbeelding hierheen of tik om te bladeren",
+      "dropSubject": "Sleep de foto hierheen of tik om te bladeren",
+      "hintSmaller": "Gebruik kleinere afbeeldingen voor het beste resultaat.",
+      "input": "Invoer: {{size}}",
+      "output": "Uitvoer: {{size}}",
+      "original": "Origineel",
+      "noImage": "Geen afbeelding gekozen.",
+      "runHint": "Tik op \"{{action}}\" om het resultaat te zien.",
+      "downloadPng": "PNG downloaden"
     }
   }
 }
