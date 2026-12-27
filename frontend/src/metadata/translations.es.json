@@ -305,6 +305,38 @@
       "outputSize": "Tamaño del archivo: {{size}}",
       "updating": "Actualizando la vista previa…",
       "previewHint": "La vista previa aparece automáticamente al elegir una imagen."
+    },
+    "imageCompressor": {
+      "errorNone": "Elige al menos una imagen.",
+      "errorTooMany": "Comprime 50 imágenes o menos a la vez.",
+      "errorFormat": "Este navegador no puede exportar {{format}}.",
+      "errorFailed": "No se pudo comprimir.",
+      "selected_one": "{{count}} seleccionada",
+      "selected_other": "{{count}} seleccionadas",
+      "total": "Total: {{size}}",
+      "after": "Después: {{size}}",
+      "saved": "Ahorro: {{size}} ({{pct}} %)",
+      "savedNone": "Ahorro: aún nada",
+      "stepUpload": "1) Subir",
+      "dropImages": "Arrastra imágenes aquí o toca para elegirlas",
+      "selectedImages": "Imágenes seleccionadas",
+      "stepOutput": "2) Elige la salida",
+      "quality": "Calidad",
+      "qualityDisabled": "Desactivada (tamaño objetivo)",
+      "formatHint": "El formato se mantiene, así que un JPG sigue siendo JPG. En PNG el ajuste de calidad no tiene efecto.",
+      "stepCompress": "3) Comprimir y descargar",
+      "compressing": "Comprimiendo…",
+      "compress": "Comprimir",
+      "results": "Resultados",
+      "noResults": "Aún no hay imágenes comprimidas.",
+      "noResultsHint": "Sube imágenes arriba y pulsa Comprimir.",
+      "before": "Antes {{size}}",
+      "afterItem": "Después {{size}}",
+      "savedItem": "{{pct}} % menos",
+      "openTab": "Abrir el archivo en una pestaña nueva",
+      "open": "Abrir",
+      "usedQuality": "Calidad usada: {{value}}",
+      "note": "Las imágenes se comprimen en tu navegador y nunca se suben. Los PNG conservan toda la calidad, por lo que se reducen menos que JPG o WebP."
     }
   }
 }
