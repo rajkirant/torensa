@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { PDFDocument } from "pdf-lib";
@@ -18,6 +19,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.pdfCompressor.";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -94,6 +97,7 @@ async function compressAsImages(
 }
 
 export default function PdfCompressor() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [level, setLevel] = useState<Level>("medium");
   const [busy, setBusy] = useState(false);
@@ -109,7 +113,7 @@ export default function PdfCompressor() {
     setSuccess("");
     if (!f) return;
     if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") {
-      setError("Please choose a PDF file.");
+      setError(t(K + "errorNotPdf"));
       return;
     }
     setFile(f);
@@ -133,21 +137,19 @@ export default function PdfCompressor() {
       const blob = new Blob([out as BlobPart], { type: "application/pdf" });
       setResult(blob);
       if (blob.size >= file.size) {
-        setSuccess(
-          "This PDF is already well compressed. The new file is not smaller, so keep your original or try a stronger level.",
-        );
+        setSuccess(t(K + "notSmaller"));
       } else {
         const saved = Math.round((1 - blob.size / file.size) * 100);
         setSuccess(
-          `Done. ${formatBytes(file.size)} to ${formatBytes(blob.size)} (${saved}% smaller).`,
+          t(K + "done", { before: formatBytes(file.size), after: formatBytes(blob.size), saved }),
         );
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
       setError(
         /password|encrypt/i.test(msg)
-          ? "This PDF is password protected. Remove the password first, then try again."
-          : `Could not compress this PDF. ${msg}`,
+          ? t(K + "errorPassword")
+          : t(K + "errorFailed"),
       );
     } finally {
       setBusy(false);
@@ -169,7 +171,7 @@ export default function PdfCompressor() {
           }}
           clearDisabled={!file || busy}
           fileType="pdf"
-          label="Drop a PDF here or click to choose"
+          label={t(K + "drop")}
         />
 
         {file && (
@@ -183,7 +185,7 @@ export default function PdfCompressor() {
 
         <Box>
           <Typography variant="subtitle2" sx={{ mb: 1 }}>
-            Compression level
+            {t(K + "level")}
           </Typography>
           <ToggleButtonGroup
             exclusive
@@ -193,10 +195,10 @@ export default function PdfCompressor() {
             disabled={busy}
             sx={{ flexWrap: "wrap" }}
           >
-            <ToggleButton value="lossless">Lossless</ToggleButton>
-            <ToggleButton value="light">Light</ToggleButton>
-            <ToggleButton value="medium">Medium</ToggleButton>
-            <ToggleButton value="strong">Strong</ToggleButton>
+            <ToggleButton value="lossless">{t(K + "level_lossless")}</ToggleButton>
+            <ToggleButton value="light">{t(K + "level_light")}</ToggleButton>
+            <ToggleButton value="medium">{t(K + "level_medium")}</ToggleButton>
+            <ToggleButton value="strong">{t(K + "level_strong")}</ToggleButton>
           </ToggleButtonGroup>
           <Typography
             variant="caption"
@@ -204,8 +206,8 @@ export default function PdfCompressor() {
             sx={{ display: "block", mt: 1 }}
           >
             {level === "lossless"
-              ? "Rewrites the file structure only. Text stays selectable and nothing loses quality, but savings are usually small."
-              : `Turns each page into a JPEG image at ${LEVELS[level].dpi} DPI. Best for scans and photo heavy PDFs. Text will no longer be selectable.`}
+              ? t(K + "losslessHint")
+              : t(K + "imageHint", { dpi: LEVELS[level].dpi })}
           </Typography>
         </Box>
 
@@ -216,7 +218,7 @@ export default function PdfCompressor() {
             loading={busy}
             startIcon={<CompressIcon />}
           >
-            Compress PDF
+            {t(K + "compress")}
           </ActionButton>
           {result && file && (
             <ActionButton
@@ -225,7 +227,7 @@ export default function PdfCompressor() {
               }
               startIcon={<DownloadIcon />}
             >
-              Download ({formatBytes(result.size)})
+              {t(K + "download", { size: formatBytes(result.size) })}
             </ActionButton>
           )}
         </Stack>
@@ -237,7 +239,7 @@ export default function PdfCompressor() {
               value={(progress.done / progress.total) * 100}
             />
             <Typography variant="caption" color="text.secondary">
-              Page {progress.done} of {progress.total}
+              {t(K + "progress", { done: progress.done, total: progress.total })}
             </Typography>
           </Box>
         )}
@@ -245,7 +247,7 @@ export default function PdfCompressor() {
         <ToolStatusAlerts error={error} success={success} />
 
         <Typography variant="body2" color="text.secondary">
-          Your PDF never leaves your device. Everything runs in your browser.
+          {t(K + "privacy")}
         </Typography>
       </Stack>
     </PageContainer>

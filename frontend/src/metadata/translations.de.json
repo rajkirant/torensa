@@ -386,6 +386,25 @@
       "altName": "Geburtstagstorte für {{name}}",
       "alt": "Geburtstagstorte",
       "downloadPng": "PNG herunterladen"
+    },
+    "pdfCompressor": {
+      "errorNotPdf": "Bitte wählen Sie eine PDF-Datei.",
+      "notSmaller": "Dieses PDF ist bereits gut komprimiert. Die neue Datei ist nicht kleiner, behalten Sie also das Original oder wählen Sie eine stärkere Stufe.",
+      "done": "Fertig. {{before}} auf {{after}} ({{saved}} % kleiner).",
+      "errorPassword": "Dieses PDF ist passwortgeschützt. Entfernen Sie zuerst das Passwort und versuchen Sie es dann erneut.",
+      "errorFailed": "Dieses PDF konnte nicht komprimiert werden.",
+      "drop": "PDF hierher ziehen oder tippen, um es auszuwählen",
+      "level": "Komprimierungsstufe",
+      "level_lossless": "Verlustfrei",
+      "level_light": "Leicht",
+      "level_medium": "Mittel",
+      "level_strong": "Stark",
+      "losslessHint": "Nur die Dateistruktur wird neu geschrieben. Text bleibt markierbar und nichts verliert an Qualität, die Ersparnis ist aber meist gering.",
+      "imageHint": "Jede Seite wird zu einem JPEG-Bild mit {{dpi}} DPI. Am besten für Scans und PDFs mit vielen Fotos. Der Text ist danach nicht mehr markierbar.",
+      "compress": "PDF komprimieren",
+      "download": "Herunterladen ({{size}})",
+      "progress": "Seite {{done}} von {{total}}",
+      "privacy": "Ihr PDF verlässt nie Ihr Gerät. Alles läuft in Ihrem Browser."
     }
   }
 }

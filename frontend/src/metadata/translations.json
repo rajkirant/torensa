@@ -386,6 +386,25 @@
       "altName": "Birthday cake for {{name}}",
       "alt": "Birthday cake",
       "downloadPng": "Download PNG"
+    },
+    "pdfCompressor": {
+      "errorNotPdf": "Please choose a PDF file.",
+      "notSmaller": "This PDF is already well compressed. The new file is not smaller, so keep your original or try a stronger level.",
+      "done": "Done. {{before}} to {{after}} ({{saved}}% smaller).",
+      "errorPassword": "This PDF is password protected. Remove the password first, then try again.",
+      "errorFailed": "Could not compress this PDF.",
+      "drop": "Drop a PDF here or tap to choose",
+      "level": "Compression level",
+      "level_lossless": "Lossless",
+      "level_light": "Light",
+      "level_medium": "Medium",
+      "level_strong": "Strong",
+      "losslessHint": "Rewrites the file structure only. Text stays selectable and nothing loses quality, but savings are usually small.",
+      "imageHint": "Turns each page into a JPEG image at {{dpi}} DPI. Best for scans and photo-heavy PDFs. Text will no longer be selectable.",
+      "compress": "Compress PDF",
+      "download": "Download ({{size}})",
+      "progress": "Page {{done}} of {{total}}",
+      "privacy": "Your PDF never leaves your device. Everything runs in your browser."
     }
   }
 }
