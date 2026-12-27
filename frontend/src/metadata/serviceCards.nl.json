@@ -537,6 +537,83 @@
     ]
   },
   {
+    "id": "pdf-to-image",
+    "useCases": [
+      "Een PDF-pagina als afbeelding op sociale media delen.",
+      "Dia's van een PDF-presentatie opslaan als PNG of JPEG.",
+      "Een PDF-pagina als afbeelding in een document of dia plaatsen.",
+      "Miniaturen van een document maken."
+    ],
+    "tips": [
+      "2x is een goede resolutie voor schermen. Kies 3x of 4x om af te drukken.",
+      "PNG behoudt de kwaliteit, JPEG is kleiner en WebP zit daartussen.",
+      "Typ pagina's als 1-3,5 om alleen die om te zetten.",
+      "Kies je meerdere pagina's, dan download je ze samen als ZIP."
+    ],
+    "limits": [
+      "PDF's met een wachtwoord worden niet ondersteund.",
+      "Hoge resoluties bij lange documenten kunnen langer duren."
+    ],
+    "privacy": "De PDF wordt in je browser weergegeven. Er verlaat niets je apparaat.",
+    "component": "PdfToImage",
+    "name": "PDF naar afbeelding",
+    "title": "PDF naar afbeelding omzetten: PNG, JPEG of WebP",
+    "description": "Zet PDF-pagina's lokaal in je browser om naar PNG-, JPEG- of WebP-afbeeldingen. Kies paginabereik, resolutie en kwaliteit zonder bestanden te uploaden.",
+    "path": "/pdf-to-image",
+    "ctaLabel": "PDF omzetten",
+    "offlineEnabled": true,
+    "authRequired": false,
+    "detailedDescription": "Upload een PDF en zet de gekozen pagina's om naar afbeeldingsbestanden. Kies PNG, JPEG of WebP en een resolutie van 1x tot 4x, en download één afbeelding of een ZIP met alle pagina's. Alles draait met PDF.js op je eigen apparaat, zonder upload.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf",
+      "afbeelding",
+      "png",
+      "jpeg",
+      "webp",
+      "omzetten",
+      "pdf naar jpg",
+      "pdf naar afbeelding"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Klik op het uploadgebied of sleep de PDF die je wilt omzetten.",
+      "Vul het paginabereik in dat je wilt omzetten (bijvoorbeeld 1-3,5,8-10) of laat de standaardwaarde staan om alle pagina's om te zetten.",
+      "Kies een uitvoerformaat: PNG (verliesvrij), JPEG (kleinere bestanden) of WebP.",
+      "Kies een resolutie van 1x tot 4x. Hogere waarden geven scherpere afbeeldingen en grotere bestanden.",
+      "Bij JPEG en WebP kun je de kwaliteitsschuif aanpassen.",
+      "Klik op Omzetten om de pagina's in je browser weer te geven.",
+      "Download één afbeelding, of een ZIP-bestand als je meerdere pagina's kiest."
+    ],
+    "faqs": [
+      {
+        "q": "Wordt mijn PDF naar een server geüpload?",
+        "a": "Nee. De PDF wordt volledig in je browser weergegeven met PDF.js van Mozilla. Er verlaat geen inhoud je apparaat."
+      },
+      {
+        "q": "Welke afbeeldingsformaten worden ondersteund?",
+        "a": "PNG, JPEG en WebP. PNG is verliesvrij en ondersteunt transparantie, JPEG geeft kleinere bestanden en WebP combineert goede kwaliteit met een klein formaat."
+      },
+      {
+        "q": "Wat doet de resolutie-instelling?",
+        "a": "De resolutie is een veelvoud van het oorspronkelijke paginaformaat van de PDF (ongeveer 72 DPI bij 1x). 2x, ongeveer 144 DPI, is een goede standaard voor schermen; 3x of 4x is geschikt om af te drukken."
+      },
+      {
+        "q": "Kan ik alleen bepaalde pagina's omzetten?",
+        "a": "Ja. Vul paginabereiken en losse paginanummers in, gescheiden door komma's, bijvoorbeeld 1-3,5,8-10."
+      },
+      {
+        "q": "Wat gebeurt er als ik meerdere pagina's kies?",
+        "a": "Elke gekozen pagina wordt een eigen afbeeldingsbestand, en alle afbeeldingen worden in één ZIP verpakt zodat je ze in één keer downloadt."
+      },
+      {
+        "q": "Kan ik een PDF met een wachtwoord omzetten?",
+        "a": "PDF's met een wachtwoord worden niet ondersteund. Verwijder het wachtwoord eerst met een andere tool."
+      }
+    ]
+  },
+  {
     "id": "image-crop-tool",
     "useCases": [
       "Een foto bijsnijden voor een profielfoto, website of webshop.",

@@ -766,6 +766,83 @@
     ]
   },
   {
+    "id": "pdf-to-image",
+    "useCases": [
+      "Eine PDF-Seite als Bild in sozialen Netzwerken teilen.",
+      "Folien einer PDF-Präsentation als PNG oder JPEG speichern.",
+      "Eine PDF-Seite als Bild in ein Dokument oder eine Folie einfügen.",
+      "Vorschaubilder für ein Dokument erstellen."
+    ],
+    "tips": [
+      "2x ist eine gute Auflösung für Bildschirme. Für den Druck 3x oder 4x wählen.",
+      "PNG behält die volle Qualität, JPEG ist kleiner und WebP liegt dazwischen.",
+      "Geben Sie Seiten wie 1-3,5 ein, um nur diese umzuwandeln.",
+      "Bei mehreren Seiten werden alle Bilder zusammen als ZIP heruntergeladen."
+    ],
+    "limits": [
+      "Passwortgeschützte PDFs werden nicht unterstützt.",
+      "Hohe Auflösungen bei langen Dokumenten können länger dauern."
+    ],
+    "privacy": "Das PDF wird in Ihrem Browser gerendert. Nichts verlässt Ihr Gerät.",
+    "component": "PdfToImage",
+    "name": "PDF in Bild",
+    "title": "PDF in Bild umwandeln: PNG, JPEG oder WebP",
+    "description": "Wandeln Sie PDF-Seiten lokal im Browser in PNG-, JPEG- oder WebP-Bilder um. Seitenbereich, Auflösung und Qualität wählen, ohne Dateien hochzuladen.",
+    "path": "/pdf-to-image",
+    "ctaLabel": "PDF umwandeln",
+    "offlineEnabled": true,
+    "authRequired": false,
+    "detailedDescription": "Laden Sie ein PDF hoch und rendern Sie die gewählten Seiten als Bilddateien. Wählen Sie PNG, JPEG oder WebP und eine Auflösung von 1x bis 4x, und laden Sie ein einzelnes Bild oder ein ZIP mit allen Seiten herunter. Alles läuft mit PDF.js auf Ihrem Gerät, ohne Upload.",
+    "categoryId": "documents",
+    "keywords": [
+      "pdf",
+      "bild",
+      "png",
+      "jpeg",
+      "webp",
+      "umwandeln",
+      "pdf in bild",
+      "pdf in jpg"
+    ],
+    "isActive": true,
+    "advancedOptionsEnabled": false,
+    "howTo": [
+      "Klicken Sie auf den Upload-Bereich oder ziehen Sie das PDF hinein, das Sie umwandeln möchten.",
+      "Geben Sie den gewünschten Seitenbereich ein (zum Beispiel 1-3,5,8-10) oder lassen Sie den Standardwert, um alle Seiten umzuwandeln.",
+      "Wählen Sie ein Ausgabeformat: PNG (verlustfrei), JPEG (kleinere Dateien) oder WebP.",
+      "Wählen Sie eine Auflösung von 1x bis 4x. Höhere Werte ergeben schärfere Bilder und größere Dateien.",
+      "Bei JPEG und WebP können Sie den Qualitätsregler anpassen.",
+      "Klicken Sie auf Umwandeln, um die Seiten im Browser zu rendern.",
+      "Laden Sie ein einzelnes Bild herunter oder, bei mehreren Seiten, ein ZIP-Archiv."
+    ],
+    "faqs": [
+      {
+        "q": "Wird mein PDF auf einen Server hochgeladen?",
+        "a": "Nein. Das PDF wird vollständig in Ihrem Browser mit PDF.js von Mozilla gerendert. Kein Inhalt verlässt Ihr Gerät."
+      },
+      {
+        "q": "Welche Bildformate werden unterstützt?",
+        "a": "PNG, JPEG und WebP. PNG ist verlustfrei und unterstützt Transparenz, JPEG erzeugt kleinere Dateien und WebP verbindet gute Qualität mit kleiner Dateigröße."
+      },
+      {
+        "q": "Wie wirkt sich die Auflösung auf das Ergebnis aus?",
+        "a": "Die Auflösung ist ein Vielfaches der ursprünglichen Seitengröße des PDFs (etwa 72 DPI bei 1x). 2x, also etwa 144 DPI, ist ein guter Standard für Bildschirme; 3x oder 4x eignen sich für den Druck."
+      },
+      {
+        "q": "Kann ich nur bestimmte Seiten umwandeln?",
+        "a": "Ja. Geben Sie Seitenbereiche und einzelne Seiten durch Kommas getrennt ein, zum Beispiel 1-3,5,8-10."
+      },
+      {
+        "q": "Was passiert, wenn ich mehrere Seiten auswähle?",
+        "a": "Jede ausgewählte Seite wird als eigene Bilddatei gerendert, und alle Bilder werden zu einem ZIP für einen einzigen Download zusammengefasst."
+      },
+      {
+        "q": "Kann ich ein passwortgeschütztes PDF umwandeln?",
+        "a": "Passwortgeschützte PDFs werden nicht unterstützt. Entfernen Sie das Passwort zuerst mit einem anderen Tool."
+      }
+    ]
+  },
+  {
     "id": "image-crop-tool",
     "component": "ImageCropTool",
     "name": "Bild-Zuschneide-Tool",
