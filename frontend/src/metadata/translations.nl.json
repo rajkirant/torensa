@@ -42,7 +42,9 @@
     "privacy": "Privacy",
     "faqs": "Veelgestelde vragen",
     "back": "Terug",
-    "relatedTools": "Vergelijkbare tools"
+    "relatedTools": "Vergelijkbare tools",
+    "offlineReady": "Werkt offline",
+    "aiPowered": "Met AI"
   },
   "notFound": {
     "title": "Pagina niet gevonden",

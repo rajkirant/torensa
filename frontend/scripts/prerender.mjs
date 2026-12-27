@@ -657,8 +657,8 @@ function toolMain(lang, card) {
     card.advancedOptionsEnabled
       ? `<span class="pr-adv" aria-hidden="true"><i></i>${escapeHtml(t(lang, "tool.showAdvanced"))}</span>`
       : "",
-    card.offlineEnabled ? `<span class="pr-tag pr-tag-ok">Offline-ready</span>` : "",
-    card.aiPowered ? `<span class="pr-tag pr-tag-ai">AI-powered</span>` : "",
+    card.offlineEnabled ? `<span class="pr-tag pr-tag-ok">${escapeHtml(t(lang, "tool.offlineReady"))}</span>` : "",
+    card.aiPowered ? `<span class="pr-tag pr-tag-ai">${escapeHtml(t(lang, "tool.aiPowered"))}</span>` : "",
   ].join("");
   return [
     `<div class="pr-tool" style="max-width:${width}px"><div class="pr-tool-in"><div class="pr-stack">`,

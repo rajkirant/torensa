@@ -42,7 +42,9 @@
     "privacy": "Datenschutz",
     "faqs": "Häufige Fragen",
     "back": "Zurück",
-    "relatedTools": "Ähnliche Tools"
+    "relatedTools": "Ähnliche Tools",
+    "offlineReady": "Offline nutzbar",
+    "aiPowered": "KI-gestützt"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
