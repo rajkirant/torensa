@@ -1127,5 +1127,315 @@
         "url": "https://netsafe.org.nz/report"
       }
     ]
+  },
+  {
+    "slug": "how-to-make-a-video-smaller-to-send",
+    "title": "How to Make a Video Smaller for Email and WhatsApp",
+    "h1": "How to make a video smaller for email and WhatsApp",
+    "description": "Email and WhatsApp size limits for video, which settings shrink a file the most, and how to compress a video without uploading it anywhere.",
+    "updated": "2026-12-27",
+    "readMinutes": 6,
+    "toolIds": [
+      "video-compressor",
+      "video-to-gif",
+      "video-to-audio"
+    ],
+    "intro": "Phone videos are big. A one-minute clip in 4K can be several hundred megabytes, far too large to attach to an email and often too large to send in a chat without WhatsApp crushing the quality. The fix is to compress the video yourself first, so you choose the trade-off between size and quality. This guide gives the real size limits and the settings that make the biggest difference.",
+    "blocks": [
+      {
+        "type": "tool",
+        "toolId": "video-compressor",
+        "text": "Compress a video in your browser with our free Video Compressor. Pick a resolution and quality, and the file is made on your device without being uploaded."
+      },
+      {
+        "type": "h2",
+        "text": "How big can the video be?"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Where you're sending it",
+          "Size limit",
+          "What happens if it's bigger"
+        ],
+        "rows": [
+          [
+            "Gmail",
+            "25 MB per email",
+            "Gmail offers to send a Google Drive link instead."
+          ],
+          [
+            "Outlook.com",
+            "20 MB per email",
+            "Outlook offers to share it from OneDrive."
+          ],
+          [
+            "iCloud Mail",
+            "20 MB per email",
+            "Mail Drop can send a download link instead."
+          ],
+          [
+            "WhatsApp video (fast connection)",
+            "100 MB at 720p",
+            "WhatsApp won't send it as a video."
+          ],
+          [
+            "WhatsApp video (slow connection)",
+            "64 MB at 480p",
+            "WhatsApp won't send it as a video."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Email limits include everything in the message, and attachments grow by about a third when they're sent. In practice, aim for **under 18 MB** for Gmail and **under 14 MB** if the recipient might use Outlook or iCloud."
+      },
+      {
+        "type": "p",
+        "text": "WhatsApp also compresses every video you send in a chat, even small ones. Compressing it yourself first means you decide how it looks, and it sends faster."
+      },
+      {
+        "type": "h2",
+        "text": "The settings that shrink a video the most"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Lower the resolution.** This makes the biggest difference. Going from 4K or 1080p down to 720p usually cuts the size by more than half and still looks sharp on a phone.",
+          "**Lower the quality (bitrate).** Medium quality suits most phone videos. Use low only when you have to hit a strict limit.",
+          "**Trim the length.** Size grows with every second, so cut the start and end you don't need before compressing.",
+          "**Send only what you need.** If it's a speech or a song, extract just the audio. If it's a funny moment, a short GIF can be tiny."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which resolution to pick"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Resolution",
+          "Good for"
+        ],
+        "rows": [
+          [
+            "1080p",
+            "Keeping detail, watching on a big screen"
+          ],
+          [
+            "720p",
+            "WhatsApp, email, social media"
+          ],
+          [
+            "480p",
+            "Very strict limits, slow connections"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "How much each setting saves depends on the video. Clips with lots of movement, such as sport or a moving camera, stay larger than calm scenes like someone talking."
+      },
+      {
+        "type": "h2",
+        "text": "Step by step"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Open the **Video Compressor** and choose your video. It stays on your device.",
+          "Pick **720p** and **medium** quality to start.",
+          "Compress, then check the new size in the message under the buttons.",
+          "If it's still too big, try **480p** or **low** quality, or trim the video first.",
+          "Download the MP4 and attach it to your email or chat."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When compressing isn't the answer"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Long or important videos**, such as a wedding or a whole match, lose too much at email sizes. Share a link from Google Drive, OneDrive or iCloud instead.",
+          "**On WhatsApp**, attach the video as a **Document** to send it without WhatsApp's own compression.",
+          "**Only the sound matters?** Use **Video to Audio** to save an MP3, which is far smaller than any video."
+        ]
+      },
+      {
+        "type": "tool",
+        "toolId": "video-to-gif",
+        "text": "Turning a short moment into a GIF? Our Video to GIF tool makes a GIF of up to 15 seconds in your browser."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the largest video I can email?",
+        "a": "Gmail allows 25 MB per email and Outlook.com and iCloud allow 20 MB, including the message itself. Because attachments grow by about a third when sent, keep the video under about 18 MB for Gmail and 14 MB for Outlook or iCloud."
+      },
+      {
+        "q": "What is WhatsApp's video size limit?",
+        "a": "WhatsApp's default limit for videos is 100 MB at 720p on a fast connection, and 64 MB at 480p on a slower one. Larger files can be sent as a Document."
+      },
+      {
+        "q": "Will compressing make my video blurry?",
+        "a": "Some detail is always lost, but 720p at medium quality looks sharp on a phone screen. Lower resolutions and low quality show more blur, especially on a computer screen."
+      },
+      {
+        "q": "Is my video uploaded when I compress it on Torensa?",
+        "a": "No. The Video Compressor runs in your browser using your device's own video encoder, so the file never leaves your device."
+      }
+    ],
+    "sources": [
+      {
+        "label": "WhatsApp Help Center: Can't send longer videos",
+        "url": "https://faq.whatsapp.com/823886715479103/"
+      },
+      {
+        "label": "Microsoft Support: email size limits for Outlook.com and other accounts",
+        "url": "https://support.microsoft.com/topic/8c698842-b462-4a4c-8d53-5c5dd04f77ef"
+      },
+      {
+        "label": "Google: Gmail attachment size limits",
+        "url": "https://support.google.com/mail/answer/6584"
+      },
+      {
+        "label": "Apple: iCloud Mail size limits",
+        "url": "https://support.apple.com/en-us/102198"
+      }
+    ]
+  },
+  {
+    "slug": "how-to-sign-a-pdf-online",
+    "title": "How to Sign a PDF Online, and Is It Legal in New Zealand?",
+    "h1": "How to sign a PDF online, and is it legal in New Zealand?",
+    "description": "Sign a PDF on your phone or computer without printing it, and what New Zealand law says about electronic signatures on contracts and forms.",
+    "updated": "2026-12-27",
+    "readMinutes": 6,
+    "toolIds": [
+      "sign-pdf",
+      "pdf-compressor",
+      "pdf-merger"
+    ],
+    "intro": "Printing a form, signing it, scanning it and emailing it back is slow, and most of the time you don't have to. You can sign a PDF on your phone or computer in a minute. This guide shows how, and explains when an electronic signature counts in New Zealand and when you still need ink.",
+    "blocks": [
+      {
+        "type": "tool",
+        "toolId": "sign-pdf",
+        "text": "Sign a PDF for free with our Sign PDF tool. Draw, type or upload your signature, place it on the page and download the signed file. The document stays on your device."
+      },
+      {
+        "type": "h2",
+        "text": "How to sign a PDF in a few steps"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Open **Sign PDF** and choose your document.",
+          "Create your signature: **draw** it with your finger or mouse, **type** your name in a handwriting style, or **upload** a photo of your signature.",
+          "Press **Place signature on page**, then drag the signature onto the signature line and resize it to fit.",
+          "Add **text or today's date** if the form asks for them.",
+          "Move to any other page that needs signing and repeat.",
+          "Download the signed PDF and send it back."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tips for a signature that looks right"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Uploading a photo?** Sign on plain white paper with a dark pen, photograph it in good light, and use a PNG with a transparent background if you can.",
+          "**Drawing on a phone?** Turn it sideways for more room, and draw slowly.",
+          "**Keep it in proportion.** A signature should be about the height of a line of text or a little larger, not filling half the page.",
+          "**Check every page** before you download, so you don't miss an initial or date field."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Is an electronic signature legal in New Zealand?"
+      },
+      {
+        "type": "p",
+        "text": "In most cases, yes. Part 4 of the **Contract and Commercial Law Act 2017** says that when the law requires a signature, an electronic signature can meet that requirement if it:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "adequately **identifies** the person signing and shows that they **approve** the document, and",
+          "is as **reliable** as is appropriate for the purpose, and",
+          "where the document is given to someone, that person **agrees** to receive an electronic signature. Agreement can be shown by how they act, for example by sending you a PDF to sign."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A signature is presumed reliable when the way it was made is linked only to the person signing and under their control, and when later changes to the signature or the document can be detected. Many everyday contracts don't need a signature by law at all, because a contract can be formed by agreement."
+      },
+      {
+        "type": "h2",
+        "text": "When you may still need a different kind of signature"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Documents sworn or affirmed** in front of an authorised person, such as affidavits, usually need special handling.",
+          "**Some government and land documents** have their own rules. Land Information New Zealand, Inland Revenue and the Companies Office each publish standards for the electronic signatures they accept.",
+          "**High-value or disputed agreements** may call for a signing service that records who signed and when, so the signature is easier to prove later."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you're unsure, ask the person or organisation who sent you the document whether they accept an electronic signature. This guide is general information, not legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "Keeping your signed documents safe"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Use tools that don't upload your document. Torensa's Sign PDF works in your browser, so the file stays on your device.",
+          "Keep a copy of the signed PDF and the email you sent it with.",
+          "If the file is too big to email, shrink it with the **PDF Compressor** using the **Lossless** level, which keeps the text and signature sharp."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can I sign a PDF on my phone?",
+        "a": "Yes. Open Sign PDF in your phone's browser, choose the PDF, draw your signature with your finger, place it and download the signed file. No app is needed."
+      },
+      {
+        "q": "Is a drawn or typed signature legally valid in New Zealand?",
+        "a": "Usually, yes. Under Part 4 of the Contract and Commercial Law Act 2017, an electronic signature can meet a legal signature requirement if it identifies you, shows you approve the document, is reliable enough for the purpose and the recipient agrees to accept it. Some documents, such as those sworn under oath, have special rules."
+      },
+      {
+        "q": "Is my document uploaded when I sign it on Torensa?",
+        "a": "No. The PDF is opened, signed and saved in your browser, so it never leaves your device."
+      },
+      {
+        "q": "Can someone change my signed PDF?",
+        "a": "A signed PDF can be edited with the right software, as can a scanned paper copy. For important agreements, keep your own copy and consider a signing service that records an audit trail."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Contract and Commercial Law Act 2017, Part 4 (legislation.govt.nz)",
+        "url": "https://www.legislation.govt.nz/act/public/2017/5/en/latest/"
+      },
+      {
+        "label": "LINZ: Electronic signatures for A&I forms and other documents",
+        "url": "https://www.linz.govt.nz/guidance/land-registration/land-registration-guide/authority-and-identity/electronic-signatures-ai-forms-and-other-documents"
+      },
+      {
+        "label": "Companies Office: Standard for the use of a valid electronic signature",
+        "url": "https://companiesoffice.govt.nz/about-us/standard-for-the-use-of-a-valid-electronic-signature-on-documents"
+      },
+      {
+        "label": "Inland Revenue: Standard for electronic signatures on documents provided to the Commissioner",
+        "url": "https://www.taxtechnical.ird.govt.nz/en/commissioner-s-statements/standard-for-the-use-of-a-valid-electronic-signature-on-documents-provided-to-the-commissioner"
+      }
+    ]
   }
 ]
