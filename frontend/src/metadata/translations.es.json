@@ -42,7 +42,9 @@
     "privacy": "Privacidad",
     "faqs": "Preguntas frecuentes",
     "back": "Volver",
-    "relatedTools": "Herramientas relacionadas"
+    "relatedTools": "Herramientas relacionadas",
+    "offlineReady": "Funciona sin conexión",
+    "aiPowered": "Con IA"
   },
   "notFound": {
     "title": "Página no encontrada",

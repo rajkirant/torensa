@@ -615,7 +615,7 @@ export default function ToolChatWidget() {
               whiteSpace: "nowrap",
             }}
           >
-            Chat with Tora
+            {t("chat.title")}
           </Typography>
         </Box>
       )}

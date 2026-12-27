@@ -42,7 +42,9 @@
     "privacy": "Privacy",
     "faqs": "Frequently asked questions",
     "back": "Back",
-    "relatedTools": "Related tools"
+    "relatedTools": "Related tools",
+    "offlineReady": "Offline-ready",
+    "aiPowered": "AI-powered"
   },
   "notFound": {
     "title": "Page not found",
