@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -15,6 +16,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import FileDropZone from "../components/inputs/FileDropZone";
 import supportsCanvasMime from "../utils/supportsCanvasMime";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.imageCrop.";
 
 type OutputFormat = "image/png" | "image/jpeg" | "image/webp";
 
@@ -193,6 +196,7 @@ async function cropToBlob(
 }
 
 export default function ImageCropTool() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
   const [sourceSize, setSourceSize] = useState<Size | null>(null);
@@ -296,9 +300,9 @@ export default function ImageCropTool() {
             return URL.createObjectURL(blob);
           });
         })
-        .catch((e: any) => {
+        .catch(() => {
           if (previewJobRef.current !== jobId) return;
-          setError(e?.message ?? "Unable to crop image.");
+          setError(t(K + "errorCrop"));
         })
         .finally(() => {
           if (previewJobRef.current !== jobId) return;
@@ -397,15 +401,13 @@ export default function ImageCropTool() {
     if (!picked) return;
 
     if (!picked.type.startsWith("image/")) {
-      setError("Please choose an image file.");
+      setError(t(K + "errorNotImage"));
       return;
     }
 
     const sourceFormat = normalizeInputFormat(picked.type);
     if (!sourceFormat) {
-      setError(
-        "Only PNG, JPEG, and WebP are supported for same-format export.",
-      );
+      setError(t(K + "errorFormat"));
       return;
     }
 
@@ -415,7 +417,7 @@ export default function ImageCropTool() {
       (sourceFormat === "image/webp" && formatSupport.webp);
 
     if (!isSupported) {
-      setError("This browser cannot export that image format.");
+      setError(t(K + "errorBrowserFormat"));
       return;
     }
 
@@ -435,8 +437,8 @@ export default function ImageCropTool() {
       const size = await loadImageSize(url);
       setSourceSize(size);
       setCrop(createInitialCrop(size));
-    } catch (e: any) {
-      setError(e?.message ?? "Unable to load selected image.");
+    } catch {
+      setError(t(K + "errorLoad"));
       setSourceSize(null);
       setCrop(null);
     }
@@ -484,7 +486,7 @@ export default function ImageCropTool() {
             onClick={clearAll}
             disabled={busy || !sourceUrl}
           >
-            Clear
+            {t("tools.common.clear")}
           </Button>
 
           {sourceSize && (
@@ -507,7 +509,7 @@ export default function ImageCropTool() {
           label={
             file
               ? `${file.name} • ${formatBytes(file.size)}`
-              : "Drag & drop an image here, or tap to browse"
+              : t(K + "dropImage")
           }
         />
 
@@ -518,18 +520,18 @@ export default function ImageCropTool() {
 
       {!sourceUrl || !sourceSize || !crop ? (
         <Box sx={{ py: 4, textAlign: "center", color: "text.secondary" }}>
-          <Typography sx={{ fontWeight: 650 }}>No image selected.</Typography>
+          <Typography sx={{ fontWeight: 650 }}>{t(K + "noImage")}</Typography>
           <Typography variant="body2" sx={{ mt: 1 }}>
-            Upload an image to start cropping.
+            {t(K + "noImageHint")}
           </Typography>
         </Box>
       ) : (
         <Stack spacing={2.5}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            1) Select crop area
+            {t(K + "stepSelect")}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Drag inside the rectangle to move it. Drag corner handles to resize.
+            {t(K + "dragHint")}
           </Typography>
 
           <Box
@@ -549,7 +551,7 @@ export default function ImageCropTool() {
               component="img"
               ref={previewRef}
               src={sourceUrl}
-              alt={file?.name ?? "Source"}
+              alt={file?.name ?? t(K + "sourceAlt")}
               draggable={false}
               onLoad={(event: React.SyntheticEvent<HTMLImageElement>) => {
                 const node = event.currentTarget;
@@ -675,13 +677,13 @@ export default function ImageCropTool() {
             <Chip
               size="small"
               variant="outlined"
-              label={`Selected: ${crop.width} x ${crop.height}px`}
+              label={t(K + "selected", { width: crop.width, height: crop.height })}
             />
           </Box>
 
           <Stack spacing={1.25}>
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Left (X): {crop.x}px
+              {t(K + "left", { value: crop.x })}
             </Typography>
             <Slider
               value={crop.x}
@@ -692,7 +694,7 @@ export default function ImageCropTool() {
             />
 
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Top (Y): {crop.y}px
+              {t(K + "top", { value: crop.y })}
             </Typography>
             <Slider
               value={crop.y}
@@ -703,7 +705,7 @@ export default function ImageCropTool() {
             />
 
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Width: {crop.width}px
+              {t(K + "width", { value: crop.width })}
             </Typography>
             <Slider
               value={crop.width}
@@ -714,7 +716,7 @@ export default function ImageCropTool() {
             />
 
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              Height: {crop.height}px
+              {t(K + "height", { value: crop.height })}
             </Typography>
             <Slider
               value={crop.height}
@@ -731,18 +733,18 @@ export default function ImageCropTool() {
 
       <Stack spacing={2}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          2) Export
+          {t(K + "stepExport")}
         </Typography>
 
         {resultUrl ? (
           <Stack spacing={1}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-              Cropped result
+              {t(K + "result")}
             </Typography>
             <Box
               component="img"
               src={resultUrl}
-              alt="Cropped preview"
+              alt={t(K + "resultAlt")}
               sx={{
                 display: "block",
                 width: "auto !important",
@@ -761,7 +763,7 @@ export default function ImageCropTool() {
               size="small"
               variant="outlined"
               label={
-                resultBlob ? `Output size: ${formatBytes(resultBlob.size)}` : ""
+                resultBlob ? t(K + "outputSize", { size: formatBytes(resultBlob.size) }) : ""
               }
               sx={{ alignSelf: "flex-start" }}
             />
@@ -769,8 +771,8 @@ export default function ImageCropTool() {
         ) : (
           <Typography variant="body2" color="text.secondary">
             {isRenderingPreview
-              ? "Updating preview..."
-              : "Preview appears automatically after you select an image."}
+              ? t(K + "updating")
+              : t(K + "previewHint")}
           </Typography>
         )}
         <Stack
@@ -784,7 +786,7 @@ export default function ImageCropTool() {
             disabled={!resultBlob || busy || isRenderingPreview}
             loading={busy || isRenderingPreview}
           >
-            Download
+            {t("tools.common.download")}
           </ActionButton>
         </Stack>
       </Stack>

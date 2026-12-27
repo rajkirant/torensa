@@ -276,6 +276,35 @@
       "notOrganiser": "Nur die Person, die das Glas erstellt hat, kann es früher öffnen.",
       "refresh": "Aktualisieren",
       "refreshed": "Auf dem neuesten Stand."
+    },
+    "common": {
+      "clear": "Leeren",
+      "download": "Herunterladen",
+      "dropFiles": "Dateien hierher ziehen oder tippen, um sie auszuwählen"
+    },
+    "imageCrop": {
+      "errorCrop": "Das Bild konnte nicht zugeschnitten werden.",
+      "errorNotImage": "Bitte wählen Sie eine Bilddatei.",
+      "errorFormat": "Nur PNG-, JPEG- und WebP-Bilder werden unterstützt.",
+      "errorBrowserFormat": "Dieser Browser kann dieses Bildformat nicht exportieren.",
+      "errorLoad": "Das ausgewählte Bild konnte nicht geladen werden.",
+      "dropImage": "Bild hierher ziehen oder tippen, um es auszuwählen",
+      "noImage": "Kein Bild ausgewählt.",
+      "noImageHint": "Laden Sie ein Bild hoch, um mit dem Zuschneiden zu beginnen.",
+      "stepSelect": "1) Ausschnitt wählen",
+      "dragHint": "Ziehen Sie im Rechteck, um es zu verschieben. Ziehen Sie an den Ecken, um die Größe zu ändern.",
+      "sourceAlt": "Originalbild",
+      "selected": "Ausgewählt: {{width}} x {{height}} px",
+      "left": "Links (X): {{value}} px",
+      "top": "Oben (Y): {{value}} px",
+      "width": "Breite: {{value}} px",
+      "height": "Höhe: {{value}} px",
+      "stepExport": "2) Exportieren",
+      "result": "Zugeschnittenes Bild",
+      "resultAlt": "Vorschau des Ausschnitts",
+      "outputSize": "Dateigröße: {{size}}",
+      "updating": "Vorschau wird aktualisiert…",
+      "previewHint": "Die Vorschau erscheint automatisch, sobald Sie ein Bild auswählen."
     }
   }
 }

@@ -276,6 +276,35 @@
       "notOrganiser": "Alleen de maker van de pot kan hem eerder openen.",
       "refresh": "Vernieuwen",
       "refreshed": "Bijgewerkt."
+    },
+    "common": {
+      "clear": "Wissen",
+      "download": "Downloaden",
+      "dropFiles": "Sleep bestanden hierheen of tik om te bladeren"
+    },
+    "imageCrop": {
+      "errorCrop": "De afbeelding kon niet worden bijgesneden.",
+      "errorNotImage": "Kies een afbeeldingsbestand.",
+      "errorFormat": "Alleen PNG-, JPEG- en WebP-afbeeldingen worden ondersteund.",
+      "errorBrowserFormat": "Deze browser kan dit afbeeldingsformaat niet exporteren.",
+      "errorLoad": "De gekozen afbeelding kon niet worden geladen.",
+      "dropImage": "Sleep een afbeelding hierheen of tik om te bladeren",
+      "noImage": "Geen afbeelding gekozen.",
+      "noImageHint": "Upload een afbeelding om te beginnen met bijsnijden.",
+      "stepSelect": "1) Kies het uitsnedegebied",
+      "dragHint": "Sleep binnen het kader om het te verplaatsen. Sleep aan de hoeken om het formaat te wijzigen.",
+      "sourceAlt": "Originele afbeelding",
+      "selected": "Gekozen: {{width}} x {{height}} px",
+      "left": "Links (X): {{value}} px",
+      "top": "Boven (Y): {{value}} px",
+      "width": "Breedte: {{value}} px",
+      "height": "Hoogte: {{value}} px",
+      "stepExport": "2) Exporteren",
+      "result": "Bijgesneden resultaat",
+      "resultAlt": "Voorbeeld van de uitsnede",
+      "outputSize": "Bestandsgrootte: {{size}}",
+      "updating": "Voorbeeld wordt bijgewerkt…",
+      "previewHint": "Het voorbeeld verschijnt automatisch zodra je een afbeelding kiest."
     }
   }
 }

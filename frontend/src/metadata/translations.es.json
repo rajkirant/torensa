@@ -276,6 +276,35 @@
       "notOrganiser": "Solo quien creó el frasco puede abrirlo antes.",
       "refresh": "Actualizar",
       "refreshed": "Todo al día."
+    },
+    "common": {
+      "clear": "Borrar",
+      "download": "Descargar",
+      "dropFiles": "Arrastra archivos aquí o toca para elegirlos"
+    },
+    "imageCrop": {
+      "errorCrop": "No se pudo recortar la imagen.",
+      "errorNotImage": "Elige un archivo de imagen.",
+      "errorFormat": "Solo se admiten imágenes PNG, JPEG y WebP.",
+      "errorBrowserFormat": "Este navegador no puede exportar ese formato de imagen.",
+      "errorLoad": "No se pudo cargar la imagen seleccionada.",
+      "dropImage": "Arrastra una imagen aquí o toca para elegirla",
+      "noImage": "No hay ninguna imagen seleccionada.",
+      "noImageHint": "Sube una imagen para empezar a recortar.",
+      "stepSelect": "1) Elige el área de recorte",
+      "dragHint": "Arrastra dentro del rectángulo para moverlo. Arrastra las esquinas para cambiar su tamaño.",
+      "sourceAlt": "Imagen original",
+      "selected": "Seleccionado: {{width}} x {{height}} px",
+      "left": "Izquierda (X): {{value}} px",
+      "top": "Arriba (Y): {{value}} px",
+      "width": "Ancho: {{value}} px",
+      "height": "Alto: {{value}} px",
+      "stepExport": "2) Exportar",
+      "result": "Imagen recortada",
+      "resultAlt": "Vista previa del recorte",
+      "outputSize": "Tamaño del archivo: {{size}}",
+      "updating": "Actualizando la vista previa…",
+      "previewHint": "La vista previa aparece automáticamente al elegir una imagen."
     }
   }
 }
