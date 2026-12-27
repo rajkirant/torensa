@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
@@ -21,6 +22,8 @@ type FileType =
   | "document"
   | "file";
 
+const K = "tools.common.";
+
 type FileDropZoneProps = {
   accept?: string;
   multiple?: boolean;
@@ -40,12 +43,13 @@ export default function FileDropZone({
   disabled = false,
   onFilesSelected,
   onClear,
-  clearLabel = "Clear",
+  clearLabel,
   clearDisabled = false,
   fileType,
-  label = "Drag & drop files here, or tap to browse",
+  label,
   icon: Icon = CloudUploadIcon,
 }: FileDropZoneProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
   const isClearDisabled = disabled || clearDisabled;
@@ -144,7 +148,7 @@ export default function FileDropZone({
             },
           }}
         >
-          {clearLabel}
+          {clearLabel ?? t(K + "clear")}
         </Button>
       )}
       <input
@@ -160,7 +164,7 @@ export default function FileDropZone({
         sx={{ fontSize: 36, mb: 0.5, color: "inherit", opacity: 0.7 }}
       />
       <Typography variant="body2" color="inherit">
-        {label}
+        {label ?? t(K + "dropFiles")}
       </Typography>
     </Box>
   );

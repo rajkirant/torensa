@@ -276,6 +276,35 @@
       "notOrganiser": "Only the person who created the jar can open it early.",
       "refresh": "Refresh",
       "refreshed": "Up to date."
+    },
+    "common": {
+      "clear": "Clear",
+      "download": "Download",
+      "dropFiles": "Drag & drop files here, or tap to browse"
+    },
+    "imageCrop": {
+      "errorCrop": "Unable to crop the image.",
+      "errorNotImage": "Please choose an image file.",
+      "errorFormat": "Only PNG, JPEG and WebP images are supported.",
+      "errorBrowserFormat": "This browser cannot export that image format.",
+      "errorLoad": "Unable to load the selected image.",
+      "dropImage": "Drag & drop an image here, or tap to browse",
+      "noImage": "No image selected.",
+      "noImageHint": "Upload an image to start cropping.",
+      "stepSelect": "1) Select the crop area",
+      "dragHint": "Drag inside the rectangle to move it. Drag the corner handles to resize it.",
+      "sourceAlt": "Original image",
+      "selected": "Selected: {{width}} x {{height}}px",
+      "left": "Left (X): {{value}}px",
+      "top": "Top (Y): {{value}}px",
+      "width": "Width: {{value}}px",
+      "height": "Height: {{value}}px",
+      "stepExport": "2) Export",
+      "result": "Cropped result",
+      "resultAlt": "Cropped preview",
+      "outputSize": "Output size: {{size}}",
+      "updating": "Updating preview…",
+      "previewHint": "The preview appears automatically after you select an image."
     }
   }
 }
