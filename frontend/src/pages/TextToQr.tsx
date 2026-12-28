@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 
@@ -128,12 +129,15 @@ const renderQrToCanvas = async (
   }
 };
 
+const K = "tools.textToQr.";
+
 const TextToQrContent: React.FC = () => {
+  const { t } = useTranslation();
   const [error, setError] = useState<string | null>(null);
   const [logo, setLogo] = useState<HTMLImageElement | null>(null);
 
   const [showLogoText, setShowLogoText] = useState(true);
-  const [logoText, setLogoText] = useState("Scan Me");
+  const [logoText, setLogoText] = useState(() => t(K + "scanMe"));
 
   const [basicText, setBasicText] = useState("");
 
@@ -268,7 +272,7 @@ const TextToQrContent: React.FC = () => {
   const removeLogo = () => {
     setLogo(null);
     setShowLogoText(true);
-    setLogoText("Scan Me");
+    setLogoText(t(K + "scanMe"));
 
     // Reset file input so same file can be uploaded again
     if (fileInputRef.current) {
@@ -281,15 +285,15 @@ const TextToQrContent: React.FC = () => {
      ======================= */
   const getValidationError = () => {
     if (!useAdvancedOptions) {
-      return basicText.trim() ? null : "Please enter some text or a URL.";
+      return basicText.trim() ? null : t(K + "errText");
     }
 
     if (qrType === "url") {
-      return urlValue.trim() ? null : "Please enter a URL.";
+      return urlValue.trim() ? null : t(K + "errUrl");
     }
 
     if (qrType === "text") {
-      return textValue.trim() ? null : "Please enter text for the QR code.";
+      return textValue.trim() ? null : t(K + "errTextQr");
     }
 
     if (qrType === "contact") {
@@ -300,15 +304,15 @@ const TextToQrContent: React.FC = () => {
         contactTitle.trim() ||
         contactWebsite.trim()
         ? null
-        : "Please enter at least a name, email, or phone number.";
+        : t(K + "errContact");
     }
 
     if (!wifiSsid.trim()) {
-      return "Please enter a network name (SSID).";
+      return t(K + "errSsid");
     }
 
     if (wifiEncryption !== "nopass" && !wifiPassword.trim()) {
-      return "Please enter the WiFi password.";
+      return t(K + "errPassword");
     }
 
     return null;
@@ -333,7 +337,7 @@ const TextToQrContent: React.FC = () => {
     const pngBlob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
-        else reject(new Error("Failed to export QR image."));
+        else reject(new Error(t(K + "errExport")));
       }, "image/png");
     });
     downloadBlob(pngBlob, "qr-code-with-logo.png");
@@ -356,7 +360,7 @@ const TextToQrContent: React.FC = () => {
             </Typography>
             <TextField
               select
-              label="QR Code Type"
+              label={t(K + "type")}
               value={qrType}
               onChange={(e) => {
                 setQrType(e.target.value as QrType);
@@ -376,10 +380,10 @@ const TextToQrContent: React.FC = () => {
                 ),
               }}
             >
-              <MenuItem value="url">URL</MenuItem>
-              <MenuItem value="text">Text</MenuItem>
-              <MenuItem value="contact">Contact</MenuItem>
-              <MenuItem value="wifi">WiFi</MenuItem>
+              <MenuItem value="url">{t(K + "typeUrl")}</MenuItem>
+              <MenuItem value="text">{t(K + "typeText")}</MenuItem>
+              <MenuItem value="contact">{t(K + "typeContact")}</MenuItem>
+              <MenuItem value="wifi">{t(K + "typeWifi")}</MenuItem>
             </TextField>
           </Box>
 
@@ -397,7 +401,7 @@ const TextToQrContent: React.FC = () => {
 
             {qrType === "url" && (
               <TextField
-                label="URL"
+                label={t(K + "typeUrl")}
                 placeholder="https://torensa.com"
                 value={urlValue}
                 onChange={(e) => {
@@ -410,8 +414,8 @@ const TextToQrContent: React.FC = () => {
 
             {qrType === "text" && (
               <TextField
-                label="Text"
-                placeholder="Add any message or link"
+                label={t(K + "typeText")}
+                placeholder={t(K + "textPlaceholder")}
                 value={textValue}
                 onChange={(e) => {
                   setTextValue(e.target.value);
@@ -426,7 +430,7 @@ const TextToQrContent: React.FC = () => {
             {qrType === "contact" && (
               <Stack spacing={2}>
                 <TextField
-                  label="Full name"
+                  label={t(K + "fullName")}
                   value={contactName}
                   onChange={(e) => {
                     setContactName(e.target.value);
@@ -436,7 +440,7 @@ const TextToQrContent: React.FC = () => {
                 />
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                   <TextField
-                    label="Phone"
+                    label={t(K + "phone")}
                     value={contactPhone}
                     onChange={(e) => {
                       setContactPhone(e.target.value);
@@ -445,7 +449,7 @@ const TextToQrContent: React.FC = () => {
                     fullWidth
                   />
                   <TextField
-                    label="Email"
+                    label={t(K + "email")}
                     value={contactEmail}
                     onChange={(e) => {
                       setContactEmail(e.target.value);
@@ -455,7 +459,7 @@ const TextToQrContent: React.FC = () => {
                   />
                 </Stack>
                 <TextField
-                  label="Organization"
+                  label={t(K + "organization")}
                   value={contactOrg}
                   onChange={(e) => {
                     setContactOrg(e.target.value);
@@ -465,7 +469,7 @@ const TextToQrContent: React.FC = () => {
                 />
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                   <TextField
-                    label="Title"
+                    label={t(K + "jobTitle")}
                     value={contactTitle}
                     onChange={(e) => {
                       setContactTitle(e.target.value);
@@ -474,7 +478,7 @@ const TextToQrContent: React.FC = () => {
                     fullWidth
                   />
                   <TextField
-                    label="Website"
+                    label={t(K + "website")}
                     value={contactWebsite}
                     onChange={(e) => {
                       setContactWebsite(e.target.value);
@@ -489,7 +493,7 @@ const TextToQrContent: React.FC = () => {
             {qrType === "wifi" && (
               <Stack spacing={2}>
                 <TextField
-                  label="Network Name (SSID)"
+                  label={t(K + "ssid")}
                   placeholder="MyWiFiNetwork"
                   value={wifiSsid}
                   onChange={(e) => {
@@ -499,8 +503,8 @@ const TextToQrContent: React.FC = () => {
                   fullWidth
                 />
                 <TextField
-                  label="Password"
-                  placeholder="Network Password"
+                  label={t(K + "password")}
+                  placeholder={t(K + "passwordPlaceholder")}
                   value={wifiPassword}
                   onChange={(e) => {
                     setWifiPassword(e.target.value);
@@ -511,7 +515,7 @@ const TextToQrContent: React.FC = () => {
                 />
                 <TextField
                   select
-                  label="Encryption"
+                  label={t(K + "encryption")}
                   value={wifiEncryption}
                   onChange={(e) => {
                     setWifiEncryption(e.target.value as WifiEncryption);
@@ -521,7 +525,7 @@ const TextToQrContent: React.FC = () => {
                 >
                   <MenuItem value="WPA">WPA/WPA2</MenuItem>
                   <MenuItem value="WEP">WEP</MenuItem>
-                  <MenuItem value="nopass">None</MenuItem>
+                  <MenuItem value="nopass">{t(K + "none")}</MenuItem>
                 </TextField>
                 <FormControlLabel
                   control={
@@ -533,7 +537,7 @@ const TextToQrContent: React.FC = () => {
                       }}
                     />
                   }
-                  label="Hidden Network"
+                  label={t(K + "hidden")}
                 />
               </Stack>
             )}
@@ -541,7 +545,7 @@ const TextToQrContent: React.FC = () => {
         </Stack>
       ) : (
         <TextField
-          label="Text or URL"
+          label={t(K + "textOrUrl")}
           placeholder="https://torensa.com"
           value={basicText}
           onChange={(e) => {
@@ -558,7 +562,7 @@ const TextToQrContent: React.FC = () => {
         <FilePickerButton
           variant="outlined"
           sx={{ textTransform: "none" }}
-          label="Upload Logo"
+          label={t(K + "uploadLogo")}
           accept="image/*"
           inputRef={fileInputRef}
           onFilesSelected={handleLogoUpload}
@@ -566,7 +570,7 @@ const TextToQrContent: React.FC = () => {
 
         {logo && (
           <TransparentButton
-            label="Remove Logo"
+            label={t(K + "removeLogo")}
             color="error"
             onClick={removeLogo}
           />
@@ -582,15 +586,15 @@ const TextToQrContent: React.FC = () => {
                 onChange={(e) => setShowLogoText(e.target.checked)}
               />
             }
-            label="Show text under logo"
+            label={t(K + "showText")}
           />
 
           {showLogoText && (
             <TextField
-              label="Logo text"
+              label={t(K + "logoText")}
               value={logoText}
               inputProps={{ maxLength: MAX_TEXT_LENGTH }}
-              helperText={`${logoText.length}/${MAX_TEXT_LENGTH} characters`}
+              helperText={t(K + "chars", { n: logoText.length, max: MAX_TEXT_LENGTH })}
               onChange={(e) => setLogoText(e.target.value)}
             />
           )}
@@ -617,7 +621,7 @@ const TextToQrContent: React.FC = () => {
       )}
 
       <ActionButton startIcon={<DownloadIcon />} onClick={downloadQr}>
-        Generate & Download QR
+        {t(K + "download")}
       </ActionButton>
 
       <ToolStatusAlerts error={error} />
