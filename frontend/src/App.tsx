@@ -273,7 +273,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
           onClick={onClick}
           sx={sx}
         >
-          Donate
+          {t("nav.donate")}
         </NavButton>
 
         <Select
@@ -301,7 +301,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
                     }}
                   />
                 )}
-                {name.charAt(0).toUpperCase() + name.slice(1)}
+                {t(`nav.theme_${name}`, { defaultValue: name.charAt(0).toUpperCase() + name.slice(1) })}
               </MenuItem>
             );
           })}
@@ -332,10 +332,10 @@ export default function App({ themeName, setThemeName }: AppProps) {
           sx={themeSelectSx(theme, isMobile, headerTextColor)}
         >
           <MenuItem value="en">English</MenuItem>
-          <MenuItem value="de">German</MenuItem>
-          <MenuItem value="nl">Dutch</MenuItem>
-          <MenuItem value="es">Spanish</MenuItem>
-          <MenuItem value="ru">Russian</MenuItem>
+          <MenuItem value="de">Deutsch</MenuItem>
+          <MenuItem value="nl">Nederlands</MenuItem>
+          <MenuItem value="es">Español</MenuItem>
+          <MenuItem value="ru">Русский</MenuItem>
         </Select>
 
         {shouldShowCategorySelect && (
