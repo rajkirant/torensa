@@ -39,7 +39,10 @@
     "href": "https://saasearch.io/product/torensa?utm_source=badge&utm_medium=referral&utm_campaign=featured_badge&ref=saasearch",
     "src": "https://saasearch.io/api/badge/torensa?theme=light",
     "alt": "Featured on SaaSearch",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "NexusAi",
@@ -81,6 +84,9 @@
     "href": "https://programmerneeds.com/tools/torensa?utm_source=maker-site&utm_medium=badge&utm_campaign=torensa",
     "src": "https://programmerneeds.com/api/badge/torensa?v=10",
     "alt": "Find Torensa on ProgrammerNeeds",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   }
 ]
