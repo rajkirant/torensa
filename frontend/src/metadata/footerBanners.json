@@ -70,5 +70,11 @@
     "src": "https://www.betterlaunch.co/badge-discover-light.svg",
     "alt": "Better Launch",
     "width": 140
+  },
+  {
+    "href": "https://programmerneeds.com/tools/torensa?utm_source=maker-site&utm_medium=badge&utm_campaign=torensa",
+    "src": "https://programmerneeds.com/api/badge/torensa?v=10",
+    "alt": "Find Torensa on ProgrammerNeeds",
+    "width": 140
   }
 ]
