@@ -128,5 +128,15 @@
     "attrs": {
       "rel": "noopener nofollow"
     }
+  },
+  {
+    "name": "Findly.tools",
+    "href": "https://findly.tools/?utm_source=torensa",
+    "src": "https://findly.tools/badges/findly-tools-badge-light.svg",
+    "alt": "Featured on Findly.tools",
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   }
 ]
