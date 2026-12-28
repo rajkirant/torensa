@@ -2340,14 +2340,14 @@
   {
     "id": "clearwave",
     "component": "NoiseRemover",
-    "name": "ClearWave â€“ Audioâ€‘Rauschunterdrückung",
-    "title": "ClearWave â€“ Hintergrundgeräusche aus Audio entfernen",
+    "name": "ClearWave: Audio-Rauschunterdrückung",
+    "title": "ClearWave: Hintergrundgeräusche aus Audio entfernen",
     "description": "Entfernen Sie Hintergrundrauschen aus Audiodateien oder Aufnahmen. Sauberer, klarer Sound in Sekunden, kostenlos und ohne Anmeldung.",
     "path": "/clearwave",
     "ctaLabel": "Audio reinigen",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "ClearWave entfernt unerwünschte Hintergrundgeräusche aus Ihren Audiodateien. Laden Sie eine Aufnahme mit Wind, Brummen, Rauschen oder Umgebungsgeräuschen hoch und erhalten Sie eine saubere Version. Wählen Sie zwischen leichter, mittlerer oder starker Rauschreduzierung. Unterstützt MP3, WAV, M4A, AAC, OGG, FLAC, AMR und WEBM. Die Verarbeitung läuft serverseitig mit FFmpegs fortschrittlichem FFT-basiertem Denoiser â€“ keine Software-Installation nötig.",
+    "detailedDescription": "ClearWave entfernt unerwünschte Hintergrundgeräusche aus Ihren Audiodateien. Laden Sie eine Aufnahme mit Wind, Brummen, Rauschen oder Umgebungsgeräuschen hoch und erhalten Sie eine saubere Version. Wählen Sie zwischen leichter, mittlerer oder starker Rauschreduzierung. Unterstützt MP3, WAV, M4A, AAC, OGG, FLAC, AMR und WEBM. Die Verarbeitung läuft serverseitig mit FFmpegs fortschrittlichem FFT-basiertem Denoiser. Keine Software-Installation nötig.",
     "categoryId": "utilities",
     "keywords": [
       "noise remover",
