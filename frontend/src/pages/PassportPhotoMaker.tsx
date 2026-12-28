@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link as RouterLink } from "react-router-dom";
 
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
@@ -16,6 +18,9 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
+import { useLanguage, withLanguagePrefix } from "../utils/language";
+
+const K = "tools.passportPhoto.";
 
 type Preset = {
   id: string;
@@ -56,6 +61,8 @@ function canvasToBlob(c: HTMLCanvasElement, q = 0.92) {
 }
 
 export default function PassportPhotoMaker() {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
   const [presetId, setPresetId] = useState("nz");
   const preset = PRESETS.find((p) => p.id === presetId)!;
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -126,11 +133,11 @@ export default function PassportPhotoMaker() {
     ctx.setLineDash([]);
     ctx.fillStyle = "rgba(25,118,210,0.95)";
     ctx.font = "13px sans-serif";
-    ctx.fillText("Top of head", 6, guide.crown * H - 5);
-    ctx.fillText("Chin in this band", 6, guide.chinMax * H + 15);
+    ctx.fillText(t(K + "guideTop"), 6, guide.crown * H - 5);
+    ctx.fillText(t(K + "guideChin"), 6, guide.chinMax * H + 15);
     ctx.restore();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [img, zoom, offset, out, guide]);
+  }, [img, zoom, offset, out, guide, t]);
 
   const onFiles = (files: FileList | null) => {
     const f = files?.[0];
@@ -144,7 +151,7 @@ export default function PassportPhotoMaker() {
       setZoom(1);
       setOffset({ x: 0, y: 0 });
     };
-    im.onerror = () => setError("Could not read this image. Try a JPG or PNG.");
+    im.onerror = () => setError(t(K + "errorRead"));
     im.src = url;
   };
 
@@ -170,9 +177,9 @@ export default function PassportPhotoMaker() {
         }
       }
       downloadBlob(blob, `${preset.id}-photo-${out.w}x${out.h}.jpg`);
-      setSuccess(`Saved ${out.w} x ${out.h} px (${Math.round(blob.size / 1024)} KB).`);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not create the photo.");
+      setSuccess(t(K + "savedSingle", { w: out.w, h: out.h, kb: Math.round(blob.size / 1024) }));
+    } catch {
+      setError(t(K + "errorPhoto"));
     }
   };
 
@@ -204,9 +211,9 @@ export default function PassportPhotoMaker() {
         }
       }
       downloadBlob(await canvasToBlob(sheet, 0.95), `${preset.id}-photo-sheet-6x4in.jpg`);
-      setSuccess(`Print sheet saved with ${rows * cols} photos. Print it at 6 x 4 inches (10 x 15 cm) with no scaling.`);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not create the sheet.");
+      setSuccess(t(K + "savedSheet", { n: rows * cols }));
+    } catch {
+      setError(t(K + "errorSheet"));
     }
   };
 
@@ -226,45 +233,46 @@ export default function PassportPhotoMaker() {
   return (
     <PageContainer maxWidth={960}>
       <Stack spacing={2.5}>
-        <TextField select label="Country and document" value={presetId} onChange={(e) => setPresetId(e.target.value)} sx={{ maxWidth: 420 }}>
+        <TextField select label={t(K + "country")} value={presetId} onChange={(e) => setPresetId(e.target.value)} sx={{ maxWidth: 420 }}>
           {PRESETS.map((p) => (
             <MenuItem key={p.id} value={p.id}>
-              {p.digitalOnly && p.digital ? `${p.label} (${p.digital.w} x ${p.digital.h} px)` : `${p.label} (${p.widthMm === 51 ? "2 x 2 in" : `${p.widthMm} x ${p.heightMm} mm`})`}
+              {p.digitalOnly && p.digital ? `${t(K + `preset_${p.id}_label`)} (${p.digital.w} x ${p.digital.h} px)` : `${t(K + `preset_${p.id}_label`)} (${p.widthMm === 51 ? t(K + "size2x2") : `${p.widthMm} x ${p.heightMm} mm`})`}
             </MenuItem>
           ))}
         </TextField>
         <Typography variant="body2" color="text.secondary">
-          {preset.note}{" "}
-          <Link href={preset.source} target="_blank" rel="noopener noreferrer">Official rules</Link>
+          {t(K + `preset_${preset.id}_note`)}{" "}
+          <Link href={preset.source} target="_blank" rel="noopener noreferrer">{t(K + "officialRules")}</Link>
         </Typography>
 
-        <FileDropZone accept="image/*" fileType="image" onFilesSelected={onFiles} onClear={() => setImg(null)} clearDisabled={!img} label="Drop a front facing photo, or click to choose" />
+        <FileDropZone accept="image/*" fileType="image" onFilesSelected={onFiles} onClear={() => setImg(null)} clearDisabled={!img} label={t(K + "drop")} />
 
         {img && (
           <Box sx={{ display: "grid", gap: 3, gridTemplateColumns: { xs: "1fr", md: "minmax(0, 360px) 1fr" }, alignItems: "start" }}>
             <Box>
               <Box component="canvas" ref={previewRef} {...pointer} sx={{ width: "100%", maxWidth: 360, display: "block", borderRadius: 1, boxShadow: 3, cursor: "grab", touchAction: "none" }} />
-              <Typography variant="caption" color="text.secondary">Drag to move. Line up your head with the guide.</Typography>
+              <Typography variant="caption" color="text.secondary">{t(K + "dragHint")}</Typography>
             </Box>
             <Stack spacing={2}>
               <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-                <Typography variant="subtitle2">Zoom</Typography>
+                <Typography variant="subtitle2">{t(K + "zoom")}</Typography>
                 <Slider min={0.5} max={4} step={0.01} value={zoom} onChange={(_, v) => setZoom(v as number)} />
                 <Typography variant="body2" color="text.secondary">
                   {preset.digitalOnly
-                    ? `Head about 70 to 80% of the photo height. Output ${out.w} x ${out.h} px.`
-                    : `Head height: ${preset.headMinMm} to ${preset.headMaxMm} mm from chin to crown. Output ${out.w} x ${out.h} px at ${DPI} DPI or better.`}
+                    ? t(K + "headDigital", { w: out.w, h: out.h })
+                    : t(K + "headPrint", { min: preset.headMinMm, max: preset.headMaxMm, w: out.w, h: out.h, dpi: DPI })}
                 </Typography>
               </Paper>
               <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
-                <ActionButton onClick={downloadSingle} startIcon={<DownloadIcon />}>Download photo</ActionButton>
+                <ActionButton onClick={downloadSingle} startIcon={<DownloadIcon />}>{t(K + "downloadPhoto")}</ActionButton>
                 {!preset.digitalOnly && (
-                  <ActionButton onClick={downloadSheet} startIcon={<PrintIcon />}>Download 6x4 print sheet</ActionButton>
+                  <ActionButton onClick={downloadSheet} startIcon={<PrintIcon />}>{t(K + "downloadSheet")}</ActionButton>
                 )}
               </Stack>
               <Typography variant="body2" color="text.secondary">
-                Tips: use a plain light wall, face the camera with a neutral expression, eyes open, no glasses, and even light with no shadows. Need a plain background? Use the{" "}
-                <Link href="/image-background-editor">Background Editor</Link> first. Your photo stays on your device.
+                {t(K + "tipsBefore")}{" "}
+                <Link component={RouterLink} to={withLanguagePrefix("/image-background-editor", language)}>{t(K + "bgEditor")}</Link>
+                {t(K + "tipsAfter").startsWith(".") ? "" : " "}{t(K + "tipsAfter")}
               </Typography>
             </Stack>
           </Box>
