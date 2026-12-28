@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import PageContainer from "../components/PageContainer";
@@ -38,7 +39,7 @@ function parseJsonText(text: string): ParseResult {
   if (!source.trim()) {
     return {
       ok: false,
-      message: "Input is empty.",
+      message: "EMPTY",
       line: 1,
       column: 1,
     };
@@ -48,7 +49,7 @@ function parseJsonText(text: string): ParseResult {
     return { ok: true, value: JSON.parse(source) };
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Failed to parse JSON.";
+      error instanceof Error ? error.message : "PARSE_FAILED";
     const positionMatch = message.match(/position\s+(\d+)/i);
 
     if (!positionMatch) {
@@ -78,7 +79,21 @@ const SAMPLE_JSON = JSON.stringify(
   2,
 );
 
+const K = "tools.jsonFormatter.";
+
 export default function JsonFormatterDiff() {
+  const { t } = useTranslation();
+  const showParseError = (parsed: Extract<ParseResult, { ok: false }>) => {
+    const message =
+      parsed.message === "EMPTY"
+        ? t(K + "empty")
+        : parsed.message === "PARSE_FAILED"
+          ? t(K + "parseFailed")
+          : parsed.message;
+    const location =
+      parsed.line && parsed.column ? t(K + "location", { line: parsed.line, col: parsed.column }) : "";
+    setError(`${message}${location}`);
+  };
   const [jsonText, setJsonText] = useState("");
   const { error, success, info, setError, setSuccess, setInfo } =
     useToolStatus();
@@ -92,61 +107,49 @@ export default function JsonFormatterDiff() {
     clearAlerts();
     const parsed = parseJsonText(jsonText);
     if (parsed.ok) {
-      setSuccess("Valid JSON.");
+      setSuccess(t(K + "valid"));
       return;
     }
 
-    const location =
-      parsed.line && parsed.column
-        ? ` (line ${parsed.line}, col ${parsed.column})`
-        : "";
-    setError(`${parsed.message}${location}`);
+    showParseError(parsed);
   };
 
   const handleFormat = () => {
     clearAlerts();
     const parsed = parseJsonText(jsonText);
     if (!parsed.ok) {
-      const location =
-        parsed.line && parsed.column
-          ? ` (line ${parsed.line}, col ${parsed.column})`
-          : "";
-      setError(`${parsed.message}${location}`);
+      showParseError(parsed);
       return;
     }
 
     setJsonText(JSON.stringify(parsed.value, null, 2));
-    setSuccess("Formatted with 2-space indentation.");
+    setSuccess(t(K + "formatted"));
   };
 
   const handleMinify = () => {
     clearAlerts();
     const parsed = parseJsonText(jsonText);
     if (!parsed.ok) {
-      const location =
-        parsed.line && parsed.column
-          ? ` (line ${parsed.line}, col ${parsed.column})`
-          : "";
-      setError(`${parsed.message}${location}`);
+      showParseError(parsed);
       return;
     }
 
     setJsonText(JSON.stringify(parsed.value));
-    setSuccess("Minified JSON.");
+    setSuccess(t(K + "minified"));
   };
 
   const handleCopy = async () => {
     clearAlerts();
     if (!jsonText.trim()) {
-      setInfo("Editor is empty.");
+      setInfo(t(K + "editorEmpty"));
       return;
     }
 
     try {
       await navigator.clipboard.writeText(jsonText);
-      setSuccess("Copied to clipboard.");
+      setSuccess(t(K + "copied"));
     } catch {
-      setError("Copy failed. Clipboard permission may be blocked.");
+      setError(t(K + "copyFailed"));
     }
   };
 
@@ -158,7 +161,7 @@ export default function JsonFormatterDiff() {
   const handleSample = () => {
     clearAlerts();
     setJsonText(SAMPLE_JSON);
-    setSuccess("Sample JSON loaded.");
+    setSuccess(t(K + "sampleLoaded"));
   };
 
   return (
@@ -167,18 +170,18 @@ export default function JsonFormatterDiff() {
         <ToolStatusAlerts error={error} success={success} info={info} />
 
         <FlexWrapRow>
-          <TransparentButton label="Validate" onClick={handleValidate} />
-          <TransparentButton label="Format" onClick={handleFormat} />
-          <TransparentButton label="Minify" onClick={handleMinify} />
-          <TransparentButton label="Load Sample" onClick={handleSample} />
-          <TransparentButton label="Copy" onClick={handleCopy} />
-          <TransparentButton label="Clear" onClick={handleClear} />
+          <TransparentButton label={t(K + "validate")} onClick={handleValidate} />
+          <TransparentButton label={t(K + "format")} onClick={handleFormat} />
+          <TransparentButton label={t(K + "minify")} onClick={handleMinify} />
+          <TransparentButton label={t(K + "loadSample")} onClick={handleSample} />
+          <TransparentButton label={t(K + "copy")} onClick={handleCopy} />
+          <TransparentButton label={t("tools.common.clear")} onClick={handleClear} />
         </FlexWrapRow>
 
         <TextField
           value={jsonText}
           onChange={(event) => setJsonText(event.target.value)}
-          placeholder='Paste JSON here, for example: {"name":"torensa"}'
+          placeholder={t(K + "placeholder")}
           multiline
           fullWidth
           minRows={16}
