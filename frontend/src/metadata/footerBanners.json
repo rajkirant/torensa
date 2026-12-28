@@ -4,35 +4,50 @@
     "href": "https://fazier.com",
     "src": "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light",
     "alt": "Fazier badge",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "Twelve Tools",
     "href": "https://twelve.tools",
     "src": "https://twelve.tools/badge0-light.svg",
     "alt": "Featured on Twelve Tools",
-    "width": 122
+    "width": 122,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "Startup Fame",
     "href": "https://startupfa.me/s/torensa?utm_source=torensa.com",
     "src": "https://startupfa.me/badge?t=small&theme=default",
     "alt": "Torensa - Featured on Startup Fame",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "Nick Launches",
     "href": "https://nicklaunches.com/products/torensa/",
     "src": "https://nicklaunches.com/badges/featured.png",
     "alt": "Torensa on Nick Launches",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "PeerPush",
     "href": "https://peerpush.com/p/torensa",
     "src": "https://peerpush.com/p/torensa/badge.png",
     "alt": "Torensa on PeerPush",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "SaaSearch",
@@ -49,35 +64,50 @@
     "href": "https://www.nexusai-tech.com/?utm_source=nexusai_badge&utm_medium=referral&utm_campaign=verified_listing&utm_content=wk1l837rkhail5m6zje2xnni",
     "src": "https://www.nexusai-tech.com/nexusai-verification-badge-dark.png",
     "alt": "Verified on NexusAi",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "OpenHunts",
     "href": "https://openhunts.com",
     "src": "https://cdn.openhunts.com/badges/club.webp",
     "alt": "OpenHunts Club Member",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "AppRater",
     "href": "https://apprater.net",
     "src": "https://apprater.net/badge.svg",
     "alt": "AppRater, the independent app index",
-    "width": 112
+    "width": 112,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "ShipNLaunch",
     "href": "https://www.shipnlaunch.com/",
     "src": "https://www.shipnlaunch.com/badges/featured-light.svg",
     "alt": "Featured on ShipNLaunch",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "Better Launch",
     "href": "https://www.betterlaunch.co/",
     "src": "https://www.betterlaunch.co/badge-discover-light.svg",
     "alt": "Better Launch",
-    "width": 140
+    "width": 140,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   },
   {
     "name": "ProgrammerNeeds",
