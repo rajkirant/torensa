@@ -224,10 +224,10 @@ const homeLayout = await readJson(join(metadataDir, "homeLayout.json"));
 
 const LANGUAGE_LABELS = {
   en: "English",
-  de: "German",
-  nl: "Dutch",
-  es: "Spanish",
-  ru: "Russian",
+  de: "Deutsch",
+  nl: "Nederlands",
+  es: "Español",
+  ru: "Русский",
 };
 
 // ── MUI icons as inline SVG ──
@@ -414,8 +414,8 @@ function siteHeader(lang, path) {
     `<nav class="pr-nav">`,
     navLink("/", "Home", t(lang, "nav.home"), path === "/"),
     navLink("/about", "InfoOutlined", t(lang, "nav.about"), path === "/about"),
-    navLink("/donate", "Favorite", "Donate", path === "/donate"),
-    `<span class="pr-sel" aria-hidden="true">${icon("LightMode", "pr-ic")}Light${arrow}</span>`,
+    navLink("/donate", "Favorite", t(lang, "nav.donate"), path === "/donate"),
+    `<span class="pr-sel" aria-hidden="true">${icon("LightMode", "pr-ic")}${escapeHtml(t(lang, "nav.theme_light"))}${arrow}</span>`,
     `<span class="pr-sel" aria-hidden="true">${LANGUAGE_LABELS[lang]}${arrow}</span>`,
     `<span class="pr-sel pr-wide" aria-hidden="true">${escapeHtml(t(lang, "nav.allCategories"))}${arrow}</span>`,
     navLink("/login", "Login", t(lang, "nav.login"), false),
