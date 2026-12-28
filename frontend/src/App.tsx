@@ -556,7 +556,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
           >
             © {new Date().getFullYear()} Torensa. {t("footer.rights")}
           </div>
-          <FooterBanners />
+          {(stripLanguagePrefix(location.pathname || "/").replace(/\/+$/, "") || "/") === "/" && <FooterBanners />}
         </div>
       </footer>
       <Suspense fallback={null}>

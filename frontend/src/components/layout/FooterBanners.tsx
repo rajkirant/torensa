@@ -1,7 +1,7 @@
 import bannersData from "../../metadata/footerBanners.json";
 import { footerAttrs, type Attrs } from "../../utils/footerAttrs";
 
-// Directory badges in the site footer as one slowly scrolling strip (pauses on
+// Directory badges in the home page footer (all languages) as one slowly scrolling strip (pauses on
 // hover or keyboard focus; stands still for people who turn off motion). The
 // same list is on /featured. Edit metadata/footerBanners.json to add, remove
 // or change one; scripts/prerender.mjs reads the same file for the static
