@@ -118,5 +118,15 @@
     "attrs": {
       "rel": "noopener nofollow"
     }
+  },
+  {
+    "name": "neeed",
+    "href": "https://neeed.directory/products/torensa?utm_source=torensa",
+    "src": "https://neeed.directory/badges/neeed-badge-light.svg",
+    "alt": "Featured on neeed.directory",
+    "width": 139,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   }
 ]
