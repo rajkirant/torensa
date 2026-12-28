@@ -131,10 +131,10 @@
   },
   {
     "name": "Findly.tools",
-    "href": "https://findly.tools/?utm_source=torensa",
+    "href": "https://findly.tools/torensa?utm_source=torensa&utm_medium=badge",
     "src": "https://findly.tools/badges/findly-tools-badge-light.svg",
     "alt": "Featured on Findly.tools",
-    "width": 140,
+    "width": 175,
     "attrs": {
       "rel": "noopener nofollow"
     }
