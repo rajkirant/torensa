@@ -478,6 +478,10 @@ async function main() {
   routeToComponent.set("/donate", "Donate");
   englishOnlyRoutes.add("/donate");
 
+  // Featured on (directory badges): English only.
+  routeToComponent.set("/featured", "Featured");
+  englishOnlyRoutes.add("/featured");
+
   const sortedRoutes = [...routeToComponent.keys(), ...weekRoutes.keys()].sort((a, b) => {
     if (a === "/") return -1;
     if (b === "/") return 1;

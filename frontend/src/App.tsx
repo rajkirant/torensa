@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo } from "react";
 import footerData from "./metadata/footer.json";
 import { footerAttrs, type Attrs } from "./utils/footerAttrs";
-import FooterBanners from "./components/layout/FooterBanners";
 import {
   NavLink,
   Link,
@@ -556,7 +555,6 @@ export default function App({ themeName, setThemeName }: AppProps) {
           >
             © {new Date().getFullYear()} Torensa. {t("footer.rights")}
           </div>
-          <FooterBanners />
         </div>
       </footer>
       <Suspense fallback={null}>
