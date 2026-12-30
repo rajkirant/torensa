@@ -2572,7 +2572,7 @@
       "Open the tool. The latest trend report loads straight away.",
       "Read each trend card: the pattern name, how victims are hooked, what the scammer wants, and the typical target.",
       "Expand 'Sources' on any card to see the cited news or government articles with publish dates.",
-      "The report updates automatically every 6 hours. Click 'Refresh' to load the newest results.",
+      "The report updates automatically when it is more than 12 hours old. Click 'Refresh' to load the newest results.",
       "Choose New Zealand to see only scams reported in New Zealand, or open a past week under 'Past weeks'.",
       "Cross-check any suspicious message you received with Scam Message Detector for a per-message score."
     ],
@@ -2587,7 +2587,7 @@
       },
       {
         "q": "How fresh is the data?",
-        "a": "The tracker checks the web for new reports every 6 hours, so the page always opens on a recent report without waiting. Click Refresh to load the newest results."
+        "a": "When you open the tracker and the last report is more than 12 hours old, it checks the web for new reports in the background while you read the last one. Click Refresh to load the newest results."
       },
       {
         "q": "Is this tailored to my country?",

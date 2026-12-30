@@ -4,7 +4,7 @@
     "global": {
       "label": "Worldwide",
       "path": "/scam-trends",
-      "updates": "every 6 hours",
+      "updates": "when the last report is over 12 hours old",
       "weekHeading": "Top scams worldwide, week of {date}",
       "weekTitle": "Top Scams Worldwide, Week of {date}",
       "weekDescription": "The five scam patterns with the most evidence worldwide in the week of {date}: {names}. Each shows how it starts, what the scammer wants and dated sources.",

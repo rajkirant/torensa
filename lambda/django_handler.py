@@ -54,8 +54,9 @@ def _run_migrations():
 
 
 def _is_refresh_trends_task(event):
-    # Sent by the "Refresh Scam Trends" workflow on a schedule, the same way
-    # as the migrate task. Never reachable from a web request.
+    # Sent by the API itself when a visitor opens an out-of-date tracker, or by
+    # the "Refresh Scam Trends" workflow when run by hand. Never reachable from
+    # a web request.
     return event.get("torensa_task") == "refresh_scam_trends" and "requestContext" not in event
 
 
