@@ -138,5 +138,15 @@
     "attrs": {
       "rel": "noopener nofollow"
     }
+    },
+  {
+    "name": "LaunchScaler",
+    "href": "https://www.launchscaler.com/v/torensa.com?utm_source=torensa&utm_medium=badge",
+    "src": "https://www.launchscaler.com/api/badge/torensa.com/image",
+    "alt": "Torensa on LaunchScaler",
+    "width": 272,
+    "attrs": {
+      "rel": "noopener nofollow"
+    }
   }
 ]
