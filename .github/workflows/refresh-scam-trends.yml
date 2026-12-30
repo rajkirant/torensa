@@ -1,13 +1,9 @@
 name: Refresh Scam Trends
 
-# Builds a new Scam Trend Tracker run and stores it, so the page loads
-# instantly instead of making a visitor wait for the build: the worldwide
-# tracker every 6 hours, the New Zealand edition once a day.
+# Builds a new Scam Trend Tracker run and stores it. Manual only: there is no
+# schedule. Normally the API rebuilds an edition when a visitor opens it and
+# the last report is out of date (12 hours worldwide, 24 hours New Zealand).
 on:
-  schedule:
-    - cron: "41 */6 * * *"
-    # New Zealand edition: 6:23 am NZ daylight time.
-    - cron: "23 17 * * *"
   workflow_dispatch:
     inputs:
       edition:
@@ -41,7 +37,7 @@ jobs:
 
       - name: Build and store a new run
         env:
-          EDITION: ${{ github.event.schedule == '23 17 * * *' && 'nz' || inputs.edition || 'global' }}
+          EDITION: ${{ inputs.edition || 'global' }}
         run: |
           echo "Edition: $EDITION"
           aws lambda invoke \

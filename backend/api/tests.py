@@ -1284,6 +1284,36 @@ class ScamTrendsSnapshotTests(TestCase):
         self.assertEqual(response.json()["trends"][0]["pattern_name"], "Fresh trend")
         build.assert_not_called()
 
+    def test_stale_visit_serves_last_run_and_starts_background_rebuild(self):
+        import os
+        from unittest import mock
+
+        self._store(hours_old=13)
+        with mock.patch.dict(os.environ, {"AWS_LAMBDA_FUNCTION_NAME": "torensa-test"}), mock.patch(
+            "boto3.client"
+        ) as client:
+            response, build = self._call(build_result=self._result("New trend"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["refreshing"])
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "Stored trend")
+        build.assert_not_called()
+        kwargs = client.return_value.invoke.call_args.kwargs
+        self.assertEqual(kwargs["InvocationType"], "Event")
+        self.assertEqual(json.loads(kwargs["Payload"])["torensa_task"], "refresh_scam_trends")
+
+    def test_stale_visit_rebuilds_inline_when_background_start_fails(self):
+        import os
+        from unittest import mock
+
+        self._store(hours_old=13)
+        with mock.patch.dict(os.environ, {"AWS_LAMBDA_FUNCTION_NAME": "torensa-test"}), mock.patch(
+            "boto3.client"
+        ) as client:
+            client.return_value.invoke.side_effect = Exception("AccessDenied")
+            response, build = self._call(build_result=self._result("New trend"))
+        build.assert_called_once()
+        self.assertEqual(response.json()["trends"][0]["pattern_name"], "New trend")
+
     def test_refresh_button_only_rebuilds_an_old_run(self):
         self._store(hours_old=1)
         response, build = self._call({"refresh": True}, build_result=self._result("New trend"))

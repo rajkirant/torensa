@@ -113,7 +113,7 @@ EDITIONS: dict[str, dict] = {
     "nz": {
         "queries": NZ_QUERIES,
         "include_domains": NZ_DOMAINS,
-        "stale_after": timedelta(hours=36),
+        "stale_after": timedelta(hours=24),
         "manual_refresh_after": timedelta(hours=12),
     },
 }
@@ -952,6 +952,37 @@ def _bad_edition_response():
     )
 
 
+REFRESH_LOCK_SECONDS = 600  # one background rebuild per edition at a time
+
+
+def _start_background_refresh(edition: str) -> bool:
+    """Rebuild in a separate Lambda run so the visitor gets the last report now.
+
+    There is no schedule: a run starts only when someone opens the tracker and
+    the last report is out of date. Returns False when it could not start
+    (not on Lambda, or the invoke was refused), so the caller rebuilds inline.
+    """
+    function_name = os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+    if not function_name:
+        return False
+    lock_key = f"scam_trends_refreshing:{edition}"
+    if not cache.add(lock_key, 1, REFRESH_LOCK_SECONDS):
+        return True  # a rebuild for this edition already started
+    try:
+        import boto3
+
+        boto3.client("lambda").invoke(
+            FunctionName=function_name,
+            InvocationType="Event",
+            Payload=json.dumps({"torensa_task": "refresh_scam_trends", "edition": edition}).encode(),
+        )
+        return True
+    except Exception as exc:
+        logger.warning("scam_trends.background_refresh_failed edition=%s error=%s", edition, exc)
+        cache.delete(lock_key)
+        return False
+
+
 @api_view(["POST", "GET"])
 @permission_classes([AllowAny])
 def scam_trends_view(request):
@@ -971,6 +1002,10 @@ def scam_trends_view(request):
         age = datetime.now(timezone.utc) - snapshot["created_at"]
         if age < (config["manual_refresh_after"] if force_refresh else config["stale_after"]):
             return Response({**snapshot["data"], "cached": True}, status=status.HTTP_200_OK)
+        # Out of date on a normal visit: show the last report straight away and
+        # rebuild in the background. The Refresh button still waits for the new one.
+        if not force_refresh and _start_background_refresh(edition):
+            return Response({**snapshot["data"], "cached": True, "refreshing": True}, status=status.HTTP_200_OK)
 
     try:
         import boto3  # noqa: F401
