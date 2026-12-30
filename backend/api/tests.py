@@ -1,11 +1,21 @@
 import json
+import logging
 import os
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
+import requests
 from django.contrib.auth.models import User
 from django.test import Client, SimpleTestCase, TestCase
-from .views.subtitle_download_views import _failure_reason, _vtt_to_srt
+from .views.subtitle_download_views import (
+    ERROR_DOWNLOAD_FAILED,
+    ERROR_INVALID_URL,
+    ERROR_SUBTITLES_NOT_FOUND,
+    ERROR_VIDEO_UNAVAILABLE,
+    _failure_reason,
+    _vtt_to_srt,
+)
 from .views.tool_chat_views import _build_context
+from .youtube_captions import is_youtube_url, segments_to_srt
 from .models import Habit, HabitLog, StudyGroup, StudyNote, TodoCategory, TodoItem
 
 
@@ -36,6 +46,106 @@ class SubtitleDownloadTests(TestCase):
             _vtt_to_srt(contents),
             "1\n00:00:01,000 --> 00:00:02,500\nHello world\n",
         )
+
+
+class YoutubeCaptionsTests(TestCase):
+    """The subtitle downloader's YouTube path; no test calls the real API."""
+
+    URL = "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+    SEGMENTS = [
+        {"start": 1.2, "duration": 5, "text": "Hello\n\nworld"},
+        {"start": 3.5, "duration": 1.25, "text": "Second line"},
+    ]
+
+    def _reply(self, status=200, **body):
+        reply = Mock(status_code=status)
+        reply.json.return_value = body
+        return reply
+
+    def _found(self, language="en"):
+        return self._reply(
+            success=True,
+            data={"title": "Me at the zoo", "language_code": language, "segments": self.SEGMENTS},
+        )
+
+    def _post(self, replies, url=URL, language="en", key="test-key"):
+        with patch.dict(os.environ, {"GETYOUTUBETRANSCRIPT_API_KEY": key}), patch(
+            "api.youtube_captions.requests.get", side_effect=replies
+        ) as get, self.assertLogs("api.views.subtitle_download_views", "WARNING") as logs:
+            logging.getLogger("api.views.subtitle_download_views").warning("keeps assertLogs happy")
+            response = self.client.post(
+                "/api/subtitle-download/",
+                data=json.dumps({"url": url, "language": language}),
+                content_type="application/json",
+            )
+        self.assertNotIn("test-key", " ".join(logs.output))
+        return response, get
+
+    def test_youtube_link_is_answered_as_srt(self):
+        response, get = self._post([self._found()])
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.content.decode(),
+            "1\n00:00:01,200 --> 00:00:03,500\nHello\nworld\n\n"
+            "2\n00:00:03,500 --> 00:00:04,750\nSecond line\n",
+        )
+        self.assertEqual(
+            response["Content-Disposition"], 'attachment; filename="Me at the zoo.en.srt"'
+        )
+        self.assertEqual(get.call_args.kwargs["headers"], {"Authorization": "Bearer test-key"})
+
+    def test_other_language_is_asked_for_as_a_translation(self):
+        response, get = self._post([self._found("en"), self._found("en")], language="es")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(get.call_args.kwargs["params"]["translate"], "es")
+
+    def test_unknown_language_means_no_subtitles(self):
+        refused = self._reply(400, success=False, code="BAD_REQUEST")
+        response, _ = self._post([self._found("en"), refused], language="qq")
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json()["error"], ERROR_SUBTITLES_NOT_FOUND)
+
+    def test_regional_track_is_not_translated(self):
+        response, get = self._post([self._found("pt-BR")], language="pt")
+        self.assertEqual((response.status_code, get.call_count), (200, 1))
+
+    def test_failures_keep_the_existing_messages(self):
+        cases = [
+            ((404, "TRANSCRIPT_DISABLED"), 404, ERROR_SUBTITLES_NOT_FOUND),
+            ((404, "VIDEO_UNAVAILABLE"), 404, ERROR_VIDEO_UNAVAILABLE),
+            ((400, "INVALID_URL"), 400, ERROR_INVALID_URL),
+            ((401, "INVALID_API_KEY"), 502, ERROR_DOWNLOAD_FAILED),
+            ((402, "PAYMENT_REQUIRED"), 502, ERROR_DOWNLOAD_FAILED),
+            ((503, "UPSTREAM_UNAVAILABLE"), 502, ERROR_DOWNLOAD_FAILED),
+        ]
+        for (status, code), expected_status, message in cases:
+            with self.subTest(code=code):
+                response, _ = self._post([self._reply(status, success=False, code=code)])
+                self.assertEqual(response.status_code, expected_status)
+                self.assertEqual(response.json()["error"], message)
+        response, _ = self._post([requests.Timeout("too slow")])
+        self.assertEqual((response.status_code, response.json()["reason"]), (502, "failed"))
+
+    def test_other_sites_and_a_missing_key_stay_with_yt_dlp(self):
+        for url, key in (("https://vimeo.com/76979871", "test-key"), (self.URL, "")):
+            with self.subTest(url=url), patch(
+                "api.views.subtitle_download_views._download_subtitles",
+                side_effect=Exception("Video unavailable"),
+            ) as download:
+                response, get = self._post([], url=url, key=key)
+                self.assertEqual(response.status_code, 404)
+                self.assertTrue(download.called)
+                self.assertFalse(get.called)
+
+    def test_only_youtube_hosts_count_as_youtube(self):
+        for url in (self.URL, "https://youtu.be/x", "https://m.youtube.com/shorts/x"):
+            self.assertTrue(is_youtube_url(url), url)
+        for url in ("https://notyoutube.com/x", "https://youtube.com.evil.test/x", "https://[bad"):
+            self.assertFalse(is_youtube_url(url), url)
+
+    def test_empty_segments_are_left_out(self):
+        self.assertEqual(segments_to_srt([{"start": 0, "duration": 1, "text": " "}]), "")
 
 
 class TodoApiTests(TestCase):
