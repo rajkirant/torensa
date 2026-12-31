@@ -57,11 +57,14 @@ def codes(text: str) -> list[str]:
 
 
 SCHENGEN_COMMON = codes("Afghanistan, Bangladesh, Democratic Republic of the Congo, Eritrea, Ethiopia, Ghana, Iran, Iraq, Nigeria, Pakistan, Somalia, Sri Lanka")
+# The UK residence permit exemption is national: France-Visas and NetherlandsWorldwide list it, but the EU-wide
+# rules (Visa Code Art. 3(5)) and the German Federal Foreign Office do not (checked 1 Jan 2027).
+UK_PERMIT = "A UK residence permit (a UK visa does not count)"
 SCHENGEN_EXEMPT = [
     "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
     "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
     "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
-    "A UK residence permit (a UK visa does not count)",
+    UK_PERMIT,
     "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport",
 ]
 SCHENGEN_RULES = "You only qualify for airside transit if you stay in the international area and fly on to a non-Schengen country. Connecting at two Schengen airports, or flying on to a Schengen country, needs a Schengen visa."
@@ -83,15 +86,15 @@ HK_AIRSIDE_VISA = codes("Afghanistan, Central African Republic, Congo (DR), Côt
 
 TR_ETRANSIT = codes("Afghanistan, Burkina Faso, Cameroon, Chad, Guinea, India, Mauritania, Nepal, Somalia, Yemen")
 
-CHECKED = "2026-12-22"
+CHECKED = "2027-01-01"
 
 
-def schengen(hub_id, label, airports, national, sources, extra_note=None):
+def schengen(hub_id, label, airports, national, sources, extra_note=None, uk_permit=False):
     return {
         "id": hub_id, "label": label, "airports": airports, "kind": "list",
         "airsideVisa": sorted(set(SCHENGEN_COMMON) | set(national)),
         "visaName": "airport transit visa (Schengen type A)",
-        "exemptions": SCHENGEN_EXEMPT,
+        "exemptions": [e for e in SCHENGEN_EXEMPT if uk_permit or e != UK_PERMIT],
         "conditions": [SCHENGEN_RULES] + ([extra_note] if extra_note else []),
         "landside": "To leave the airport, change airports or collect bags you need whatever the country requires for entry (a Schengen visa for most visa-required nationalities).",
         "sources": sources, "checked": CHECKED,
@@ -126,12 +129,14 @@ hubs = [
     schengen("netherlands", "Netherlands (Amsterdam Schiphol)", "AMS",
              codes("Central African Republic, Chad, Cuba, Guinea, Guinea-Bissau, Mauritania, Nepal, Senegal, Sierra Leone, South Sudan, Sudan, Syria, Turkey, Yemen"),
              [{"label": "Netherlands Worldwide: Airport transit visa", "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/visa-required-transit-netherlands"},
-              {"label": "EU Visa Code Handbook, Annex 7B (national lists)", "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"}]),
+              {"label": "EU Visa Code Handbook, Annex 7B (national lists)", "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"}],
+             uk_permit=True),
     schengen("france", "France (Paris Charles de Gaulle)", "CDG, ORY",
              codes("Angola, Bolivia, Cameroon, Central African Republic, Chad, Republic of the Congo, Côte d'Ivoire, Cuba, Dominican Republic, Guinea, Haiti, Mali, Mauritania, Nepal, Philippines, Russia, Senegal, Sierra Leone, South Sudan, Sudan, Syria, Togo, Turkey, Uzbekistan"),
              [{"label": "France-Visas: Airport transit visa", "url": "https://france-visas.gouv.fr/en/airport-transit-visa"},
               {"label": "EU Visa Code Handbook, Annex 7B (national lists)", "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"}],
-             "Russian citizens only need it when arriving from Armenia, Azerbaijan, Georgia, Ukraine, Belarus, Moldova, Türkiye or Egypt, and Filipino seafarers with a seafarer's ID are exempt. Paris Orly has limited airside connections, so check with your airline."),
+             "Russian citizens only need it when arriving from Armenia, Azerbaijan, Georgia, Ukraine, Belarus, Moldova, Türkiye or Egypt, and Filipino seafarers with a seafarer's ID are exempt. Paris Orly has limited airside connections, so check with your airline.",
+             uk_permit=True),
     schengen("schengen", "Other Schengen airports (Rome, Madrid, Zurich, Vienna, etc.)", "FCO, MAD, ZRH, VIE and others", [],
              [{"label": "European Commission: Visa policy (airport transit visa lists)", "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"}],
              "This uses the common EU list only. Spain, Italy, Switzerland, Austria and other countries add their own nationalities, so check that country's list too."),

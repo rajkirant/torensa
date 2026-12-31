@@ -213,7 +213,7 @@
     "title": "Do I Need a Transit Visa? Rules at 18 Major Airports",
     "h1": "Do I need a transit visa? Layover rules at 18 major airports",
     "description": "Transit visa rules for changing planes in the UK, Europe, the US, Canada, Australia, Auckland, Dubai, Doha, Singapore and more, with a table for common passports.",
-    "updated": "2026-12-27",
+    "updated": "2027-01-01",
     "readMinutes": 9,
     "toolIds": [
       "transit-visa-checker",
@@ -497,7 +497,6 @@
           "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
           "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
           "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
-          "A UK residence permit (a UK visa does not count)",
           "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
         ]
       },
@@ -586,7 +585,6 @@
           "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
           "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
           "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
-          "A UK residence permit (a UK visa does not count)",
           "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
         ]
       },
@@ -803,7 +801,7 @@
       },
       {
         "type": "p",
-        "text": "Rules change. We last checked every hub against official government sources on 22 December 2026, but always confirm with the official source or your airline before you travel."
+        "text": "Rules change. We last checked every hub against official government sources on 1 January 2027, but always confirm with the official source or your airline before you travel."
       }
     ],
     "faqs": [
