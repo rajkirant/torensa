@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
 import Box from "@mui/material/Box";
@@ -94,7 +95,51 @@ const toArrayBuffer = (u8: Uint8Array): ArrayBuffer => {
 
 /* ===================== DEFAULT STATE ===================== */
 
-const defaultState = () => ({
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+const K = "tools.invoice.";
+
+// Labels printed on the PDF. Helvetica in pdf-lib can only draw Latin text,
+// so the Russian file keeps these in English.
+type PdfLabels = {
+  invoice: string;
+  receipt: string;
+  invoiceNo: string;
+  receiptNo: string;
+  issueDate: string;
+  dueDate: string;
+  billTo: string;
+  description: string;
+  qty: string;
+  unit: string;
+  total: string;
+  subtotal: string;
+  taxWithRate: (rate: string) => string;
+  shipping: string;
+  discount: string;
+  notes: string;
+};
+
+const pdfLabels = (t: Translate): PdfLabels => ({
+  invoice: t(K + "pdfInvoice"),
+  receipt: t(K + "pdfReceipt"),
+  invoiceNo: t(K + "pdfInvoiceNo"),
+  receiptNo: t(K + "pdfReceiptNo"),
+  issueDate: t(K + "pdfIssueDate"),
+  dueDate: t(K + "pdfDueDate"),
+  billTo: t(K + "pdfBillTo"),
+  description: t(K + "pdfDescription"),
+  qty: t(K + "pdfQty"),
+  unit: t(K + "pdfUnit"),
+  total: t(K + "pdfTotal"),
+  subtotal: t(K + "pdfSubtotal"),
+  taxWithRate: (rate) => t(K + "pdfTaxWithRate", { rate }),
+  shipping: t(K + "pdfShipping"),
+  discount: t(K + "pdfDiscount"),
+  notes: t(K + "pdfNotes"),
+});
+
+const defaultState = (t: Translate) => ({
   form: {
     docType: "invoice" as DocType,
     docNumber: `INV-${new Date().getFullYear()}-001`,
@@ -108,7 +153,7 @@ const defaultState = () => ({
     billToName: "",
     billToDetails: "",
 
-    notes: "Thank you for your business.",
+    notes: t(K + "defaultNotes"),
 
     taxRate: 0,
     discount: 0,
@@ -119,7 +164,7 @@ const defaultState = () => ({
   items: [
     {
       id: makeId(),
-      description: "Service / Product",
+      description: t(K + "defaultItem"),
       quantity: 1,
       unitPrice: 50,
     },
@@ -128,7 +173,7 @@ const defaultState = () => ({
 
 /* ===================== PDF GENERATION ===================== */
 
-async function generatePdf(form: FormState, items: LineItem[]) {
+async function generatePdf(form: FormState, items: LineItem[], L: PdfLabels) {
   const pdf = await PDFDocument.create();
 
   // A4 page size (points)
@@ -180,7 +225,7 @@ async function generatePdf(form: FormState, items: LineItem[]) {
     }
   };
 
-  const title = form.docType === "invoice" ? "INVOICE" : "RECEIPT";
+  const title = form.docType === "invoice" ? L.invoice : L.receipt;
 
   // Header
   drawText(title, margin, y, 22, true);
@@ -204,7 +249,7 @@ async function generatePdf(form: FormState, items: LineItem[]) {
   const metaY = PAGE_H - margin - 8;
 
   drawText(
-    form.docType === "invoice" ? "Invoice #" : "Receipt #",
+    form.docType === "invoice" ? L.invoiceNo : L.receiptNo,
     metaX,
     metaY,
     10,
@@ -213,11 +258,11 @@ async function generatePdf(form: FormState, items: LineItem[]) {
   );
   drawText(form.docNumber || "", metaX + 90, metaY, 10);
 
-  drawText("Issue date", metaX, metaY - 16, 10, true, gray);
+  drawText(L.issueDate, metaX, metaY - 16, 10, true, gray);
   drawText(form.issueDate || "", metaX + 90, metaY - 16, 10);
 
   if (form.docType === "invoice" && form.showDueDate) {
-    drawText("Due date", metaX, metaY - 32, 10, true, gray);
+    drawText(L.dueDate, metaX, metaY - 32, 10, true, gray);
     drawText(form.dueDate || "", metaX + 90, metaY - 32, 10);
   }
 
@@ -226,7 +271,7 @@ async function generatePdf(form: FormState, items: LineItem[]) {
   y = afterHeaderY - 24;
 
   // Bill To
-  drawText("Bill To", margin, y, 11, true, gray);
+  drawText(L.billTo, margin, y, 11, true, gray);
   y -= 18;
 
   drawText(form.billToName || "", margin, y, 12, true);
@@ -247,10 +292,10 @@ async function generatePdf(form: FormState, items: LineItem[]) {
   y -= 22;
 
   // Items header
-  drawText("Description", margin, y, 10, true, gray);
-  drawText("Qty", PAGE_W - margin - 220, y, 10, true, gray);
-  drawText("Unit", PAGE_W - margin - 160, y, 10, true, gray);
-  drawText("Total", PAGE_W - margin - 70, y, 10, true, gray);
+  drawText(L.description, margin, y, 10, true, gray);
+  drawText(L.qty, PAGE_W - margin - 220, y, 10, true, gray);
+  drawText(L.unit, PAGE_W - margin - 160, y, 10, true, gray);
+  drawText(L.total, PAGE_W - margin - 70, y, 10, true, gray);
   y -= 12;
   drawLine(y);
   y -= 20;
@@ -293,24 +338,24 @@ async function generatePdf(form: FormState, items: LineItem[]) {
 
   const totalsLeftX = PAGE_W - margin - 220;
 
-  drawText("Subtotal", totalsLeftX, y, 10, true, gray);
+  drawText(L.subtotal, totalsLeftX, y, 10, true, gray);
   drawText(money(subtotal, form.currency), totalsLeftX + 110, y, 10);
   y -= 16;
 
-  drawText(`Tax (${taxRate.toFixed(2)}%)`, totalsLeftX, y, 10, true, gray);
+  drawText(L.taxWithRate(taxRate.toFixed(2)), totalsLeftX, y, 10, true, gray);
   drawText(money(tax, form.currency), totalsLeftX + 110, y, 10);
   y -= 16;
 
-  drawText("Shipping", totalsLeftX, y, 10, true, gray);
+  drawText(L.shipping, totalsLeftX, y, 10, true, gray);
   drawText(money(shipping, form.currency), totalsLeftX + 110, y, 10);
   y -= 16;
 
-  drawText("Discount", totalsLeftX, y, 10, true, gray);
+  drawText(L.discount, totalsLeftX, y, 10, true, gray);
   drawText(`- ${money(discount, form.currency)}`, totalsLeftX + 110, y, 10);
   y -= 16;
 
   drawLine(y + 6);
-  drawText("Total", totalsLeftX, y - 8, 12, true);
+  drawText(L.total, totalsLeftX, y - 8, 12, true);
   drawText(money(total, form.currency), totalsLeftX + 110, y - 8, 12, true);
   y -= 30;
 
@@ -318,7 +363,7 @@ async function generatePdf(form: FormState, items: LineItem[]) {
   const notes = (form.notes || "").trim();
   if (notes) {
     ensureSpace(80);
-    drawText("Notes", margin, y, 10, true, gray);
+    drawText(L.notes, margin, y, 10, true, gray);
     y -= 16;
 
     notes
@@ -336,7 +381,8 @@ async function generatePdf(form: FormState, items: LineItem[]) {
 /* ===================== COMPONENT ===================== */
 
 export default function InvoiceGenerator() {
-  const init = defaultState();
+  const { t } = useTranslation();
+  const init = defaultState(t);
   const [form, setForm] = useState<FormState>(init.form);
   const [items, setItems] = useState<LineItem[]>(init.items);
   const [error, setError] = useState<string | null>(null);
@@ -420,7 +466,7 @@ export default function InvoiceGenerator() {
   };
 
   const reset = () => {
-    const d = defaultState();
+    const d = defaultState(t);
     setForm(d.form);
     setItems(d.items);
     setError(null);
@@ -432,18 +478,18 @@ export default function InvoiceGenerator() {
       setError(null);
 
       if (!form.sellerName.trim())
-        return setError("Please add your seller/business name.");
+        return setError(t(K + "errSeller"));
       if (!form.billToName.trim())
-        return setError("Please add a Bill To name.");
+        return setError(t(K + "errBillTo"));
       const validItems = items.filter(
         (it) => it.description.trim() && it.quantity > 0,
       );
       if (validItems.length === 0)
-        return setError("Please add at least one line item.");
+        return setError(t(K + "errItems"));
 
       setBusy(true);
 
-      const bytes = await generatePdf(form, items);
+      const bytes = await generatePdf(form, items, pdfLabels(t));
 
       const blob = new Blob([toArrayBuffer(bytes)], {
         type: "application/pdf",
@@ -453,10 +499,13 @@ export default function InvoiceGenerator() {
       const safeNum = (form.docNumber || "").trim().replace(/[^\w\-]+/g, "_");
       downloadBlob(blob, `${prefix}_${safeNum || "document"}.pdf`);
     } catch (e: any) {
+      const msg = String(e?.message || "");
       setError(
-        e?.message
-          ? `Failed to generate PDF: ${e.message}`
-          : "Failed to generate PDF.",
+        /WinAnsi cannot encode/i.test(msg)
+          ? t(K + "errCharset")
+          : msg
+            ? t(K + "errPdfDetail", { msg })
+            : t(K + "errPdf"),
       );
     } finally {
       setBusy(false);
@@ -468,25 +517,25 @@ export default function InvoiceGenerator() {
       {/* Doc meta */}
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <TextField
-          label="Type"
+          label={t(K + "type")}
           value={form.docType}
           onChange={(e) => updateForm("docType", e.target.value as DocType)}
           select
           fullWidth
         >
-          <MenuItem value="invoice">Invoice</MenuItem>
-          <MenuItem value="receipt">Receipt</MenuItem>
+          <MenuItem value="invoice">{t(K + "invoice")}</MenuItem>
+          <MenuItem value="receipt">{t(K + "receipt")}</MenuItem>
         </TextField>
 
         <TextField
-          label={form.docType === "invoice" ? "Invoice #" : "Receipt #"}
+          label={form.docType === "invoice" ? t(K + "invoiceNo") : t(K + "receiptNo")}
           value={form.docNumber}
           onChange={(e) => updateForm("docNumber", e.target.value)}
           fullWidth
         />
 
         <TextField
-          label="Currency"
+          label={t(K + "currency")}
           value={form.currency}
           onChange={(e) => updateForm("currency", e.target.value)}
           select
@@ -506,7 +555,7 @@ export default function InvoiceGenerator() {
         alignItems="center"
       >
         <TextField
-          label="Issue date"
+          label={t(K + "issueDate")}
           type="date"
           value={form.issueDate}
           onChange={(e) => updateForm("issueDate", e.target.value)}
@@ -515,7 +564,7 @@ export default function InvoiceGenerator() {
         />
 
         <TextField
-          label="Due date"
+          label={t(K + "dueDate")}
           type="date"
           value={form.dueDate}
           onChange={(e) => updateForm("dueDate", e.target.value)}
@@ -532,7 +581,7 @@ export default function InvoiceGenerator() {
               disabled={form.docType !== "invoice"}
             />
           }
-          label="Show due date"
+          label={t(K + "showDueDate")}
           sx={{ whiteSpace: "nowrap" }}
         />
       </Stack>
@@ -543,13 +592,13 @@ export default function InvoiceGenerator() {
       <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
         <Stack spacing={2} flex={1}>
           <TextField
-            label="Seller / Business name"
+            label={t(K + "sellerName")}
             value={form.sellerName}
             onChange={(e) => updateForm("sellerName", e.target.value)}
             fullWidth
           />
           <TextField
-            label="Seller details (address, email, phone)"
+            label={t(K + "sellerDetails")}
             value={form.sellerDetails}
             onChange={(e) => updateForm("sellerDetails", e.target.value)}
             multiline
@@ -560,13 +609,13 @@ export default function InvoiceGenerator() {
 
         <Stack spacing={2} flex={1}>
           <TextField
-            label="Bill To name"
+            label={t(K + "billToName")}
             value={form.billToName}
             onChange={(e) => updateForm("billToName", e.target.value)}
             fullWidth
           />
           <TextField
-            label="Bill To details (address, email, etc.)"
+            label={t(K + "billToDetails")}
             value={form.billToDetails}
             onChange={(e) => updateForm("billToDetails", e.target.value)}
             multiline
@@ -581,7 +630,7 @@ export default function InvoiceGenerator() {
       {/* Items */}
       <Stack spacing={1}>
         <Typography variant="subtitle1" fontWeight={700}>
-          Line items
+          {t(K + "lineItems")}
         </Typography>
 
         {items.map((it) => (
@@ -597,7 +646,7 @@ export default function InvoiceGenerator() {
             }}
           >
             <TextField
-              label="Description"
+              label={t(K + "description")}
               value={it.description}
               onChange={(e) =>
                 updateItem(it.id, { description: e.target.value })
@@ -605,7 +654,7 @@ export default function InvoiceGenerator() {
               fullWidth
             />
             <TextField
-              label="Qty"
+              label={t(K + "qty")}
               type="number"
               value={it.quantity}
               onChange={(e) =>
@@ -617,7 +666,7 @@ export default function InvoiceGenerator() {
               sx={{ width: { md: 120 } }}
             />
             <TextField
-              label="Unit price"
+              label={t(K + "unitPrice")}
               type="number"
               value={it.unitPrice}
               onChange={(e) =>
@@ -643,7 +692,7 @@ export default function InvoiceGenerator() {
               </Typography>
 
               <IconButton
-                aria-label="Remove item"
+                aria-label={t(K + "removeItem")}
                 onClick={() => removeItem(it.id)}
               >
                 <DeleteIcon />
@@ -653,7 +702,7 @@ export default function InvoiceGenerator() {
         ))}
 
         <TransparentButton
-          label="Add item"
+          label={t(K + "addItem")}
           startIcon={<AddIcon />}
           onClick={addItem}
           sx={{ width: "fit-content" }}
@@ -666,7 +715,7 @@ export default function InvoiceGenerator() {
       <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
         <Stack spacing={2} flex={1}>
           <TextField
-            label="Notes"
+            label={t(K + "notes")}
             value={form.notes}
             onChange={(e) => updateForm("notes", e.target.value)}
             multiline
@@ -678,7 +727,7 @@ export default function InvoiceGenerator() {
         <Stack spacing={2} flex={1}>
           <Stack direction="row" spacing={2}>
             <TextField
-              label="Tax rate (%)"
+              label={t(K + "taxRate")}
               type="number"
               value={form.taxRate}
               onChange={(e) =>
@@ -688,7 +737,7 @@ export default function InvoiceGenerator() {
               fullWidth
             />
             <TextField
-              label="Shipping"
+              label={t(K + "shipping")}
               type="number"
               value={form.shipping}
               onChange={(e) =>
@@ -698,7 +747,7 @@ export default function InvoiceGenerator() {
               fullWidth
             />
             <TextField
-              label="Discount"
+              label={t(K + "discount")}
               type="number"
               value={form.discount}
               onChange={(e) =>
@@ -719,7 +768,7 @@ export default function InvoiceGenerator() {
           >
             <Stack direction="row" justifyContent="space-between">
               <Typography variant="body2" color="text.secondary">
-                Subtotal
+                {t(K + "subtotal")}
               </Typography>
               <Typography variant="body2">
                 {money(subtotal, form.currency)}
@@ -728,7 +777,7 @@ export default function InvoiceGenerator() {
 
             <Stack direction="row" justifyContent="space-between">
               <Typography variant="body2" color="text.secondary">
-                Tax
+                {t(K + "tax")}
               </Typography>
               <Typography variant="body2">
                 {money(taxAmount, form.currency)}
@@ -737,7 +786,7 @@ export default function InvoiceGenerator() {
 
             <Stack direction="row" justifyContent="space-between">
               <Typography variant="body2" color="text.secondary">
-                Total
+                {t(K + "total")}
               </Typography>
               <Typography variant="body2" fontWeight={700}>
                 {money(total, form.currency)}
@@ -753,10 +802,10 @@ export default function InvoiceGenerator() {
           onClick={download}
           loading={busy}
         >
-          Generate & Download PDF
+          {t(K + "download")}
         </ActionButton>
 
-        <TransparentButton label="Reset" color="error" onClick={reset} />
+        <TransparentButton label={t(K + "reset")} color="error" onClick={reset} />
       </Box>
 
       {error && <Alert severity="error">{error}</Alert>}
