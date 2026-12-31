@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import Box from "@mui/material/Box";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
@@ -49,6 +50,8 @@ export default function EncodeAccordion({
   onGenerate,
   clearStatus,
 }: EncodeAccordionProps) {
+  const { t } = useTranslation();
+  const K = "tools.jwt.";
   return (
     <Stack spacing={1.5}>
       <Stack
@@ -58,7 +61,7 @@ export default function EncodeAccordion({
       >
         <Box sx={{ minWidth: { xs: "100%", md: 220 }, maxWidth: { md: 260 } }}>
           <Typography variant="caption" color="text.secondary">
-            Algorithm
+            {t(K + "algorithm")}
           </Typography>
           <Select
             fullWidth
@@ -76,7 +79,7 @@ export default function EncodeAccordion({
         {useExpiry && (
           <Box sx={{ width: { xs: "100%", md: 280 } }}>
             <TextField
-              label="Expiry (local date/time)"
+              label={t(K + "expiry")}
               type="datetime-local"
               value={expiryDateLocal}
               onChange={(e) => {
@@ -100,7 +103,7 @@ export default function EncodeAccordion({
                 }}
               />
             }
-            label="Auto-set iat"
+            label={t(K + "autoIat")}
           />
 
           <FormControlLabel
@@ -113,7 +116,7 @@ export default function EncodeAccordion({
                 }}
               />
             }
-            label="Set exp"
+            label={t(K + "setExp")}
           />
         </FlexWrapRow>
       </Stack>
@@ -126,7 +129,7 @@ export default function EncodeAccordion({
         }}
       >
         <TextField
-          label="Payload (JSON)"
+          label={t(K + "payloadJson")}
           value={payloadText}
           onChange={(e) => {
             setPayloadText(e.target.value);
@@ -139,18 +142,18 @@ export default function EncodeAccordion({
       </Box>
 
       <TextField
-        label="Secret"
+        label={t(K + "secret")}
         value={secret}
         onChange={(e) => {
           setSecret(e.target.value);
           clearStatus();
         }}
         fullWidth
-        helperText="Shared secret used to sign HS256/HS512 tokens."
+        helperText={t(K + "secretHelp")}
       />
 
       <TextField
-        label="Generated JWT"
+        label={t(K + "generated")}
         value={jwtOutput}
         fullWidth
         multiline
@@ -160,15 +163,15 @@ export default function EncodeAccordion({
 
       <FlexWrapRow>
         <ActionButton onClick={onGenerate}>
-          Generate JWT
+          {t(K + "generate")}
         </ActionButton>
         <TransparentButton
-          label="Copy Generated JWT"
+          label={t(K + "copyGenerated")}
           disabled={!jwtOutput.trim()}
           onClick={() => void onCopyGenerated()}
         />
         <TransparentButton
-          label="Decode Generated JWT"
+          label={t(K + "decodeGenerated")}
           disabled={!jwtOutput.trim()}
           onClick={onDecodeGenerated}
         />

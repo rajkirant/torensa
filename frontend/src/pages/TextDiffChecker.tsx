@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { diffLines } from "diff";
+import { useTranslation } from "react-i18next";
 
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -37,7 +38,10 @@ function getTextarea(root: HTMLDivElement | null) {
   return root?.querySelector("textarea") as HTMLTextAreaElement | null;
 }
 
+const K = "tools.textDiff.";
+
 const TextDiffChecker: React.FC = () => {
+  const { t } = useTranslation();
   const [leftText, setLeftText] = useState("");
   const [rightText, setRightText] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -418,7 +422,7 @@ const TextDiffChecker: React.FC = () => {
 
   const handleCompare = () => {
     if (!leftText.trim() && !rightText.trim()) {
-      setError("Please paste text in at least one side to compare.");
+      setError(t(K + "errEmpty"));
       return;
     }
     setError(null);
@@ -427,7 +431,7 @@ const TextDiffChecker: React.FC = () => {
 
   const handleFullscreenCompare = () => {
     if (!leftText.trim() && !rightText.trim()) {
-      setError("Please paste text in at least one side to compare.");
+      setError(t(K + "errEmpty"));
       return;
     }
 
@@ -444,7 +448,7 @@ const TextDiffChecker: React.FC = () => {
         }
         await el.requestFullscreen();
       } catch {
-        setError("Fullscreen request was blocked by the browser.");
+        setError(t(K + "errFullscreen"));
       }
     };
 
@@ -535,14 +539,14 @@ const TextDiffChecker: React.FC = () => {
               alignItems: "center",
             }}
           >
-            <TransparentButton label="Swap" onClick={handleSwap} />
-            <TransparentButton label="Clear" onClick={handleClear} />
+            <TransparentButton label={t(K + "swap")} onClick={handleSwap} />
+            <TransparentButton label={t(K + "clear")} onClick={handleClear} />
             <Box sx={{ flex: 1 }} />
             <ActionButton onClick={handleCompare}>
-              Compare
+              {t(K + "compare")}
             </ActionButton>
             <TransparentButton
-              label={isFullscreen ? "Exit Fullscreen" : "Fullscreen Compare"}
+              label={isFullscreen ? t(K + "exitFullscreen") : t(K + "fullscreen")}
               onClick={handleFullscreenCompare}
             />
           </Box>
@@ -556,7 +560,7 @@ const TextDiffChecker: React.FC = () => {
                 disabled={mode !== "compare"}
               />
             }
-            label="Show only changed lines"
+            label={t(K + "onlyChanged")}
           />
         </Box>
 
@@ -571,8 +575,8 @@ const TextDiffChecker: React.FC = () => {
               sx={{ flex: 1 }}
             >
               <TextField
-                label="Original (A)"
-                placeholder="Paste the first version here…"
+                label={t(K + "original")}
+                placeholder={t(K + "originalPlaceholder")}
                 value={leftText}
                 onChange={(e) => {
                   setLeftText(e.target.value);
@@ -600,8 +604,8 @@ const TextDiffChecker: React.FC = () => {
               sx={{ flex: 1 }}
             >
               <TextField
-                label="Updated (B)"
-                placeholder="Paste the second version here…"
+                label={t(K + "updated")}
+                placeholder={t(K + "updatedPlaceholder")}
                 value={rightText}
                 onChange={(e) => {
                   setRightText(e.target.value);
@@ -633,19 +637,18 @@ const TextDiffChecker: React.FC = () => {
               alignItems={{ xs: "flex-start", sm: "center" }}
             >
               <Typography variant="subtitle1" fontWeight={700}>
-                Side-by-side diff
+                {t(K + "sideBySide")}
               </Typography>
 
               <Typography variant="body2" color="text.secondary">
-                Added: {stats.added} • Removed: {stats.removed} • Changed:{" "}
-                {stats.changed}
+                {t(K + "stats", { added: stats.added, removed: stats.removed, changed: stats.changed })}
               </Typography>
 
               <Box sx={{ flex: 1 }} />
 
-              <TransparentButton label="Edit" onClick={() => setMode("edit")} />
+              <TransparentButton label={t(K + "edit")} onClick={() => setMode("edit")} />
               <TransparentButton
-                label={isFullscreen ? "Exit Fullscreen" : "Fullscreen Compare"}
+                label={isFullscreen ? t(K + "exitFullscreen") : t(K + "fullscreen")}
                 onClick={handleFullscreenCompare}
               />
             </Stack>
@@ -684,7 +687,7 @@ const TextDiffChecker: React.FC = () => {
                   zIndex: 1,
                 }}
               >
-                <Box sx={{ p: 1, fontWeight: 700 }}>A (Original)</Box>
+                <Box sx={{ p: 1, fontWeight: 700 }}>{t(K + "colOriginal")}</Box>
                 <Box
                   sx={{
                     p: 1,
@@ -692,14 +695,14 @@ const TextDiffChecker: React.FC = () => {
                     borderLeft: "1px solid rgba(255,255,255,0.08)",
                   }}
                 >
-                  B (Updated)
+                  {t(K + "colUpdated")}
                 </Box>
               </Box>
 
               {filteredRows.length === 0 ? (
                 <Box sx={{ p: 2 }}>
                   <Typography variant="body2" color="text.secondary">
-                    No differences to show.
+                    {t(K + "noDiff")}
                   </Typography>
                 </Box>
               ) : (
