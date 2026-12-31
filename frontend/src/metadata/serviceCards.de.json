@@ -36,14 +36,14 @@
     ],
     "privacy": "Nur ein kurzer Audioausschnitt wird zur Erkennung an den Musikdienst gesendet. Die Aufnahme wird nicht gespeichert.",
     "component": "SongIdentifier",
-    "name": "Song-Erkennung – Welcher Song läuft gerade?",
+    "name": "Song-Erkennung: Welcher Song läuft gerade?",
     "title": "Song-Erkennung: Welcher Song läuft gerade?",
     "description": "Erkennen Sie jeden Song in Ihrer Umgebung sofort. Mit Titel, Künstler und direkten Links zu Spotify, YouTube Music und mehr. Kostenlos online.",
     "path": "/song-identifier",
     "ctaLabel": "Song erkennen",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Welcher Song läuft gerade? Nutzen Sie Ihr Mikrofon und identifizieren Sie jeden Song in Sekundenschnelle. Dieser kostenlose Online-Songfinder nimmt einen kurzen Audioclip auf, gleicht ihn mit einer Datenbank von über 100 Millionen Titeln ab und liefert Ihnen Songtitel, Interpret, Album und Genre. Erhalten Sie direkte Streaming-Links zu Spotify, YouTube Music, Apple Music, Amazon Music und Deezer. Funktioniert mit Musik aus Lautsprechern, TV, Radio oder sogar durch Summen – ganz ohne App-Installation.",
+    "detailedDescription": "Welcher Song läuft gerade? Nutzen Sie Ihr Mikrofon und identifizieren Sie jeden Song in Sekundenschnelle. Dieser kostenlose Online-Songfinder nimmt einen kurzen Audioclip auf, gleicht ihn mit einer Datenbank von über 100 Millionen Titeln ab und liefert Ihnen Songtitel, Interpret, Album und Genre. Erhalten Sie direkte Streaming-Links zu Spotify, YouTube Music, Apple Music, Amazon Music und Deezer. Funktioniert mit Musik aus Lautsprechern, TV, Radio oder sogar durch Summen, ganz ohne App-Installation.",
     "categoryId": "utilities",
     "keywords": [
       "song identifier",
@@ -71,17 +71,17 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Spielen Sie den Song ab, den Sie erkennen möchten – aus Lautsprechern, TV, Radio, oder summen bzw. singen Sie ihn einfach.",
+      "Spielen Sie den Song ab, den Sie erkennen möchten, aus Lautsprechern, TV, Radio, oder summen bzw. singen Sie ihn einfach.",
       "Klicken Sie auf die Mikrofon-Schaltfläche, um die Aufnahme zu starten.",
       "Das Tool nimmt bis zu 10 Sekunden Audio über Ihr Mikrofon auf.",
       "Sie können die Aufnahme jederzeit vorzeitig stoppen, sobald ein klarer Ausschnitt vorhanden ist.",
       "Der Audioclip wird zur Erkennung an ACRCloud gesendet.",
-      "Die Songdetails – Titel, Interpret, Album und Streaming-Links – erscheinen direkt auf dem Bildschirm."
+      "Die Songdetails, Titel, Interpret, Album und Streaming-Links, erscheinen direkt auf dem Bildschirm."
     ],
     "faqs": [
       {
         "q": "Wie erkenne ich einen Song, der gerade in meiner Nähe läuft?",
-        "a": "Klicken Sie auf die Mikrofon-Schaltfläche, lassen Sie das Tool 5–10 Sekunden zuhören, und der Song wird automatisch erkannt. Sie erhalten den Songtitel, Interpreten, das Album sowie Links zum Streamen auf Spotify, YouTube Music, Apple Music und weiteren Plattformen."
+        "a": "Klicken Sie auf die Mikrofon-Schaltfläche, lassen Sie das Tool 5-10 Sekunden zuhören, und der Song wird automatisch erkannt. Sie erhalten den Songtitel, Interpreten, das Album sowie Links zum Streamen auf Spotify, YouTube Music, Apple Music und weiteren Plattformen."
       },
       {
         "q": "Kann ich einen Song durch Summen oder Singen erkennen lassen?",
@@ -97,7 +97,7 @@
       },
       {
         "q": "Funktioniert es auf Smartphone und Desktop?",
-        "a": "Ja, die Song-Erkennung funktioniert auf jedem Gerät mit Mikrofon und modernem Browser – iPhones, Android-Handys, Tablets, Laptops und Desktop-PCs. Keine App-Installation nötig."
+        "a": "Ja, die Song-Erkennung funktioniert auf jedem Gerät mit Mikrofon und modernem Browser, iPhones, Android-Handys, Tablets, Laptops und Desktop-PCs. Keine App-Installation nötig."
       },
       {
         "q": "Wird meine Audioaufnahme gespeichert?",
@@ -117,13 +117,13 @@
     "id": "text-share",
     "component": "EasyShare",
     "name": "Easy Share (Text + Dateien)",
-    "title": "Easy Share – Texte & Dateien schnell online teilen",
-    "description": "Teilen Sie Dateien oder Text zwischen Geräten über das Internet – ohne Registrierung, Telefonnummer oder E-Mail.",
+    "title": "Easy Share: Texte & Dateien schnell online teilen",
+    "description": "Teilen Sie Dateien oder Text zwischen Geräten über das Internet, ohne Registrierung, Telefonnummer oder E-Mail.",
     "path": "/easy-share",
     "ctaLabel": "Easy Share öffnen",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Mit Easy Share senden Sie Text und bis zu 5 Dateien (je bis zu 1 GB) zwischen Geräten in verschiedenen Netzwerken – einfach über einen 4-stelligen Zugangscode per Internet. Keine Registrierung, kein Telefon und keine E-Mail erforderlich.",
+    "detailedDescription": "Mit Easy Share senden Sie Text und bis zu 5 Dateien (je bis zu 1 GB) zwischen Geräten in verschiedenen Netzwerken, einfach über einen 4-stelligen Zugangscode per Internet. Keine Registrierung, kein Telefon und keine E-Mail erforderlich.",
     "categoryId": "communication",
     "keywords": [
       "text",
@@ -140,7 +140,7 @@
     "howTo": [
       "Öffnen Sie Easy Share und wählen Sie einen Modus (Senden oder Empfangen).",
       "Im Sendemodus fügen Sie Text ein und/oder ziehen bis zu 5 Dateien in den Upload-Bereich.",
-      "Jede Datei kann bis zu 1 GB groß sein – der Upload erfolgt direkt über Cloudflare-gesicherten Speicher.",
+      "Jede Datei kann bis zu 1 GB groß sein, der Upload erfolgt direkt über Cloudflare-gesicherten Speicher.",
       "Ordnen Sie Dateien per Drag-and-Drop neu an oder entfernen Sie einzelne Dateien vor dem Teilen.",
       "Klicken Sie auf Code generieren, um einen 4-stelligen Zugangscode zu erhalten.",
       "Im Empfangsmodus geben Sie den 4-stelligen Code ein oder nutzen die Aktualisieren-Schaltfläche, um die neueste Freigabe in Ihrem Netzwerk zu laden.",
@@ -150,7 +150,7 @@
     "faqs": [
       {
         "q": "Brauche ich ein Konto, um Easy Share zu nutzen?",
-        "a": "Nein, es ist kein Konto erforderlich. Easy Share ist ein vollständig anonymes Tool – einfach öffnen und sofort teilen."
+        "a": "Nein, es ist kein Konto erforderlich. Easy Share ist ein vollständig anonymes Tool, einfach öffnen und sofort teilen."
       },
       {
         "q": "Wie viele Dateien kann ich gleichzeitig teilen?",
@@ -182,7 +182,7 @@
     "id": "bulk-email",
     "component": "BulkEmail/BulkEmail",
     "name": "Massen-E-Mail-Versand",
-    "title": "Massen-E-Mail-Versand – Viele E-Mails kostenlos senden",
+    "title": "Massen-E-Mail-Versand: Viele E-Mails kostenlos senden",
     "description": "Versenden Sie Massen-E-Mails aus einer Excel/CSV-Liste über Ihr verbundenes Gmail-Konto.",
     "path": "/bulk-email",
     "ctaLabel": "Massen-E-Mail öffnen",
@@ -214,7 +214,7 @@
     "faqs": [
       {
         "q": "Benötige ich ein Gmail-Konto für den Massen-E-Mail-Versand?",
-        "a": "Ja. Der Massen-E-Mail-Versand verbindet sich über Gmail OAuth, daher benötigen Sie ein Google-Konto. Ihre Anmeldedaten werden niemals gespeichert – OAuth-Tokens werden verwendet, um den Versand über Ihre eigene Gmail-Verbindung abzuwickeln."
+        "a": "Ja. Der Massen-E-Mail-Versand verbindet sich über Gmail OAuth, daher benötigen Sie ein Google-Konto. Ihre Anmeldedaten werden niemals gespeichert, OAuth-Tokens werden verwendet, um den Versand über Ihre eigene Gmail-Verbindung abzuwickeln."
       },
       {
         "q": "Wie viele E-Mails kann ich auf einmal versenden?",
@@ -234,7 +234,7 @@
       },
       {
         "q": "Welche Dateitypen kann ich anhängen?",
-        "a": "Gängige Dateitypen werden unterstützt (PDF, Bilder, Word-Dokumente usw.). Es gelten die Anhanggrößenbeschränkungen von Gmail – einzelne Anhänge sollten unter 25 MB liegen."
+        "a": "Gängige Dateitypen werden unterstützt (PDF, Bilder, Word-Dokumente usw.). Es gelten die Anhanggrößenbeschränkungen von Gmail, einzelne Anhänge sollten unter 25 MB liegen."
       }
     ]
   },
@@ -259,7 +259,7 @@
     ],
     "privacy": "Ihre Wissensbasis wird in Ihrem Konto gespeichert, damit der Bot antworten kann. Fragen von Besuchern werden zur Beantwortung an das KI-Modell gesendet. Nehmen Sie keine vertraulichen Daten wie Passwörter oder Kundendaten in die Wissensbasis auf.",
     "component": "Chatbot/CustomChatbotBuilder",
-    "name": "KI-Chatbot-Builder – Chatbot aus eigenem Text trainieren",
+    "name": "KI-Chatbot-Builder: Chatbot aus eigenem Text trainieren",
     "title": "Eigener Chatbot-Builder",
     "description": "Verwandeln Sie beliebigen Text in einen funktionierenden KI-Chatbot. Fügen Sie FAQs oder Dokumente ein, und Ihr Bot antwortet nur auf Basis Ihrer Inhalte.",
     "path": "/custom-chatbot-builder",
@@ -267,7 +267,7 @@
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
-    "detailedDescription": "Mit dem Chatbot-Builder erstellen Sie in Sekunden einen KI-Assistenten, der auf Ihren eigenen Texten basiert – ganz ohne Programmierkenntnisse. Fügen Sie beliebigen Klartext (Produkt-FAQs, Support-Dokumentation, Unternehmensrichtlinien, Onboarding-Leitfäden) in den Wissensbasis-Editor ein, und Ihr Chatbot ist sofort einsatzbereit. Jeder Bot nutzt AWS Bedrock (Claude) und antwortet ausschließlich auf Basis des von Ihnen bereitgestellten Textes – er erfindet keine Antworten. Teilen Sie Ihren Chatbot per öffentlichem Link, binden Sie ihn über die REST-API auf Ihrer Website ein oder testen Sie ihn direkt im Chat-Panel. Unterstützt mehrere Bots, dauerhaften Gesprächsverlauf, bearbeitbare Wissensbasis und eigene API-Endpunkte pro Bot.",
+    "detailedDescription": "Mit dem Chatbot-Builder erstellen Sie in Sekunden einen KI-Assistenten, der auf Ihren eigenen Texten basiert, ganz ohne Programmierkenntnisse. Fügen Sie beliebigen Klartext (Produkt-FAQs, Support-Dokumentation, Unternehmensrichtlinien, Onboarding-Leitfäden) in den Wissensbasis-Editor ein, und Ihr Chatbot ist sofort einsatzbereit. Jeder Bot nutzt AWS Bedrock (Claude) und antwortet ausschließlich auf Basis des von Ihnen bereitgestellten Textes, er erfindet keine Antworten. Teilen Sie Ihren Chatbot per öffentlichem Link, binden Sie ihn über die REST-API auf Ihrer Website ein oder testen Sie ihn direkt im Chat-Panel. Unterstützt mehrere Bots, dauerhaften Gesprächsverlauf, bearbeitbare Wissensbasis und eigene API-Endpunkte pro Bot.",
     "categoryId": "developer",
     "keywords": [
       "eigener chatbot",
@@ -288,10 +288,10 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Klicken Sie auf 'Neuer Chatbot' und vergeben Sie einen Namen (z. B. 'Produkt-Support-Bot').",
-      "Fügen Sie Ihre Wissensbasis in das Textfeld ein – FAQs, Docs, Richtlinien oder beliebiger Klartext.",
+      "Fügen Sie Ihre Wissensbasis in das Textfeld ein, FAQs, Docs, Richtlinien oder beliebiger Klartext.",
       "Klicken Sie auf 'Chatbot erstellen', um den Bot sofort zu speichern und zu aktivieren.",
       "Wählen Sie den Bot im linken Panel aus, um das Chat-Panel zu öffnen.",
-      "Nutzen Sie den Tab 'Chat', um Ihren Bot zu testen – er antwortet nur auf Basis Ihres Textes.",
+      "Nutzen Sie den Tab 'Chat', um Ihren Bot zu testen, er antwortet nur auf Basis Ihres Textes.",
       "Nutzen Sie den Tab 'API', um einen REST-Endpunkt zu erhalten, den Sie auf jeder Website verwenden können.",
       "Klicken Sie auf das Teilen-Symbol, um einen öffentlichen Link zu kopieren und weiterzugeben.",
       "Bearbeiten Sie die Wissensbasis oder löschen Sie den Gesprächsverlauf jederzeit über die Icons in der Kopfzeile."
@@ -299,7 +299,7 @@
     "faqs": [
       {
         "q": "Welchen Text kann ich als Wissensbasis verwenden?",
-        "a": "Jeder Klartext funktioniert – Produkt-FAQs, Support-Dokumentation, Unternehmensrichtlinien, Onboarding-Leitfäden, Preisseiten, Anleitungen oder freie Notizen. Je mehr relevante Details Sie einfügen, desto präziser antwortet der Bot."
+        "a": "Jeder Klartext funktioniert, Produkt-FAQs, Support-Dokumentation, Unternehmensrichtlinien, Onboarding-Leitfäden, Preisseiten, Anleitungen oder freie Notizen. Je mehr relevante Details Sie einfügen, desto präziser antwortet der Bot."
       },
       {
         "q": "Erfindet der Chatbot Antworten, die er nicht kennt?",
@@ -307,19 +307,19 @@
       },
       {
         "q": "Wie binde ich den Chatbot auf meiner Website ein?",
-        "a": "Wählen Sie Ihren Bot aus, klicken Sie auf den Tab 'API' und kopieren Sie den REST-Endpunkt. Senden Sie eine POST-Anfrage mit dem JSON-Body {\"message\": \"Ihre Frage\"} und Sie erhalten {\"answer\": \"...\"}. Kein API-Schlüssel erforderlich – Besucher sind auf 20 Nachrichten pro Sitzung begrenzt."
+        "a": "Wählen Sie Ihren Bot aus, klicken Sie auf den Tab 'API' und kopieren Sie den REST-Endpunkt. Senden Sie eine POST-Anfrage mit dem JSON-Body {\"message\": \"Ihre Frage\"} und Sie erhalten {\"answer\": \"...\"}. Kein API-Schlüssel erforderlich, Besucher sind auf 20 Nachrichten pro Sitzung begrenzt."
       },
       {
         "q": "Kann ich den Chatbot mit jemandem ohne Konto teilen?",
-        "a": "Ja. Jeder Bot hat einen eindeutigen öffentlichen Link (z. B. torensa.com/chatbot/abc123). Jeder mit dem Link kann mit Ihrem Bot chatten – ohne Login. Kopieren Sie den Link über das Teilen-Symbol neben Ihrem Bot."
+        "a": "Ja. Jeder Bot hat einen eindeutigen öffentlichen Link (z. B. torensa.com/chatbot/abc123). Jeder mit dem Link kann mit Ihrem Bot chatten, ohne Login. Kopieren Sie den Link über das Teilen-Symbol neben Ihrem Bot."
       },
       {
         "q": "Ist meine Wissensbasis sicher gespeichert?",
-        "a": "Ja. Ihre Chatbot-Wissensbasis und der Gesprächsverlauf sind mit Ihrem Konto verknüpft und sicher gespeichert. Nur Sie können sie einsehen, bearbeiten oder löschen. Öffentliche Besucher sehen nur die Antworten des Bots – niemals den zugrunde liegenden Text."
+        "a": "Ja. Ihre Chatbot-Wissensbasis und der Gesprächsverlauf sind mit Ihrem Konto verknüpft und sicher gespeichert. Nur Sie können sie einsehen, bearbeiten oder löschen. Öffentliche Besucher sehen nur die Antworten des Bots, niemals den zugrunde liegenden Text."
       },
       {
         "q": "Kann ich mehrere Chatbots erstellen?",
-        "a": "Ja. Kostenlose Konten beinhalten 1 Bot. Bezahlte Pläne unterstützen 3, 20 oder 100 Bots – jeweils mit eigener Wissensbasis, Gesprächsverlauf und separatem API-Endpunkt."
+        "a": "Ja. Kostenlose Konten beinhalten 1 Bot. Bezahlte Pläne unterstützen 3, 20 oder 100 Bots, jeweils mit eigener Wissensbasis, Gesprächsverlauf und separatem API-Endpunkt."
       },
       {
         "q": "Kann ich die Wissensbasis nach der Erstellung aktualisieren?",
@@ -353,13 +353,13 @@
     "privacy": "Der QR-Code wird vollständig in Ihrem Browser erstellt. Ihr Text, Ihr Link und ein hochgeladenes Logo verlassen Ihr Gerät nicht.",
     "component": "TextToQr",
     "name": "Text-zu-QR-Code-Generator",
-    "title": "Text-zu-QR-Code-Generator – QR-Codes kostenlos erstellen",
+    "title": "Text-zu-QR-Code-Generator: QR-Codes kostenlos erstellen",
     "description": "Erstellen Sie QR-Codes aus Text oder URLs, auf Wunsch mit Ihrem Logo in der Mitte. Kostenlos online und als PNG herunterladen, ohne Anmeldung.",
     "path": "/qr-code-generator",
     "ctaLabel": "QR-Code erstellen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Erzeugen Sie scannbare QR-Codes aus beliebigem Text oder Links mit Live-Vorschau. Fügen Sie optional ein Logo und eine kurze Beschriftung hinzu und laden Sie das fertige Bild als PNG herunter. Die Verarbeitung erfolgt vollständig im Browser – es werden keine Daten hochgeladen.",
+    "detailedDescription": "Erzeugen Sie scannbare QR-Codes aus beliebigem Text oder Links mit Live-Vorschau. Fügen Sie optional ein Logo und eine kurze Beschriftung hinzu und laden Sie das fertige Bild als PNG herunter. Die Verarbeitung erfolgt vollständig im Browser, es werden keine Daten hochgeladen.",
     "categoryId": "business",
     "keywords": [
       "qr",
@@ -398,7 +398,7 @@
       },
       {
         "q": "Welche Auflösung hat das heruntergeladene PNG?",
-        "a": "Das exportierte PNG wird in der unter den erweiterten Optionen eingestellten Größe erzeugt (Standard 300×300 px, einstellbar bis 1000×1000 px) – geeignet für digitale Nutzung und Druck."
+        "a": "Das exportierte PNG wird in der unter den erweiterten Optionen eingestellten Größe erzeugt (Standard 300×300 px, einstellbar bis 1000×1000 px), geeignet für digitale Nutzung und Druck."
       },
       {
         "q": "Gibt es eine Begrenzung für die Textlänge?",
@@ -442,7 +442,7 @@
     "ctaLabel": "Barcode erstellen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Erstellen Sie druckfertige Barcodes direkt im Browser – mit Unterstützung für gängige Formate wie Code 128, Code 39, EAN-13, EAN-8 und UPC-A. Passen Sie Breite, Höhe und Beschriftung an und exportieren Sie den Barcode als PNG.",
+    "detailedDescription": "Erstellen Sie druckfertige Barcodes direkt im Browser, mit Unterstützung für gängige Formate wie Code 128, Code 39, EAN-13, EAN-8 und UPC-A. Passen Sie Breite, Höhe und Beschriftung an und exportieren Sie den Barcode als PNG.",
     "categoryId": "business",
     "keywords": [
       "barcode",
@@ -463,12 +463,12 @@
       "Passen Sie Breite, Höhe und Schriftgröße an Ihre Etikettierungsanforderungen an.",
       "Aktivieren oder deaktivieren Sie die Textanzeige, um den menschenlesbaren Text unter dem Barcode ein- oder auszublenden.",
       "Überprüfen Sie den Barcode in der Live-Vorschau.",
-      "Klicken Sie auf PNG herunterladen, um das Barcode-Bild zu speichern – druckfertig oder zum Einbetten in Dokumente."
+      "Klicken Sie auf PNG herunterladen, um das Barcode-Bild zu speichern, druckfertig oder zum Einbetten in Dokumente."
     ],
     "faqs": [
       {
         "q": "Welches Barcode-Format sollte ich verwenden?",
-        "a": "Code 128 unterstützt den vollständigen ASCII-Zeichensatz und variable Länge – ideal für allgemeine Produktetiketten, Versand und Lagerverwaltung. Verwenden Sie EAN-13 oder UPC-A für Einzelhandels-Barcodes, die an der Kasse gescannt werden. Code 39 ist in der Industrie und im Automobilbereich verbreitet."
+        "a": "Code 128 unterstützt den vollständigen ASCII-Zeichensatz und variable Länge, ideal für allgemeine Produktetiketten, Versand und Lagerverwaltung. Verwenden Sie EAN-13 oder UPC-A für Einzelhandels-Barcodes, die an der Kasse gescannt werden. Code 39 ist in der Industrie und im Automobilbereich verbreitet."
       },
       {
         "q": "Was ist der Unterschied zwischen EAN-13 und EAN-8?",
@@ -510,7 +510,7 @@
     "ctaLabel": "Bilder komprimieren",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Reduzieren Sie die Dateigröße Ihrer Bilder direkt im Browser – ohne Upload. Sehen Sie sofort eine Vorschau der ausgewählten Bilder, stellen Sie die Komprimierungsqualität ein und laden Sie die Ergebnisse einzeln oder als ZIP-Archiv herunter.",
+    "detailedDescription": "Reduzieren Sie die Dateigröße Ihrer Bilder direkt im Browser, ohne Upload. Sehen Sie sofort eine Vorschau der ausgewählten Bilder, stellen Sie die Komprimierungsqualität ein und laden Sie die Ergebnisse einzeln oder als ZIP-Archiv herunter.",
     "categoryId": "utilities",
     "keywords": [
       "image",
@@ -528,7 +528,7 @@
     "howTo": [
       "Klicken Sie auf den Upload-Bereich oder ziehen Sie eine oder mehrere Bilddateien hinein (JPG, PNG oder WEBP).",
       "Für jedes Bild wird sofort eine Vorschau zusammen mit der ursprünglichen Dateigröße angezeigt.",
-      "Passen Sie den Qualitätsregler an, um das Verhältnis zwischen Dateigröße und Bildqualität zu steuern. Für den Webeinsatz werden 75–85 % empfohlen.",
+      "Passen Sie den Qualitätsregler an, um das Verhältnis zwischen Dateigröße und Bildqualität zu steuern. Für den Webeinsatz werden 75-85 % empfohlen.",
       "Klicken Sie auf Komprimieren, um alle hochgeladenen Bilder zu verarbeiten.",
       "Überprüfen Sie die komprimierten Vorschauen und die neuen Dateigrößen im Ergebnisbereich.",
       "Laden Sie einzelne komprimierte Bilder herunter oder klicken Sie auf Alle als ZIP herunterladen, um alles in einem Archiv zu erhalten."
@@ -544,11 +544,11 @@
       },
       {
         "q": "Wie stark wird meine Dateigröße reduziert?",
-        "a": "Die Reduzierung hängt vom Originalbild und der Qualitätseinstellung ab. Typische JPEG-Fotos, die bei 80 % Qualität komprimiert werden, erreichen eine Reduzierung von 40–70 % bei kaum sichtbarem Qualitätsverlust."
+        "a": "Die Reduzierung hängt vom Originalbild und der Qualitätseinstellung ab. Typische JPEG-Fotos, die bei 80 % Qualität komprimiert werden, erreichen eine Reduzierung von 40-70 % bei kaum sichtbarem Qualitätsverlust."
       },
       {
         "q": "Verschlechtert die Komprimierung die Bildqualität sichtbar?",
-        "a": "Bei Qualitätseinstellungen ab 75 % sind Komprimierungsartefakte in der Regel nicht erkennbar. Für Druckzwecke empfehlen sich 90 % oder höher. Für Web-Thumbnails sind 60–75 % akzeptabel."
+        "a": "Bei Qualitätseinstellungen ab 75 % sind Komprimierungsartefakte in der Regel nicht erkennbar. Für Druckzwecke empfehlen sich 90 % oder höher. Für Web-Thumbnails sind 60-75 % akzeptabel."
       },
       {
         "q": "Kann ich mehrere Bilder gleichzeitig komprimieren?",
@@ -582,13 +582,13 @@
     "privacy": "Die Umwandlung erfolgt direkt in Ihrem Browser. Ihre Bilder werden nicht hochgeladen.",
     "component": "ImageFormatConverter",
     "name": "Bildformat-Konverter",
-    "title": "Bildformat-Konverter – JPG PNG WebP kostenlos konvertieren",
+    "title": "Bildformat-Konverter: JPG PNG WebP kostenlos konvertieren",
     "description": "Konvertieren Sie PNG-, JPG-, WEBP- und BMP-Bilder vollständig im Browser. Kostenlos, ohne Upload und ohne Anmeldung, auch für mehrere Bilder.",
     "path": "/image-format-converter",
     "ctaLabel": "Bild konvertieren",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Konvertieren Sie ein einzelnes Bild zwischen PNG, JPG, WEBP und BMP direkt in Ihrem Browser. Wählen Sie Quell- und Zielformat und exportieren Sie sofort – ohne Upload oder serverseitige Verarbeitung.",
+    "detailedDescription": "Konvertieren Sie ein einzelnes Bild zwischen PNG, JPG, WEBP und BMP direkt in Ihrem Browser. Wählen Sie Quell- und Zielformat und exportieren Sie sofort, ohne Upload oder serverseitige Verarbeitung.",
     "categoryId": "utilities",
     "keywords": [
       "image",
@@ -619,7 +619,7 @@
       },
       {
         "q": "Beeinträchtigt die Konvertierung nach JPEG die Bildqualität?",
-        "a": "JPEG verwendet verlustbehaftete Komprimierung, daher kann die Umwandlung von PNG oder WEBP nach JPEG leichte Komprimierungsartefakte verursachen. Eine Rückkonvertierung von JPEG nach PNG stellt die verlorenen Daten nicht wieder her – bewahren Sie also ein Original auf, wenn Präzision wichtig ist."
+        "a": "JPEG verwendet verlustbehaftete Komprimierung, daher kann die Umwandlung von PNG oder WEBP nach JPEG leichte Komprimierungsartefakte verursachen. Eine Rückkonvertierung von JPEG nach PNG stellt die verlorenen Daten nicht wieder her, bewahren Sie also ein Original auf, wenn Präzision wichtig ist."
       },
       {
         "q": "Warum sollte ich ein Bild nach WEBP konvertieren?",
@@ -651,13 +651,13 @@
     "id": "image-pdf-to-pdf",
     "component": "imagePdfToPdf",
     "name": "Bild / PDF Zusammenführung",
-    "title": "Bild & PDF Zusammenführung – Dateien online zusammenführen",
+    "title": "Bild & PDF Zusammenführung: Dateien online zusammenführen",
     "description": "Bilder und PDFs zu einem einzigen PDF zusammenführen und Seiten offline neu anordnen. Kostenlos im Browser, Ihre Dateien werden nicht hochgeladen.",
     "path": "/pdf-merger",
     "ctaLabel": "PDF erstellen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Fügen Sie mehrere Bilder und PDF-Dokumente zu einer einzigen PDF-Datei zusammen. Ordnen Sie Elemente neu an, drehen Sie Bilder, wählen Sie Seitengröße und Ränder, legen Sie das Einpassverhalten fest und fügen Sie optional Seitenzahlen hinzu. Die Verarbeitung erfolgt vollständig im Browser – für mehr Datenschutz und Geschwindigkeit.",
+    "detailedDescription": "Fügen Sie mehrere Bilder und PDF-Dokumente zu einer einzigen PDF-Datei zusammen. Ordnen Sie Elemente neu an, drehen Sie Bilder, wählen Sie Seitengröße und Ränder, legen Sie das Einpassverhalten fest und fügen Sie optional Seitenzahlen hinzu. Die Verarbeitung erfolgt vollständig im Browser, für mehr Datenschutz und Geschwindigkeit.",
     "categoryId": "documents",
     "keywords": [
       "image",
@@ -673,7 +673,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Klicken Sie auf den Upload-Bereich oder ziehen Sie mehrere Dateien hinein – Sie können Bilder (PNG, JPG, WEBP) und vorhandene PDFs mischen.",
+      "Klicken Sie auf den Upload-Bereich oder ziehen Sie mehrere Dateien hinein, Sie können Bilder (PNG, JPG, WEBP) und vorhandene PDFs mischen.",
       "Alle hochgeladenen Elemente erscheinen in einer sortierbaren Liste. Ziehen Sie die Einträge, um die Seitenreihenfolge im finalen PDF festzulegen.",
       "Bei Bildern können Sie die Drehschaltflächen nutzen, um die Ausrichtung vor dem Zusammenführen zu korrigieren.",
       "Wählen Sie die gewünschte Seitengröße (A4, Letter usw.), die Ränder und wie Bilder auf die Seite eingepasst werden sollen.",
@@ -711,13 +711,13 @@
     "id": "pdf-splitter",
     "component": "PdfSplitter",
     "name": "PDF-Splitter",
-    "title": "PDF-Splitter – PDF-Seiten kostenlos online aufteilen",
+    "title": "PDF-Splitter: PDF-Seiten kostenlos online aufteilen",
     "description": "Seitenbereiche extrahieren oder ein PDF in mehrere Dateien aufteilen. Alles läuft lokal im Browser, Ihre Dokumente werden nicht hochgeladen.",
     "path": "/pdf-splitter",
     "ctaLabel": "PDF teilen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Laden Sie ein PDF hoch und teilen Sie es lokal in Ihrem Browser. Extrahieren Sie ausgewählte Seiten zu einer einzigen PDF oder erzeugen Sie eine PDF pro Seite als ZIP-Download. Die Verarbeitung erfolgt vollständig auf dem Gerät – für Datenschutz und Offline-Nutzung.",
+    "detailedDescription": "Laden Sie ein PDF hoch und teilen Sie es lokal in Ihrem Browser. Extrahieren Sie ausgewählte Seiten zu einer einzigen PDF oder erzeugen Sie eine PDF pro Seite als ZIP-Download. Die Verarbeitung erfolgt vollständig auf dem Gerät, für Datenschutz und Offline-Nutzung.",
     "categoryId": "documents",
     "keywords": [
       "pdf",
@@ -736,7 +736,7 @@
       "Wählen Sie einen Modus: einen benutzerdefinierten Seitenbereich in eine neue PDF extrahieren oder jede Seite als separate PDF aufteilen.",
       "Wenn Sie einen Bereich extrahieren, geben Sie Start- und Endseite an (z. B. Seiten 3 bis 7).",
       "Klicken Sie auf Teilen, um das Dokument im Browser zu verarbeiten.",
-      "Laden Sie die resultierende PDF herunter oder – bei Einzelseiten – alle Seiten als ZIP-Archiv."
+      "Laden Sie die resultierende PDF herunter oder, bei Einzelseiten, alle Seiten als ZIP-Archiv."
     ],
     "faqs": [
       {
@@ -852,7 +852,7 @@
     "ctaLabel": "Bild zuschneiden",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Wählen Sie einen Zuschnitt mit pixelgenauen Steuerelementen, sehen Sie eine Vorschau des ausgewählten Bereichs und exportieren Sie als PNG, JPEG oder WebP. Alles läuft vollständig im Browser – Bilder verlassen Ihr Gerät nie.",
+    "detailedDescription": "Wählen Sie einen Zuschnitt mit pixelgenauen Steuerelementen, sehen Sie eine Vorschau des ausgewählten Bereichs und exportieren Sie als PNG, JPEG oder WebP. Alles läuft vollständig im Browser, Bilder verlassen Ihr Gerät nie.",
     "categoryId": "utilities",
     "keywords": [
       "image",
@@ -911,7 +911,7 @@
     "ctaLabel": "Hintergrund bearbeiten",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Laden Sie ein PNG-, JPG- oder WEBP-Bild hoch und entscheiden Sie, was mit dem Hintergrund passieren soll: vollständig entfernen (transparente PNG), mit einer Vollfarbe füllen oder das Motiv auf ein neues Hintergrundbild setzen. Die Verarbeitung erfolgt serverseitig mit KI-Segmentierung – mit Live-Vorher/Nachher-Vorschau vor dem Download.",
+    "detailedDescription": "Laden Sie ein PNG-, JPG- oder WEBP-Bild hoch und entscheiden Sie, was mit dem Hintergrund passieren soll: vollständig entfernen (transparente PNG), mit einer Vollfarbe füllen oder das Motiv auf ein neues Hintergrundbild setzen. Die Verarbeitung erfolgt serverseitig mit KI-Segmentierung, mit Live-Vorher/Nachher-Vorschau vor dem Download.",
     "categoryId": "utilities",
     "keywords": [
       "image",
@@ -952,7 +952,7 @@
       },
       {
         "q": "Wie wird das eigene Hintergrundbild eingepasst?",
-        "a": "Das Hintergrundbild wird skaliert, sodass es die Fläche des Motivs vollständig abdeckt (Seitenverhältnis bleibt erhalten), und anschließend zentriert zugeschnitten – ähnlich wie CSS background-size: cover."
+        "a": "Das Hintergrundbild wird skaliert, sodass es die Fläche des Motivs vollständig abdeckt (Seitenverhältnis bleibt erhalten), und anschließend zentriert zugeschnitten, ähnlich wie CSS background-size: cover."
       },
       {
         "q": "In welchem Format ist der Download?",
@@ -994,7 +994,7 @@
     "privacy": "Alle Rechnungsdaten bleiben in Ihrem Browser und werden nicht an einen Server gesendet. Das PDF wird direkt auf Ihrem Gerät erstellt.",
     "component": "InvoiceGenerator",
     "name": "Rechnungs- / Beleg-Generator",
-    "title": "Rechnungs- & Beleg-Generator – Kostenlos Online erstellen",
+    "title": "Rechnungs- & Beleg-Generator: Kostenlos Online erstellen",
     "description": "Erstellen Sie professionelle Rechnungen und Belege direkt im Browser. Positionen, Steuern und Rabatte hinzufügen und als PDF exportieren.",
     "path": "/invoice-generator",
     "ctaLabel": "Rechnung erstellen",
@@ -1075,7 +1075,7 @@
     "privacy": "Beide Texte bleiben in Ihrem Browser. Es wird nichts hochgeladen, sodass Sie auch vertrauliche Dokumente vergleichen können.",
     "component": "TextDiffChecker",
     "name": "Text-Unterschiede prüfen",
-    "title": "Text-Unterschiede prüfen – Zwei Texte online vergleichen",
+    "title": "Text-Unterschiede prüfen: Zwei Texte online vergleichen",
     "description": "Vergleichen Sie zwei Textversionen und sehen Sie hervorgehoben, was hinzugefügt, gelöscht oder geändert wurde. Kostenlos und ohne Anmeldung.",
     "path": "/text-diff-checker",
     "ctaLabel": "Text vergleichen",
@@ -1125,7 +1125,7 @@
       },
       {
         "q": "Kann ich damit auch Code vergleichen?",
-        "a": "Ja. Der Diff funktioniert für jeden Plain-Text, einschließlich Quellcode. Er zeigt, welche Zeilen hinzugefügt, entfernt oder geändert wurden – ähnlich wie ein Git-Diff."
+        "a": "Ja. Der Diff funktioniert für jeden Plain-Text, einschließlich Quellcode. Er zeigt, welche Zeilen hinzugefügt, entfernt oder geändert wurden, ähnlich wie ein Git-Diff."
       },
       {
         "q": "Kann ich zwei Word-Dokumente vergleichen?",
@@ -1141,7 +1141,7 @@
     "id": "json-formatter-validator",
     "component": "JsonFormatterDiff",
     "name": "JSON-Formatter + Validator",
-    "title": "JSON-Formatter & Validator – JSON online formatieren",
+    "title": "JSON-Formatter & Validator: JSON online formatieren",
     "description": "JSON sofort validieren, formatieren und minimieren. Verständliche Fehlermeldungen helfen beim Korrigieren, und Ihre Daten bleiben im Browser.",
     "path": "/json-formatter-validator",
     "ctaLabel": "JSON-Tool öffnen",
@@ -1179,7 +1179,7 @@
       },
       {
         "q": "Kann ich zwei JSON-Objekte vergleichen?",
-        "a": "Ja. Das Tool bietet einen Diff-Modus, in dem Sie zwei JSON-Objekte einfügen und die Unterschiede strukturiert vergleichen können – hilfreich beim Debuggen von API-Änderungen."
+        "a": "Ja. Das Tool bietet einen Diff-Modus, in dem Sie zwei JSON-Objekte einfügen und die Unterschiede strukturiert vergleichen können, hilfreich beim Debuggen von API-Änderungen."
       },
       {
         "q": "Gibt es eine Größenbegrenzung für JSON?",
@@ -1217,7 +1217,7 @@
     "privacy": "Die Analyse läuft vollständig in Ihrem Browser. Ihre Logs, die oft interne Adressen und Daten enthalten, werden nicht hochgeladen.",
     "component": "SpringBootLogAnalyzer",
     "name": "Spring-Boot-Log-Analyzer",
-    "title": "Spring-Boot-Log-Analyzer – Java-Logs online debuggen",
+    "title": "Spring-Boot-Log-Analyzer: Java-Logs online debuggen",
     "description": "Spring-Boot-Logs analysieren und wahrscheinliche Ursachen erkennen. Exception-Ketten verfolgen, nach Thread gruppieren und als JSON-Bericht exportieren.",
     "path": "/spring-boot-log-analyzer",
     "ctaLabel": "Logs analysieren",
@@ -1321,12 +1321,12 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Geben Sie im Bereich KI‑Cron‑Generator Ihren Zeitplan in Alltagssprache ein – z. B. „jeden Werktag um 9 Uhr“ oder „alle 30 Minuten zwischen 8 und 18 Uhr“.",
+      "Geben Sie im Bereich KI‑Cron‑Generator Ihren Zeitplan in Alltagssprache ein, z. B. „jeden Werktag um 9 Uhr“ oder „alle 30 Minuten zwischen 8 und 18 Uhr“.",
       "Wählen Sie im Cron-Format-Dropdown aus, ob Sie ein 5‑Feld‑ (Standard) oder 6‑Feld‑Format (mit Sekunden) benötigen, und klicken Sie auf Generieren.",
       "Der KI‑Ausdruck wird direkt in das Cron-Eingabefeld übernommen, bereit zum Validieren, Erklären oder Vorschauen.",
       "Klicken Sie auf Erklären, um eine menschenlesbare Beschreibung des Ausdrucks zu erhalten.",
       "Klicken Sie auf Nächste Läufe, um die nächsten 5 Ausführungszeiten zu prüfen.",
-      "Klicken Sie auf Validieren, um die Syntax jedes Ausdrucks zu prüfen – egal ob KI‑generiert oder manuell eingegeben.",
+      "Klicken Sie auf Validieren, um die Syntax jedes Ausdrucks zu prüfen, egal ob KI‑generiert oder manuell eingegeben.",
       "Sie können auch direkt einen Cron-Ausdruck einfügen und alle Tools ohne KI nutzen."
     ],
     "faqs": [
@@ -1348,7 +1348,7 @@
       },
       {
         "q": "Kann ich Jobs an bestimmten Wochentagen planen?",
-        "a": "Ja. Das Feld Wochentag akzeptiert Werte 0–6 (0 = Sonntag) oder Sie beschreiben z. B. „jeden Montag und Mittwoch um 9 Uhr“ im KI‑Generator."
+        "a": "Ja. Das Feld Wochentag akzeptiert Werte 0-6 (0 = Sonntag) oder Sie beschreiben z. B. „jeden Montag und Mittwoch um 9 Uhr“ im KI‑Generator."
       },
       {
         "q": "Was bedeutet das Sternchen (*) in einem Cron‑Ausdruck?",
@@ -1382,7 +1382,7 @@
     "privacy": "Dekodieren, Bearbeiten und Signieren passieren vollständig in Ihrem Browser. Tokens und Schlüssel werden an keinen Server gesendet.",
     "component": "JwtTool/JwtTool",
     "name": "JWT‑Encoder / Decoder",
-    "title": "JWT‑Encoder & Decoder – JWT-Tokens online analysieren",
+    "title": "JWT‑Encoder & Decoder: JWT-Tokens online analysieren",
     "description": "JWTs decodieren und signierte HS256/HS512-Tokens erzeugen. Header und Payload prüfen, ohne dass Ihre Tokens an einen Server gesendet werden.",
     "path": "/jwt-decoder-encoder",
     "ctaLabel": "JWT‑Tool öffnen",
@@ -1454,7 +1454,7 @@
     "privacy": "Alle UUIDs werden direkt in Ihrem Browser mit dem kryptografischen Zufallsgenerator Ihres Geräts erzeugt. Nichts wird an einen Server gesendet oder gespeichert, und das Tool funktioniert nach dem Laden auch offline.",
     "component": "UuidGenerator",
     "name": "UUID‑Generator",
-    "title": "UUID‑Generator – Eindeutige IDs kostenlos online erstellen",
+    "title": "UUID‑Generator: Eindeutige IDs kostenlos online erstellen",
     "description": "UUID-v4-Werte schnell in großer Menge erzeugen. Auf Wunsch in Großbuchstaben oder ohne Bindestriche, fertig zum Kopieren für Ihre Projekte.",
     "path": "/uuid-generator",
     "ctaLabel": "UUID erzeugen",
@@ -1471,7 +1471,7 @@
       "Aktivieren Sie Großbuchstaben, wenn Ihr System das verlangt.",
       "Aktivieren Sie Bindestriche entfernen, wenn Sie eine kompakte 32‑Zeichen‑Hex‑UUID benötigen.",
       "Klicken Sie auf Alle kopieren, um die komplette Liste in die Zwischenablage zu übernehmen.",
-      "Sie können beliebig oft neu generieren – jede Liste ist einzigartig."
+      "Sie können beliebig oft neu generieren, jede Liste ist einzigartig."
     ],
     "faqs": [
       {
@@ -1480,7 +1480,7 @@
       },
       {
         "q": "Was ist UUID Version 4?",
-        "a": "UUID v4 wird zufällig erzeugt. 122 der 128 Bits sind Zufallsdaten – die Kollisionswahrscheinlichkeit ist extrem gering (ca. 1 zu 5,3 × 10^36)."
+        "a": "UUID v4 wird zufällig erzeugt. 122 der 128 Bits sind Zufallsdaten, die Kollisionswahrscheinlichkeit ist extrem gering (ca. 1 zu 5,3 × 10^36)."
       },
       {
         "q": "Ist UUID dasselbe wie GUID?",
@@ -1528,7 +1528,7 @@
     "howTo": [
       "Wählen Sie oben zwischen Verschlüsseln und Entschlüsseln.",
       "Zum Verschlüsseln: Geben Sie den Klartext in das Eingabefeld ein.",
-      "Geben Sie Ihren Secret Key ein. Dieser muss geheim bleiben – jeder mit diesem Key kann den Text entschlüsseln.",
+      "Geben Sie Ihren Secret Key ein. Dieser muss geheim bleiben, jeder mit diesem Key kann den Text entschlüsseln.",
       "Wählen Sie den Modus: Standard‑AES für allgemeine Nutzung oder Server (Jasypt) für Spring‑Boot‑Kompatibilität.",
       "Klicken Sie auf Verschlüsseln und kopieren Sie das Ergebnis.",
       "Zum Entschlüsseln: Fügen Sie den Ciphertext ein, geben Sie denselben Secret Key an, wählen Sie den passenden Modus und klicken Sie auf Entschlüsseln."
@@ -1582,7 +1582,7 @@
     "privacy": "Die Anfragen gehen direkt von Ihrem Browser an die API, die Sie aufrufen, ohne Umweg über Torensa. Tokens und Antworten werden bei uns nicht gespeichert.",
     "component": "ApiForge",
     "name": "Torensa API Forge",
-    "title": "Torensa API Forge – REST-APIs online testen & erstellen",
+    "title": "Torensa API Forge: REST-APIs online testen & erstellen",
     "description": "API-Requests direkt im Browser erstellen und testen. Mit JWT-Bearer-Authentifizierung, eigenen Headern, Query-Parametern und JSON-Bodys.",
     "path": "/api-request-builder",
     "ctaLabel": "API Forge öffnen",
@@ -1596,7 +1596,7 @@
     "howTo": [
       "Wählen Sie die HTTP‑Methode (GET, POST, PUT, PATCH, DELETE).",
       "Geben Sie die vollständige API‑URL inkl. Pfadparametern ein.",
-      "Fügen Sie Query‑Parameter im Params‑Tab hinzu – sie werden automatisch an die URL angehängt.",
+      "Fügen Sie Query‑Parameter im Params‑Tab hinzu, sie werden automatisch an die URL angehängt.",
       "Fügen Sie benutzerdefinierte Header im Headers‑Tab hinzu (z. B. Content‑Type, Accept oder API‑Spezialheader).",
       "Für POST/PUT/PATCH wechseln Sie zum Body‑Tab und geben JSON oder Raw‑Body ein.",
       "Für JWT‑Bearer‑Auth geben Sie den Token im Authorization‑Tab ein.",
@@ -1641,7 +1641,7 @@
     "id": "word-to-pdf",
     "component": "WordToPdf",
     "name": "Word‑zu‑PDF‑Konverter",
-    "title": "Word‑zu‑PDF‑Konverter – DOCX kostenlos in PDF umwandeln",
+    "title": "Word‑zu‑PDF‑Konverter: DOCX kostenlos in PDF umwandeln",
     "description": "Word-Dokumente (.doc, .docx) mit exakter Layouttreue in PDF umwandeln. Kostenlos online, ohne Software und ohne Anmeldung.",
     "path": "/word-to-pdf",
     "ctaLabel": "In PDF umwandeln",
@@ -1689,7 +1689,7 @@
     "id": "excel-to-pdf",
     "component": "ExcelToPdf",
     "name": "Excel‑zu‑PDF‑Konverter",
-    "title": "Excel‑zu‑PDF‑Konverter – XLSX kostenlos in PDF umwandeln",
+    "title": "Excel‑zu‑PDF‑Konverter: XLSX kostenlos in PDF umwandeln",
     "description": "Excel-Tabellen (.xls, .xlsx) mit korrektem Layout und Diagrammen in PDF umwandeln. Kostenlos online, ohne Software und ohne Anmeldung.",
     "path": "/excel-to-pdf",
     "ctaLabel": "In PDF umwandeln",
@@ -1738,7 +1738,7 @@
     "id": "pdf-to-word",
     "component": "PdfToWord",
     "name": "PDF‑zu‑Word‑Konverter",
-    "title": "PDF‑zu‑Word‑Konverter – PDF kostenlos in DOCX umwandeln",
+    "title": "PDF‑zu‑Word‑Konverter: PDF kostenlos in DOCX umwandeln",
     "description": "PDF-Dateien in Sekunden in bearbeitbare Word-Dokumente (.docx) umwandeln. Kostenlos online, ohne Software und ohne Anmeldung.",
     "path": "/pdf-to-word",
     "ctaLabel": "In Word umwandeln",
@@ -1766,7 +1766,7 @@
       },
       {
         "q": "Bleibt die Formatierung erhalten?",
-        "a": "LibreOffice rekonstruiert das Layout so gut wie möglich, aber die Umwandlung von PDF zu Word ist grundsätzlich nicht perfekt – komplexe Layouts können Nachbearbeitung erfordern."
+        "a": "LibreOffice rekonstruiert das Layout so gut wie möglich, aber die Umwandlung von PDF zu Word ist grundsätzlich nicht perfekt, komplexe Layouts können Nachbearbeitung erfordern."
       }
     ]
   },
@@ -1792,14 +1792,14 @@
     "privacy": "Ihre Beschreibung wird zur Bilderzeugung an das KI-Modell gesendet. Geben Sie keine persönlichen oder vertraulichen Informationen ein.",
     "component": "AiImageGenerator",
     "name": "KI‑Bildgenerator",
-    "title": "KI‑Bildgenerator – Bilder mit KI online erstellen",
+    "title": "KI‑Bildgenerator: Bilder mit KI online erstellen",
     "description": "Beschreiben Sie ein Bild in Alltagssprache und die KI erzeugt es als PNG. Kostenloser KI-Bildgenerator online, direkt im Browser nutzbar.",
     "path": "/image-generator",
     "ctaLabel": "Bildgenerator öffnen",
     "offlineEnabled": false,
     "aiPowered": true,
     "authRequired": false,
-    "detailedDescription": "Geben Sie eine Beschreibung des gewünschten Bildes ein – von realistischen Landschaften bis zu kreativen Illustrationen – und die KI (Stability AI Stable Image Core über AWS Bedrock) erzeugt es. Vorschau sofort anzeigen und als hochauflösendes PNG herunterladen.",
+    "detailedDescription": "Geben Sie eine Beschreibung des gewünschten Bildes ein, von realistischen Landschaften bis zu kreativen Illustrationen, und die KI (Stability AI Stable Image Core über AWS Bedrock) erzeugt es. Vorschau sofort anzeigen und als hochauflösendes PNG herunterladen.",
     "categoryId": "utilities",
     "keywords": [
       "image",
@@ -1815,7 +1815,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Geben Sie eine Beschreibung des gewünschten Bildes ins Textfeld ein – je genauer, desto besser.",
+      "Geben Sie eine Beschreibung des gewünschten Bildes ins Textfeld ein, je genauer, desto besser.",
       "Klicken Sie auf Bild generieren und warten Sie einige Sekunden.",
       "Das erzeugte Bild erscheint unter dem Eingabefeld. Prüfen Sie, ob es Ihrer Beschreibung entspricht.",
       "Klicken Sie auf PNG herunterladen, um das Bild zu speichern.",
@@ -1828,7 +1828,7 @@
       },
       {
         "q": "Welche Arten von Bildern kann ich generieren?",
-        "a": "Sie können nahezu alles beschreiben – Landschaften, Tiere, abstrakte Kunst, Produkt‑Mockups, Illustrationen und mehr. Je spezifischer die Beschreibung, desto besser das Ergebnis."
+        "a": "Sie können nahezu alles beschreiben, Landschaften, Tiere, abstrakte Kunst, Produkt‑Mockups, Illustrationen und mehr. Je spezifischer die Beschreibung, desto besser das Ergebnis."
       },
       {
         "q": "In welchem Format wird das Bild heruntergeladen?",
@@ -1873,7 +1873,7 @@
     "howTo": [
       "Namen und Alter der Geburtstagsperson eingeben (optional).",
       "Ein Tortenmotiv aus den Vorschlägen wählen oder eigenes eingeben.",
-      "Auf Geburtstagstorte generieren klicken und 10–30 Sekunden warten.",
+      "Auf Geburtstagstorte generieren klicken und 10-30 Sekunden warten.",
       "PNG herunterladen oder direkt per WhatsApp teilen."
     ],
     "faqs": [
@@ -1887,11 +1887,11 @@
       },
       {
         "q": "Wie lange dauert die Generierung?",
-        "a": "Typischerweise 10–30 Sekunden. Beim ersten Laden des Modells kann es etwas länger dauern."
+        "a": "Typischerweise 10-30 Sekunden. Beim ersten Laden des Modells kann es etwas länger dauern."
       },
       {
         "q": "Kann ich den Stil anpassen?",
-        "a": "Ja – geben Sie ein beliebiges Thema ein, z. B. Schokolade, Blumen oder Galaxie."
+        "a": "Ja, geben Sie ein beliebiges Thema ein, z. B. Schokolade, Blumen oder Galaxie."
       }
     ]
   },
@@ -1953,11 +1953,11 @@
       },
       {
         "q": "Spielt das GIF in WhatsApp ab?",
-        "a": "Ja – über die WhatsApp-Schaltfläche auf dem Handy wird die Animation direkt im Chat abgespielt."
+        "a": "Ja, über die WhatsApp-Schaltfläche auf dem Handy wird die Animation direkt im Chat abgespielt."
       },
       {
         "q": "Kann ich die Nachricht anpassen?",
-        "a": "Ja – wählen Sie eine vorgeschlagene Nachricht oder schreiben Sie Ihre eigene (bis zu 140 Zeichen)."
+        "a": "Ja, wählen Sie eine vorgeschlagene Nachricht oder schreiben Sie Ihre eigene (bis zu 140 Zeichen)."
       },
       {
         "q": "Kann ich mein eigenes Foto verwenden?",
@@ -1992,13 +1992,13 @@
     "privacy": "Ihr PDF verlässt Ihr Gerät nicht. Text und Texterkennung werden im Browser verarbeitet. Beim ersten Scan werden nur die Erkennungsdaten für die Sprache einmalig heruntergeladen.",
     "component": "PdfTextExtractor",
     "name": "PDF‑Text‑Extractor (OCR)",
-    "title": "PDF‑Text‑Extractor (OCR) – Text aus PDF online extrahieren",
+    "title": "PDF‑Text‑Extractor (OCR): Text aus PDF online extrahieren",
     "description": "Text aus gescannten oder digitalen PDFs per OCR extrahieren. In die Zwischenablage kopieren oder als .txt-Datei herunterladen, ohne Speicherung.",
     "path": "/pdf-text-extractor",
     "ctaLabel": "Text extrahieren",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Laden Sie ein PDF hoch – mit auswählbarem Text oder als Scan – und extrahieren Sie den gesamten lesbaren Text. Digitale PDFs werden direkt ausgelesen, gescannte Seiten automatisch mit Tesseract OCR verarbeitet. Kopieren Sie das Ergebnis oder laden Sie es als .txt herunter.",
+    "detailedDescription": "Laden Sie ein PDF hoch, mit auswählbarem Text oder als Scan, und extrahieren Sie den gesamten lesbaren Text. Digitale PDFs werden direkt ausgelesen, gescannte Seiten automatisch mit Tesseract OCR verarbeitet. Kopieren Sie das Ergebnis oder laden Sie es als .txt herunter.",
     "categoryId": "documents",
     "keywords": [
       "pdf",
@@ -2073,13 +2073,13 @@
     "privacy": "Die Umwandlung läuft komplett in Ihrem Browser. Ihre Tabellen werden nicht hochgeladen, was besonders bei Kunden- oder Finanzdaten wichtig ist.",
     "component": "DataFormatConverter",
     "name": "Datenformat‑Konverter",
-    "title": "Datenformat‑Konverter – CSV JSON XML kostenlos konvertieren",
+    "title": "Datenformat‑Konverter: CSV JSON XML kostenlos konvertieren",
     "description": "Excel-, CSV- und JSON-Dateien direkt im Browser konvertieren. Die Daten werden lokal verarbeitet, damit vertrauliche Inhalte privat bleiben.",
     "path": "/data-format-converter",
     "ctaLabel": "Dateien konvertieren",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Laden Sie eine Excel‑, CSV‑ oder JSON‑Datei hoch und konvertieren Sie sie in eines der anderen Formate. Parsing und Konvertierung erfolgen vollständig clientseitig – Ihre Dateien bleiben auf Ihrem Gerät.",
+    "detailedDescription": "Laden Sie eine Excel‑, CSV‑ oder JSON‑Datei hoch und konvertieren Sie sie in eines der anderen Formate. Parsing und Konvertierung erfolgen vollständig clientseitig, Ihre Dateien bleiben auf Ihrem Gerät.",
     "categoryId": "documents",
     "keywords": [
       "excel",
@@ -2119,7 +2119,7 @@
       },
       {
         "q": "Kann ich mehrseitige Excel‑Dateien konvertieren?",
-        "a": "Standardmäßig wird das erste (aktive) Tabellenblatt verarbeitet – das deckt die meisten Einblatt‑Workbooks ab."
+        "a": "Standardmäßig wird das erste (aktive) Tabellenblatt verarbeitet, das deckt die meisten Einblatt‑Workbooks ab."
       },
       {
         "q": "Ist das Tool kostenlos?",
@@ -2183,7 +2183,7 @@
     "id": "speech-to-text",
     "component": "Transcribe",
     "name": "Sprache‑zu‑Text‑Konverter",
-    "title": "Sprache‑zu‑Text‑Konverter – Audio kostenlos transkribieren",
+    "title": "Sprache‑zu‑Text‑Konverter: Audio kostenlos transkribieren",
     "description": "Sprache in Audio- und Videodateien mit AWS Transcribe in präzisen Text umwandeln. Laden Sie eine Datei hoch und kopieren Sie das Transkript.",
     "path": "/speech-to-text",
     "ctaLabel": "Sprache‑zu‑Text öffnen",
@@ -2246,7 +2246,7 @@
     "privacy": "Ihr Video wird nur für die Umwandlung hochgeladen und direkt danach gelöscht. Wir speichern weder das Video noch die Audiodatei.",
     "component": "VideoToAudio",
     "name": "Video‑zu‑MP3/WAV",
-    "title": "Video‑zu‑MP3/WAV‑Konverter – Audio kostenlos extrahieren",
+    "title": "Video‑zu‑MP3/WAV‑Konverter: Audio kostenlos extrahieren",
     "description": "Audio aus Videos extrahieren und als MP3 oder WAV herunterladen. Schnelle Konvertierung für MP4, MOV und MKV, ohne Speicherung Ihrer Dateien.",
     "path": "/video-to-audio",
     "ctaLabel": "Audio extrahieren",
@@ -2294,7 +2294,7 @@
     "id": "voice-changer",
     "component": "VoiceChanger",
     "name": "Stimmen‑Changer (Charakter‑Presets)",
-    "title": "Stimmen‑Changer mit Charakter‑Presets – Kostenlos Online",
+    "title": "Stimmen‑Changer mit Charakter‑Presets: Kostenlos Online",
     "description": "Audio hochladen und in charakterähnliche Stimmen umwandeln. Voreinstellungen wie tiefer Erzähler oder kleiner Alien ändern Tonhöhe und Klang.",
     "path": "/voice-changer",
     "ctaLabel": "Stimme ändern",
@@ -2425,7 +2425,7 @@
     "privacy": "Ihre Gewohnheiten und Einträge werden in Ihrem Konto gespeichert, damit Sie sie auf jedem Gerät sehen. Sie sind nur für Sie sichtbar.",
     "component": "HabitTracker",
     "name": "Gewohnheiten‑Tracker",
-    "title": "Gewohnheiten‑Tracker – Tägliche Ziele online verfolgen",
+    "title": "Gewohnheiten‑Tracker: Tägliche Ziele online verfolgen",
     "description": "Tägliche Gewohnheiten verfolgen, Punkte sammeln und Fortschritt visualisieren.",
     "path": "/habit-tracker",
     "ctaLabel": "Gewohnheiten verfolgen",
@@ -2478,13 +2478,13 @@
     "id": "text-to-speech",
     "component": "TextToSpeech",
     "name": "Text‑zu‑Sprache‑Konverter",
-    "title": "Text‑zu‑Sprache‑Konverter – Text in Audio umwandeln",
+    "title": "Text‑zu‑Sprache‑Konverter: Text in Audio umwandeln",
     "description": "Text in natürliche Sprache umwandeln, mit den integrierten Stimmen Ihres Browsers. Kostenlos online, ohne Upload und ohne Anmeldung.",
     "path": "/text-to-speech",
     "ctaLabel": "Text‑zu‑Sprache öffnen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Geben Sie Text ein oder fügen Sie ihn ein und lassen Sie ihn über die Web Speech API vorlesen. Wählen Sie aus mehreren Stimmen und Sprachen, passen Sie Geschwindigkeit, Tonhöhe und Lautstärke an und steuern Sie die Wiedergabe. Alles läuft clientseitig – Ihr Text bleibt im Browser.",
+    "detailedDescription": "Geben Sie Text ein oder fügen Sie ihn ein und lassen Sie ihn über die Web Speech API vorlesen. Wählen Sie aus mehreren Stimmen und Sprachen, passen Sie Geschwindigkeit, Tonhöhe und Lautstärke an und steuern Sie die Wiedergabe. Alles läuft clientseitig, Ihr Text bleibt im Browser.",
     "categoryId": "utilities",
     "keywords": [
       "text",
@@ -2501,7 +2501,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Geben Sie den Text in das Textfeld ein oder fügen Sie ihn ein.",
-      "Wählen Sie eine Stimme aus der Liste – die Verfügbarkeit hängt von Browser und Betriebssystem ab.",
+      "Wählen Sie eine Stimme aus der Liste, die Verfügbarkeit hängt von Browser und Betriebssystem ab.",
       "Passen Sie Geschwindigkeit, Tonhöhe und Lautstärke über die Regler an.",
       "Klicken Sie auf Sprechen, um die Wiedergabe zu starten.",
       "Nutzen Sie Pause, Fortsetzen oder Stopp zur Steuerung.",
@@ -2538,13 +2538,13 @@
     "id": "sql-formatter",
     "component": "SqlFormatter",
     "name": "SQL‑Formatter + Beautifier",
-    "title": "SQL‑Formatter & Beautifier – SQL online formatieren",
+    "title": "SQL‑Formatter & Beautifier: SQL online formatieren",
     "description": "SQL-Abfragen sofort formatieren, minimieren und bereinigen. Saubere Einrückung und Großschreibung der Schlüsselwörter für MySQL, Postgres und SQLite.",
     "path": "/sql-formatter",
     "ctaLabel": "SQL‑Tool öffnen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Fügen Sie eine SQL‑Abfrage ein und formatieren Sie sie mit sauberer Einrückung und Zeilenumbrüchen. Minimieren Sie Queries für kompakte Speicherung, ändern Sie die Keyword‑Großschreibung und wählen Sie Ihren bevorzugten Einrückungsstil. Vollständig clientseitig – Ihr SQL verlässt den Browser nicht.",
+    "detailedDescription": "Fügen Sie eine SQL‑Abfrage ein und formatieren Sie sie mit sauberer Einrückung und Zeilenumbrüchen. Minimieren Sie Queries für kompakte Speicherung, ändern Sie die Keyword‑Großschreibung und wählen Sie Ihren bevorzugten Einrückungsstil. Vollständig clientseitig, Ihr SQL verlässt den Browser nicht.",
     "categoryId": "developer",
     "keywords": [
       "sql",
@@ -2602,7 +2602,7 @@
     "ctaLabel": "BMI berechnen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Berechnen Sie Ihren Body‑Mass‑Index (BMI) in Sekunden. Nutzen Sie metrische (kg/cm) oder imperiale (lb/ft) Einheiten und sehen Sie Ihre BMI‑Kategorie auf einer Farbschala. Läuft vollständig im Browser – Ihre Daten bleiben lokal.",
+    "detailedDescription": "Berechnen Sie Ihren Body‑Mass‑Index (BMI) in Sekunden. Nutzen Sie metrische (kg/cm) oder imperiale (lb/ft) Einheiten und sehen Sie Ihre BMI‑Kategorie auf einer Farbschala. Läuft vollständig im Browser, Ihre Daten bleiben lokal.",
     "categoryId": "health-wellbeing",
     "keywords": [
       "bmi",
@@ -2650,7 +2650,7 @@
       },
       {
         "q": "Welche BMI‑Kategorien gibt es?",
-        "a": "Erwachsene: unter 18,5 (untergewichtig), 18,5–24,9 (normal), 25–29,9 (übergewichtig), 30+ (adipös)."
+        "a": "Erwachsene: unter 18,5 (untergewichtig), 18,5-24,9 (normal), 25-29,9 (übergewichtig), 30+ (adipös)."
       },
       {
         "q": "Werden meine Daten gespeichert?",
@@ -2665,14 +2665,14 @@
   {
     "id": "resume-builder",
     "component": "ResumeBuilder",
-    "name": "Kostenloser Lebenslauf‑Builder – Professionellen CV online erstellen",
+    "name": "Kostenloser Lebenslauf‑Builder: Professionellen CV online erstellen",
     "title": "Kostenloser Lebenslauf-Builder: CV online erstellen",
     "description": "Erstellen Sie einen professionellen Lebenslauf. Wählen Sie eine Vorlage, füllen Sie Ihre Daten aus und laden Sie ein poliertes PDF herunter.",
     "path": "/resume-builder",
     "ctaLabel": "Lebenslauf erstellen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Erstellen Sie in wenigen Minuten einen überzeugenden Lebenslauf oder CV. Wählen Sie aus professionellen, modernen oder minimalistischen Vorlagen. Ergänzen Sie persönliche Daten, Berufserfahrung, Ausbildung, Skills und eine Zusammenfassung. Vorschau in Echtzeit und Export als sauberes, ATS‑freundliches PDF. Ihre Daten bleiben lokal im Browser – keine Registrierung, kein Wasserzeichen, keine Limits. Funktioniert auch offline.",
+    "detailedDescription": "Erstellen Sie in wenigen Minuten einen überzeugenden Lebenslauf oder CV. Wählen Sie aus professionellen, modernen oder minimalistischen Vorlagen. Ergänzen Sie persönliche Daten, Berufserfahrung, Ausbildung, Skills und eine Zusammenfassung. Vorschau in Echtzeit und Export als sauberes, ATS‑freundliches PDF. Ihre Daten bleiben lokal im Browser, keine Registrierung, kein Wasserzeichen, keine Limits. Funktioniert auch offline.",
     "categoryId": "business",
     "keywords": [
       "resume builder",
@@ -2702,11 +2702,11 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Wählen Sie eine Vorlage: Professionell, Modern oder Minimal.",
-      "Geben Sie Ihre persönlichen Daten ein – Name, E‑Mail, Telefon, Ort sowie Website/LinkedIn.",
+      "Geben Sie Ihre persönlichen Daten ein, Name, E‑Mail, Telefon, Ort sowie Website/LinkedIn.",
       "Schreiben Sie eine kurze Zusammenfassung Ihrer Erfahrung und Ziele.",
       "Fügen Sie Berufserfahrung mit Position, Unternehmen, Datum und Erfolgen hinzu.",
       "Fügen Sie Ausbildung mit Abschlüssen, Institutionen und Details hinzu.",
-      "Listen Sie Ihre Skills – technische, soziale und branchenspezifische.",
+      "Listen Sie Ihre Skills, technische, soziale und branchenspezifische.",
       "Klicken Sie auf Vorschau, um den Lebenslauf als PDF zu sehen.",
       "Klicken Sie auf PDF herunterladen, um den Lebenslauf zu speichern."
     ],
@@ -2748,15 +2748,15 @@
   {
     "id": "ai-humaniser",
     "component": "AiHumaniser",
-    "name": "KI-Text-Humanisierer – KI-Texte menschlich klingen lassen",
+    "name": "KI-Text-Humanisierer: KI-Texte menschlich klingen lassen",
     "title": "KI-Humanisierer",
-    "description": "KI-generierten Text umschreiben, damit er authentisch menschlich klingt. Ton wählen und natürlich lesbaren Output erhalten – ohne roboterhafte Formulierungen.",
+    "description": "KI-generierten Text umschreiben, damit er authentisch menschlich klingt. Ton wählen und natürlich lesbaren Output erhalten, ohne roboterhafte Formulierungen.",
     "path": "/ai-humaniser",
     "ctaLabel": "Text humanisieren",
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
-    "detailedDescription": "KI-Humanisierer schreibt KI-generierten Text so um, dass er wie von einem echten Menschen verfasst wirkt. Fügen Sie Ihren ChatGPT-, Claude- oder sonstigen KI-Text ein, wählen Sie einen Ton (Lässig, Gesprächig, Freundlich, Professionell, Förmlich oder Akademisch) und erhalten Sie in Sekunden natürlich klingende Ergebnisse. Das Tool variiert Satzstruktur, vermeidet typische KI-Ausdrücke und ahmt menschliche Schreibmuster nach – ideal zum Umgehen von KI-Detektoren wie GPTZero oder Turnitin.",
+    "detailedDescription": "KI-Humanisierer schreibt KI-generierten Text so um, dass er wie von einem echten Menschen verfasst wirkt. Fügen Sie Ihren ChatGPT-, Claude- oder sonstigen KI-Text ein, wählen Sie einen Ton (Lässig, Gesprächig, Freundlich, Professionell, Förmlich oder Akademisch) und erhalten Sie in Sekunden natürlich klingende Ergebnisse. Das Tool variiert Satzstruktur, vermeidet typische KI-Ausdrücke und ahmt menschliche Schreibmuster nach, ideal zum Umgehen von KI-Detektoren wie GPTZero oder Turnitin.",
     "categoryId": "utilities",
     "keywords": [
       "ki humanisierer",
@@ -2778,7 +2778,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Fügen Sie Ihren KI-generierten Text in das linke Eingabefeld ein.",
-      "Wählen Sie einen Ton, der zu Ihrer Zielgruppe passt – Lässig, Gesprächig, Freundlich, Professionell, Förmlich oder Akademisch.",
+      "Wählen Sie einen Ton, der zu Ihrer Zielgruppe passt, Lässig, Gesprächig, Freundlich, Professionell, Förmlich oder Akademisch.",
       "Klicken Sie auf 'Humanisieren' und warten Sie einige Sekunden.",
       "Der umgeschriebene, menschlich klingende Text erscheint im rechten Bereich.",
       "Klicken Sie auf das Kopieren-Symbol, um das Ergebnis in die Zwischenablage zu kopieren."
@@ -2786,7 +2786,7 @@
     "faqs": [
       {
         "q": "Wird dieses Tool KI-Detektoren wie GPTZero oder Turnitin umgehen?",
-        "a": "Das Tool ist darauf ausgelegt, Text zu erzeugen, der so natürlich menschlich wie möglich klingt – es variiert Satzstruktur, vermeidet typische KI-Ausdrücke und ahmt echte menschliche Schreibmuster nach. Die Ergebnisse sind stark, aber kein Tool kann eine 100%ige Umgehung jedes Detektors garantieren, da sich Erkennungsmodelle ständig weiterentwickeln."
+        "a": "Das Tool ist darauf ausgelegt, Text zu erzeugen, der so natürlich menschlich wie möglich klingt, es variiert Satzstruktur, vermeidet typische KI-Ausdrücke und ahmt echte menschliche Schreibmuster nach. Die Ergebnisse sind stark, aber kein Tool kann eine 100%ige Umgehung jedes Detektors garantieren, da sich Erkennungsmodelle ständig weiterentwickeln."
       },
       {
         "q": "Verändert es die Bedeutung meines Textes?",
@@ -2805,7 +2805,7 @@
   {
     "id": "csv-builder",
     "component": "CsvBuilder",
-    "name": "CSV-Builder – CSV-Dateien online erstellen und bearbeiten",
+    "name": "CSV-Builder: CSV-Dateien online erstellen und bearbeiten",
     "title": "CSV-Builder: CSV-Dateien online erstellen und bearbeiten",
     "description": "CSV-Dateien direkt im Browser erstellen, bearbeiten und herunterladen. CSV-Text einfügen oder eine Datei hochladen und in der Tabelle bearbeiten.",
     "path": "/csv-builder",
@@ -2813,7 +2813,7 @@
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "Mit dem CSV-Builder können Sie CSV-Dateien direkt im Browser erstellen und bearbeiten – ohne Anmeldung und ohne Software-Installation. Starten Sie mit einer leeren Tabelle, fügen Sie rohen CSV-Text ein oder laden Sie eine vorhandene .csv-Datei hoch. Die integrierte Tabellenansicht ermöglicht das Umbenennen von Spalten, das Hinzufügen oder Löschen von Zeilen und Spalten sowie das Bearbeiten einzelner Zellen per Klick. Angemeldete Nutzer können ihre CSVs im Konto speichern und jederzeit über 'Meine CSVs' wieder laden. Laden Sie die fertige Datei als saubere, standardkonforme CSV herunter.",
+    "detailedDescription": "Mit dem CSV-Builder können Sie CSV-Dateien direkt im Browser erstellen und bearbeiten, ohne Anmeldung und ohne Software-Installation. Starten Sie mit einer leeren Tabelle, fügen Sie rohen CSV-Text ein oder laden Sie eine vorhandene .csv-Datei hoch. Die integrierte Tabellenansicht ermöglicht das Umbenennen von Spalten, das Hinzufügen oder Löschen von Zeilen und Spalten sowie das Bearbeiten einzelner Zellen per Klick. Angemeldete Nutzer können ihre CSVs im Konto speichern und jederzeit über 'Meine CSVs' wieder laden. Laden Sie die fertige Datei als saubere, standardkonforme CSV herunter.",
     "categoryId": "utilities",
     "keywords": [
       "csv builder",
@@ -2835,7 +2835,7 @@
       "Wählen Sie eine Startoption: neue CSV erstellen, CSV-Text einfügen oder eine vorhandene .csv-Datei hochladen.",
       "Beim Einfügen von Text: Geben Sie Ihre CSV-Inhalte ein (erste Zeile = Kopfzeile, Spalten durch Komma getrennt) und klicken Sie auf 'Tabelle erstellen'.",
       "Beim Hochladen: Klicken Sie auf 'Datei auswählen' und wählen Sie eine .csv-Datei von Ihrem Gerät.",
-      "Die Tabellenansicht öffnet sich automatisch – klicken Sie auf eine Zelle, um sie zu bearbeiten.",
+      "Die Tabellenansicht öffnet sich automatisch, klicken Sie auf eine Zelle, um sie zu bearbeiten.",
       "Klicken Sie auf das Stift-Symbol einer Spaltenüberschrift, um sie umzubenennen, oder auf das Löschen-Symbol, um die Spalte zu entfernen.",
       "Verwenden Sie 'Zeile hinzufügen', um neue Zeilen anzuhängen, oder das Löschen-Symbol einer Zeile, um sie zu entfernen.",
       "Klicken Sie auf das +-Symbol in der Kopfzeile, um eine neue Spalte einzufügen.",
@@ -2849,11 +2849,11 @@
       },
       {
         "q": "Kann ich hier eine Excel-Datei bearbeiten?",
-        "a": "Nicht direkt – dieses Tool unterstützt ausschließlich .csv-Dateien. Wenn Sie eine Excel-Datei haben, öffnen Sie diese in Excel oder Google Tabellen und speichern Sie sie als CSV. Laden Sie anschließend die .csv-Datei hier hoch."
+        "a": "Nicht direkt, dieses Tool unterstützt ausschließlich .csv-Dateien. Wenn Sie eine Excel-Datei haben, öffnen Sie diese in Excel oder Google Tabellen und speichern Sie sie als CSV. Laden Sie anschließend die .csv-Datei hier hoch."
       },
       {
         "q": "Werden meine Daten an einen Server gesendet?",
-        "a": "Nein. Das gesamte Parsen, Bearbeiten und Erstellen der CSV-Datei erfolgt ausschließlich in Ihrem Browser. Ihre Daten verlassen Ihr Gerät nicht – es sei denn, Sie sind angemeldet und speichern eine CSV in Ihrem Konto."
+        "a": "Nein. Das gesamte Parsen, Bearbeiten und Erstellen der CSV-Datei erfolgt ausschließlich in Ihrem Browser. Ihre Daten verlassen Ihr Gerät nicht, es sei denn, Sie sind angemeldet und speichern eine CSV in Ihrem Konto."
       },
       {
         "q": "Wie speichere ich eine CSV in meinem Konto?",
@@ -2891,15 +2891,15 @@
     ],
     "privacy": "Schreiben und Exportieren passieren vollständig in Ihrem Browser. Der Inhalt Ihres Dokuments wird nie an einen Server gesendet, und das Tool funktioniert nach dem Laden auch offline.",
     "component": "PdfBuilder",
-    "name": "PDF-Builder – Dokumente online erstellen und als PDF herunterladen",
+    "name": "PDF-Builder: Dokumente online erstellen und als PDF herunterladen",
     "title": "PDF-Builder",
-    "description": "Schreiben und formatieren Sie Dokumente im Browser und laden Sie sie sofort als PDF herunter. Ohne Anmeldung, ohne Server – vollständig clientseitig.",
+    "description": "Schreiben und formatieren Sie Dokumente im Browser und laden Sie sie sofort als PDF herunter. Ohne Anmeldung, ohne Server, vollständig clientseitig.",
     "path": "/pdf-builder",
     "ctaLabel": "PDF erstellen",
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "Der PDF-Builder ist ein kostenloser, browserbasierter Rich-Text-Editor, mit dem Sie Dokumente schreiben, formatieren und als PDF exportieren können – vollständig offline, ohne dass Daten Ihr Gerät verlassen. Nutzen Sie die Formatierungsleiste für Fett, Kursiv, Unterstreichen, Durchstreichen, Überschriften (H1–H3), Textausrichtung, Aufzählungs- und nummerierte Listen, Schriftgrößen, Schriftarten sowie Text- und Hintergrundfarben. Wählen Sie zwischen A4, Letter oder Legal und vergeben Sie einen individuellen Dateinamen vor dem Download. Alles läuft im Browser mit html2canvas und jsPDF – kein Konto, keine Internetverbindung nach dem ersten Laden erforderlich.",
+    "detailedDescription": "Der PDF-Builder ist ein kostenloser, browserbasierter Rich-Text-Editor, mit dem Sie Dokumente schreiben, formatieren und als PDF exportieren können, vollständig offline, ohne dass Daten Ihr Gerät verlassen. Nutzen Sie die Formatierungsleiste für Fett, Kursiv, Unterstreichen, Durchstreichen, Überschriften (H1 bis H3), Textausrichtung, Aufzählungs- und nummerierte Listen, Schriftgrößen, Schriftarten sowie Text- und Hintergrundfarben. Wählen Sie zwischen A4, Letter oder Legal und vergeben Sie einen individuellen Dateinamen vor dem Download. Alles läuft im Browser mit html2canvas und jsPDF, kein Konto, keine Internetverbindung nach dem ersten Laden erforderlich.",
     "categoryId": "documents",
     "keywords": [
       "pdf builder",
@@ -2935,7 +2935,7 @@
       },
       {
         "q": "Kann ich hier eine vorhandene PDF bearbeiten?",
-        "a": "Nein – dieses Tool ist zum Erstellen neuer Dokumente von Grund auf gedacht. Für das Bearbeiten bestehender PDFs nutzen Sie bitte einen dedizierten PDF-Editor."
+        "a": "Nein, dieses Tool ist zum Erstellen neuer Dokumente von Grund auf gedacht. Für das Bearbeiten bestehender PDFs nutzen Sie bitte einen dedizierten PDF-Editor."
       },
       {
         "q": "Welche Seitenformate werden unterstützt?",
@@ -2947,7 +2947,7 @@
       },
       {
         "q": "Kann ich Tastenkürzel für die Formatierung verwenden?",
-        "a": "Ja – Standardkürzel funktionieren im Editor: Strg+B für Fett, Strg+I für Kursiv, Strg+U für Unterstreichen, Strg+Z zum Rückgängigmachen und Strg+Y zum Wiederholen."
+        "a": "Ja, Standardkürzel funktionieren im Editor: Strg+B für Fett, Strg+I für Kursiv, Strg+U für Unterstreichen, Strg+Z zum Rückgängigmachen und Strg+Y zum Wiederholen."
       },
       {
         "q": "Kann ich das PDF später weiter bearbeiten?",
@@ -2968,7 +2968,7 @@
     "title": "Online-Timer und Stoppuhr: Countdown mit Rundenzeiten",
     "description": "Präzise Online-Stoppuhr mit Rundenzeiten oder Countdown-Timer mit Signalton. Läuft vollständig offline im Browser.",
     "ctaLabel": "Zeit messen",
-    "detailedDescription": "Eine präzise Stoppuhr und ein Countdown-Timer in einem Werkzeug. Nehmen Sie Rundenzeiten auf – die schnellste und die langsamste Runde werden hervorgehoben –, kopieren Sie sie in die Zwischenablage oder starten Sie einen Countdown mit Schnellauswahl und Signalton. Alles läuft im Browser und bleibt auch dann genau, wenn der Tab im Hintergrund gedrosselt wird.",
+    "detailedDescription": "Eine präzise Stoppuhr und ein Countdown-Timer in einem Werkzeug. Nehmen Sie Rundenzeiten auf, die schnellste und die langsamste Runde werden hervorgehoben, kopieren Sie sie in die Zwischenablage oder starten Sie einen Countdown mit Schnellauswahl und Signalton. Alles läuft im Browser und bleibt auch dann genau, wenn der Tab im Hintergrund gedrosselt wird.",
     "keywords": [
       "timer",
       "stoppuhr",
@@ -2980,10 +2980,10 @@
     "howTo": [
       "Wählen Sie den Reiter Stoppuhr, um verstrichene Zeit zu messen, oder Countdown-Timer, um rückwärts zu zählen.",
       "Drücken Sie bei der Stoppuhr auf Starten und auf Runde, um nach jedem Abschnitt eine Zwischenzeit festzuhalten.",
-      "Sehen Sie sich die Rundenzeiten in der Tabelle an – die schnellste und die langsamste Runde werden automatisch markiert.",
+      "Sehen Sie sich die Rundenzeiten in der Tabelle an, die schnellste und die langsamste Runde werden automatisch markiert.",
       "Klicken Sie auf Runden kopieren, um alle Zwischen- und Gesamtzeiten in die Zwischenablage zu übernehmen.",
       "Geben Sie beim Timer Stunden, Minuten und Sekunden ein oder wählen Sie eine Schnellauswahl wie 5 Min. oder 25 Min.",
-      "Starten Sie den Countdown – nach Ablauf ertönt ein Signalton, sofern Sie ihn nicht deaktiviert haben."
+      "Starten Sie den Countdown, nach Ablauf ertönt ein Signalton, sofern Sie ihn nicht deaktiviert haben."
     ],
     "faqs": [
       {
@@ -2996,7 +2996,7 @@
       },
       {
         "q": "Ertönt der Signalton auch bei einem Tab im Hintergrund?",
-        "a": "In den meisten Desktop-Browsern ja, sofern Sie den Countdown selbst in diesem Tab gestartet haben. Manche mobilen Browser pausieren die Audiowiedergabe im Hintergrund – lassen Sie den Tab in diesem Fall geöffnet."
+        "a": "In den meisten Desktop-Browsern ja, sofern Sie den Countdown selbst in diesem Tab gestartet haben. Manche mobilen Browser pausieren die Audiowiedergabe im Hintergrund, lassen Sie den Tab in diesem Fall geöffnet."
       },
       {
         "q": "Wie genau ist die Stoppuhr?",
@@ -3008,7 +3008,7 @@
       },
       {
         "q": "Werden meine Zeiten an einen Server gesendet?",
-        "a": "Nein. Rundenzeiten, Dauern und Einstellungen verlassen Ihr Gerät nicht – es wird nichts hochgeladen, gespeichert oder protokolliert."
+        "a": "Nein. Rundenzeiten, Dauern und Einstellungen verlassen Ihr Gerät nicht, es wird nichts hochgeladen, gespeichert oder protokolliert."
       }
     ]
   },
@@ -3016,14 +3016,14 @@
     "id": "tex-viewer",
     "component": "TexViewer",
     "name": "TeX-Viewer",
-    "title": "TeX-Viewer – Online-LaTeX-Editor mit Live-Vorschau",
+    "title": "TeX-Viewer: Online-LaTeX-Editor mit Live-Vorschau",
     "description": "Schreiben oder öffnen Sie eine .tex-Datei und sehen Sie sie sofort gesetzt. Kostenloser LaTeX-Viewer mit Live-Vorschau, Formeln und HTML- oder PDF-Export.",
     "path": "/tex-viewer",
     "ctaLabel": "LaTeX ansehen",
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "Der TeX-Viewer ist ein kostenloser Online-LaTeX-Editor mit Vorschau. Tippen oder fügen Sie LaTeX ein oder öffnen Sie eine vorhandene .tex-Datei – das Dokument aktualisiert sich live neben Ihrem Quelltext. Er versteht den Aufbau der meisten Paper: Titel- und Autorenblock, Abstract, nummerierte Abschnitte, Listen, Tabellen, Abbildungen mit Beschriftungen, Fußnoten, Zitate mit Literaturverzeichnis, Querverweise und nummerierte Formeln mit KaTeX – auch mit Klassen wie article, acmart und IEEEtran. Laden Sie den Quelltext als .tex herunter, exportieren Sie eine eigenständige HTML-Seite oder drucken Sie als PDF. Alles läuft im Browser, Ihr Dokument wird nie hochgeladen.",
+    "detailedDescription": "Der TeX-Viewer ist ein kostenloser Online-LaTeX-Editor mit Vorschau. Tippen oder fügen Sie LaTeX ein oder öffnen Sie eine vorhandene .tex-Datei, das Dokument aktualisiert sich live neben Ihrem Quelltext. Er versteht den Aufbau der meisten Paper: Titel- und Autorenblock, Abstract, nummerierte Abschnitte, Listen, Tabellen, Abbildungen mit Beschriftungen, Fußnoten, Zitate mit Literaturverzeichnis, Querverweise und nummerierte Formeln mit KaTeX, auch mit Klassen wie article, acmart und IEEEtran. Laden Sie den Quelltext als .tex herunter, exportieren Sie eine eigenständige HTML-Seite oder drucken Sie als PDF. Alles läuft im Browser, Ihr Dokument wird nie hochgeladen.",
     "categoryId": "documents",
     "keywords": [
       "tex viewer",

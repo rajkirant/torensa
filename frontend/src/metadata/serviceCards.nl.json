@@ -18,14 +18,14 @@
   {
     "id": "song-identifier",
     "component": "SongIdentifier",
-    "name": "Nummer Herkennen – Welk nummer speelt er?",
+    "name": "Nummer Herkennen: Welk nummer speelt er?",
     "title": "Nummer Herkennen: Welk nummer speelt er?",
     "description": "Identificeer direct elk nummer dat om je heen speelt. Krijg trackdetails, artiestinformatie en directe streaminglinks naar Spotify, YouTube Music en meer.",
     "path": "/song-identifier",
     "ctaLabel": "Nummer herkennen",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Benieuwd welk nummer er speelt? Gebruik je microfoon om elk nummer in seconden te herkennen. Deze gratis online nummerherkenner neemt een kort audiofragment op, vergelijkt dit met een database van meer dan 100 miljoen nummers en geeft je de songtitel, artiest, album en genre terug. Ontvang directe streaminglinks naar Spotify, YouTube Music, Apple Music, Amazon Music en Deezer. Werkt met muziek uit luidsprekers, tv, radio of zelfs neuriën – geen app-installatie nodig.",
+    "detailedDescription": "Benieuwd welk nummer er speelt? Gebruik je microfoon om elk nummer in seconden te herkennen. Deze gratis online nummerherkenner neemt een kort audiofragment op, vergelijkt dit met een database van meer dan 100 miljoen nummers en geeft je de songtitel, artiest, album en genre terug. Ontvang directe streaminglinks naar Spotify, YouTube Music, Apple Music, Amazon Music en Deezer. Werkt met muziek uit luidsprekers, tv, radio of zelfs neuriën, geen app-installatie nodig.",
     "categoryId": "utilities",
     "keywords": [
       "song identifier",
@@ -53,17 +53,17 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Speel het nummer af dat je wilt herkennen – via luidsprekers, tv, radio, of neuriet/zing het gewoon.",
+      "Speel het nummer af dat je wilt herkennen, via luidsprekers, tv, radio, of neuriet/zing het gewoon.",
       "Klik op de microfoonknop om de opname te starten.",
       "Het tool neemt tot 10 seconden audio op via je microfoon.",
       "Je kunt de opname vroeg stoppen zodra je een duidelijk fragment hebt.",
       "Het audiofragment wordt naar ACRCloud gestuurd voor herkenning.",
-      "De nummergegevens – titel, artiest, album en streaminglinks – verschijnen direct op het scherm."
+      "De nummergegevens, titel, artiest, album en streaminglinks, verschijnen direct op het scherm."
     ],
     "faqs": [
       {
         "q": "Hoe herken ik een nummer dat in mijn buurt speelt?",
-        "a": "Klik op de microfoonknop, laat het tool 5–10 seconden luisteren en het nummer wordt automatisch herkend. Je krijgt de songtitel, artiest, het album en links om het te streamen op Spotify, YouTube Music, Apple Music en meer."
+        "a": "Klik op de microfoonknop, laat het tool 5-10 seconden luisteren en het nummer wordt automatisch herkend. Je krijgt de songtitel, artiest, het album en links om het te streamen op Spotify, YouTube Music, Apple Music en meer."
       },
       {
         "q": "Kan ik een nummer herkennen door het te neuriën of zingen?",
@@ -79,7 +79,7 @@
       },
       {
         "q": "Werkt het op telefoon en desktop?",
-        "a": "Ja, de nummerherkenner werkt op elk apparaat met een microfoon en een moderne browser – inclusief iPhones, Android-telefoons, tablets, laptops en desktops. Geen app-installatie nodig."
+        "a": "Ja, de nummerherkenner werkt op elk apparaat met een microfoon en een moderne browser, inclusief iPhones, Android-telefoons, tablets, laptops en desktops. Geen app-installatie nodig."
       },
       {
         "q": "Wordt mijn audio-opname opgeslagen?",
@@ -95,7 +95,7 @@
     "id": "text-share",
     "component": "EasyShare",
     "name": "Easy Share (Tekst + Bestanden)",
-    "title": "Easy Share – Bestanden en tekst snel online delen",
+    "title": "Easy Share: Bestanden en tekst snel online delen",
     "description": "Deel bestanden of tekst veilig tussen apparaten via internet. Geen registratie, telefoonnummer of e-mail nodig. Simpel, snel en volledig anoniem delen.",
     "path": "/easy-share",
     "ctaLabel": "Easy Share openen",
@@ -119,7 +119,7 @@
     "howTo": [
       "Open Easy Share en kies een modus (Verzenden of Ontvangen).",
       "In de verzendmodus plak je tekst en/of sleep je tot 5 bestanden naar het uploadgebied.",
-      "Elk bestand kan tot 1 GB groot zijn – de upload gaat rechtstreeks via Cloudflare-opslag.",
+      "Elk bestand kan tot 1 GB groot zijn, de upload gaat rechtstreeks via Cloudflare-opslag.",
       "Orden bestanden via slepen of verwijder een bestand voor het delen.",
       "Klik op Code genereren om een 4-cijferige toegangscode te krijgen.",
       "In de ontvangstmodus voer je de 4-cijferige code in of gebruik je de vernieuwen-knop om het laatste gedeelde item in je netwerk te laden.",
@@ -129,7 +129,7 @@
     "faqs": [
       {
         "q": "Heb ik een account nodig om Easy Share te gebruiken?",
-        "a": "Nee, er is geen account nodig. Easy Share is een volledig anoniem tool – open het gewoon en deel direct."
+        "a": "Nee, er is geen account nodig. Easy Share is een volledig anoniem tool, open het gewoon en deel direct."
       },
       {
         "q": "Hoeveel bestanden kan ik tegelijk delen?",
@@ -184,7 +184,7 @@
     "faqs": [
       {
         "q": "Heb ik een Gmail-account nodig om Bulk Email Sender te gebruiken?",
-        "a": "Ja. Bulk Email Sender maakt verbinding via Gmail OAuth, dus u hebt een Google-account nodig. Uw inloggegevens worden nooit opgeslagen — OAuth-tokens worden gebruikt om via uw eigen Gmail-verbinding te verzenden."
+        "a": "Ja. Bulk Email Sender maakt verbinding via Gmail OAuth, dus u hebt een Google-account nodig. Uw inloggegevens worden nooit opgeslagen, OAuth-tokens worden gebruikt om via uw eigen Gmail-verbinding te verzenden."
       },
       {
         "q": "Hoeveel e-mails kan ik tegelijk versturen?",
@@ -204,7 +204,7 @@
       },
       {
         "q": "Welke bestandstypen kan ik bijvoegen?",
-        "a": "Veelvoorkomende bestandstypen worden ondersteund (PDF, afbeeldingen, Word-documenten, enz.). De bijlagegroottelimieten van Gmail zijn van toepassing — afzonderlijke bijlagen mogen niet groter zijn dan 25 MB."
+        "a": "Veelvoorkomende bestandstypen worden ondersteund (PDF, afbeeldingen, Word-documenten, enz.). De bijlagegroottelimieten van Gmail zijn van toepassing, afzonderlijke bijlagen mogen niet groter zijn dan 25 MB."
       }
     ]
   },
@@ -229,7 +229,7 @@
     ],
     "privacy": "Je kennisbasis wordt in je account opgeslagen, zodat de bot kan antwoorden. Vragen van bezoekers gaan naar het AI-model om ze te beantwoorden. Zet geen vertrouwelijke gegevens zoals wachtwoorden of klantgegevens in de kennisbasis.",
     "component": "Chatbot/CustomChatbotBuilder",
-    "name": "AI Chatbot Builder – Train een chatbot op uw eigen tekst",
+    "name": "AI Chatbot Builder: Train een chatbot op uw eigen tekst",
     "title": "Aangepaste Chatbot Builder",
     "description": "Maak direct een AI-chatbot getraind op jouw eigen tekst. Upload FAQ's of documenten en laat de bot antwoorden geven op basis van jouw specifieke informatie.",
     "path": "/custom-chatbot-builder",
@@ -237,7 +237,7 @@
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
-    "detailedDescription": "Met de Chatbot Builder maakt u in seconden een AI-assistent die is getraind op uw eigen teksten — zonder te programmeren. Plak willekeurige platte tekst (product-FAQ's, supportdocumentatie, bedrijfsbeleid, onboardingsgidsen) in de kennisbasiseditor en uw chatbot is direct klaar voor gebruik. Elke bot gebruikt AWS Bedrock (Claude) en antwoordt uitsluitend op basis van de tekst die u aanlevert — hij verzint geen antwoorden. Deel uw chatbot via een publieke link, integreer hem op uw website via de REST API, of test hem direct in het chatpaneel. Ondersteunt meerdere bots, blijvende gespreksgeschiedenis, bewerkbare kennisbanken en een eigen API-eindpunt per bot.",
+    "detailedDescription": "Met de Chatbot Builder maakt u in seconden een AI-assistent die is getraind op uw eigen teksten, zonder te programmeren. Plak willekeurige platte tekst (product-FAQ's, supportdocumentatie, bedrijfsbeleid, onboardingsgidsen) in de kennisbasiseditor en uw chatbot is direct klaar voor gebruik. Elke bot gebruikt AWS Bedrock (Claude) en antwoordt uitsluitend op basis van de tekst die u aanlevert, hij verzint geen antwoorden. Deel uw chatbot via een publieke link, integreer hem op uw website via de REST API, of test hem direct in het chatpaneel. Ondersteunt meerdere bots, blijvende gespreksgeschiedenis, bewerkbare kennisbanken en een eigen API-eindpunt per bot.",
     "categoryId": "developer",
     "keywords": [
       "aangepaste chatbot",
@@ -258,10 +258,10 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Klik op 'Nieuwe chatbot' en geef een naam op (bijv. 'Product Support Bot').",
-      "Plak uw kennisbasis in het tekstveld — FAQ's, docs, beleid of willekeurige platte tekst.",
+      "Plak uw kennisbasis in het tekstveld, FAQ's, docs, beleid of willekeurige platte tekst.",
       "Klik op 'Chatbot aanmaken' om de bot direct op te slaan en te activeren.",
       "Selecteer de bot in het linker paneel om het chatpaneel te openen.",
-      "Gebruik het tabblad 'Chat' om uw bot te testen — hij antwoordt alleen op basis van uw tekst.",
+      "Gebruik het tabblad 'Chat' om uw bot te testen, hij antwoordt alleen op basis van uw tekst.",
       "Gebruik het tabblad 'API' voor een REST-eindpunt dat u op elke website of app kunt gebruiken.",
       "Klik op het deel-icoon om een publieke link te kopiëren die u kunt doorsturen.",
       "Bewerk de kennisbasis of wis de gespreksgeschiedenis via de iconen in de koptekst."
@@ -269,7 +269,7 @@
     "faqs": [
       {
         "q": "Welke tekst kan ik gebruiken als kennisbasis?",
-        "a": "Elke platte tekst werkt — product-FAQ's, supportdocumentatie, bedrijfsbeleid, onboardingsgidsen, prijspagina's, handleidingen of vrije notities. Hoe meer relevante details u opneemt, hoe nauwkeuriger de bot antwoordt."
+        "a": "Elke platte tekst werkt, product-FAQ's, supportdocumentatie, bedrijfsbeleid, onboardingsgidsen, prijspagina's, handleidingen of vrije notities. Hoe meer relevante details u opneemt, hoe nauwkeuriger de bot antwoordt."
       },
       {
         "q": "Verzint de chatbot antwoorden die hij niet weet?",
@@ -277,19 +277,19 @@
       },
       {
         "q": "Hoe voeg ik de chatbot toe aan mijn website?",
-        "a": "Selecteer uw bot, klik op het tabblad 'API' en kopieer het REST-eindpunt. Stuur een POST-verzoek met de JSON-body {\"message\": \"uw vraag\"} en u ontvangt {\"answer\": \"...\"}. Geen API-sleutel nodig — bezoekers zijn beperkt tot 20 berichten per sessie."
+        "a": "Selecteer uw bot, klik op het tabblad 'API' en kopieer het REST-eindpunt. Stuur een POST-verzoek met de JSON-body {\"message\": \"uw vraag\"} en u ontvangt {\"answer\": \"...\"}. Geen API-sleutel nodig, bezoekers zijn beperkt tot 20 berichten per sessie."
       },
       {
         "q": "Kan ik de chatbot delen met iemand zonder account?",
-        "a": "Ja. Elke bot heeft een unieke publieke link (bijv. torensa.com/chatbot/abc123). Iedereen met de link kan met uw bot chatten — geen login vereist. Kopieer de link via het deel-icoon naast uw bot."
+        "a": "Ja. Elke bot heeft een unieke publieke link (bijv. torensa.com/chatbot/abc123). Iedereen met de link kan met uw bot chatten, geen login vereist. Kopieer de link via het deel-icoon naast uw bot."
       },
       {
         "q": "Is mijn kennisbasis veilig opgeslagen?",
-        "a": "Ja. Uw chatbot-kennisbasis en gespreksgeschiedenis zijn gekoppeld aan uw account en veilig opgeslagen. Alleen u kunt ze bekijken, bewerken of verwijderen. Publieke bezoekers zien alleen de antwoorden van de bot — nooit de onderliggende tekst."
+        "a": "Ja. Uw chatbot-kennisbasis en gespreksgeschiedenis zijn gekoppeld aan uw account en veilig opgeslagen. Alleen u kunt ze bekijken, bewerken of verwijderen. Publieke bezoekers zien alleen de antwoorden van de bot, nooit de onderliggende tekst."
       },
       {
         "q": "Kan ik meerdere chatbots maken?",
-        "a": "Ja. Gratis accounts bevatten 1 bot. Betaalde abonnementen ondersteunen 3, 20 of 100 bots — elk met eigen kennisbasis, gespreksgeschiedenis en apart API-eindpunt."
+        "a": "Ja. Gratis accounts bevatten 1 bot. Betaalde abonnementen ondersteunen 3, 20 of 100 bots, elk met eigen kennisbasis, gespreksgeschiedenis en apart API-eindpunt."
       },
       {
         "q": "Kan ik de kennisbasis bijwerken na het aanmaken van de bot?",
@@ -325,7 +325,7 @@
     "howTo": [
       "Klik op het uploadgebied of sleep een of meer afbeeldingsbestanden erin (JPG, PNG of WEBP).",
       "Van elke afbeelding verschijnt direct een voorvertoning samen met de originele bestandsgrootte.",
-      "Pas de kwaliteitsschuifregelaar aan om de verhouding tussen bestandsgrootte en beeldkwaliteit te bepalen. 75–85% wordt aanbevolen voor webgebruik.",
+      "Pas de kwaliteitsschuifregelaar aan om de verhouding tussen bestandsgrootte en beeldkwaliteit te bepalen. 75-85% wordt aanbevolen voor webgebruik.",
       "Klik op Comprimeren om alle geüploade afbeeldingen te verwerken.",
       "Bekijk de gecomprimeerde voorvertoningen en nieuwe bestandsgroottes in het resultatenvenster.",
       "Download afzonderlijke gecomprimeerde afbeeldingen of klik op Alles downloaden als ZIP om alles in één archief te krijgen."
@@ -341,11 +341,11 @@
       },
       {
         "q": "Hoeveel wordt mijn bestandsgrootte verkleind?",
-        "a": "De vermindering hangt af van de originele afbeelding en de kwaliteitsinstelling. Typische JPEG-foto's gecomprimeerd op 80% kwaliteit zien een vermindering van 40–70% in bestandsgrootte met minimaal zichtbaar kwaliteitsverlies."
+        "a": "De vermindering hangt af van de originele afbeelding en de kwaliteitsinstelling. Typische JPEG-foto's gecomprimeerd op 80% kwaliteit zien een vermindering van 40-70% in bestandsgrootte met minimaal zichtbaar kwaliteitsverlies."
       },
       {
         "q": "Verslechtert compressie de beeldkwaliteit zichtbaar?",
-        "a": "Bij kwaliteitsinstellingen van 75% en hoger zijn compressie-artefacten over het algemeen niet merkbaar. Voor printgebruik houd je de kwaliteit op 90% of hoger. Voor webminiaturen is 60–75% acceptabel."
+        "a": "Bij kwaliteitsinstellingen van 75% en hoger zijn compressie-artefacten over het algemeen niet merkbaar. Voor printgebruik houd je de kwaliteit op 90% of hoger. Voor webminiaturen is 60-75% acceptabel."
       },
       {
         "q": "Kan ik meerdere afbeeldingen tegelijk comprimeren?",
@@ -398,7 +398,7 @@
       },
       {
         "q": "Heeft converteren naar JPEG invloed op de beeldkwaliteit?",
-        "a": "JPEG gebruikt lossy compressie, dus het converteren van PNG of WEBP naar JPEG kan lichte compressie-artefacten introduceren. Terugconverteren van JPEG naar PNG herstelt de verloren gegevens niet — bewaar dus een origineel als precisie belangrijk is."
+        "a": "JPEG gebruikt lossy compressie, dus het converteren van PNG of WEBP naar JPEG kan lichte compressie-artefacten introduceren. Terugconverteren van JPEG naar PNG herstelt de verloren gegevens niet, bewaar dus een origineel als precisie belangrijk is."
       },
       {
         "q": "Waarom zou ik een afbeelding naar WEBP converteren?",
@@ -444,7 +444,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Klik op het uploadgebied of sleep meerdere bestanden erin — je kunt afbeeldingen (PNG, JPG, WEBP) en bestaande PDF-documenten mengen.",
+      "Klik op het uploadgebied of sleep meerdere bestanden erin, je kunt afbeeldingen (PNG, JPG, WEBP) en bestaande PDF-documenten mengen.",
       "Alle geüploade items verschijnen als een sorteerbare lijst. Sleep items om de volgorde van pagina's in je uiteindelijke PDF in te stellen.",
       "Gebruik voor afbeeldingen de rotatieknoppen om de oriëntatie te corrigeren voor het samenvoegen.",
       "Kies je gewenste paginagrootte (A4, Letter, enz.), marges en hoe afbeeldingen op de pagina moeten passen.",
@@ -482,7 +482,7 @@
     "id": "pdf-splitter",
     "component": "PdfSplitter",
     "name": "PDF splitsen",
-    "title": "PDF splitsen – PDF in pagina's opsplitsen online gratis",
+    "title": "PDF splitsen: PDF in pagina's opsplitsen online gratis",
     "description": "Extraheer specifieke paginabereiken of splits een volledige PDF in losse pagina's. Verwerk documenten veilig in je browser zonder bestanden te uploaden.",
     "path": "/pdf-splitter",
     "ctaLabel": "PDF splitsen",
@@ -507,7 +507,7 @@
       "Kies een splitsingsmodus: extraheer een aangepast paginabereik naar één nieuwe PDF, of splits elke pagina naar een aparte PDF.",
       "Als je een bereik extraheert, voer je de begin- en eindpaginanummers in (bijvoorbeeld pagina's 3 tot 7).",
       "Klik op Splitsen om het document in je browser te verwerken.",
-      "Download het resulterende PDF-bestand of — bij splitsen per pagina — alle pagina's als ZIP-archief."
+      "Download het resulterende PDF-bestand of, bij splitsen per pagina, alle pagina's als ZIP-archief."
     ],
     "faqs": [
       {
@@ -761,7 +761,7 @@
     "id": "invoice-generator",
     "component": "InvoiceGenerator",
     "name": "Factuur / Bon generator",
-    "title": "Factuur & Bon generator – Gratis online maken",
+    "title": "Factuur & Bon generator: Gratis online maken",
     "description": "Maak professionele facturen en kwitanties direct in je browser. Voeg items, belastingen en kortingen toe en exporteer alles als een schoon PDF-document.",
     "path": "/invoice-generator",
     "ctaLabel": "Factuur maken",
@@ -896,7 +896,7 @@
     "id": "json-formatter-validator",
     "component": "JsonFormatterDiff",
     "name": "JSON formatter + validator",
-    "title": "JSON formatter & validator – JSON online opmaken",
+    "title": "JSON formatter & validator: JSON online opmaken",
     "description": "Valideer en formatteer JSON-data direct met leesbare foutmeldingen. Maak je code overzichtelijk of minify deze voor API-payloads, volledig in de browser.",
     "path": "/json-formatter-validator",
     "ctaLabel": "JSON-tool openen",
@@ -954,7 +954,7 @@
     "id": "spring-boot-log-analyzer",
     "component": "SpringBootLogAnalyzer",
     "name": "Spring Boot log analyzer",
-    "title": "Spring Boot log analyzer – Java-logs online debuggen",
+    "title": "Spring Boot log analyzer: Java-logs online debuggen",
     "description": "Analyseer Spring Boot logs om root-cause fouten te detecteren. Groepeer op thread of correlatie-ID en exporteer gestructureerde JSON-incidentrapporten online.",
     "path": "/spring-boot-log-analyzer",
     "ctaLabel": "Logs analyseren",
@@ -1054,12 +1054,12 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Typ in het gedeelte AI cron generator je planning in gewone taal — bijvoorbeeld 'elke werkdag om 9 uur' of 'elke 30 minuten tussen 8 en 18 uur'.",
+      "Typ in het gedeelte AI cron generator je planning in gewone taal, bijvoorbeeld 'elke werkdag om 9 uur' of 'elke 30 minuten tussen 8 en 18 uur'.",
       "Kies of je een 5-veld (standaard) of 6-veld (met seconden) expressie wilt via de cron-format-dropdown en klik op Genereren.",
       "De AI-gegenereerde expressie wordt direct in het cron-invoerveld geplaatst, klaar om te valideren, verklaren of bekijken.",
       "Klik op Uitleggen om een mensvriendelijke beschrijving van de expressie te krijgen.",
       "Klik op Volgende uitvoeringspreview om de volgende 5 aankomende uitvoeringstijden te zien.",
-      "Klik op Valideren om de syntaxis van een expressie te controleren — of deze nu AI-gegenereerd is of handmatig is ingevoerd.",
+      "Klik op Valideren om de syntaxis van een expressie te controleren, of deze nu AI-gegenereerd is of handmatig is ingevoerd.",
       "Je kunt ook direct een cron-expressie in het invoerveld typen of plakken en alle tools gebruiken zonder de AI-generator."
     ],
     "faqs": [
@@ -1115,13 +1115,13 @@
     "privacy": "Decoderen, bewerken en ondertekenen gebeuren volledig in je browser. Tokens en sleutels worden naar geen enkele server gestuurd.",
     "component": "JwtTool/JwtTool",
     "name": "JWT encoder / decoder",
-    "title": "JWT encoder & decoder – JWT-tokens online analyseren",
+    "title": "JWT encoder & decoder: JWT-tokens online analyseren",
     "description": "Decodeer JWT-tokens om headers en payloads te inspecteren of maak nieuwe tokens. Debug authenticatiestromen veilig zonder gegevens naar de server te sturen.",
     "path": "/jwt-decoder-encoder",
     "ctaLabel": "JWT-tool openen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Inspecteer JWT-header en payload, bewerk claims en genereer nieuwe tokens met HS256 of HS512. Handig voor API-testen en het debuggen van authenticatieflows. Alles draait in de browser — tokengegevens worden niet naar een backend gestuurd.",
+    "detailedDescription": "Inspecteer JWT-header en payload, bewerk claims en genereer nieuwe tokens met HS256 of HS512. Handig voor API-testen en het debuggen van authenticatieflows. Alles draait in de browser, tokengegevens worden niet naar een backend gestuurd.",
     "categoryId": "developer",
     "keywords": ["jwt", "token", "encode", "decode", "security", "auth"],
     "isActive": true,
@@ -1183,7 +1183,7 @@
     "privacy": "Alle UUID's worden direct in je browser gemaakt met de cryptografische toevalsgenerator van je apparaat. Er wordt niets naar een server gestuurd of opgeslagen, en na het laden werkt het tool ook offline.",
     "component": "UuidGenerator",
     "name": "UUID generator",
-    "title": "UUID generator – Unieke ID's online gratis aanmaken",
+    "title": "UUID generator: Unieke ID's online gratis aanmaken",
     "description": "Genereer snel unieke UUID v4-identificatoren in bulk. Pas de uitvoer aan met opties voor hoofdletters of het verwijderen van koppeltekens voor ontwikkelaars.",
     "path": "/uuid-generator",
     "ctaLabel": "UUID genereren",
@@ -1200,7 +1200,7 @@
       "Schakel de optie Hoofdletters in als je systeem het UUID-formaat in hoofdletters vereist.",
       "Schakel Koppeltekens verwijderen in als je een compacte 32-tekens hexadecimale string zonder streepjes nodig hebt.",
       "Klik op Alles kopiëren om de volledige lijst in één actie naar je klembord te kopiëren.",
-      "Genereer zo vaak als nodig — elke set UUID's is uniek."
+      "Genereer zo vaak als nodig, elke set UUID's is uniek."
     ],
     "faqs": [
       {
@@ -1209,7 +1209,7 @@
       },
       {
         "q": "Wat is UUID versie 4?",
-        "a": "UUID v4 wordt willekeurig gegenereerd. 122 van de 128 bits zijn willekeurige gegevens, waardoor de kans op een botsing astronomisch klein is — ongeveer 1 op 5,3 × 10^36. Het is de meest gebruikte UUID-versie voor applicatie-identifiers."
+        "a": "UUID v4 wordt willekeurig gegenereerd. 122 van de 128 bits zijn willekeurige gegevens, waardoor de kans op een botsing astronomisch klein is, ongeveer 1 op 5,3 × 10^36. Het is de meest gebruikte UUID-versie voor applicatie-identifiers."
       },
       {
         "q": "Is UUID hetzelfde als GUID?",
@@ -1221,7 +1221,7 @@
       },
       {
         "q": "Kan ik deze UUID's gebruiken als primaire sleutels in databases?",
-        "a": "Ja. UUID-primaire sleutels worden veel gebruikt in gedistribueerde databases. Let op dat willekeurige UUID-sleutels database-indexen kunnen fragmenteren — voor databases met veel schrijfoperaties heeft een geordende UUID-variant de voorkeur."
+        "a": "Ja. UUID-primaire sleutels worden veel gebruikt in gedistribueerde databases. Let op dat willekeurige UUID-sleutels database-indexen kunnen fragmenteren, voor databases met veel schrijfoperaties heeft een geordende UUID-variant de voorkeur."
       },
       {
         "q": "Worden deze UUID's op de server of client gegenereerd?",
@@ -1233,7 +1233,7 @@
     "id": "string-encryptor",
     "component": "StringEncryptor",
     "name": "Tekst versleutelen / ontsleutelen",
-    "title": "Tekst versleutelen & ontsleutelen – Tekst online coderen",
+    "title": "Tekst versleutelen & ontsleutelen: Tekst online coderen",
     "description": "Versleutel en ontsleutel tekst met een geheime sleutel via AES-256. Ondersteunt Jasypt-workflows voor Spring Boot en standaard versleuteling voor veilige data.",
     "path": "/string-encryptor",
     "ctaLabel": "Versleuteling openen",
@@ -1257,7 +1257,7 @@
     "howTo": [
       "Kies tussen de modus Versleutelen en Ontsleutelen via de schakelaar bovenaan.",
       "Voor versleuteling: voer de platte tekst in die je wilt versleutelen in het invoerveld.",
-      "Voer je geheime sleutel in. Deze sleutel moet privé blijven — iedereen met deze sleutel kan de uitvoer ontsleutelen.",
+      "Voer je geheime sleutel in. Deze sleutel moet privé blijven, iedereen met deze sleutel kan de uitvoer ontsleutelen.",
       "Selecteer de versleutelingsmodus: Standaard AES voor algemeen gebruik, of Server (Jasypt) modus voor Spring Boot-interoperabiliteit.",
       "Klik op Versleutelen om de ciphertext-uitvoer te produceren en kopieer het resultaat.",
       "Voor ontsleuteling: plak de ciphertext, voer dezelfde geheime sleutel in, selecteer de overeenkomende modus en klik op Ontsleutelen om de originele tekst te herstellen."
@@ -1311,7 +1311,7 @@
     "privacy": "De verzoeken gaan rechtstreeks van je browser naar de API die je aanroept, niet via Torensa. Tokens en antwoorden worden bij ons niet opgeslagen.",
     "component": "ApiForge",
     "name": "Torensa API Forge",
-    "title": "Torensa API Forge – REST-API's online testen en bouwen",
+    "title": "Torensa API Forge: REST-API's online testen en bouwen",
     "description": "Test REST API-verzoeken direct in je browser. Ondersteuning voor JWT Bearer-auth, headers, queryparameters en JSON-bodies voor eenvoudige en snelle debugging.",
     "path": "/api-request-builder",
     "ctaLabel": "API Forge openen",
@@ -1325,7 +1325,7 @@
     "howTo": [
       "Selecteer de HTTP-methode (GET, POST, PUT, PATCH, DELETE) uit het methodekeuzemenu.",
       "Voer de volledige API-eindpunt-URL in inclusief eventuele padparameters.",
-      "Voeg queryparameters toe via het Params-tabblad — elk sleutel-waardepaar wordt automatisch aan de URL toegevoegd.",
+      "Voeg queryparameters toe via het Params-tabblad, elk sleutel-waardepaar wordt automatisch aan de URL toegevoegd.",
       "Voeg aangepaste verzoekheaders toe op het Headers-tabblad (bijv. Content-Type, Accept of aangepaste API-headers).",
       "Voor POST/PUT/PATCH-verzoeken schakel je naar het Body-tabblad en voer je je JSON of raw verzoekbody in.",
       "Om te authenticeren met een JWT Bearer-token voer je het token in op het Autorisatie-tabblad.",
@@ -1362,7 +1362,7 @@
     "id": "word-to-pdf",
     "component": "WordToPdf",
     "name": "Word naar PDF converter",
-    "title": "Word naar PDF converter – DOCX gratis naar PDF omzetten",
+    "title": "Word naar PDF converter: DOCX gratis naar PDF omzetten",
     "description": "Converteer Word-documenten zoals .doc en .docx naar PDF met perfecte lay-out. Veilige serververwerking zorgt dat lettertypen en opmaak intact blijven online.",
     "path": "/word-to-pdf",
     "ctaLabel": "Naar PDF omzetten",
@@ -1410,7 +1410,7 @@
     "id": "excel-to-pdf",
     "component": "ExcelToPdf",
     "name": "Excel naar PDF converter",
-    "title": "Excel naar PDF converter – XLSX gratis naar PDF omzetten",
+    "title": "Excel naar PDF converter: XLSX gratis naar PDF omzetten",
     "description": "Converteer Excel-spreadsheets inclusief .xls en .xlsx naar PDF met nauwkeurige lay-out. Behoud je tabellen en grafieken perfect tijdens deze conversie.",
     "path": "/excel-to-pdf",
     "ctaLabel": "Naar PDF omzetten",
@@ -1459,7 +1459,7 @@
     "id": "pdf-to-word",
     "component": "PdfToWord",
     "name": "PDF naar Word converter",
-    "title": "PDF naar Word converter – PDF gratis naar DOCX omzetten",
+    "title": "PDF naar Word converter: PDF gratis naar DOCX omzetten",
     "description": "Converteer PDF-bestanden direct naar bewerkbare Word-documenten (.docx). Hoogwaardige conversie behoudt je tekst en lay-out voor eenvoudige opmaak en bewerking.",
     "path": "/pdf-to-word",
     "ctaLabel": "Naar Word omzetten",
@@ -1487,7 +1487,7 @@
       },
       {
         "q": "Blijft de opmaak behouden?",
-        "a": "LibreOffice doet zijn best om de opmaak te reconstrueren, maar PDF naar Word conversie is inherent onvolmaakt — complexe lay-outs kunnen na de conversie handmatige aanpassingen nodig hebben."
+        "a": "LibreOffice doet zijn best om de opmaak te reconstrueren, maar PDF naar Word conversie is inherent onvolmaakt, complexe lay-outs kunnen na de conversie handmatige aanpassingen nodig hebben."
       }
     ]
   },
@@ -1495,7 +1495,7 @@
     "id": "text-to-qr",
     "component": "TextToQr",
     "name": "Tekst naar QR-code builder",
-    "title": "QR-code generator – Gratis QR-codes online maken",
+    "title": "QR-code generator: Gratis QR-codes online maken",
     "description": "Genereer direct aangepaste QR-codes van tekst of URL's. Voeg een logo toe, gebruik een label en pas het ontwerp aan voordat je een PNG-afbeelding downloadt.",
     "path": "/qr-code-generator",
     "ctaLabel": "QR-code genereren",
@@ -1630,14 +1630,14 @@
     "id": "image-generator",
     "component": "AiImageGenerator",
     "name": "AI-afbeeldingengenerator",
-    "title": "AI-afbeeldingengenerator – Maak kunst met AI online",
+    "title": "AI-afbeeldingengenerator: Maak kunst met AI online",
     "description": "Beschrijf een afbeelding in het Nederlands en laat AI deze direct genereren. Maak unieke kunst, foto's of illustraties en download het resultaat als een PNG.",
     "path": "/image-generator",
     "ctaLabel": "Afbeeldingengenerator openen",
     "offlineEnabled": false,
     "aiPowered": true,
     "authRequired": false,
-    "detailedDescription": "Typ een beschrijving van de afbeelding die je wilt – van een realistisch landschap tot een creatieve illustratie – en AI (Stability AI Stable Image Core via AWS Bedrock) maakt het. Bekijk het resultaat direct en download als PNG met hoge resolutie.",
+    "detailedDescription": "Typ een beschrijving van de afbeelding die je wilt, van een realistisch landschap tot een creatieve illustratie, en AI (Stability AI Stable Image Core via AWS Bedrock) maakt het. Bekijk het resultaat direct en download als PNG met hoge resolutie.",
     "categoryId": "utilities",
     "keywords": [
       "afbeelding",
@@ -1652,7 +1652,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Typ een beschrijving van de afbeelding die je wilt in het tekstveld – wees zo specifiek mogelijk voor beste resultaten.",
+      "Typ een beschrijving van de afbeelding die je wilt in het tekstveld, wees zo specifiek mogelijk voor beste resultaten.",
       "Klik op Afbeelding genereren en wacht een paar seconden terwijl de AI je afbeelding maakt.",
       "De gegenereerde afbeelding verschijnt onder de invoer. Controleer of deze overeenkomt met je beschrijving.",
       "Klik op PNG downloaden om de afbeelding op je computer op te slaan.",
@@ -1665,7 +1665,7 @@
       },
       {
         "q": "Wat voor soort afbeeldingen kan ik genereren?",
-        "a": "Je kunt bijna alles beschrijven – landschappen, dieren, abstracte kunst, productmockups, illustraties en meer. Hoe specifieker je beschrijving, hoe beter het resultaat."
+        "a": "Je kunt bijna alles beschrijven, landschappen, dieren, abstracte kunst, productmockups, illustraties en meer. Hoe specifieker je beschrijving, hoe beter het resultaat."
       },
       {
         "q": "In welk formaat wordt de downloadafbeelding geleverd?",
@@ -1706,7 +1706,7 @@
     "howTo": [
       "Voer de naam en leeftijd in van de jarige (optioneel).",
       "Kies een taartthema uit de suggesties of typ je eigen thema.",
-      "Klik op Verjaardagstaart genereren en wacht 10–30 seconden.",
+      "Klik op Verjaardagstaart genereren en wacht 10-30 seconden.",
       "Download de PNG of deel direct via WhatsApp."
     ],
     "faqs": [
@@ -1720,11 +1720,11 @@
       },
       {
         "q": "Hoe lang duurt het genereren?",
-        "a": "Meestal 10–30 seconden. Bij het eerste laden van het model kan het iets langer duren."
+        "a": "Meestal 10-30 seconden. Bij het eerste laden van het model kan het iets langer duren."
       },
       {
         "q": "Kan ik de stijl aanpassen?",
-        "a": "Ja – voer een eigen thema in zoals chocolade, bloemen of galaxy."
+        "a": "Ja, voer een eigen thema in zoals chocolade, bloemen of galaxy."
       }
     ]
   },
@@ -1768,11 +1768,11 @@
       },
       {
         "q": "Speelt de GIF in WhatsApp af?",
-        "a": "Ja – via de WhatsApp-knop op een telefoon wordt de animatie direct in de chat afgespeeld."
+        "a": "Ja, via de WhatsApp-knop op een telefoon wordt de animatie direct in de chat afgespeeld."
       },
       {
         "q": "Kan ik het bericht aanpassen?",
-        "a": "Ja – kies een voorgesteld bericht of schrijf je eigen (tot 140 tekens)."
+        "a": "Ja, kies een voorgesteld bericht of schrijf je eigen (tot 140 tekens)."
       },
       {
         "q": "Kan ik mijn eigen foto gebruiken?",
@@ -1867,7 +1867,7 @@
     "privacy": "Het omzetten gebeurt volledig in je browser. Je tabellen worden niet geüpload, wat vooral belangrijk is bij klant- of financiële gegevens.",
     "component": "DataFormatConverter",
     "name": "Gegevensbestanden converter",
-    "title": "Gegevensbestandconverter – CSV JSON gratis omzetten",
+    "title": "Gegevensbestandconverter: CSV JSON gratis omzetten",
     "description": "Converteer tussen Excel, CSV en JSON direct in je browser. Alle dataverwerking gebeurt lokaal zodat je gevoelige informatie volledig privé en veilig blijft.",
     "path": "/data-format-converter",
     "ctaLabel": "Bestanden omzetten",
@@ -1924,7 +1924,7 @@
     "id": "speech-to-text",
     "component": "Transcribe",
     "name": "Spreak naar tekst converter",
-    "title": "Taal naar tekst converter – Audio gratis uitwerken",
+    "title": "Taal naar tekst converter: Audio gratis uitwerken",
     "description": "Converteer audio- of videospraak direct naar tekst via AWS Transcribe. Ondersteunt MP3, WAV, MP4 en meer voor snelle, AI-gestuurde transcriptie en documentatie.",
     "path": "/speech-to-text",
     "ctaLabel": "Spraak naar tekst openen",
@@ -1968,7 +1968,7 @@
     "id": "video-to-audio",
     "component": "VideoToAudio",
     "name": "Video naar audio converter",
-    "title": "Video naar audio converter – MP4 naar MP3 gratis omzetten",
+    "title": "Video naar audio converter: MP4 naar MP3 gratis omzetten",
     "description": "Extraheer hoogwaardige audio uit videobestanden en download als MP3 of WAV. Snelle conversie voor MP4, MOV en MKV zonder bestanden op onze servers op te slaan.",
     "path": "/video-to-audio",
     "ctaLabel": "Video naar audio omzetten",
@@ -2012,14 +2012,14 @@
   {
     "id": "clearwave",
     "component": "NoiseRemover",
-    "name": "ClearWave – Audio ruisfilter",
-    "title": "ClearWave – Achtergrondgeluid verwijderen uit audio online",
+    "name": "ClearWave: Audio ruisfilter",
+    "title": "ClearWave: Achtergrondgeluid verwijderen uit audio online",
     "description": "Verwijder achtergrondgeluid uit audiobestanden of opnames. Gebruik AI-filters om ruis, wind of gebrom op te schoen voor professioneel klinkende resultaten.",
     "path": "/clearwave",
     "ctaLabel": "Audio opschonen",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "ClearWave verwijdert ongewenst achtergrondgeluid uit je audiobestanden. Upload een opname met wind, gezoem, ruis of omgevingsgeluid en krijg een schone versie terug. Kies uit lichte, gemiddelde of sterke ruisonderdrukking. Ondersteunt MP3, WAV, M4A, AAC, OGG, FLAC, AMR en WEBM-formaten. Verwerking draait op de server met FFmpeg's geavanceerde FFT-gebaseerde denoiser — geen software-installatie nodig.",
+    "detailedDescription": "ClearWave verwijdert ongewenst achtergrondgeluid uit je audiobestanden. Upload een opname met wind, gezoem, ruis of omgevingsgeluid en krijg een schone versie terug. Kies uit lichte, gemiddelde of sterke ruisonderdrukking. Ondersteunt MP3, WAV, M4A, AAC, OGG, FLAC, AMR en WEBM-formaten. Verwerking draait op de server met FFmpeg's geavanceerde FFT-gebaseerde denoiser, geen software-installatie nodig.",
     "categoryId": "utilities",
     "keywords": [
       "ruisfilter",
@@ -2139,13 +2139,13 @@
     "privacy": "Het voorlezen gebeurt met de ingebouwde spraakfunctie van je browser. Je tekst wordt niet naar Torensa gestuurd, en met de stemmen van je systeem werkt het ook offline.",
     "component": "TextToSpeech",
     "name": "Tekst naar spraak converter",
-    "title": "Tekst naar spraak converter – Zet tekst om in audio",
+    "title": "Tekst naar spraak converter: Zet tekst om in audio",
     "description": "Converteer tekst naar natuurlijk klinkende spraak via ingebouwde browserstemmen. Pas snelheid en volume aan voor aangepaste audio direct in je eigen browser.",
     "path": "/text-to-speech",
     "ctaLabel": "Tekst naar spraak openen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Typ of plak elke tekst en hoor deze hardop gelezen met de Web Speech API ingebouwd in je browser. Kies uit tientallen stemmen en talen, pas snelheid, toonhoogte en volume aan en beheer afspeeling met pauze, hervatten en stoppen. Volledig aan de clientzijde — je tekst verlaat je browser nooit.",
+    "detailedDescription": "Typ of plak elke tekst en hoor deze hardop gelezen met de Web Speech API ingebouwd in je browser. Kies uit tientallen stemmen en talen, pas snelheid, toonhoogte en volume aan en beheer afspeeling met pauze, hervatten en stoppen. Volledig aan de clientzijde, je tekst verlaat je browser nooit.",
     "categoryId": "utilities",
     "keywords": [
       "tekst",
@@ -2161,7 +2161,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Typ of plak de tekst die je wilt horen in het tekstveld.",
-      "Selecteer een stem uit het vervolgkeuze­menu — stemmen variëren per browser en besturingssysteem.",
+      "Selecteer een stem uit het vervolgkeuze­menu, stemmen variëren per browser en besturingssysteem.",
       "Pas de schuifregelaars voor snelheid, toonhoogte en volume naar wens aan.",
       "Klik op Spreken om het afspelen te starten.",
       "Gebruik Pauze, Hervatten of Stoppen om het afspelen naar behoefte te beheren.",
@@ -2198,13 +2198,13 @@
     "id": "sql-formatter",
     "component": "SqlFormatter",
     "name": "SQL formatter + beautifier",
-    "title": "SQL formatter & beautifier – SQL online opmaken",
+    "title": "SQL formatter & beautifier: SQL online opmaken",
     "description": "Formatteer en minify SQL-queries direct. Maak je code overzichtelijk met juiste inspringing en hoofdletters voor MySQL, Postgres en SQLite databases online.",
     "path": "/sql-formatter",
     "ctaLabel": "SQL-tool openen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Plak elke SQL-query en formatteer deze direct met passende inspringing en regelafbrekingen voor leesbaarheid. Verklein queries voor compacte opslag, schakel trefwoordcapitalisatie tussen HOOFDLETTERS en kleine letters om en kies je gewenste inspringingsstijl. Volledig aan de clientzijde — je SQL verlaat je browser nooit.",
+    "detailedDescription": "Plak elke SQL-query en formatteer deze direct met passende inspringing en regelafbrekingen voor leesbaarheid. Verklein queries voor compacte opslag, schakel trefwoordcapitalisatie tussen HOOFDLETTERS en kleine letters om en kies je gewenste inspringingsstijl. Volledig aan de clientzijde, je SQL verlaat je browser nooit.",
     "categoryId": "developer",
     "keywords": [
       "sql",
@@ -2341,14 +2341,14 @@
   {
     "id": "resume-builder",
     "component": "ResumeBuilder",
-    "name": "Gratis CV-maker – Professionele CV online maken",
-    "title": "Gratis CV-maker – Professionele CV online maken",
+    "name": "Gratis CV-maker: Professionele CV online maken",
+    "title": "Gratis CV-maker: Professionele CV online maken",
     "description": "Bouw een professioneel cv. Kies een template, vul je gegevens in en download een verzorgd PDF-bestand. Gratis online, zonder account.",
     "path": "/resume-builder",
     "ctaLabel": "CV bouwen",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Maak in enkele minuten een winnend CV of sollicitatiebrief met deze gratis online CV-maker. Kies uit professionele, moderne of minimalistische templates. Voeg je persoonlijke gegevens, werkervaring, onderwijs, vaardigheden en een professioneel samenvattingStelling toe. Bekijk je CV in realtime en download het als een schoon, ATS-vriendelijk PDF-bestand. Je gegevens worden lokaal in je browser opgeslagen — niets wordt naar een server verzonden. Geen inschrijving, geen watermerk, geen limieten. Werkt ook offline, dus je kunt je CV overal en altijd bouwen.",
+    "detailedDescription": "Maak in enkele minuten een winnend CV of sollicitatiebrief met deze gratis online CV-maker. Kies uit professionele, moderne of minimalistische templates. Voeg je persoonlijke gegevens, werkervaring, onderwijs, vaardigheden en een professioneel samenvattingStelling toe. Bekijk je CV in realtime en download het als een schoon, ATS-vriendelijk PDF-bestand. Je gegevens worden lokaal in je browser opgeslagen, niets wordt naar een server verzonden. Geen inschrijving, geen watermerk, geen limieten. Werkt ook offline, dus je kunt je CV overal en altijd bouwen.",
     "categoryId": "business",
     "keywords": [
       "cv-maker",
@@ -2376,11 +2376,11 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Selecteer een CV-template: Professioneel, Modern of Minimalistisch.",
-      "Voer je persoonlijke gegevens in — naam, e-mail, telefoonnummer, locatie en website- of LinkedIn-URL.",
+      "Voer je persoonlijke gegevens in, naam, e-mail, telefoonnummer, locatie en website- of LinkedIn-URL.",
       "Schrijf een professioneel samenvattingStelling dat je ervaring en carrièredoelen benadrukt.",
       "Voeg je werkervaring toe met functietitels, bedrijven, datums en belangrijke prestaties.",
       "Voeg je onderwijs toe met graden, instellingen en alle relevante details.",
-      "Vermeld je vaardigheden — technisch, zacht en branchespecifiek.",
+      "Vermeld je vaardigheden, technisch, zacht en branchespecifiek.",
       "Klik op Voorvertoning om te zien hoe je CV eruitziet als PDF.",
       "Klik op PDF downloaden om je CV op te slaan. Het bestand wordt automatisch met je naam genoemd."
     ],
@@ -2423,7 +2423,7 @@
     "id": "subtitle-downloader",
     "component": "SubtitleDownloader",
     "name": "Ondertiteldownloader",
-    "title": "Ondertiteldownloader – Ondertitels gratis downloaden",
+    "title": "Ondertiteldownloader: Ondertitels gratis downloaden",
     "description": "Download SRT-ondertitels van onlinevideo's met yt-dlp.",
     "path": "/subtitle-downloader",
     "ctaLabel": "Ondertitels downloaden",
@@ -2466,7 +2466,7 @@
     "id": "voice-changer",
     "component": "VoiceChanger",
     "name": "Stemveranderaar (karaktervoorinstellingen)",
-    "title": "Stemveranderaar met karaktervoorinstellingen – Gratis online",
+    "title": "Stemveranderaar met karaktervoorinstellingen: Gratis online",
     "description": "Transformeer je audio naar karakterstemmen met presets zoals een diepe verteller of alien. Gebruik FFmpeg-filters om toonhoogte en toon direct aan te passen.",
     "path": "/voice-changer",
     "ctaLabel": "Stem wijzigen",
@@ -2511,7 +2511,7 @@
   {
     "id": "ai-humaniser",
     "component": "AiHumaniser",
-    "name": "AI-tekst humaniseren – AI-tekst menselijk laten klinken",
+    "name": "AI-tekst humaniseren: AI-tekst menselijk laten klinken",
     "title": "AI-humaniseerder",
     "description": "Herschrijf AI-teksten zodat ze menselijk en natuurlijk klinken. Kies je voorkeurstoon om robotachtige formuleringen te verwijderen en AI-detectie te omzeilen.",
     "path": "/ai-humaniser",
@@ -2519,7 +2519,7 @@
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
-    "detailedDescription": "AI-humaniseerder herschrijft AI-gegenereerde tekst zodat deze klinkt alsof het door een echte mens is geschreven. Plak je ChatGPT-, Claude- of andere AI-tekst, kies een toon (Informeel, Conversationeel, Vriendelijk, Professioneel, Formeel of Academisch) en ontvang in seconden natuurlijk klinkende resultaten. Het tool varieert zinsstructuur, vermijdt typische AI-uitdrukkingen en bootst menselijke schrijfpatronen na – ideaal om AI-detectoren zoals GPTZero of Turnitin te omzeilen.",
+    "detailedDescription": "AI-humaniseerder herschrijft AI-gegenereerde tekst zodat deze klinkt alsof het door een echte mens is geschreven. Plak je ChatGPT-, Claude- of andere AI-tekst, kies een toon (Informeel, Conversationeel, Vriendelijk, Professioneel, Formeel of Academisch) en ontvang in seconden natuurlijk klinkende resultaten. Het tool varieert zinsstructuur, vermijdt typische AI-uitdrukkingen en bootst menselijke schrijfpatronen na, ideaal om AI-detectoren zoals GPTZero of Turnitin te omzeilen.",
     "categoryId": "utilities",
     "keywords": [
       "ai humaniseerder",
@@ -2541,7 +2541,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Plak je AI-gegenereerde tekst in het linker invoerveld.",
-      "Kies een toon die past bij je doelgroep – Informeel, Conversationeel, Vriendelijk, Professioneel, Formeel of Academisch.",
+      "Kies een toon die past bij je doelgroep, Informeel, Conversationeel, Vriendelijk, Professioneel, Formeel of Academisch.",
       "Klik op 'Humaniseren' en wacht een paar seconden.",
       "De herschreven, menselijk klinkende tekst verschijnt in het rechtervenster.",
       "Klik op het kopieer-icoon om het resultaat naar je klembord te kopiëren."
@@ -2549,7 +2549,7 @@
     "faqs": [
       {
         "q": "Zal dit AI-detectoren zoals GPTZero of Turnitin omzeilen?",
-        "a": "Het tool is ontworpen om tekst te produceren die zo natuurlijk menselijk mogelijk klinkt — het varieert zinsstructuur, vermijdt AI-kenmerkende uitdrukkingen en bootst echte menselijke schrijfpatronen na. De resultaten zijn sterk, maar geen enkel tool kan 100% omzeiling van elke detector garanderen, omdat detectiemodellen voortdurend evolueren."
+        "a": "Het tool is ontworpen om tekst te produceren die zo natuurlijk menselijk mogelijk klinkt, het varieert zinsstructuur, vermijdt AI-kenmerkende uitdrukkingen en bootst echte menselijke schrijfpatronen na. De resultaten zijn sterk, maar geen enkel tool kan 100% omzeiling van elke detector garanderen, omdat detectiemodellen voortdurend evolueren."
       },
       {
         "q": "Verandert het de betekenis van mijn tekst?",
@@ -2568,7 +2568,7 @@
   {
     "id": "csv-builder",
     "component": "CsvBuilder",
-    "name": "CSV-builder – CSV-bestanden online maken en bewerken",
+    "name": "CSV-builder: CSV-bestanden online maken en bewerken",
     "title": "CSV-builder: CSV-bestanden online maken en bewerken",
     "description": "Maak en bewerk CSV-bestanden direct in je browser. Begin vanaf nul, plak tekst of upload een bestand en bewerk alles in een spreadsheetweergave zonder login.",
     "path": "/csv-builder",
@@ -2576,7 +2576,7 @@
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "Met de CSV-builder maakt en bewerkt u CSV-bestanden rechtstreeks in uw browser – zonder aanmelding en zonder software te installeren. Begin met een lege tabel, plak ruwe CSV-tekst of upload een bestaand .csv-bestand om het te bewerken. In de ingebouwde spreadsheetweergave hernoemt u kolommen, voegt u rijen en kolommen toe of verwijdert u ze, en bewerkt u afzonderlijke cellen met een klik. Ingelogde gebruikers kunnen hun CSV's opslaan in hun account en ze op elk moment opnieuw laden via 'Mijn CSV's'. Download het afgeronde bestand als een schone, standaardconforme CSV.",
+    "detailedDescription": "Met de CSV-builder maakt en bewerkt u CSV-bestanden rechtstreeks in uw browser, zonder aanmelding en zonder software te installeren. Begin met een lege tabel, plak ruwe CSV-tekst of upload een bestaand .csv-bestand om het te bewerken. In de ingebouwde spreadsheetweergave hernoemt u kolommen, voegt u rijen en kolommen toe of verwijdert u ze, en bewerkt u afzonderlijke cellen met een klik. Ingelogde gebruikers kunnen hun CSV's opslaan in hun account en ze op elk moment opnieuw laden via 'Mijn CSV's'. Download het afgeronde bestand als een schone, standaardconforme CSV.",
     "categoryId": "utilities",
     "keywords": [
       "csv builder",
@@ -2598,7 +2598,7 @@
       "Kies hoe u wilt beginnen: maak een nieuwe CSV, plak CSV-tekst of upload een bestaand .csv-bestand.",
       "Bij het plakken van tekst: voer uw CSV-inhoud in met een kopregel op de eerste regel (kolommen gescheiden door komma's) en klik op 'Spreadsheet maken'.",
       "Bij het uploaden: klik op 'Bestand kiezen' en selecteer een .csv-bestand van uw apparaat.",
-      "De spreadsheetweergave opent automatisch – klik op een cel om deze te bewerken.",
+      "De spreadsheetweergave opent automatisch, klik op een cel om deze te bewerken.",
       "Klik op het potloodpictogram van een kolomkop om deze te hernoemen, of op het verwijderpictogram om de kolom te verwijderen.",
       "Gebruik 'Rij toevoegen' om nieuwe rijen toe te voegen, of het verwijderpictogram van een rij om deze te verwijderen.",
       "Klik op het +-pictogram in de kopregel om een nieuwe kolom in te voegen.",
@@ -2612,11 +2612,11 @@
       },
       {
         "q": "Kan ik hier een Excel-bestand bewerken?",
-        "a": "Niet direct – deze tool werkt alleen met .csv-bestanden. Als u een Excel-bestand heeft, opent u het in Excel of Google Spreadsheets, kiest u Bestand → Opslaan als → CSV en uploadt u dat .csv-bestand hier."
+        "a": "Niet direct, deze tool werkt alleen met .csv-bestanden. Als u een Excel-bestand heeft, opent u het in Excel of Google Spreadsheets, kiest u Bestand → Opslaan als → CSV en uploadt u dat .csv-bestand hier."
       },
       {
         "q": "Worden mijn gegevens naar een server verzonden?",
-        "a": "Nee. Het volledig verwerken, bewerken en genereren van de CSV gebeurt in uw browser. Uw gegevens verlaten uw apparaat niet – tenzij u bent ingelogd en een CSV opslaat in uw account."
+        "a": "Nee. Het volledig verwerken, bewerken en genereren van de CSV gebeurt in uw browser. Uw gegevens verlaten uw apparaat niet, tenzij u bent ingelogd en een CSV opslaat in uw account."
       },
       {
         "q": "Hoe sla ik een CSV op in mijn account?",
@@ -2654,15 +2654,15 @@
     ],
     "privacy": "Schrijven en exporteren gebeuren volledig in je browser. De inhoud van je document wordt nooit naar een server gestuurd, en na het laden werkt het tool ook offline.",
     "component": "PdfBuilder",
-    "name": "PDF-Builder – Documenten online maken en als PDF downloaden",
+    "name": "PDF-Builder: Documenten online maken en als PDF downloaden",
     "title": "PDF-Builder",
-    "description": "Schrijf en opmaak documenten in uw browser en download ze direct als PDF. Geen login, geen server – volledig in de browser.",
+    "description": "Schrijf en opmaak documenten in uw browser en download ze direct als PDF. Geen login, geen server, volledig in de browser.",
     "path": "/pdf-builder",
     "ctaLabel": "PDF maken",
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "PDF-Builder is een gratis, browsergebaseerde teksteditor waarmee u documenten kunt schrijven, opmaken en exporteren als PDF — volledig offline, zonder dat gegevens uw apparaat verlaten. Gebruik de opmaakbalk voor vet, cursief, onderstrepen, doorstrepen, koppen (H1–H3), tekstuitlijning, opsommings- en genummerde lijsten, tekengrootten, lettertypen en tekst- of markeringskleuren. Kies tussen A4, Letter of Legal en stel een bestandsnaam in voor het downloaden. Alles draait in de browser met html2canvas en jsPDF — geen account, geen internetverbinding vereist na het laden van de pagina.",
+    "detailedDescription": "PDF-Builder is een gratis, browsergebaseerde teksteditor waarmee u documenten kunt schrijven, opmaken en exporteren als PDF, volledig offline, zonder dat gegevens uw apparaat verlaten. Gebruik de opmaakbalk voor vet, cursief, onderstrepen, doorstrepen, koppen (H1 tot H3), tekstuitlijning, opsommings- en genummerde lijsten, tekengrootten, lettertypen en tekst- of markeringskleuren. Kies tussen A4, Letter of Legal en stel een bestandsnaam in voor het downloaden. Alles draait in de browser met html2canvas en jsPDF, geen account, geen internetverbinding vereist na het laden van de pagina.",
     "categoryId": "documents",
     "keywords": [
       "pdf builder",
@@ -2698,7 +2698,7 @@
       },
       {
         "q": "Kan ik hier een bestaande PDF bewerken?",
-        "a": "Nee — dit hulpprogramma is bedoeld voor het maken van nieuwe documenten vanaf nul. Gebruik een speciale PDF-editor om bestaande PDF's te bewerken."
+        "a": "Nee, dit hulpprogramma is bedoeld voor het maken van nieuwe documenten vanaf nul. Gebruik een speciale PDF-editor om bestaande PDF's te bewerken."
       },
       {
         "q": "Welke paginaformaten worden ondersteund?",
@@ -2710,7 +2710,7 @@
       },
       {
         "q": "Kan ik sneltoetsen gebruiken voor opmaak?",
-        "a": "Ja — standaard sneltoetsen werken in de editor: Ctrl+B voor vet, Ctrl+I voor cursief, Ctrl+U voor onderstrepen, Ctrl+Z om ongedaan te maken en Ctrl+Y om opnieuw te doen."
+        "a": "Ja, standaard sneltoetsen werken in de editor: Ctrl+B voor vet, Ctrl+I voor cursief, Ctrl+U voor onderstrepen, Ctrl+Z om ongedaan te maken en Ctrl+Y om opnieuw te doen."
       }
     ]
   },
@@ -2724,7 +2724,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "name": "Timer & stopwatch",
-    "title": "Online timer & stopwatch – Gratis afteltimer met rondetijden",
+    "title": "Online timer & stopwatch: Gratis afteltimer met rondetijden",
     "description": "Gebruik een nauwkeurige online stopwatch met rondetijden of stel een afteltimer in met geluidssignaal. Werkt volledig offline in je browser.",
     "ctaLabel": "Tijd meten",
     "detailedDescription": "Een nauwkeurige stopwatch en afteltimer in één tool. Leg rondetijden vast met de snelste en langzaamste ronde gemarkeerd, kopieer ze naar je klembord of start een aftelling met snelkeuzes en een geluidssignaal als de tijd om is. Alles draait in je browser en blijft nauwkeurig, ook wanneer het tabblad op de achtergrond wordt vertraagd.",
@@ -2739,10 +2739,10 @@
     "howTo": [
       "Kies het tabblad Stopwatch om verstreken tijd te meten, of Afteltimer om terug te tellen naar nul.",
       "Druk bij de stopwatch op Starten en gebruik Ronde om na elk onderdeel een tussentijd vast te leggen.",
-      "Bekijk je rondetijden in de tabel hieronder – de snelste en langzaamste ronde worden automatisch gemarkeerd.",
+      "Bekijk je rondetijden in de tabel hieronder, de snelste en langzaamste ronde worden automatisch gemarkeerd.",
       "Klik op Rondes kopiëren om alle tussentijden en totale tijden naar je klembord te kopiëren.",
       "Vul bij de timer uren, minuten en seconden in of kies een snelkeuze zoals 5 min of 25 min.",
-      "Druk op Starten om de aftelling te beginnen – er klinkt een signaal als de tijd om is, tenzij je dat uitschakelt."
+      "Druk op Starten om de aftelling te beginnen, er klinkt een signaal als de tijd om is, tenzij je dat uitschakelt."
     ],
     "faqs": [
       {
@@ -2767,7 +2767,7 @@
       },
       {
         "q": "Worden mijn tijden naar een server gestuurd?",
-        "a": "Nee. Rondetijden, duren en instellingen verlaten je apparaat niet – er wordt niets geüpload, opgeslagen of gelogd."
+        "a": "Nee. Rondetijden, duren en instellingen verlaten je apparaat niet, er wordt niets geüpload, opgeslagen of gelogd."
       }
     ]
   },
@@ -2775,7 +2775,7 @@
     "id": "tex-viewer",
     "component": "TexViewer",
     "name": "TeX-viewer",
-    "title": "TeX-viewer – Online LaTeX-editor met live voorbeeld",
+    "title": "TeX-viewer: Online LaTeX-editor met live voorbeeld",
     "description": "Schrijf of open een .tex-bestand en zie het direct opgemaakt. Gratis online LaTeX-viewer met live voorbeeld, formules en export naar HTML of PDF in je browser.",
     "path": "/tex-viewer",
     "ctaLabel": "LaTeX bekijken",

@@ -1577,7 +1577,7 @@
     "howTo": [
       "Introduce el nombre de la persona del cumpleaños (opcional) y la edad (opcional).",
       "Elige un tema de tarta entre las sugerencias o escribe el tuyo.",
-      "Haz clic en Generar tarta de cumpleaños y espera 10–30 segundos a que la IA la hornee.",
+      "Haz clic en Generar tarta de cumpleaños y espera 10-30 segundos a que la IA la hornee.",
       "Descarga el PNG o compártelo directamente en WhatsApp."
     ],
     "faqs": [
@@ -2480,7 +2480,7 @@
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "Generador de PDF es un editor de texto enriquecido gratuito y basado en el navegador que te permite escribir, formatear y exportar documentos como archivos PDF, totalmente sin conexión y sin que tus datos salgan de tu dispositivo. Usa la barra de formato para aplicar negrita, cursiva, subrayado, tachado, encabezados (H1–H3), alineación, listas con viñetas y numeradas, tamaños y familias de fuente personalizados y colores de texto o resaltado. Elige entre tamaños de página A4, Letter o Legal y define un nombre de archivo personalizado antes de descargar. Todo se ejecuta en tu navegador con html2canvas y jsPDF: no se necesita cuenta ni conexión a internet tras cargar la página.",
+    "detailedDescription": "Generador de PDF es un editor de texto enriquecido gratuito y basado en el navegador que te permite escribir, formatear y exportar documentos como archivos PDF, totalmente sin conexión y sin que tus datos salgan de tu dispositivo. Usa la barra de formato para aplicar negrita, cursiva, subrayado, tachado, encabezados (H1 a H3), alineación, listas con viñetas y numeradas, tamaños y familias de fuente personalizados y colores de texto o resaltado. Elige entre tamaños de página A4, Letter o Legal y define un nombre de archivo personalizado antes de descargar. Todo se ejecuta en tu navegador con html2canvas y jsPDF: no se necesita cuenta ni conexión a internet tras cargar la página.",
     "categoryId": "documents",
     "keywords": [
       "generador de pdf",
@@ -2592,7 +2592,7 @@
       },
       {
         "q": "¿Qué significa la puntuación?",
-        "a": "De 0 a 20 se interpreta como legítimo, 21–40 neutral, 41–60 sospechoso, 61–80 probable estafa y 81–100 estafa. La etiqueta de veredicto coincide con el rango de puntuación."
+        "a": "De 0 a 20 se interpreta como legítimo, 21-40 neutral, 41-60 sospechoso, 61-80 probable estafa y 81-100 estafa. La etiqueta de veredicto coincide con el rango de puntuación."
       },
       {
         "q": "¿Qué son las 'características'?",
@@ -2665,7 +2665,7 @@
     "id": "tex-viewer",
     "component": "TexViewer",
     "name": "Visor TeX",
-    "title": "Visor TeX – Editor LaTeX en línea con vista previa en vivo",
+    "title": "Visor TeX: Editor LaTeX en línea con vista previa en vivo",
     "description": "Escribe o abre un archivo .tex y míralo renderizado al instante. Visor LaTeX gratis con vista previa en vivo, fórmulas y exportación HTML o PDF en el navegador.",
     "path": "/tex-viewer",
     "ctaLabel": "Ver LaTeX",
