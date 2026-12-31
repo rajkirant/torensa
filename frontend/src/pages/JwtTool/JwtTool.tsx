@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useMemo, useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -60,6 +61,8 @@ const accordionStyle = {
 };
 
 export default function JwtToolPage() {
+  const { t } = useTranslation();
+  const K = "tools.jwt.";
   const [jwtInput, setJwtInput] = useState("");
   const [alg, setAlg] = useState<"HS256" | "HS512">("HS512");
   const [payloadText, setPayloadText] = useState(
@@ -107,7 +110,7 @@ export default function JwtToolPage() {
     if (tokenAlg === "HS256" || tokenAlg === "HS512") setAlg(tokenAlg);
 
     setPayloadText(prettyJson(decoded.payload));
-    setSuccess("Loaded decoded payload into encoder fields.");
+    setSuccess(t(K + "okLoaded"));
     setError();
 
     const exp = (decoded.payload as any)?.exp;
@@ -133,11 +136,11 @@ export default function JwtToolPage() {
       if (useExpiry) {
         const expSec = fromIsoLocalInputToEpochSec(expiryDateLocal);
         if (expSec == null) {
-          setError("Invalid expiry date/time.");
+          setError(t(K + "errExpiryInvalid"));
           return;
         }
         if (expSec <= now) {
-          setError("Expiry must be in the future.");
+          setError(t(K + "errExpiryPast"));
           return;
         }
         nextPayload.exp = expSec;
@@ -148,10 +151,10 @@ export default function JwtToolPage() {
         .sign(new TextEncoder().encode(secret));
 
       setJwtOutput(token);
-      setSuccess(`JWT generated successfully (${alg}).`);
+      setSuccess(t(K + "okGenerated", { alg }));
     } catch (e: any) {
       setError(
-        e?.message ?? "Failed to generate JWT. Check your JSON and secret.",
+        e?.message ?? t(K + "errGenerate"),
       );
     }
   };
@@ -178,7 +181,7 @@ export default function JwtToolPage() {
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
               <Typography fontWeight={700} sx={{ color: "#60a5fa" }}>
-                Decode JWT
+                {t(K + "decodeTitle")}
               </Typography>
             </AccordionSummary>
             <AccordionDetails>
@@ -191,10 +194,10 @@ export default function JwtToolPage() {
                 onCopyJwt={async () => {
                   try {
                     await copyToClipboard(jwtInput.trim());
-                    setSuccess("Copied JWT input.");
+                    setSuccess(t(K + "okCopiedInput"));
                     setError();
                   } catch {
-                    setError("Unable to copy to clipboard.");
+                    setError(t(K + "errCopy"));
                   }
                 }}
                 hoverTip={hoverTip}
@@ -213,7 +216,7 @@ export default function JwtToolPage() {
           >
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
               <Typography fontWeight={700} sx={{ color: "#fbbf24" }}>
-                Encode JWT
+                {t(K + "encodeTitle")}
               </Typography>
             </AccordionSummary>
             <AccordionDetails>
@@ -235,15 +238,15 @@ export default function JwtToolPage() {
                 onCopyGenerated={async () => {
                   try {
                     await copyToClipboard(jwtOutput.trim());
-                    setSuccess("Copied generated JWT.");
+                    setSuccess(t(K + "okCopiedGenerated"));
                     setError();
                   } catch {
-                    setError("Unable to copy to clipboard.");
+                    setError(t(K + "errCopy"));
                   }
                 }}
                 onDecodeGenerated={() => {
                   setJwtInput(jwtOutput.trim());
-                  setSuccess("Moved generated JWT into decoder.");
+                  setSuccess(t(K + "okMoved"));
                   setError();
                   setExpanded({ decode: true, encode: false });
                 }}

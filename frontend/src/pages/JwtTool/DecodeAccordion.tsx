@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Fragment } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -149,11 +150,13 @@ export default function DecodeAccordion({
   setHoverTip,
   clearStatus,
 }: DecodeAccordionProps) {
+  const { t } = useTranslation();
+  const K = "tools.jwt.";
   return (
     <Stack spacing={1.5}>
       <TextField
         label="JWT"
-        placeholder="Paste a JWT here..."
+        placeholder={t(K + "pastePlaceholder")}
         value={jwtInput}
         onChange={(e) => {
           setJwtInput(e.target.value);
@@ -165,14 +168,14 @@ export default function DecodeAccordion({
       />
 
       <FlexWrapRow>
-        <TransparentButton label="Clear" onClick={onClear} />
+        <TransparentButton label={t(K + "clear")} onClick={onClear} />
         <TransparentButton
-          label="Copy JWT"
+          label={t(K + "copyJwt")}
           disabled={!jwtInput.trim()}
           onClick={() => void onCopyJwt()}
         />
         <TransparentButton
-          label="Use decoded values in encoder"
+          label={t(K + "useInEncoder")}
           disabled={!decoded}
           onClick={onDecodeToInputs}
         />
@@ -188,7 +191,7 @@ export default function DecodeAccordion({
           }}
         >
           <TextField
-            label="Header (decoded)"
+            label={t(K + "headerDecoded")}
             value={prettyJson(decoded.header)}
             fullWidth
             multiline
@@ -206,7 +209,7 @@ export default function DecodeAccordion({
 
           <Box sx={{ position: "relative", minWidth: 0 }}>
             <Typography variant="caption" color="text.secondary">
-              Payload (decoded) - hover exp/iat/nbf values for date
+              {t(K + "payloadDecoded")}
             </Typography>
 
             <Box
@@ -254,7 +257,7 @@ export default function DecodeAccordion({
       ) : (
         jwtInput.trim() && (
           <Alert severity="warning">
-            Could not decode this JWT (is it well-formed?).
+            {t(K + "errDecode")}
           </Alert>
         )
       )}
