@@ -1067,31 +1067,6 @@ const GUIDES_TITLE = "Guides: Scams, Travel Photos and Documents";
 const GUIDES_DESCRIPTION =
   "Practical, plain-English guides from Torensa: how to check if a website is a scam, passport photo sizes by country, and how to shrink PDFs for email.";
 
-// Featured on: the directory badges (English only). They used to be in the
-// footer of every page; the same file feeds src/pages/Featured.tsx.
-const FEATURED_TITLE = "Featured On: Where Torensa Is Listed";
-const FEATURED_DESCRIPTION =
-  "See the launch platforms and software directories where Torensa, the free collection of private browser tools, is listed, reviewed and featured.";
-const FEATURED_INTRO =
-  "Torensa is a free collection of 60+ browser tools for PDFs, images, video and data. These launch platforms and software directories list it, so you can read what others say, compare it with similar tools, or leave a review.";
-
-function featuredPage() {
-  const badges = footerBanners
-    .map(
-      (badge) =>
-        `<div style="text-align:center"><a href="${escapeHtml(badge.href)}"${footerAttrs(badge.attrs, { target: "_blank", rel: "noopener" })}><img src="${escapeHtml(badge.src)}"${footerAttrs(badge.imgAttrs, { width: badge.width, alt: badge.alt, loading: "lazy" })} style="height:auto;display:inline-block"></a><p>${escapeHtml(badge.name)}</p></div>`,
-    )
-    .join("");
-  return {
-    lang: "en",
-    path: "/featured",
-    head: { lang: "en", path: "/featured", title: `${FEATURED_TITLE} | Torensa`, description: FEATURED_DESCRIPTION, jsonLd: [] },
-    main: `<div class="pr-seo pr-text"><h1>Featured on</h1><p>${escapeHtml(FEATURED_INTRO)}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;align-items:center">${badges}</div></div>`,
-    listAllTools: false,
-    preload: ["src/pages/Featured.tsx"],
-  };
-}
-
 function guidePages() {
   const pages = [
     {
@@ -1323,7 +1298,6 @@ function buildPages() {
   pages.push(...retiredToolPages());
   pages.push(...appRoutePages());
   pages.push(...guidePages());
-  pages.push(featuredPage());
   return pages;
 }
 

@@ -22,7 +22,6 @@ import {
 import {
   staticRoutes,
   Guides,
-  Featured,
   GuidePage,
   AdminDashboard,
   toolComponentMap,
@@ -91,7 +90,6 @@ function RootRoutes({
                 {/* Guides are English only. */}
                 {!prefix && <Route path="guides" element={<Guides />} />}
                 {!prefix && <Route path="guides/:slug" element={<GuidePage />} />}
-                {!prefix && <Route path="featured" element={<Featured />} />}
 
                 {/* Admin only (the page and its API both check), English only. */}
                 {!prefix && <Route path="dashboard" element={<AdminDashboard />} />}
