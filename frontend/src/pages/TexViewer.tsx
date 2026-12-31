@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Box from "@mui/material/Box";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -371,7 +372,10 @@ function baseFileName(name: string) {
   return name.replace(/\.[^.]+$/, "") || "document";
 }
 
+const K = "tools.texViewer.";
+
 export default function TexViewer() {
+  const { t } = useTranslation();
   const [source, setSource] = useState<string>(loadSource);
   const [template, setTemplate] = useState<TemplateId | "">("");
   const [fileName, setFileName] = useState("document");
@@ -451,7 +455,7 @@ export default function TexViewer() {
     } catch (err) {
       if (renderId !== renderIdRef.current) return;
       setRenderError(
-        err instanceof Error ? err.message : "Could not render this document.",
+        err instanceof Error ? err.message : t(K + "errRender"),
       );
     } finally {
       if (renderId === renderIdRef.current) setRendering(false);
@@ -565,7 +569,7 @@ export default function TexViewer() {
     if (!file) return;
     clear();
     if (file.size > MAX_FILE_BYTES) {
-      setError("File is too large. Please choose a .tex file under 2 MB.");
+      setError(t(K + "errTooLarge"));
       return;
     }
     try {
@@ -573,9 +577,9 @@ export default function TexViewer() {
       setSource(text);
       setTemplate("");
       setFileName(baseFileName(file.name));
-      setSuccess(`Loaded ${file.name}.`);
+      setSuccess(t(K + "loaded", { name: file.name }));
     } catch {
-      setError("Could not read the selected file.");
+      setError(t(K + "errRead"));
     }
   };
 
@@ -591,7 +595,7 @@ export default function TexViewer() {
     clear();
     const doc = iframeRef.current?.contentDocument;
     if (!result || !doc?.body) {
-      setError("Render the document before downloading HTML.");
+      setError(t(K + "errRenderFirstHtml"));
       return;
     }
     const documentHtml = serializeDocument(doc);
@@ -605,7 +609,7 @@ export default function TexViewer() {
     clear();
     const frameWindow = iframeRef.current?.contentWindow;
     if (!html || renderError || !frameWindow) {
-      setError("Render the document before printing.");
+      setError(t(K + "errRenderFirstPrint"));
       return;
     }
     frameWindow.focus();
@@ -623,7 +627,7 @@ export default function TexViewer() {
         await el.requestFullscreen();
       }
     } catch {
-      setError("Fullscreen request was blocked by the browser.");
+      setError(t(K + "errFullscreen"));
     }
   };
 
@@ -644,30 +648,34 @@ export default function TexViewer() {
       <Stack spacing={2}>
         <FlexWrapRow sx={{ alignItems: "center" }}>
           <FormControl size="small" sx={{ minWidth: 200 }}>
-            <InputLabel id="tex-template-label">Template</InputLabel>
+            <InputLabel id="tex-template-label">{t(K + "template")}</InputLabel>
             <Select
               labelId="tex-template-label"
-              label="Template"
+              label={t(K + "template")}
               value={template}
               onChange={(e) => handleTemplateChange(e.target.value as TemplateId)}
             >
               {(Object.keys(TEMPLATES) as TemplateId[]).map((id) => (
                 <MenuItem key={id} value={id}>
-                  {TEMPLATES[id].label}
+                  {id === "article"
+                    ? t(K + "tpl_article")
+                    : id === "math"
+                      ? t(K + "tpl_math")
+                      : t(K + "tpl_blank")}
                 </MenuItem>
               ))}
             </Select>
           </FormControl>
           <FilePickerButton
             variant="outlined"
-            label="Open .tex file"
+            label={t(K + "openFile")}
             accept=".tex,.latex,.ltx,text/x-tex,text/plain"
             onFilesSelected={handleFilesSelected}
             resetAfterSelect
             sx={{ textTransform: "none" }}
           />
-          <TransparentButton label="Download .tex" onClick={handleDownloadTex} />
-          <TransparentButton label="Clear" onClick={handleClear} />
+          <TransparentButton label={t(K + "downloadTex")} onClick={handleDownloadTex} />
+          <TransparentButton label={t(K + "clear")} onClick={handleClear} />
           <Box sx={{ flex: 1 }} />
           <FormControlLabel
             control={
@@ -676,13 +684,13 @@ export default function TexViewer() {
                 onChange={(e) => setAutoRender(e.target.checked)}
               />
             }
-            label="Live preview"
+            label={t(K + "livePreview")}
           />
           <ActionButton
             onClick={() => void render(source)}
             loading={rendering && !autoRender}
           >
-            Render
+            {t(K + "render")}
           </ActionButton>
         </FlexWrapRow>
 
@@ -691,7 +699,7 @@ export default function TexViewer() {
         <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <TextField
-              label="LaTeX source"
+              label={t(K + "source")}
               placeholder="\documentclass{article} ..."
               value={source}
               onChange={(e) => setSource(e.target.value)}
@@ -717,7 +725,7 @@ export default function TexViewer() {
               color="text.secondary"
               sx={{ display: "block", mt: 0.5 }}
             >
-              {lineCount} lines · {source.length} characters
+              {t(K + "counts", { lines: lineCount, chars: source.length })}
             </Typography>
           </Box>
 
@@ -738,21 +746,21 @@ export default function TexViewer() {
                 onChange={(_e, mode: ViewMode | null) => {
                   if (mode) handleViewModeChange(mode);
                 }}
-                aria-label="Preview layout"
+                aria-label={t(K + "layout")}
                 sx={{ alignSelf: "flex-start" }}
               >
                 <ToggleButton value="pages" sx={{ textTransform: "none", px: 1.5 }}>
-                  Pages
+                  {t(K + "pages")}
                 </ToggleButton>
                 <ToggleButton value="continuous" sx={{ textTransform: "none", px: 1.5 }}>
-                  Continuous
+                  {t(K + "continuous")}
                 </ToggleButton>
               </ToggleButtonGroup>
               <ToolStatusAlerts
                 error={renderError ?? ""}
                 info={
                   notes.length && !renderError
-                    ? `Not everything could be shown in the preview: ${notes.join("; ")}.`
+                    ? t(K + "notes", { notes: notes.join("; ") })
                     : ""
                 }
               />
@@ -771,7 +779,7 @@ export default function TexViewer() {
                   <Box
                     component="iframe"
                     ref={iframeRef}
-                    title="LaTeX preview"
+                    title={t(K + "previewTitle")}
                     srcDoc={html}
                     onLoad={() => void handlePreviewLoad()}
                     sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"
@@ -791,8 +799,8 @@ export default function TexViewer() {
                   >
                     <Typography variant="body2">
                       {rendering
-                        ? "Rendering…"
-                        : "Your rendered document will appear here."}
+                        ? t(K + "rendering")
+                        : t(K + "empty")}
                     </Typography>
                   </Box>
                 )}
@@ -800,30 +808,30 @@ export default function TexViewer() {
               <FlexWrapRow sx={{ alignItems: "center" }}>
                 <Typography variant="caption" color="text.secondary">
                   {renderMs !== null && !renderError
-                    ? `Rendered in ${renderMs} ms${
+                    ? `${t(K + "renderedIn", { ms: renderMs })}${
                         viewMode === "pages" && pageCount
-                          ? ` · ${pageCount} page${pageCount === 1 ? "" : "s"}`
+                          ? ` · ${t(K + "pageCount", { count: pageCount })}`
                           : ""
                       }${
                         pendingDiagrams
-                          ? ` · rendering ${pendingDiagrams} diagram${pendingDiagrams === 1 ? "" : "s"}…`
+                          ? ` · ${t(K + "diagrams", { count: pendingDiagrams })}`
                           : ""
                       }`
                     : ""}
                 </Typography>
                 <Box sx={{ flex: 1 }} />
                 <TransparentButton
-                  label="Download HTML"
+                  label={t(K + "downloadHtml")}
                   onClick={handleDownloadHtml}
                   size="small"
                 />
                 <TransparentButton
-                  label="Print / Save as PDF"
+                  label={t(K + "print")}
                   onClick={handlePrint}
                   size="small"
                 />
                 <TransparentButton
-                  label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+                  label={isFullscreen ? t(K + "exitFullscreen") : t(K + "fullscreen")}
                   onClick={() => void handleFullscreen()}
                   size="small"
                 />
@@ -833,14 +841,7 @@ export default function TexViewer() {
         </Stack>
 
         <Typography variant="caption" color="text.secondary">
-          The preview is rendered in your browser and math is typeset with
-          KaTeX. The page view follows the document class - paper size,
-          margins, one or two columns and fonts close to acmart, IEEEtran and
-          article - but line and page breaks can differ slightly from pdfLaTeX.
-          TikZ pictures are compiled by TikZJax, a TeX engine that runs in
-          your browser; the first diagram takes a few seconds while it loads.
-          Images are shown as placeholders. For the exact PDF, compile the
-          document with a full TeX distribution.
+          {t(K + "footnote")}
         </Typography>
       </Stack>
     </PageContainer>

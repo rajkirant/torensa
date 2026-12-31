@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -82,7 +83,10 @@ function base64ToBlob(b64: string, mime: string): Blob {
   return new Blob([byteArray], { type: mime });
 }
 
+const K = "tools.festivalGreeting.";
+
 export default function FestivalGreeting() {
+  const { t } = useTranslation();
   const [festivals, setFestivals] = useState<FestivalOption[]>([]);
   const [festivalId, setFestivalId] = useState<string>("");
   const [recipient, setRecipient] = useState("");
@@ -117,7 +121,7 @@ export default function FestivalGreeting() {
       })
       .catch(() => {
         if (!cancelled) {
-          setStatusMessage({ error: "Failed to load festival options." });
+          setStatusMessage({ error: t(K + "errLoad") });
         }
       });
     return () => {
@@ -138,7 +142,7 @@ export default function FestivalGreeting() {
     if (!file) return;
     // Some phones leave the type empty, so only refuse a type that isn't an image.
     if (file.type && !file.type.startsWith("image/")) {
-      setStatusMessage({ error: "Please choose a JPG, PNG or WebP photo." });
+      setStatusMessage({ error: t(K + "errType") });
       return;
     }
     try {
@@ -149,7 +153,7 @@ export default function FestivalGreeting() {
       setStatusMessage({});
     } catch {
       setStatusMessage({
-        error: "Couldn't read that photo. Please try a JPG, PNG or WebP.",
+        error: t(K + "errRead"),
       });
     }
   };
@@ -213,20 +217,20 @@ export default function FestivalGreeting() {
           error:
             data.error ||
             (photo
-              ? "Couldn't make a greeting from that photo. Please try another one."
-              : "Failed to create greeting."),
+              ? t(K + "errPhotoGreeting")
+              : t(K + "errCreate")),
         });
         return;
       }
 
       const b64 = (data.image || "").trim();
       if (!b64) {
-        setStatusMessage({ error: "No image returned. Please try again." });
+        setStatusMessage({ error: t(K + "errNoImage") });
         return;
       }
 
       setGifData(b64);
-      setStatusMessage({ success: "Your greeting is ready!" });
+      setStatusMessage({ success: t(K + "ready") });
       setTimeout(() => {
         resultRef.current?.scrollIntoView({
           behavior: "smooth",
@@ -234,7 +238,7 @@ export default function FestivalGreeting() {
         });
       }, 100);
     } catch {
-      setStatusMessage({ error: "Network error. Please try again." });
+      setStatusMessage({ error: t(K + "errNetwork") });
     } finally {
       setLoading(false);
     }
@@ -259,8 +263,8 @@ export default function FestivalGreeting() {
     const blob = base64ToBlob(gifData, "image/gif");
     const name = fileName();
     const captionBase = selectedFestival
-      ? `Happy ${selectedFestival.label}! Created with ${SHARE_URL}`
-      : `A festive greeting from ${SHARE_URL}`;
+      ? t(K + "shareCaption", { festival: selectedFestival.label, url: SHARE_URL })
+      : t(K + "shareCaptionGeneric", { url: SHARE_URL });
 
     const file = new File([blob], name, { type: "image/gif" });
     const canShareFiles =
@@ -279,7 +283,7 @@ export default function FestivalGreeting() {
 
     downloadBlob(blob, name);
     setStatusMessage({
-      success: "GIF downloaded — attach it in WhatsApp to share.",
+      success: t(K + "downloadedForWhatsApp"),
     });
     window.open(
       `https://api.whatsapp.com/send?text=${encodeURIComponent(captionBase)}`,
@@ -300,15 +304,15 @@ export default function FestivalGreeting() {
 
         <TextField
           select
-          label="Festival"
+          label={t(K + "festival")}
           value={festivalId}
           onChange={(e) => handleFestivalChange(e.target.value)}
           fullWidth
           disabled={festivals.length === 0}
           helperText={
             festivals.length === 0
-              ? "Loading festivals…"
-              : "More festivals coming soon"
+              ? t(K + "loadingFestivals")
+              : t(K + "moreSoon")
           }
         >
           {festivals.map((f) => (
@@ -325,7 +329,7 @@ export default function FestivalGreeting() {
               photoUrl ??
               `${import.meta.env.VITE_API_URL || ""}${selectedFestival?.templateUrl ?? ""}`
             }
-            alt={photoUrl ? "Your photo" : `${selectedFestival?.label} preview`}
+            alt={photoUrl ? t(K + "yourPhoto") : t(K + "previewAlt", { festival: selectedFestival?.label ?? "" })}
             sx={{
               width: "100%",
               maxHeight: 320,
@@ -349,13 +353,13 @@ export default function FestivalGreeting() {
           />
           <FlexWrapRow>
             <TransparentButton
-              label={photo ? "Change photo" : "Use your own photo"}
+              label={photo ? t(K + "changePhoto") : t(K + "ownPhoto")}
               onClick={() => photoInputRef.current?.click()}
               startIcon={<AddPhotoAlternateIcon />}
             />
             {photo && (
               <TransparentButton
-                label="Use the festival picture"
+                label={t(K + "useFestivalPicture")}
                 onClick={handleRemovePhoto}
                 color="inherit"
               />
@@ -367,8 +371,8 @@ export default function FestivalGreeting() {
             sx={{ display: "block", mt: 0.75 }}
           >
             {photo
-              ? "Wide photos are cropped to a square. Your photo is only used to make the GIF and isn't stored."
-              : "JPG, PNG or WebP. Your photo is only used to make the GIF and isn't stored."}
+              ? t(K + "photoNoteCropped")
+              : t(K + "photoNote")}
           </Typography>
           {photo && (
             <Box sx={{ mt: 1.5 }}>
@@ -377,7 +381,7 @@ export default function FestivalGreeting() {
                 color="text.secondary"
                 sx={{ display: "block", mb: 0.75 }}
               >
-                Text position
+                {t(K + "textPosition")}
               </Typography>
               <ToggleButtonGroup
                 value={textPosition}
@@ -391,27 +395,27 @@ export default function FestivalGreeting() {
                 size="small"
                 color="primary"
               >
-                <ToggleButton value="top">Top</ToggleButton>
-                <ToggleButton value="bottom">Bottom</ToggleButton>
+                <ToggleButton value="top">{t(K + "top")}</ToggleButton>
+                <ToggleButton value="bottom">{t(K + "bottom")}</ToggleButton>
               </ToggleButtonGroup>
             </Box>
           )}
         </Box>
 
         <TextField
-          label="Recipient name (optional)"
+          label={t(K + "recipient")}
           value={recipient}
           onChange={(e) => setRecipient(e.target.value)}
-          placeholder="e.g. Raj"
+          placeholder={t(K + "recipientPlaceholder")}
           fullWidth
           inputProps={{ maxLength: 40 }}
         />
 
         <TextField
-          label="Greeting message"
+          label={t(K + "message")}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Your greeting message"
+          placeholder={t(K + "messagePlaceholder")}
           fullWidth
           multiline
           minRows={2}
@@ -458,7 +462,7 @@ export default function FestivalGreeting() {
             color="text.secondary"
             sx={{ display: "block", mb: 0.75 }}
           >
-            Animation effect
+            {t(K + "effect")}
           </Typography>
           <ToggleButtonGroup
             value={effect}
@@ -472,22 +476,22 @@ export default function FestivalGreeting() {
           >
             <ToggleButton value="sparkles">
               <AutoAwesomeIcon fontSize="small" sx={{ mr: 0.75 }} />
-              Sparkles
+              {t(K + "sparkles")}
             </ToggleButton>
             <ToggleButton value="fireworks">
               <CelebrationIcon fontSize="small" sx={{ mr: 0.75 }} />
-              Fireworks
+              {t(K + "fireworks")}
             </ToggleButton>
             <ToggleButton value="confetti">
               <EmojiEventsIcon fontSize="small" sx={{ mr: 0.75 }} />
-              Confetti
+              {t(K + "confetti")}
             </ToggleButton>
           </ToggleButtonGroup>
         </Box>
 
         <FlexWrapRow>
           <TransparentButton
-            label={loading ? "Creating…" : "Create Animated Greeting"}
+            label={loading ? t(K + "creating") : t(K + "create")}
             onClick={handleGenerate}
             disabled={!canGenerate}
             startIcon={
@@ -500,8 +504,7 @@ export default function FestivalGreeting() {
 
         {!loading && !gifData && !statusMessage.error && (
           <Typography variant="caption" color="text.secondary">
-            Pick a festival or use your own photo, optionally add a name, and
-            choose or write a message. Generation takes just a few seconds.
+            {t(K + "intro")}
           </Typography>
         )}
 
@@ -519,9 +522,9 @@ export default function FestivalGreeting() {
             <Typography variant="body2" color="text.secondary">
               {
                 {
-                  sparkles: "Animating sparkles… just a few seconds",
-                  fireworks: "Lighting up fireworks… just a few seconds",
-                  confetti: "Dropping confetti… just a few seconds",
+                  sparkles: t(K + "loadingSparkles"),
+                  fireworks: t(K + "loadingFireworks"),
+                  confetti: t(K + "loadingConfetti"),
                 }[effect]
               }
             </Typography>
@@ -544,8 +547,8 @@ export default function FestivalGreeting() {
               src={`data:image/gif;base64,${gifData}`}
               alt={
                 recipient
-                  ? `${selectedFestival?.label ?? "Festival"} greeting for ${recipient}`
-                  : `${selectedFestival?.label ?? "Festival"} greeting`
+                  ? t(K + "resultAltFor", { festival: selectedFestival?.label ?? "", name: recipient })
+                  : t(K + "resultAlt", { festival: selectedFestival?.label ?? "" })
               }
               sx={{
                 maxWidth: "100%",
@@ -564,7 +567,7 @@ export default function FestivalGreeting() {
               }}
             >
               <TransparentButton
-                label="Download GIF"
+                label={t(K + "download")}
                 onClick={handleDownload}
                 startIcon={<DownloadIcon />}
               />
