@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import Chip from "@mui/material/Chip";
@@ -10,6 +10,7 @@ import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import AddIcon from "@mui/icons-material/Add";
+import RefreshIcon from "@mui/icons-material/Refresh";
 import PageContainer from "../components/PageContainer";
 import SearchField from "../components/inputs/SearchField";
 import { ActionButton } from "../components/buttons/ActionButton";
@@ -77,36 +78,68 @@ const HabitTracker: React.FC = () => {
   const query = normalizeQuery(search);
   const { error, success, setError, setSuccess, clear } = useToolStatus();
 
-  /* ── fetch habits + logs on mount ── */
+  /* ── fetch habits + logs (on mount, on Refresh, when the tab regains focus) ── */
 
-  useEffect(() => {
-    let cancelled = false;
-    const load = async () => {
+  const [refreshing, setRefreshing] = useState(false);
+  const inFlight = useRef(false);
+  const lastLoad = useRef(0);
+  const mounted = useRef(true);
+
+  const load = useCallback(
+    async (opts: { manual?: boolean } = {}) => {
+      if (inFlight.current) return;
+      inFlight.current = true;
+      if (opts.manual) setRefreshing(true);
       try {
         const [habitsRes, logsRes] = await Promise.all([
           apiFetch("/api/habits/?include_deleted=1"),
           apiFetch(`/api/habits/logs/?days=14&today=${today()}`),
         ]);
-        if (cancelled) return;
+        if (!mounted.current) return;
         if (habitsRes.ok && logsRes.ok) {
           const all: Habit[] = await habitsRes.json();
+          const logs: DailyLog = await logsRes.json();
+          if (!mounted.current) return;
           setHabits(all.filter((h) => !h.deleted));
           setDeletedHabits(all.filter((h) => h.deleted));
-          setLog(await logsRes.json());
+          setLog(logs);
+          lastLoad.current = Date.now();
+          if (opts.manual) setSuccess("Habits refreshed.");
         } else {
           setError("Failed to load habits.");
         }
       } catch {
-        if (!cancelled) setError("Network error.");
+        if (mounted.current) setError("Network error.");
       } finally {
-        if (!cancelled) setLoading(false);
+        inFlight.current = false;
+        if (mounted.current) {
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
-    };
+    },
+    [], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  useEffect(() => {
+    mounted.current = true;
     void load();
-    return () => {
-      cancelled = true;
+
+    // Reload when the user comes back to this tab or window, so ticks made
+    // on another device (or yesterday) show up. Skip if we loaded just now.
+    const onReturn = () => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastLoad.current < 3000) return;
+      void load();
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    window.addEventListener("focus", onReturn);
+    document.addEventListener("visibilitychange", onReturn);
+    return () => {
+      mounted.current = false;
+      window.removeEventListener("focus", onReturn);
+      document.removeEventListener("visibilitychange", onReturn);
+    };
+  }, [load]);
 
   /* ── add habit ── */
 
@@ -281,9 +314,35 @@ const HabitTracker: React.FC = () => {
               "linear-gradient(140deg, rgba(59,130,246,0.17) 0%, rgba(15,23,42,0.12) 55%, rgba(14,165,233,0.12) 100%)",
           }}
         >
-          <Typography variant="subtitle2" fontWeight={700} mb={1.5}>
-            Add a new habit
-          </Typography>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            mb={1.5}
+          >
+            <Typography variant="subtitle2" fontWeight={700}>
+              Add a new habit
+            </Typography>
+            <Tooltip title="Refresh">
+              <span>
+                <IconButton
+                  size="small"
+                  aria-label="Refresh habits"
+                  onClick={() => {
+                    clear();
+                    void load({ manual: true });
+                  }}
+                  disabled={refreshing}
+                >
+                  {refreshing ? (
+                    <CircularProgress size={18} />
+                  ) : (
+                    <RefreshIcon fontSize="small" />
+                  )}
+                </IconButton>
+              </span>
+            </Tooltip>
+          </Stack>
 
           <Stack
             direction={{ xs: "column", sm: "row" }}
