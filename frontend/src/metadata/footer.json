@@ -24,7 +24,7 @@
   "links": [
     {
       "path": "/guides",
-      "label": "Guides",
+      "labelKey": "footer.guides",
       "localized": false
     },
     {

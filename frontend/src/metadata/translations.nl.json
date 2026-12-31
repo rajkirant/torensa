@@ -17,7 +17,8 @@
     "privacy": "Privacybeleid",
     "terms": "Gebruiksvoorwaarden",
     "rights": "Alle rechten voorbehouden.",
-    "allTools": "Alle tools"
+    "allTools": "Alle tools",
+    "guides": "Gidsen (EN)"
   },
   "home": {
     "heroTitle": "Gratis online tools,",
@@ -691,6 +692,62 @@
       "exitFullscreen": "Volledig scherm sluiten",
       "fullscreen": "Volledig scherm",
       "footnote": "Het voorbeeld wordt in je browser gemaakt en formules worden gezet met KaTeX. De paginaweergave volgt de documentklasse (papierformaat, marges, één of twee kolommen en lettertypen die lijken op acmart, IEEEtran en article), maar regel- en pagina-einden kunnen iets afwijken van pdfLaTeX. TikZ-afbeeldingen worden gecompileerd door TikZJax, een TeX-engine die in je browser draait; het eerste diagram duurt een paar seconden om te laden. Afbeeldingen worden als plaatshouders getoond. Compileer het document met een volledige TeX-distributie voor de exacte PDF."
+    },
+    "pdfToImage": {
+      "uploadTitle": "1) PDF uploaden",
+      "drop": "Sleep een PDF hierheen of tik om te bladeren",
+      "noPdf": "Geen PDF gekozen",
+      "uploadToContinue": "Upload een PDF om verder te gaan",
+      "optionsTitle": "2) Opties voor omzetten",
+      "pageRanges": "Paginabereiken",
+      "rangeHelp": "Kies uit 1-{{max}}. Voorbeeld: 1-3,5,8-10",
+      "format": "Formaat",
+      "resolution": "Resolutie",
+      "resolutionHelp": "Hoger = scherper, maar grotere bestanden",
+      "quality": "Kwaliteit",
+      "convertPages": "Pagina's omzetten (ZIP)",
+      "convertImage": "Omzetten naar afbeelding",
+      "loading": "PDF laden...",
+      "rendering": "Pagina {{page}} omzetten...",
+      "renderingOf": "Pagina {{page}} omzetten ({{current}} van {{total}})...",
+      "packaging": "ZIP maken...",
+      "done": "Klaar",
+      "loaded": "\"{{name}}\" geladen ({{pages}}).",
+      "converted": "Pagina {{page}} omgezet naar {{format}}.",
+      "convertedZip": "{{pages}} omgezet naar {{format}} (ZIP).",
+      "errRangeEmpty": "Vul eerst paginabereiken in, bijvoorbeeld 1-3,5,8-10.",
+      "errRangeOutside": "\"{{token}}\" valt buiten de beschikbare pagina's (1-{{max}}).",
+      "errRangeInvalid": "\"{{token}}\" is ongeldig. Gebruik nummers en bereiken zoals 1-3,5,8-10.",
+      "errNotPdf": "Kies een geldig PDF-bestand.",
+      "errNoPages": "De gekozen PDF heeft geen pagina's.",
+      "errPassword": "Deze PDF heeft een wachtwoord. Verwijder het wachtwoord eerst.",
+      "errRead": "Deze PDF kan niet worden gelezen. Het bestand is misschien beschadigd of wordt niet ondersteund.",
+      "errUploadFirst": "Upload eerst een PDF-bestand.",
+      "errFormat": "Je browser kan geen {{format}} opslaan. Probeer PNG.",
+      "errConvert": "Deze PDF kon niet worden omgezet naar afbeeldingen.",
+      "pageCount_one": "{{count}} pagina",
+      "pageCount_other": "{{count}} pagina's"
     }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "write": "Schrijf een review",
+    "edit": "Bewerk je review",
+    "placeholder": "Opmerking (optioneel)…",
+    "submit": "Versturen",
+    "update": "Bijwerken",
+    "delete": "Verwijder je review",
+    "nudge": "Bedankt voor je review! Ben je blij met Torensa? Deel hem ook op <1>Trustpilot</1>.",
+    "loginPrompt": "<1>Log in</1> om een review te schrijven.",
+    "empty": "Nog geen reviews. Schrijf de eerste!",
+    "you": "jij",
+    "errRating": "Kies een aantal sterren.",
+    "errSubmit": "De review kon niet worden verstuurd.",
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews"
+  },
+  "donateBox": {
+    "title": "Ben je blij met Torensa?",
+    "body": "Met een eenmalige donatie blijven deze tools gratis en met weinig advertenties voor iedereen."
   }
 }

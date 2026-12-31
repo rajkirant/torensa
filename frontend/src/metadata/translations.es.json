@@ -17,7 +17,8 @@
     "privacy": "Política de privacidad",
     "terms": "Términos del servicio",
     "rights": "Todos los derechos reservados.",
-    "allTools": "Todas las herramientas"
+    "allTools": "Todas las herramientas",
+    "guides": "Guías (EN)"
   },
   "home": {
     "heroTitle": "Herramientas online gratuitas,",
@@ -691,6 +692,62 @@
       "exitFullscreen": "Salir de pantalla completa",
       "fullscreen": "Pantalla completa",
       "footnote": "La vista previa se genera en tu navegador y las fórmulas se componen con KaTeX. La vista de páginas sigue la clase del documento (tamaño de papel, márgenes, una o dos columnas y fuentes parecidas a acmart, IEEEtran y article), pero los saltos de línea y de página pueden variar un poco respecto a pdfLaTeX. Las figuras TikZ las compila TikZJax, un motor TeX que funciona en tu navegador; el primer diagrama tarda unos segundos mientras se carga. Las imágenes se muestran como marcadores. Para obtener el PDF exacto, compila el documento con una distribución completa de TeX."
+    },
+    "pdfToImage": {
+      "uploadTitle": "1) Subir PDF",
+      "drop": "Arrastra un PDF aquí o toca para buscarlo",
+      "noPdf": "Ningún PDF seleccionado",
+      "uploadToContinue": "Sube un PDF para continuar",
+      "optionsTitle": "2) Opciones de conversión",
+      "pageRanges": "Rangos de páginas",
+      "rangeHelp": "Usa 1-{{max}}. Ejemplo: 1-3,5,8-10",
+      "format": "Formato",
+      "resolution": "Resolución",
+      "resolutionHelp": "Más alta = más nitidez y archivos más grandes",
+      "quality": "Calidad",
+      "convertPages": "Convertir páginas (ZIP)",
+      "convertImage": "Convertir en imagen",
+      "loading": "Cargando PDF...",
+      "rendering": "Convirtiendo la página {{page}}...",
+      "renderingOf": "Convirtiendo la página {{page}} ({{current}} de {{total}})...",
+      "packaging": "Creando el ZIP...",
+      "done": "Listo",
+      "loaded": "\"{{name}}\" cargado ({{pages}}).",
+      "converted": "Página {{page}} convertida a {{format}}.",
+      "convertedZip": "Conversión a {{format}} terminada: {{pages}} (ZIP).",
+      "errRangeEmpty": "Introduce rangos de páginas como 1-3,5,8-10 antes de convertir.",
+      "errRangeOutside": "\"{{token}}\" está fuera de las páginas disponibles (1-{{max}}).",
+      "errRangeInvalid": "\"{{token}}\" no es válido. Usa números y rangos como 1-3,5,8-10.",
+      "errNotPdf": "Elige un archivo PDF válido.",
+      "errNoPages": "El PDF seleccionado no tiene páginas.",
+      "errPassword": "Este PDF está protegido con contraseña. Quita la contraseña primero.",
+      "errRead": "No se puede leer este PDF. Puede que el archivo esté dañado o no sea compatible.",
+      "errUploadFirst": "Sube primero un archivo PDF.",
+      "errFormat": "Tu navegador no permite exportar a {{format}}. Prueba con PNG.",
+      "errConvert": "No se pudo convertir este PDF en imágenes.",
+      "pageCount_one": "{{count}} página",
+      "pageCount_other": "{{count}} páginas"
     }
+  },
+  "reviews": {
+    "title": "Opiniones",
+    "write": "Escribe una opinión",
+    "edit": "Edita tu opinión",
+    "placeholder": "Comentario (opcional)…",
+    "submit": "Enviar",
+    "update": "Actualizar",
+    "delete": "Eliminar tu opinión",
+    "nudge": "¡Gracias por tu opinión! ¿Te gusta Torensa? Compártela también en <1>Trustpilot</1>.",
+    "loginPrompt": "<1>Inicia sesión</1> para dejar una opinión.",
+    "empty": "Aún no hay opiniones. ¡Escribe la primera!",
+    "you": "tú",
+    "errRating": "Elige una puntuación de estrellas.",
+    "errSubmit": "No se pudo enviar la opinión.",
+    "count_one": "{{count}} opinión",
+    "count_other": "{{count}} opiniones"
+  },
+  "donateBox": {
+    "title": "¿Te gusta Torensa?",
+    "body": "Una donación única mantiene estas herramientas gratis y con pocos anuncios para todos."
   }
 }

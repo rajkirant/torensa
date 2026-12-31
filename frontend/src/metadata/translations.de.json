@@ -17,7 +17,8 @@
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
     "rights": "Alle Rechte vorbehalten.",
-    "allTools": "Alle Tools"
+    "allTools": "Alle Tools",
+    "guides": "Ratgeber (EN)"
   },
   "home": {
     "heroTitle": "Kostenlose Online‑Tools,",
@@ -691,6 +692,62 @@
       "exitFullscreen": "Vollbild beenden",
       "fullscreen": "Vollbild",
       "footnote": "Die Vorschau wird in Ihrem Browser erstellt, Formeln setzt KaTeX. Die Seitenansicht folgt der Dokumentklasse (Papierformat, Ränder, ein- oder zweispaltig und Schriften ähnlich acmart, IEEEtran und article), Zeilen- und Seitenumbrüche können aber leicht von pdfLaTeX abweichen. TikZ-Grafiken übersetzt TikZJax, eine TeX-Engine, die in Ihrem Browser läuft; das erste Diagramm braucht beim Laden ein paar Sekunden. Bilder erscheinen als Platzhalter. Für das exakte PDF übersetzen Sie das Dokument mit einer vollständigen TeX-Distribution."
+    },
+    "pdfToImage": {
+      "uploadTitle": "1) PDF hochladen",
+      "drop": "PDF hierher ziehen oder zum Auswählen tippen",
+      "noPdf": "Kein PDF ausgewählt",
+      "uploadToContinue": "PDF hochladen, um fortzufahren",
+      "optionsTitle": "2) Optionen für die Umwandlung",
+      "pageRanges": "Seitenbereiche",
+      "rangeHelp": "Möglich: 1-{{max}}. Beispiel: 1-3,5,8-10",
+      "format": "Format",
+      "resolution": "Auflösung",
+      "resolutionHelp": "Höher = schärfer, aber größere Dateien",
+      "quality": "Qualität",
+      "convertPages": "Seiten umwandeln (ZIP)",
+      "convertImage": "In Bild umwandeln",
+      "loading": "PDF wird geladen...",
+      "rendering": "Seite {{page}} wird umgewandelt...",
+      "renderingOf": "Seite {{page}} wird umgewandelt ({{current}} von {{total}})...",
+      "packaging": "ZIP wird erstellt...",
+      "done": "Fertig",
+      "loaded": "„{{name}}“ geladen ({{pages}}).",
+      "converted": "Seite {{page}} in {{format}} umgewandelt.",
+      "convertedZip": "{{pages}} in {{format}} umgewandelt (ZIP).",
+      "errRangeEmpty": "Geben Sie vor dem Umwandeln Seitenbereiche ein, zum Beispiel 1-3,5,8-10.",
+      "errRangeOutside": "„{{token}}“ liegt außerhalb der verfügbaren Seiten (1-{{max}}).",
+      "errRangeInvalid": "„{{token}}“ ist ungültig. Verwenden Sie Zahlen und Bereiche wie 1-3,5,8-10.",
+      "errNotPdf": "Bitte wählen Sie eine gültige PDF-Datei.",
+      "errNoPages": "Das ausgewählte PDF hat keine Seiten.",
+      "errPassword": "Dieses PDF ist passwortgeschützt. Entfernen Sie zuerst das Passwort.",
+      "errRead": "Dieses PDF kann nicht gelesen werden. Die Datei ist möglicherweise beschädigt oder wird nicht unterstützt.",
+      "errUploadFirst": "Laden Sie zuerst eine PDF-Datei hoch.",
+      "errFormat": "Ihr Browser unterstützt den Export als {{format}} nicht. Versuchen Sie es mit PNG.",
+      "errConvert": "Dieses PDF konnte nicht in Bilder umgewandelt werden.",
+      "pageCount_one": "{{count}} Seite",
+      "pageCount_other": "{{count}} Seiten"
     }
+  },
+  "reviews": {
+    "title": "Bewertungen",
+    "write": "Bewertung schreiben",
+    "edit": "Bewertung bearbeiten",
+    "placeholder": "Kommentar (optional)…",
+    "submit": "Absenden",
+    "update": "Aktualisieren",
+    "delete": "Bewertung löschen",
+    "nudge": "Danke für Ihre Bewertung! Gefällt Ihnen Torensa? Teilen Sie sie auch auf <1>Trustpilot</1>.",
+    "loginPrompt": "<1>Melden Sie sich an</1>, um eine Bewertung zu schreiben.",
+    "empty": "Noch keine Bewertungen. Schreiben Sie die erste!",
+    "you": "Sie",
+    "errRating": "Bitte wählen Sie eine Sternebewertung.",
+    "errSubmit": "Die Bewertung konnte nicht gesendet werden.",
+    "count_one": "{{count}} Bewertung",
+    "count_other": "{{count}} Bewertungen"
+  },
+  "donateBox": {
+    "title": "Gefällt Ihnen Torensa?",
+    "body": "Mit einer einmaligen Spende bleiben diese Tools für alle kostenlos und werbearm."
   }
 }
