@@ -25,7 +25,7 @@
     "ctaLabel": "Identify Song",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "Wondering what song is playing? Use your microphone to identify any song in seconds. This free online song finder records a short audio clip, recognizes it against a database of over 100 million tracks, and returns the song title, artist, album, and genre. Get direct streaming links to Spotify, YouTube Music, Apple Music, Amazon Music, and Deezer. Works with music from speakers, TV, radio, or even humming — no app install required.",
+    "detailedDescription": "Wondering what song is playing? Use your microphone to identify any song in seconds. This free online song finder records a short audio clip, recognizes it against a database of over 100 million tracks, and returns the song title, artist, album, and genre. Get direct streaming links to Spotify, YouTube Music, Apple Music, Amazon Music, and Deezer. Works with music from speakers, TV, radio, or even humming, no app install required.",
     "categoryId": "utilities",
     "keywords": [
       "song identifier",
@@ -47,7 +47,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Play the song you want to identify from any source — speakers, TV, radio, or even hum or sing it.",
+      "Play the song you want to identify from any source, speakers, TV, radio, or even hum or sing it.",
       "Click the microphone button to start listening.",
       "The tool records up to 10 seconds of audio from your microphone.",
       "You can tap Stop early if you have a clear clip.",
@@ -73,7 +73,7 @@
       },
       {
         "q": "Does it work on phone and desktop?",
-        "a": "Yes, the song identifier works on any device with a microphone and a modern browser — including iPhones, Android phones, tablets, laptops, and desktops. No app install required."
+        "a": "Yes, the song identifier works on any device with a microphone and a modern browser, including iPhones, Android phones, tablets, laptops, and desktops. No app install required."
       },
       {
         "q": "Is my audio recording stored or saved?",
@@ -113,7 +113,7 @@
     "faqs": [
       {
         "q": "Do I need an account to use Easy Share?",
-        "a": "No account is required. Easy Share is a fully anonymous tool — just open it and share instantly."
+        "a": "No account is required. Easy Share is a fully anonymous tool, just open it and share instantly."
       },
       {
         "q": "How many files can I share at once?",
@@ -168,7 +168,7 @@
     "faqs": [
       {
         "q": "Do I need a Gmail account to use Bulk Email Sender?",
-        "a": "Yes. Bulk Email Sender connects via Gmail OAuth, so you need a Google account. Your credentials are never stored — OAuth tokens are used to send through your own Gmail connection."
+        "a": "Yes. Bulk Email Sender connects via Gmail OAuth, so you need a Google account. Your credentials are never stored, OAuth tokens are used to send through your own Gmail connection."
       },
       {
         "q": "How many emails can I send at once?",
@@ -188,7 +188,7 @@
       },
       {
         "q": "What file types can I attach?",
-        "a": "Common file types are supported (PDF, images, Word documents, etc.). Gmail's attachment size limits apply — individual attachments should be under 25 MB."
+        "a": "Common file types are supported (PDF, images, Word documents, etc.). Gmail's attachment size limits apply, individual attachments should be under 25 MB."
       }
     ]
   },
@@ -197,13 +197,13 @@
     "component": "Chatbot/CustomChatbotBuilder",
     "name": "Custom AI Chatbot Builder",
     "title": "Custom AI Chatbot Builder - Train a Chatbot on Your Own Text",
-    "description": "Turn any text into a working AI chatbot in seconds. Paste your FAQs, docs, or policies — your bot answers questions based only on what you provide.",
+    "description": "Turn any text into a working AI chatbot in seconds. Paste your FAQs, docs, or policies, your bot answers questions based only on what you provide.",
     "path": "/custom-chatbot-builder",
     "ctaLabel": "Build Chatbot",
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
-    "detailedDescription": "Custom Chatbot Builder lets you create an AI assistant trained on your own text in seconds — no coding required. Paste any plain text (product FAQs, support docs, company policies, onboarding guides) into the knowledge base editor and your chatbot is ready to answer questions immediately. Each bot is powered by AWS Bedrock (Claude) and answers strictly from the text you provide — it never guesses or makes things up. Share your chatbot with a public link, embed it on your website via the REST API, or test it directly in the chat panel. Supports multiple bots, persistent conversation history, editable knowledge bases, and per-bot API endpoints.",
+    "detailedDescription": "Custom Chatbot Builder lets you create an AI assistant trained on your own text in seconds, no coding required. Paste any plain text (product FAQs, support docs, company policies, onboarding guides) into the knowledge base editor and your chatbot is ready to answer questions immediately. Each bot is powered by AWS Bedrock (Claude) and answers strictly from the text you provide, it never guesses or makes things up. Share your chatbot with a public link, embed it on your website via the REST API, or test it directly in the chat panel. Supports multiple bots, persistent conversation history, editable knowledge bases, and per-bot API endpoints.",
     "categoryId": "developer",
     "keywords": [
       "custom chatbot",
@@ -224,10 +224,10 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Click 'New Chatbot' and give your bot a name (e.g. 'Product Support Bot').",
-      "Paste your knowledge base into the text field — FAQs, docs, policies, or any plain text.",
+      "Paste your knowledge base into the text field, FAQs, docs, policies, or any plain text.",
       "Click 'Create chatbot' to save and train the bot instantly.",
       "Select the bot from the left panel to open the chat panel.",
-      "Use the Chat tab to test your bot — it answers only from your text.",
+      "Use the Chat tab to test your bot, it answers only from your text.",
       "Use the API tab to get a REST endpoint you can call from any website or app.",
       "Click the share icon to copy a public link you can send to anyone.",
       "Edit the knowledge base or clear conversation history at any time using the icons in the header."
@@ -235,7 +235,7 @@
     "faqs": [
       {
         "q": "What kind of text can I use as the knowledge base?",
-        "a": "Any plain text works — product FAQs, support documentation, company policies, onboarding guides, pricing pages, how-to instructions, or free-form notes. The more relevant detail you include, the more accurately the bot can answer."
+        "a": "Any plain text works, product FAQs, support documentation, company policies, onboarding guides, pricing pages, how-to instructions, or free-form notes. The more relevant detail you include, the more accurately the bot can answer."
       },
       {
         "q": "Will the chatbot make up answers it doesn't know?",
@@ -243,19 +243,19 @@
       },
       {
         "q": "How do I add the chatbot to my own website?",
-        "a": "Select your bot, click the API tab, and copy the REST endpoint. Send a POST request with a JSON body of {\"message\": \"your question\"} and you'll get back {\"answer\": \"...\"}. No API key required — visitors are rate-limited to 20 messages per session."
+        "a": "Select your bot, click the API tab, and copy the REST endpoint. Send a POST request with a JSON body of {\"message\": \"your question\"} and you'll get back {\"answer\": \"...\"}. No API key required, visitors are rate-limited to 20 messages per session."
       },
       {
         "q": "Can I share the chatbot with someone without an account?",
-        "a": "Yes. Each bot has a unique public link (e.g. torensa.com/chatbot/abc123). Anyone with the link can chat with your bot — no login needed. Copy the link using the share icon next to your bot."
+        "a": "Yes. Each bot has a unique public link (e.g. torensa.com/chatbot/abc123). Anyone with the link can chat with your bot, no login needed. Copy the link using the share icon next to your bot."
       },
       {
         "q": "Is my knowledge base text stored securely?",
-        "a": "Yes. Your chatbot knowledge base and conversation history are tied to your account and stored securely. Only you can view, edit, or delete them. Public visitors only see the bot's answers — never the underlying text."
+        "a": "Yes. Your chatbot knowledge base and conversation history are tied to your account and stored securely. Only you can view, edit, or delete them. Public visitors only see the bot's answers, never the underlying text."
       },
       {
         "q": "Can I have multiple chatbots?",
-        "a": "Yes. Free accounts include 1 bot. Paid plans support 3, 20, or 100 bots — each with its own knowledge base, conversation history, and separate API endpoint."
+        "a": "Yes. Free accounts include 1 bot. Paid plans support 3, 20, or 100 bots, each with its own knowledge base, conversation history, and separate API endpoint."
       },
       {
         "q": "Can I update the knowledge base after creating the bot?",
@@ -504,7 +504,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Click the upload area or drag and drop multiple files — you can mix images (PNG, JPG, WEBP) and existing PDF documents.",
+      "Click the upload area or drag and drop multiple files, you can mix images (PNG, JPG, WEBP) and existing PDF documents.",
       "All uploaded items appear as a sortable list. Drag items to reorder the pages in your final PDF.",
       "For images, use the rotate buttons to correct orientation before merging.",
       "Choose your preferred page size (A4, Letter, etc.), margins, and how images should fit the page.",
@@ -598,7 +598,7 @@
     "ctaLabel": "Convert PDF",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Upload a PDF and render selected pages as image files. Pick PNG, JPEG, or WebP, choose the resolution from 1x to 4x, and download a single image or a ZIP of all pages. Everything runs on your device using PDF.js — no uploads.",
+    "detailedDescription": "Upload a PDF and render selected pages as image files. Pick PNG, JPEG, or WebP, choose the resolution from 1x to 4x, and download a single image or a ZIP of all pages. Everything runs on your device using PDF.js, no uploads.",
     "categoryId": "documents",
     "keywords": ["pdf", "image", "png", "jpeg", "webp", "convert", "rasterize"],
     "isActive": true,
@@ -979,12 +979,12 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "In the AI Cron Generator section, type your schedule in plain English — for example 'every weekday at 9 AM' or 'every 30 minutes between 8 AM and 6 PM'.",
+      "In the AI Cron Generator section, type your schedule in plain English, for example 'every weekday at 9 AM' or 'every 30 minutes between 8 AM and 6 PM'.",
       "Choose whether you want a 5-field (standard) or 6-field (with seconds) expression from the Cron format dropdown, then click Generate.",
       "The AI-generated expression is placed directly into the cron input field below, ready to validate, explain, or preview.",
       "Click Explain to get a human-readable description of the expression, confirming it matches your intended schedule.",
       "Click Next Run Preview to see the next 5 upcoming execution times, so you can verify the timing is exactly right.",
-      "Click Validate to check the syntax of any expression — whether AI-generated or typed manually.",
+      "Click Validate to check the syntax of any expression, whether AI-generated or typed manually.",
       "You can also type or paste a cron expression directly into the input field and use all the same tools without the AI generator."
     ],
     "faqs": [
@@ -1089,7 +1089,7 @@
       "Toggle the Uppercase option if your system requires uppercase UUID format.",
       "Toggle Remove Hyphens if you need a compact 32-character hex string without the standard dashes.",
       "Click Copy All to copy the entire list to your clipboard in one action.",
-      "Regenerate as many times as needed — each set of UUIDs is unique."
+      "Regenerate as many times as needed, each set of UUIDs is unique."
     ],
     "faqs": [
       {
@@ -1098,7 +1098,7 @@
       },
       {
         "q": "What is UUID version 4?",
-        "a": "UUID v4 is randomly generated. 122 of the 128 bits are random data, making the probability of a collision astronomically low — about 1 in 5.3 x 10^36. It is the most commonly used UUID version for application identifiers."
+        "a": "UUID v4 is randomly generated. 122 of the 128 bits are random data, making the probability of a collision astronomically low, about 1 in 5.3 x 10^36. It is the most commonly used UUID version for application identifiers."
       },
       {
         "q": "Is UUID the same as GUID?",
@@ -1110,7 +1110,7 @@
       },
       {
         "q": "Can I use these UUIDs as database primary keys?",
-        "a": "Yes. UUID primary keys are widely used in distributed databases. Be aware that random UUID keys can fragment database indexes — for high-write databases, an ordered UUID variant is preferred."
+        "a": "Yes. UUID primary keys are widely used in distributed databases. Be aware that random UUID keys can fragment database indexes, for high-write databases, an ordered UUID variant is preferred."
       },
       {
         "q": "Are these UUIDs generated on the server or client?",
@@ -1145,7 +1145,7 @@
     "howTo": [
       "Choose between Encrypt mode and Decrypt mode using the toggle at the top.",
       "For encryption: enter the plain text you want to encrypt in the input field.",
-      "Enter your secret key. This key must be kept private — anyone with this key can decrypt the output.",
+      "Enter your secret key. This key must be kept private, anyone with this key can decrypt the output.",
       "Select the encryption mode: Standard AES for general use, or Server (Jasypt) mode for Spring Boot interoperability.",
       "Click Encrypt to produce the ciphertext output, then copy the result.",
       "For decryption: paste the ciphertext, enter the same secret key, select the matching mode, and click Decrypt to recover the original text."
@@ -1195,7 +1195,7 @@
     "howTo": [
       "Select the HTTP method (GET, POST, PUT, PATCH, DELETE) from the method dropdown.",
       "Enter the full API endpoint URL including any path parameters.",
-      "Add query parameters using the Params tab — each key-value pair is appended to the URL automatically.",
+      "Add query parameters using the Params tab, each key-value pair is appended to the URL automatically.",
       "Add custom request headers in the Headers tab (e.g., Content-Type, Accept, or any custom API headers).",
       "For POST/PUT/PATCH requests, switch to the Body tab and enter your JSON or raw request body.",
       "To authenticate with a JWT Bearer token, enter the token in the Authorization tab.",
@@ -1360,7 +1360,7 @@
       },
       {
         "q": "Will the formatting be preserved?",
-        "a": "LibreOffice does its best to reconstruct the layout, but PDF to Word conversion is inherently imperfect — complex layouts may need manual cleanup after conversion."
+        "a": "LibreOffice does its best to reconstruct the layout, but PDF to Word conversion is inherently imperfect, complex layouts may need manual cleanup after conversion."
       },
       {
         "q": "Can I convert a scanned PDF to Word?",
@@ -1387,7 +1387,7 @@
     "offlineEnabled": false,
     "aiPowered": true,
     "authRequired": false,
-    "detailedDescription": "Type a description of the image you want — anything from a realistic landscape to a creative illustration — and AI (Stability AI Stable Image Core via AWS Bedrock) will create it. Preview the result instantly and download as a high-resolution PNG.",
+    "detailedDescription": "Type a description of the image you want, anything from a realistic landscape to a creative illustration, and AI (Stability AI Stable Image Core via AWS Bedrock) will create it. Preview the result instantly and download as a high-resolution PNG.",
     "categoryId": "utilities",
     "keywords": [
       "image",
@@ -1402,7 +1402,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Type a description of the image you want in the text field — be as specific as possible for best results.",
+      "Type a description of the image you want in the text field, be as specific as possible for best results.",
       "Click Generate Image and wait a few seconds for the AI to create your image.",
       "The generated image will appear below the input. Review it to check it matches your description.",
       "Click Download PNG to save the image to your computer.",
@@ -1415,7 +1415,7 @@
       },
       {
         "q": "What kind of images can I generate?",
-        "a": "You can describe almost anything — landscapes, animals, abstract art, product mockups, illustrations, and more. The more specific your description, the better the result."
+        "a": "You can describe almost anything, landscapes, animals, abstract art, product mockups, illustrations, and more. The more specific your description, the better the result."
       },
       {
         "q": "What format is the downloaded image?",
@@ -1460,7 +1460,7 @@
     "howTo": [
       "Enter the birthday person's name (optional) and age (optional).",
       "Pick a cake theme from the suggestions or type your own.",
-      "Click Generate Birthday Cake and wait 10–30 seconds for the AI to bake it.",
+      "Click Generate Birthday Cake and wait 10-30 seconds for the AI to bake it.",
       "Download the PNG or share it directly to WhatsApp."
     ],
     "faqs": [
@@ -1474,11 +1474,11 @@
       },
       {
         "q": "How long does generation take?",
-        "a": "Typically 10–30 seconds. If the model is loading for the first time it may take up to a minute."
+        "a": "Typically 10-30 seconds. If the model is loading for the first time it may take up to a minute."
       },
       {
         "q": "Can I customise the cake style?",
-        "a": "Yes — enter any theme you like, such as 'chocolate', 'floral', 'galaxy', or even 'superhero'."
+        "a": "Yes, enter any theme you like, such as 'chocolate', 'floral', 'galaxy', or even 'superhero'."
       },
       {
         "q": "Can I put a name on the cake?",
@@ -1539,11 +1539,11 @@
       },
       {
         "q": "Will the GIF play in WhatsApp?",
-        "a": "Yes — share via the WhatsApp button on a phone and the animation plays inline. From a desktop browser, you can download the GIF and attach it manually."
+        "a": "Yes, share via the WhatsApp button on a phone and the animation plays inline. From a desktop browser, you can download the GIF and attach it manually."
       },
       {
         "q": "Can I customise the message?",
-        "a": "Yes — pick one of the suggested messages or write your own (up to 140 characters)."
+        "a": "Yes, pick one of the suggested messages or write your own (up to 140 characters)."
       },
       {
         "q": "Can I use my own photo?",
@@ -1866,7 +1866,7 @@
     "ctaLabel": "Clean Audio",
     "offlineEnabled": false,
     "authRequired": false,
-    "detailedDescription": "ClearWave removes unwanted background noise from your audio files. Upload a recording with wind, hum, static, or ambient noise and get back a clean version. Choose from light, medium, or strong noise reduction. Supports MP3, WAV, M4A, AAC, OGG, FLAC, AMR, and WEBM formats. Processing runs on the server using FFmpeg's advanced FFT-based denoiser — no software install needed.",
+    "detailedDescription": "ClearWave removes unwanted background noise from your audio files. Upload a recording with wind, hum, static, or ambient noise and get back a clean version. Choose from light, medium, or strong noise reduction. Supports MP3, WAV, M4A, AAC, OGG, FLAC, AMR, and WEBM formats. Processing runs on the server using FFmpeg's advanced FFT-based denoiser, no software install needed.",
     "categoryId": "utilities",
     "keywords": [
       "noise remover",
@@ -1974,7 +1974,7 @@
     "ctaLabel": "Open Text to Speech",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Type or paste any text and hear it read aloud using the Web Speech API built into your browser. Choose from dozens of voices and languages, adjust speed, pitch, and volume, and control playback with pause, resume, and stop. Fully client-side — your text never leaves your browser.",
+    "detailedDescription": "Type or paste any text and hear it read aloud using the Web Speech API built into your browser. Choose from dozens of voices and languages, adjust speed, pitch, and volume, and control playback with pause, resume, and stop. Fully client-side, your text never leaves your browser.",
     "categoryId": "utilities",
     "keywords": [
       "text",
@@ -1990,7 +1990,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Type or paste the text you want to hear into the text area.",
-      "Select a voice from the dropdown — voices vary by browser and operating system.",
+      "Select a voice from the dropdown, voices vary by browser and operating system.",
       "Adjust the speed, pitch, and volume sliders to your preference.",
       "Click Speak to start playback.",
       "Use Pause, Resume, or Stop to control playback as needed.",
@@ -2033,7 +2033,7 @@
     "ctaLabel": "Open SQL Tool",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Paste any SQL query and instantly format it with proper indentation and line breaks for readability. Minify queries for compact storage, toggle keyword casing between UPPERCASE and lowercase, and choose your preferred indent style. Fully client-side — your SQL never leaves your browser.",
+    "detailedDescription": "Paste any SQL query and instantly format it with proper indentation and line breaks for readability. Minify queries for compact storage, toggle keyword casing between UPPERCASE and lowercase, and choose your preferred indent style. Fully client-side, your SQL never leaves your browser.",
     "categoryId": "developer",
     "keywords": [
       "sql",
@@ -2159,7 +2159,7 @@
     "ctaLabel": "Build Resume",
     "offlineEnabled": true,
     "authRequired": false,
-    "detailedDescription": "Create a job-winning resume or CV in minutes with this free online resume builder. Choose from professional, modern, or minimal templates. Add your personal details, work experience, education, skills, and a professional summary. Preview your resume in real time and download it as a clean, ATS-friendly PDF. Your data is saved locally in your browser — nothing is sent to any server. No sign-up, no watermark, no limits. Works offline too, so you can build your CV anywhere, anytime.",
+    "detailedDescription": "Create a job-winning resume or CV in minutes with this free online resume builder. Choose from professional, modern, or minimal templates. Add your personal details, work experience, education, skills, and a professional summary. Preview your resume in real time and download it as a clean, ATS-friendly PDF. Your data is saved locally in your browser, nothing is sent to any server. No sign-up, no watermark, no limits. Works offline too, so you can build your CV anywhere, anytime.",
     "categoryId": "business",
     "keywords": [
       "resume builder",
@@ -2187,11 +2187,11 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Select a resume template: Professional, Modern, or Minimal.",
-      "Enter your personal information — name, email, phone, location, and website or LinkedIn URL.",
+      "Enter your personal information, name, email, phone, location, and website or LinkedIn URL.",
       "Write a professional summary highlighting your experience and career goals.",
       "Add your work experience with job titles, companies, dates, and key achievements.",
       "Add your education with degrees, institutions, and any relevant details.",
-      "List your skills — technical, soft, and industry-specific.",
+      "List your skills, technical, soft, and industry-specific.",
       "Click Preview to see how your resume looks as a PDF.",
       "Click Download PDF to save your resume. The file is named automatically using your name."
     ],
@@ -2241,7 +2241,7 @@
     "offlineEnabled": false,
     "authRequired": false,
     "aiPowered": true,
-    "detailedDescription": "AI Humaniser rewrites AI-generated text so it sounds like a real person wrote it. Paste any ChatGPT, Claude, or AI-generated content, pick your tone — Casual, Conversational, Friendly, Professional, Formal, or Academic — and get back natural human-sounding text. The tool actively avoids AI detection patterns: it varies sentence length and structure, removes robotic transitions, adds natural phrasing, and preserves your original meaning entirely. Ideal for blog posts, emails, essays, social media, and anything else you need to sound authentically human.",
+    "detailedDescription": "AI Humaniser rewrites AI-generated text so it sounds like a real person wrote it. Paste any ChatGPT, Claude, or AI-generated content, pick your tone, Casual, Conversational, Friendly, Professional, Formal, or Academic, and get back natural human-sounding text. The tool actively avoids AI detection patterns: it varies sentence length and structure, removes robotic transitions, adds natural phrasing, and preserves your original meaning entirely. Ideal for blog posts, emails, essays, social media, and anything else you need to sound authentically human.",
     "categoryId": "utilities",
     "keywords": [
       "ai humaniser",
@@ -2263,7 +2263,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Paste your AI-generated text into the left panel.",
-      "Choose a tone that matches your target audience — Casual, Conversational, Friendly, Professional, Formal, or Academic.",
+      "Choose a tone that matches your target audience, Casual, Conversational, Friendly, Professional, Formal, or Academic.",
       "Click 'Humanise' and wait a few seconds.",
       "Your rewritten, human-sounding text appears in the right panel.",
       "Click the copy icon to copy the result to your clipboard."
@@ -2271,7 +2271,7 @@
     "faqs": [
       {
         "q": "Will this bypass AI detectors like GPTZero or Turnitin?",
-        "a": "The tool is engineered to produce text that reads as naturally human as possible — it varies sentence structure, avoids AI giveaway phrases, and mimics real human writing patterns. Results are strong, but no tool can guarantee 100% bypass of every detector, as detection models constantly evolve."
+        "a": "The tool is engineered to produce text that reads as naturally human as possible, it varies sentence structure, avoids AI giveaway phrases, and mimics real human writing patterns. Results are strong, but no tool can guarantee 100% bypass of every detector, as detection models constantly evolve."
       },
       {
         "q": "Does it change the meaning of my text?",
@@ -2298,7 +2298,7 @@
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "CSV Builder lets you create and edit CSV files directly in your browser — no sign-up, no software to install. Start a blank spreadsheet, paste raw CSV text to convert it instantly, or upload an existing .csv file to edit it. The built-in spreadsheet view lets you rename columns, add or delete rows and columns, and edit individual cells with a click. Logged-in users can save their CSVs to their account and reload them at any time. When you're done, download the finished file as a clean, standards-compliant CSV.",
+    "detailedDescription": "CSV Builder lets you create and edit CSV files directly in your browser, no sign-up, no software to install. Start a blank spreadsheet, paste raw CSV text to convert it instantly, or upload an existing .csv file to edit it. The built-in spreadsheet view lets you rename columns, add or delete rows and columns, and edit individual cells with a click. Logged-in users can save their CSVs to their account and reload them at any time. When you're done, download the finished file as a clean, standards-compliant CSV.",
     "categoryId": "utilities",
     "keywords": [
       "csv builder",
@@ -2320,7 +2320,7 @@
       "Choose how to start: create a blank CSV, paste CSV text, or upload an existing .csv file.",
       "If pasting text, enter your CSV content with a header row on the first line (columns separated by commas), then click 'Build spreadsheet'.",
       "If uploading, click 'Browse file' and select a .csv file from your device.",
-      "The spreadsheet view opens automatically — click any cell to edit it.",
+      "The spreadsheet view opens automatically, click any cell to edit it.",
       "Click a column header's edit icon to rename it, or the delete icon to remove the column.",
       "Use 'Add row' to append new rows, or the delete icon on any row to remove it.",
       "Click 'Add column' (the + button in the header row) to insert a new column.",
@@ -2334,11 +2334,11 @@
       },
       {
         "q": "Can I edit an Excel file here?",
-        "a": "Not directly — this tool works with .csv files only. If you have an Excel file, open it in Excel or Google Sheets, choose File → Save As → CSV, and then upload that .csv here."
+        "a": "Not directly, this tool works with .csv files only. If you have an Excel file, open it in Excel or Google Sheets, choose File → Save As → CSV, and then upload that .csv here."
       },
       {
         "q": "Is my data sent to a server?",
-        "a": "No. All parsing, editing, and CSV generation happens entirely in your browser. Your data never leaves your device — unless you are logged in and choose to save a CSV to your account."
+        "a": "No. All parsing, editing, and CSV generation happens entirely in your browser. Your data never leaves your device, unless you are logged in and choose to save a CSV to your account."
       },
       {
         "q": "How do I save a CSV to my account?",
@@ -2359,13 +2359,13 @@
     "component": "PdfBuilder",
     "name": "PDF Builder",
     "title": "PDF Builder - Write and Create PDF Documents Online Free",
-    "description": "Write and style documents in your browser, then download as a PDF instantly. No login, no backend — fully client-side.",
+    "description": "Write and style documents in your browser, then download as a PDF instantly. No login, no backend, fully client-side.",
     "path": "/pdf-builder",
     "ctaLabel": "Build PDF",
     "offlineEnabled": true,
     "authRequired": false,
     "aiPowered": false,
-    "detailedDescription": "PDF Builder is a free, browser-based rich-text editor that lets you write, format, and export documents as PDF files — entirely offline, with no data ever leaving your device. Use the formatting toolbar to apply bold, italic, underline, strikethrough, headings (H1–H3), text alignment, bullet and numbered lists, custom font sizes, font families, and text or highlight colors. Choose between A4, Letter, or Legal page sizes and set a custom file name before downloading. Everything runs in your browser using html2canvas and jsPDF — no account or internet connection required after the page loads.",
+    "detailedDescription": "PDF Builder is a free, browser-based rich-text editor that lets you write, format, and export documents as PDF files, entirely offline, with no data ever leaving your device. Use the formatting toolbar to apply bold, italic, underline, strikethrough, headings (H1 to H3), text alignment, bullet and numbered lists, custom font sizes, font families, and text or highlight colors. Choose between A4, Letter, or Legal page sizes and set a custom file name before downloading. Everything runs in your browser using html2canvas and jsPDF, no account or internet connection required after the page loads.",
     "categoryId": "documents",
     "keywords": [
       "pdf builder",
@@ -2401,7 +2401,7 @@
       },
       {
         "q": "Can I edit an existing PDF here?",
-        "a": "No — this tool is for creating new documents from scratch. To edit an existing PDF, use a dedicated PDF editor."
+        "a": "No, this tool is for creating new documents from scratch. To edit an existing PDF, use a dedicated PDF editor."
       },
       {
         "q": "What page sizes are supported?",
@@ -2413,7 +2413,7 @@
       },
       {
         "q": "Can I use keyboard shortcuts for formatting?",
-        "a": "Yes — standard shortcuts work inside the editor: Ctrl+B for bold, Ctrl+I for italic, Ctrl+U for underline, Ctrl+Z to undo, and Ctrl+Y to redo."
+        "a": "Yes, standard shortcuts work inside the editor: Ctrl+B for bold, Ctrl+I for italic, Ctrl+U for underline, Ctrl+Z to undo, and Ctrl+Y to redo."
       }
     ]
   },
@@ -2429,7 +2429,7 @@
     "authRequired": false,
     "aiPowered": true,
     "showAds": false,
-    "detailedDescription": "Scam Message Detector analyzes a single message — usually something a caller said on the phone — and tells you how likely it is to be a scam. It returns a 0–100 scam-likelihood score, a verdict (Legitimate, Neutral, Suspicious, Likely Scam, Scam), and a list of detected manipulation features such as urgency, authority impersonation, vague details, evasion of verification, guilt inducement, requests for sensitive information, requests for payment, and tech-support or charity-style scam patterns. Each feature comes with an intensity score and a short quote from your input as evidence. The tool also returns a brief reasoning paragraph and a recommended one-sentence response your assistant could give back to the caller.",
+    "detailedDescription": "Scam Message Detector analyzes a single message, usually something a caller said on the phone, and tells you how likely it is to be a scam. It returns a 0-100 scam-likelihood score, a verdict (Legitimate, Neutral, Suspicious, Likely Scam, Scam), and a list of detected manipulation features such as urgency, authority impersonation, vague details, evasion of verification, guilt inducement, requests for sensitive information, requests for payment, and tech-support or charity-style scam patterns. Each feature comes with an intensity score and a short quote from your input as evidence. The tool also returns a brief reasoning paragraph and a recommended one-sentence response your assistant could give back to the caller.",
     "categoryId": "utilities",
     "relatedIds": ["nz-scam-checker", "scam-trends"],
     "keywords": [
@@ -2448,7 +2448,7 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Paste the suspicious message — or click 'Record' to speak it and have it transcribed automatically (you can also upload an audio file).",
+      "Paste the suspicious message, or click 'Record' to speak it and have it transcribed automatically (you can also upload an audio file).",
       "Click 'Analyze' and wait a moment.",
       "Read the scam-likelihood score and verdict on the right.",
       "Review the detected features (urgency, authority, evasion, etc.) with their intensity bars and the short evidence quote for each.",
@@ -2461,11 +2461,11 @@
       },
       {
         "q": "What does the score mean?",
-        "a": "0–20 reads as legitimate, 21–40 neutral, 41–60 suspicious, 61–80 likely scam, and 81–100 scam. The verdict label matches the score band."
+        "a": "0-20 reads as legitimate, 21-40 neutral, 41-60 suspicious, 61-80 likely scam, and 81-100 scam. The verdict label matches the score band."
       },
       {
         "q": "What are 'features'?",
-        "a": "Features are the manipulation tactics the message uses — for example urgency, authority impersonation, requests for sensitive information, vague details, or guilt inducement. Each one comes with an intensity score and a short quote from your input as evidence."
+        "a": "Features are the manipulation tactics the message uses, for example urgency, authority impersonation, requests for sensitive information, vague details, or guilt inducement. Each one comes with an intensity score and a short quote from your input as evidence."
       },
       {
         "q": "Is my message stored?",
