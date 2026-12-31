@@ -17,7 +17,8 @@
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "rights": "All rights reserved.",
-    "allTools": "All tools"
+    "allTools": "All tools",
+    "guides": "Guides"
   },
   "home": {
     "heroTitle": "Free Online Tools,",
@@ -691,6 +692,62 @@
       "exitFullscreen": "Exit fullscreen",
       "fullscreen": "Fullscreen",
       "footnote": "The preview is rendered in your browser and math is typeset with KaTeX. The page view follows the document class (paper size, margins, one or two columns and fonts close to acmart, IEEEtran and article), but line and page breaks can differ slightly from pdfLaTeX. TikZ pictures are compiled by TikZJax, a TeX engine that runs in your browser; the first diagram takes a few seconds while it loads. Images are shown as placeholders. For the exact PDF, compile the document with a full TeX distribution."
+    },
+    "pdfToImage": {
+      "uploadTitle": "1) Upload PDF",
+      "drop": "Drag & drop a PDF here, or tap to browse",
+      "noPdf": "No PDF selected",
+      "uploadToContinue": "Upload a PDF to continue",
+      "optionsTitle": "2) Conversion options",
+      "pageRanges": "Page ranges",
+      "rangeHelp": "Use 1-{{max}}. Example: 1-3,5,8-10",
+      "format": "Format",
+      "resolution": "Resolution",
+      "resolutionHelp": "Higher = sharper & larger files",
+      "quality": "Quality",
+      "convertPages": "Convert Pages (ZIP)",
+      "convertImage": "Convert to Image",
+      "loading": "Loading PDF...",
+      "rendering": "Rendering page {{page}}...",
+      "renderingOf": "Rendering page {{page}} ({{current}} of {{total}})...",
+      "packaging": "Packaging ZIP...",
+      "done": "Done",
+      "loaded": "Loaded \"{{name}}\" ({{pages}}).",
+      "converted": "Converted page {{page}} to {{format}}.",
+      "convertedZip": "Converted {{pages}} to {{format}} (ZIP).",
+      "errRangeEmpty": "Enter page ranges like 1-3,5,8-10 before converting.",
+      "errRangeOutside": "\"{{token}}\" is outside the valid page range (1-{{max}}).",
+      "errRangeInvalid": "\"{{token}}\" is not valid. Use numbers and ranges like 1-3,5,8-10.",
+      "errNotPdf": "Please choose a valid PDF file.",
+      "errNoPages": "The selected PDF has no pages.",
+      "errPassword": "This PDF is password protected. Remove the password first.",
+      "errRead": "Unable to read this PDF. The file may be damaged or unsupported.",
+      "errUploadFirst": "Upload a PDF file first.",
+      "errFormat": "Your browser does not support exporting {{format}}. Try PNG instead.",
+      "errConvert": "Failed to convert this PDF to images.",
+      "pageCount_one": "{{count}} page",
+      "pageCount_other": "{{count}} pages"
     }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "write": "Write a review",
+    "edit": "Edit your review",
+    "placeholder": "Optional comment…",
+    "submit": "Submit",
+    "update": "Update",
+    "delete": "Delete your review",
+    "nudge": "Thanks for your review! Enjoying Torensa? Share it on <1>Trustpilot</1> too.",
+    "loginPrompt": "<1>Log in</1> to leave a review.",
+    "empty": "No reviews yet. Be the first!",
+    "you": "you",
+    "errRating": "Please select a star rating.",
+    "errSubmit": "Failed to submit review.",
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews"
+  },
+  "donateBox": {
+    "title": "Enjoying Torensa?",
+    "body": "A one-time donation keeps these tools free and ad-light for everyone."
   }
 }

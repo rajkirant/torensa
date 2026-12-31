@@ -489,10 +489,10 @@ export default function PageContainer({
                   <FavoriteIcon sx={{ color: muiTheme.palette.error.main }} />
                   <Box>
                     <Typography variant="body2" fontWeight={700}>
-                      Enjoying Torensa?
+                      {t("donateBox.title")}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                      A one-time donation keeps these tools free and ad-light for everyone.
+                      {t("donateBox.body")}
                     </Typography>
                   </Box>
                 </Box>
@@ -504,7 +504,7 @@ export default function PageContainer({
                   startIcon={<FavoriteIcon />}
                   sx={{ borderRadius: "10px", fontWeight: 800, whiteSpace: "nowrap" }}
                 >
-                  Donate
+                  {t("nav.donate")}
                 </Button>
               </Box>
             )}

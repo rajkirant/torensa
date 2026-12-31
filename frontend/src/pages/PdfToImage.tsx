@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import JSZip from "jszip";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -24,6 +26,11 @@ import downloadBlob from "../utils/downloadBlob";
 import supportsCanvasMime from "../utils/supportsCanvasMime";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
+
+const K = "tools.pdfToImage.";
+
+/** An error whose message is already translated for the user. */
+class ToolError extends Error {}
 
 type ImageFormat = "png" | "jpeg" | "webp";
 
@@ -57,23 +64,23 @@ function toBaseName(fileName: string) {
   return withoutExt.length > 0 ? withoutExt : "document";
 }
 
-function plural(count: number, singular: string, pluralForm?: string) {
-  return count === 1 ? singular : (pluralForm ?? `${singular}s`);
-}
-
-function toErrorMessage(error: unknown, fallback: string) {
-  if (error instanceof Error && error.message.trim().length > 0) {
-    return error.message;
+/** Our own messages as they are; library errors (English) as the fallback. */
+function toErrorMessage(error: unknown, t: TFunction, fallback: string) {
+  if (error instanceof ToolError) return error.message;
+  if (error instanceof Error && error.name === "PasswordException") {
+    return t(K + "errPassword");
   }
   return fallback;
 }
 
-function parsePageRanges(input: string, pageCount: number): number[] {
+function parsePageRanges(
+  input: string,
+  pageCount: number,
+  t: TFunction,
+): number[] {
   const trimmed = input.trim();
   if (!trimmed) {
-    throw new Error(
-      "Enter page ranges like 1-3,5,8-10 before converting.",
-    );
+    throw new ToolError(t(K + "errRangeEmpty"));
   }
 
   const seen = new Set<number>();
@@ -84,7 +91,7 @@ function parsePageRanges(input: string, pageCount: number): number[] {
     .filter((t) => t.length > 0);
 
   if (tokens.length === 0) {
-    throw new Error("Enter page ranges like 1-3,5,8-10 before converting.");
+    throw new ToolError(t(K + "errRangeEmpty"));
   }
 
   for (const token of tokens) {
@@ -95,8 +102,8 @@ function parsePageRanges(input: string, pageCount: number): number[] {
       const start = Math.min(a, b);
       const end = Math.max(a, b);
       if (start < 1 || end > pageCount) {
-        throw new Error(
-          `Range "${token}" is outside the valid page range (1-${pageCount}).`,
+        throw new ToolError(
+          t(K + "errRangeOutside", { token, max: pageCount }),
         );
       }
       for (let p = start; p <= end; p += 1) {
@@ -109,14 +116,12 @@ function parsePageRanges(input: string, pageCount: number): number[] {
     }
 
     if (!/^\d+$/.test(token)) {
-      throw new Error(
-        `Invalid token "${token}". Use numbers and ranges like 1-3,5,8-10.`,
-      );
+      throw new ToolError(t(K + "errRangeInvalid", { token }));
     }
     const p = Number(token);
     if (p < 1 || p > pageCount) {
-      throw new Error(
-        `Page "${token}" is outside the valid page range (1-${pageCount}).`,
+      throw new ToolError(
+        t(K + "errRangeOutside", { token, max: pageCount }),
       );
     }
     if (!seen.has(p)) {
@@ -126,7 +131,7 @@ function parsePageRanges(input: string, pageCount: number): number[] {
   }
 
   if (ordered.length === 0) {
-    throw new Error("No valid pages were selected.");
+    throw new ToolError(t(K + "errRangeEmpty"));
   }
   return ordered;
 }
@@ -170,6 +175,7 @@ async function renderPageToBlob(
 }
 
 export default function PdfToImage() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [pageCount, setPageCount] = useState(0);
@@ -207,7 +213,7 @@ export default function PdfToImage() {
     setProgress(null);
 
     if (!isPdfFile(picked)) {
-      setError("Please choose a valid PDF file.");
+      setError(t(K + "errNotPdf"));
       return;
     }
 
@@ -220,7 +226,7 @@ export default function PdfToImage() {
       pdf.destroy();
 
       if (count < 1) {
-        throw new Error("The selected PDF has no pages.");
+        throw new ToolError(t(K + "errNoPages"));
       }
 
       setFile(picked);
@@ -228,7 +234,10 @@ export default function PdfToImage() {
       setPageCount(count);
       setRangeInput(`1-${count}`);
       setSuccess(
-        `Loaded "${picked.name}" (${count} ${plural(count, "page")}).`,
+        t(K + "loaded", {
+          name: picked.name,
+          pages: t(K + "pageCount", { count }),
+        }),
       );
     } catch (err) {
       setFile(null);
@@ -236,17 +245,14 @@ export default function PdfToImage() {
       setPageCount(0);
       setRangeInput("1");
       setError(
-        toErrorMessage(
-          err,
-          "Unable to read this PDF. The file may be encrypted or unsupported.",
-        ),
+        toErrorMessage(err, t, t(K + "errRead")),
       );
     }
   }
 
   function requirePdfState() {
     if (!file || !pdfBytes || pageCount < 1) {
-      throw new Error("Upload a PDF file first.");
+      throw new ToolError(t(K + "errUploadFirst"));
     }
     return { file, pdfBytes, pageCount };
   }
@@ -261,18 +267,18 @@ export default function PdfToImage() {
       const state = requirePdfState();
 
       if (format !== "png" && !supportsCanvasMime(FORMAT_MIME[format])) {
-        throw new Error(
-          `Your browser does not support exporting ${format.toUpperCase()}. Try PNG instead.`,
+        throw new ToolError(
+          t(K + "errFormat", { format: format.toUpperCase() }),
         );
       }
 
-      const selected = parsePageRanges(rangeInput, state.pageCount);
+      const selected = parsePageRanges(rangeInput, state.pageCount, t);
 
       setBusy(true);
       setProgress({
         done: 0,
         total: selected.length,
-        label: "Loading PDF...",
+        label: t(K + "loading"),
       });
 
       pdf = await pdfjsLib.getDocument({ data: state.pdfBytes.slice() })
@@ -286,7 +292,7 @@ export default function PdfToImage() {
         setProgress({
           done: 0,
           total: 1,
-          label: `Rendering page ${pageNumber}...`,
+          label: t(K + "rendering", { page: pageNumber }),
         });
         const blob = await renderPageToBlob(
           pdf,
@@ -299,8 +305,13 @@ export default function PdfToImage() {
           blob,
           `${baseName}-page-${String(pageNumber).padStart(pad, "0")}.${ext}`,
         );
-        setProgress({ done: 1, total: 1, label: "Done" });
-        setSuccess(`Converted page ${pageNumber} to ${format.toUpperCase()}.`);
+        setProgress({ done: 1, total: 1, label: t(K + "done") });
+        setSuccess(
+          t(K + "converted", {
+            page: pageNumber,
+            format: format.toUpperCase(),
+          }),
+        );
         return;
       }
 
@@ -310,7 +321,11 @@ export default function PdfToImage() {
         setProgress({
           done: i,
           total: selected.length,
-          label: `Rendering page ${pageNumber} (${i + 1} of ${selected.length})...`,
+          label: t(K + "renderingOf", {
+            page: pageNumber,
+            current: i + 1,
+            total: selected.length,
+          }),
         });
         const blob = await renderPageToBlob(
           pdf,
@@ -326,18 +341,18 @@ export default function PdfToImage() {
       setProgress({
         done: selected.length,
         total: selected.length,
-        label: "Packaging ZIP...",
+        label: t(K + "packaging"),
       });
       const zipBlob = await zip.generateAsync({ type: "blob" });
       downloadBlob(zipBlob, `${baseName}-images.zip`);
       setSuccess(
-        `Converted ${selected.length} ${plural(
-          selected.length,
-          "page",
-        )} to ${format.toUpperCase()} (ZIP).`,
+        t(K + "convertedZip", {
+          pages: t(K + "pageCount", { count: selected.length }),
+          format: format.toUpperCase(),
+        }),
       );
     } catch (err) {
-      setError(toErrorMessage(err, "Failed to convert this PDF to images."));
+      setError(toErrorMessage(err, t, t(K + "errConvert")));
     } finally {
       if (pdf) {
         try {
@@ -365,12 +380,12 @@ export default function PdfToImage() {
           spacing={1.5}
         >
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            1) Upload PDF
+            {t(K + "uploadTitle")}
           </Typography>
 
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
             <TransparentButton
-              label="Clear"
+              label={t("tools.common.clear")}
               startIcon={<DeleteOutlineIcon />}
               onClick={clearAll}
               disabled={busy || (!file && !error && !success)}
@@ -385,7 +400,7 @@ export default function PdfToImage() {
           onClear={clearAll}
           clearDisabled={busy || (!file && !error && !success)}
           fileType="pdf"
-          label={file ? file.name : "Drag & drop a PDF here, or tap to browse"}
+          label={file ? file.name : t(K + "drop")}
         />
 
         <Stack
@@ -394,14 +409,14 @@ export default function PdfToImage() {
           alignItems={{ sm: "center" }}
         >
           <Chip
-            label={file ? file.name : "No PDF selected"}
+            label={file ? file.name : t(K + "noPdf")}
             variant={file ? "filled" : "outlined"}
           />
           <Chip
             label={
               file
-                ? `${pageCount} ${plural(pageCount, "page")}`
-                : "Upload a PDF to continue"
+                ? t(K + "pageCount", { count: pageCount })
+                : t(K + "uploadToContinue")
             }
             variant="outlined"
           />
@@ -412,25 +427,25 @@ export default function PdfToImage() {
 
       <Stack spacing={2}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          2) Conversion options
+          {t(K + "optionsTitle")}
         </Typography>
 
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
           <TextField
             size="small"
-            label="Page ranges"
+            label={t(K + "pageRanges")}
             placeholder="1-3,5,8-10"
             value={rangeInput}
             onChange={(e) => setRangeInput(e.target.value)}
             disabled={busy}
-            helperText={`Use 1-${Math.max(1, pageCount)}. Example: 1-3,5,8-10`}
+            helperText={t(K + "rangeHelp", { max: Math.max(1, pageCount) })}
             fullWidth
           />
 
           <TextField
             size="small"
             select
-            label="Format"
+            label={t(K + "format")}
             value={format}
             onChange={(e) => setFormat(e.target.value as ImageFormat)}
             disabled={busy}
@@ -444,11 +459,11 @@ export default function PdfToImage() {
           <TextField
             size="small"
             select
-            label="Resolution"
+            label={t(K + "resolution")}
             value={String(scale)}
             onChange={(e) => setScale(Number(e.target.value))}
             disabled={busy}
-            helperText="Higher = sharper & larger files"
+            helperText={t(K + "resolutionHelp")}
             sx={{ minWidth: 160 }}
           >
             <MenuItem value="1">1x (72 DPI)</MenuItem>
@@ -461,7 +476,7 @@ export default function PdfToImage() {
             <TextField
               size="small"
               select
-              label="Quality"
+              label={t(K + "quality")}
               value={String(quality)}
               onChange={(e) => setQuality(Number(e.target.value))}
               disabled={busy}
@@ -485,7 +500,7 @@ export default function PdfToImage() {
             loading={busy}
             sx={{ alignSelf: "flex-start" }}
           >
-            {pageCount > 1 ? "Convert Pages (ZIP)" : "Convert to Image"}
+            {pageCount > 1 ? t(K + "convertPages") : t(K + "convertImage")}
           </ActionButton>
         </Stack>
       </Stack>

@@ -11,7 +11,9 @@ import Typography from "@mui/material/Typography";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
+import { Trans, useTranslation } from "react-i18next";
 import { useAuth } from "../utils/auth";
+import { useLanguage, withLanguagePrefix } from "../utils/language";
 import { apiFetch } from "../utils/api";
 
 /* ── types ──────────────────────────────────────────────── */
@@ -90,6 +92,8 @@ function Stars({
 /* ── main component ─────────────────────────────────────── */
 
 export default function ReviewSection({ toolPath }: { toolPath: string }) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
   const { user } = useAuth();
 
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
@@ -131,7 +135,7 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
     e.preventDefault();
     setFormError("");
     if (formRating === 0) {
-      setFormError("Please select a star rating.");
+      setFormError(t("reviews.errRating"));
       return;
     }
     setSubmitting(true);
@@ -146,7 +150,9 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
         if (formRating === 5) setShowTrustpilotNudge(true);
       } else {
         const data = await res.json().catch(() => ({}));
-        setFormError(data.error || "Failed to submit review.");
+        setFormError(
+          (language === "en" && data.error) || t("reviews.errSubmit"),
+        );
       }
     } finally {
       setSubmitting(false);
@@ -168,14 +174,14 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
 
       <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 2 }}>
         <Typography variant="h6" fontWeight={700} sx={{ fontSize: "1rem", letterSpacing: 0.3 }}>
-          Reviews
+          {t("reviews.title")}
         </Typography>
         {summary.total_reviews > 0 && (
           <>
             <Stars value={Math.round(summary.average_rating ?? 0)} size={18} />
             <Typography variant="body2" color="text.secondary">
-              {summary.average_rating?.toFixed(1)} ({summary.total_reviews}{" "}
-              {summary.total_reviews === 1 ? "review" : "reviews"})
+              {summary.average_rating?.toFixed(1)} (
+              {t("reviews.count", { count: summary.total_reviews })})
             </Typography>
           </>
         )}
@@ -195,7 +201,7 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
           }}
         >
           <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
-            {userReview ? "Edit your review" : "Write a review"}
+            {userReview ? t("reviews.edit") : t("reviews.write")}
           </Typography>
 
           <Stars value={formRating} interactive onChange={setFormRating} />
@@ -205,7 +211,7 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
             minRows={2}
             maxRows={6}
             fullWidth
-            placeholder="Optional comment…"
+            placeholder={t("reviews.placeholder")}
             value={formComment}
             onChange={(e) => setFormComment(e.target.value)}
             inputProps={{ maxLength: 2000 }}
@@ -231,11 +237,11 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
                 "&:hover": { background: "linear-gradient(135deg,#2563eb,#4f46e5)" },
               }}
             >
-              {submitting ? <CircularProgress size={16} color="inherit" /> : userReview ? "Update" : "Submit"}
+              {submitting ? <CircularProgress size={16} color="inherit" /> : userReview ? t("reviews.update") : t("reviews.submit")}
             </Button>
 
             {userReview && (
-              <Tooltip title="Delete your review">
+              <Tooltip title={t("reviews.delete")}>
                 <IconButton
                   size="small"
                   onClick={() => {
@@ -265,17 +271,20 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
               }}
             >
               <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                Thanks for your review! Enjoying Torensa? Share it on{" "}
+                <Trans
+                  i18nKey="reviews.nudge"
+                  components={{
+                    1: (
                 <Box
                   component="a"
                   href="https://www.trustpilot.com/evaluate/torensa.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   sx={{ color: "#00b67a", fontWeight: 600, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-                >
-                  Trustpilot
-                </Box>{" "}
-                too.
+                />
+                    ),
+                  }}
+                />
               </Typography>
               <IconButton size="small" onClick={() => setShowTrustpilotNudge(false)} sx={{ color: "text.secondary", flexShrink: 0 }}>
                 <Box component="span" sx={{ fontSize: "1rem", lineHeight: 1 }}>×</Box>
@@ -285,14 +294,18 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
         </Box>
       ) : (
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+          <Trans
+            i18nKey="reviews.loginPrompt"
+            components={{
+              1: (
           <Box
             component="a"
-            href="/login"
+            href={withLanguagePrefix("/login", language)}
             sx={{ color: "primary.main", textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-          >
-            Log in
-          </Box>{" "}
-          to leave a review.
+          />
+              ),
+            }}
+          />
         </Typography>
       )}
 
@@ -303,7 +316,7 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
         </Box>
       ) : reviews.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
-          No reviews yet. Be the first!
+          {t("reviews.empty")}
         </Typography>
       ) : (
         <Stack spacing={2}>
@@ -322,13 +335,13 @@ export default function ReviewSection({ toolPath }: { toolPath: string }) {
                   {r.username}
                   {r.is_own && (
                     <Box component="span" sx={{ ml: 0.75, fontSize: "0.7rem", color: "primary.light" }}>
-                      (you)
+                      ({t("reviews.you")})
                     </Box>
                   )}
                 </Typography>
                 <Stars value={r.rating} size={16} />
                 <Typography variant="caption" color="text.secondary" sx={{ ml: "auto !important" }}>
-                  {new Date(r.created_at).toLocaleDateString()}
+                  {new Date(r.created_at).toLocaleDateString(language)}
                 </Typography>
               </Stack>
               {r.comment && (
