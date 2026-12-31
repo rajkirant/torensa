@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2027-01-01",
  "countries": [
   {
    "code": "AF",
@@ -903,7 +903,7 @@
      "url": "https://www.gov.uk/transit-visa"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "germany",
@@ -937,7 +937,6 @@
     "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
     "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
     "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
-    "A UK residence permit (a UK visa does not count)",
     "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
    ],
    "conditions": [
@@ -955,7 +954,7 @@
      "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "netherlands",
@@ -1012,7 +1011,7 @@
      "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "france",
@@ -1080,7 +1079,7 @@
      "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "schengen",
@@ -1106,7 +1105,6 @@
     "A valid Schengen visa (type C or D) or residence permit from any Schengen country",
     "A valid visa or residence permit from Ireland, Cyprus, Bulgaria or Romania",
     "A valid US, Canadian or Japanese visa, or a US green card, Canadian PR card or Japanese residence card",
-    "A UK residence permit (a UK visa does not count)",
     "Being the family member of an EU, EEA or Swiss citizen, or holding a diplomatic passport"
    ],
    "conditions": [
@@ -1120,7 +1118,7 @@
      "url": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "usa",
@@ -1188,7 +1186,7 @@
      "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "canada",
@@ -1293,7 +1291,7 @@
      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/transit/without-visa/eligibility.html"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "australia",
@@ -1385,7 +1383,7 @@
      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/transit-771"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "newzealand",
@@ -1495,7 +1493,7 @@
      "url": "https://www.immigration.govt.nz/visit/transiting-through-new-zealand/transit-visa-waiver-countries-and-territories/"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "uae",
@@ -1513,7 +1511,7 @@
      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/transit-visa"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "qatar",
@@ -1530,7 +1528,7 @@
      "url": "https://visitqatar.com/intl-en/plan-your-trip/visas"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "singapore",
@@ -1548,7 +1546,7 @@
      "url": "https://www.ica.gov.sg/enter-transit-depart/transiting-singapore"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "hongkong",
@@ -1602,7 +1600,7 @@
      "url": "https://www.immd.gov.hk/eng/services/visas/visit-transit/visit-visa-entry-permit.html"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "turkey",
@@ -1634,7 +1632,7 @@
      "url": "https://www.evisa.gov.tr/en/"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "malaysia",
@@ -1651,7 +1649,7 @@
      "url": "https://www.imi.gov.my/"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "thailand",
@@ -1668,7 +1666,7 @@
      "url": "https://image.mfa.go.th/mfa/0/n3gTFT2TOE/Visa_Requirements/Transit_Visa_(TS).pdf"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "china",
@@ -1686,7 +1684,7 @@
      "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   },
   {
    "id": "japan",
@@ -1703,7 +1701,7 @@
      "url": "https://www.hk.emb-japan.go.jp/itpr_en/visa_Q_A.html"
     }
    ],
-   "checked": "2026-12-22"
+   "checked": "2027-01-01"
   }
  ]
 }
