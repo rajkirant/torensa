@@ -64,7 +64,6 @@ export const ChatbotPlans = lazyPage(() => import("../pages/Chatbot/ChatbotPlans
 export const ChatbotWindow = lazyPage(() => import("../pages/Chatbot/ChatbotWindow"));
 export const Donate = lazyPage(() => import("../pages/Donate"));
 export const Guides = lazyPage(() => import("../pages/Guides"));
-export const Featured = lazyPage(() => import("../pages/Featured"));
 export const GuidePage = lazyPage(() => import("../pages/GuidePage"));
 export const AdminDashboard = lazyPage(() => import("../pages/AdminDashboard"));
 
@@ -157,8 +156,6 @@ export function preloadPage(pathname: string): Promise<void> {
     page = ChatbotWindow;
   } else if (pathname === "/guides" || pathname.replace(/\/+$/, "") === "/guides") {
     page = Guides;
-  } else if (pathname.replace(/\/+$/, "") === "/featured") {
-    page = Featured;
   } else if (pathname.startsWith("/guides/")) {
     page = GuidePage;
   } else {

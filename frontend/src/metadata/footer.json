@@ -28,11 +28,6 @@
       "localized": false
     },
     {
-      "path": "/featured",
-      "label": "Featured on",
-      "localized": false
-    },
-    {
       "path": "/about",
       "labelKey": "footer.about"
     },
