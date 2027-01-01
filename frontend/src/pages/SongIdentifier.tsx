@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState, useRef, useCallback, useEffect } from "react";
 import Stack from "@mui/material/Stack";
 import Box from "@mui/material/Box";
@@ -20,6 +22,8 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import useToolStatus from "../hooks/useToolStatus";
 import { apiFetch } from "../utils/api";
+
+const K = "tools.songIdentifier.";
 
 // ═══════════════════════════════════════════════════════════════
 // Types
@@ -51,7 +55,7 @@ function formatResetDate(resetAt: string | null): string {
   if (!resetAt) return "";
   const date = new Date(resetAt);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  return date.toLocaleDateString(i18n.language, { day: "numeric", month: "long", year: "numeric" });
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -131,6 +135,7 @@ const PLATFORM_CONFIG: Record<string, { label: string; color: string }> = {
 // ═══════════════════════════════════════════════════════════════
 
 export default function SongIdentifier() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [listening, setListening] = useState(false);
   const [identifying, setIdentifying] = useState(false);
@@ -207,19 +212,19 @@ export default function SongIdentifier() {
         if (data.quota) setQuota(data.quota);
 
         if (!response.ok) {
-          setError((data as any).error || "Identification failed.");
+          setError((data as any).error || i18n.t(K + "errFailed"));
           setResult(null);
           return;
         }
 
         setResult(data);
         if (data.match) {
-          setSuccess(`Found: ${data.title} by ${data.artists}`);
+          setSuccess(i18n.t(K + "found", { title: data.title, artist: data.artists }));
         } else {
-          setInfo(data.message || "No match found. Try again with a clearer audio source.");
+          setInfo(data.message || i18n.t(K + "noMatch"));
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Identification failed.");
+        setError(err instanceof Error ? err.message : i18n.t(K + "errFailed"));
         setResult(null);
       } finally {
         setIdentifying(false);
@@ -233,7 +238,7 @@ export default function SongIdentifier() {
     setResult(null);
 
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError("Your browser does not support microphone access.");
+      setError(i18n.t(K + "errMicSupport"));
       return;
     }
 
@@ -286,9 +291,9 @@ export default function SongIdentifier() {
       }, 10000);
     } catch (err: any) {
       if (err.name === "NotAllowedError") {
-        setError("Microphone access denied. Please allow microphone access in your browser settings.");
+        setError(i18n.t(K + "errMicDenied"));
       } else {
-        setError("Could not access microphone. Please check your device.");
+        setError(i18n.t(K + "errMic"));
       }
     }
   }, [identifySong]);
@@ -384,15 +389,15 @@ export default function SongIdentifier() {
             sx={{ textAlign: "center" }}
           >
             {identifying
-              ? "Identifying song..."
+              ? t(K + "identifying")
               : listening
-                ? `Listening... ${elapsed}s`
-                : "Tap to start listening"}
+                ? t(K + "listening", { s: elapsed })
+                : t(K + "tap")}
           </Typography>
 
           {listening && (
             <Typography variant="body2" color="text.secondary">
-              Auto-stops after 10 seconds. Tap to stop earlier.
+              {t(K + "autoStop")}
             </Typography>
           )}
 
@@ -402,7 +407,7 @@ export default function SongIdentifier() {
               color="text.secondary"
               sx={{ textAlign: "center", maxWidth: 400 }}
             >
-              Play a song near your microphone and tap the button to identify it.
+              {t(K + "intro")}
             </Typography>
           )}
 
@@ -413,8 +418,8 @@ export default function SongIdentifier() {
               color={quota.remaining <= 10 ? "warning" : "default"}
               label={
                 quota.limit
-                  ? `${quota.remaining} of ${quota.limit} free checks left this month`
-                  : `${quota.remaining} free checks left this month`
+                  ? t(K + "quotaOf", { left: quota.remaining, limit: quota.limit })
+                  : t(K + "quota", { left: quota.remaining })
               }
             />
           )}
@@ -425,10 +430,9 @@ export default function SongIdentifier() {
               color="warning.main"
               sx={{ textAlign: "center", maxWidth: 420 }}
             >
-              All free song checks for this month have been used.{" "}
               {formatResetDate(quota?.resetAt ?? null)
-                ? `Please come back on ${formatResetDate(quota?.resetAt ?? null)}, when they reset.`
-                : "Please come back next month, when they reset."}
+                ? t(K + "quotaUsedDate", { date: formatResetDate(quota?.resetAt ?? null) })
+                : t(K + "quotaUsed")}
             </Typography>
           )}
         </Box>
@@ -513,7 +517,7 @@ export default function SongIdentifier() {
                 {result.preview_url && (
                   <Box>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                      Preview (~1:30)
+                      {t(K + "preview")}
                     </Typography>
                     <Stack direction="row" spacing={2} alignItems="center">
                       <Box
@@ -537,7 +541,7 @@ export default function SongIdentifier() {
                               `/api/song-identify/download/?${params.toString()}`,
                               { method: "GET", csrf: false },
                             );
-                            if (!resp.ok) throw new Error("Download failed");
+                            if (!resp.ok) throw new Error(t(K + "errDownload"));
                             const blob = await resp.blob();
                             const url = URL.createObjectURL(blob);
                             const a = document.createElement("a");
@@ -546,12 +550,12 @@ export default function SongIdentifier() {
                             a.click();
                             URL.revokeObjectURL(url);
                           } catch {
-                            setError("Failed to download preview.");
+                            setError(t(K + "errPreview"));
                           }
                         }}
                         sx={{ textTransform: "none", fontWeight: 600, whiteSpace: "nowrap" }}
                       >
-                        Download Preview
+                        {t(K + "downloadPreview")}
                       </Button>
                     </Stack>
                   </Box>
@@ -562,7 +566,7 @@ export default function SongIdentifier() {
                   Object.keys(result.links).length > 0 && (
                     <Box>
                       <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
-                        Listen on
+                        {t(K + "listenOn")}
                       </Typography>
                       <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                         {Object.entries(result.links).map(([name, url]) => {
@@ -602,7 +606,7 @@ export default function SongIdentifier() {
 
         {/* Reset */}
         {(result || identifying) && !listening && (
-          <TransparentButton label="Reset" onClick={handleReset} />
+          <TransparentButton label={t(K + "reset")} onClick={handleReset} />
         )}
       </Stack>
     </PageContainer>

@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useMemo, useState } from "react";
 import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
@@ -12,6 +14,8 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
 import supportsCanvasMime from "../utils/supportsCanvasMime";
+
+const K = "tools.imageFormatConverter.";
 
 type Format = "png" | "jpg" | "webp" | "bmp";
 
@@ -52,13 +56,13 @@ function ensureFormatMatchesSource(file: File, sourceFormat: Format) {
 
   if (byName && byName !== sourceFormat) {
     throw new Error(
-      `Selected source format is ${formatLabel[sourceFormat]}, but file name looks like ${formatLabel[byName]}.`,
+      i18n.t(K + "warnName", { from: formatLabel[sourceFormat], name: formatLabel[byName] }),
     );
   }
 
   if (!byName && byMime && byMime !== sourceFormat) {
     throw new Error(
-      `Selected source format is ${formatLabel[sourceFormat]}, but file type looks like ${formatLabel[byMime]}.`,
+      i18n.t(K + "warnType", { from: formatLabel[sourceFormat], type: formatLabel[byMime] }),
     );
   }
 }
@@ -69,7 +73,7 @@ async function loadCanvasFromFile(file: File): Promise<HTMLCanvasElement> {
   try {
     bitmap = await createImageBitmap(file);
   } catch {
-    throw new Error("Failed to decode this image file in your browser.");
+    throw new Error(i18n.t(K + "errDecode"));
   }
 
   const canvas = document.createElement("canvas");
@@ -94,7 +98,7 @@ async function canvasToBlob(
   return await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
       (blob) =>
-        blob ? resolve(blob) : reject(new Error("Image export failed.")),
+        blob ? resolve(blob) : reject(new Error(i18n.t(K + "errExport"))),
       mime,
       0.92,
     );
@@ -157,7 +161,7 @@ async function convertImage(
   ensureFormatMatchesSource(file, sourceFormat);
 
   if (sourceFormat === targetFormat) {
-    throw new Error("Input and output formats must be different.");
+    throw new Error(i18n.t(K + "errSame"));
   }
 
   const canvas = await loadCanvasFromFile(file);
@@ -169,7 +173,7 @@ async function convertImage(
   const targetMime = formatMime[targetFormat];
   if (!supportsCanvasMime(targetMime)) {
     throw new Error(
-      `${formatLabel[targetFormat]} export is not supported by this browser.`,
+      i18n.t(K + "errSupport", { to: formatLabel[targetFormat] }),
     );
   }
 
@@ -177,6 +181,7 @@ async function convertImage(
 }
 
 export default function ImageFormatConverter() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [sourceFormat, setSourceFormat] = useState<Format>("png");
   const [targetFormat, setTargetFormat] = useState<Format>("jpg");
@@ -221,7 +226,7 @@ export default function ImageFormatConverter() {
 
   const handleConvert = async () => {
     if (!file) {
-      setError("Please select an image file.");
+      setError(t(K + "errNoFile"));
       return;
     }
 
@@ -236,10 +241,10 @@ export default function ImageFormatConverter() {
       downloadBlob(outputBlob, outputName);
 
       setSuccess(
-        `Converted from ${formatLabel[sourceFormat]} to ${formatLabel[targetFormat]}.`,
+        t(K + "converted", { from: formatLabel[sourceFormat], to: formatLabel[targetFormat] }),
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to convert image.");
+      setError(err instanceof Error ? err.message : t(K + "errConvert"));
     } finally {
       setLoading(false);
     }
@@ -254,15 +259,15 @@ export default function ImageFormatConverter() {
         onClear={clearSelection}
         clearDisabled={loading || !file}
         fileType="image"
-        label={file ? file.name : "Drag & drop an image here, or tap to browse"}
+        label={file ? file.name : t(K + "drop")}
       />
 
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <FormControl fullWidth size="small">
-          <InputLabel id="source-image-format-label">From</InputLabel>
+          <InputLabel id="source-image-format-label">{t(K + "from")}</InputLabel>
           <Select
             labelId="source-image-format-label"
-            label="From"
+            label={t(K + "from")}
             value={sourceFormat}
             onChange={(event) =>
               handleSourceFormatChange(event.target.value as Format)
@@ -277,10 +282,10 @@ export default function ImageFormatConverter() {
         </FormControl>
 
         <FormControl fullWidth size="small">
-          <InputLabel id="target-image-format-label">To</InputLabel>
+          <InputLabel id="target-image-format-label">{t(K + "to")}</InputLabel>
           <Select
             labelId="target-image-format-label"
-            label="To"
+            label={t(K + "to")}
             value={targetFormat}
             onChange={(event) => setTargetFormat(event.target.value as Format)}
           >
@@ -298,7 +303,7 @@ export default function ImageFormatConverter() {
         onClick={handleConvert}
         loading={loading}
       >
-        Convert & Download
+        {t(K + "convert")}
       </ActionButton>
 
       <ToolStatusAlerts error={error} success={success} />

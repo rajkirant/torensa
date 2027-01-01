@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState, useRef, useEffect } from "react";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -13,6 +15,8 @@ import { TransparentButton } from "../components/buttons/TransparentButton";
 import { ActionButton } from "../components/buttons/ActionButton";
 import FlexWrapRow from "../components/layout/FlexWrapRow";
 import useToolStatus from "../hooks/useToolStatus";
+
+const K = "tools.textToSpeech.";
 
 // ═══════════════════════════════════════════════════════════════
 // Helpers
@@ -32,13 +36,14 @@ function estimateDuration(text: string, rate: number): string {
   return `~${m}m ${s}s`;
 }
 
-const SAMPLE_TEXT = `The quick brown fox jumps over the lazy dog. This sentence contains every letter of the English alphabet. Text-to-speech technology converts written text into natural-sounding audio, making content accessible to everyone.`;
+const sampleText = () => i18n.t(K + "sample");
 
 // ═══════════════════════════════════════════════════════════════
 // Component
 // ═══════════════════════════════════════════════════════════════
 
 export default function TextToSpeech() {
+  const { t } = useTranslation();
   const [text, setText] = useState("");
   const [voiceUri, setVoiceUri] = useState("");
   const [rate, setRate] = useState(1);
@@ -90,11 +95,11 @@ export default function TextToSpeech() {
   const handleSpeak = () => {
     clearAlerts();
     if (!text.trim()) {
-      setInfo("Enter some text first.");
+      setInfo(t(K + "errEmpty"));
       return;
     }
     if (!window.speechSynthesis) {
-      setError("Your browser does not support the Web Speech API.");
+      setError(t(K + "errSupport"));
       return;
     }
 
@@ -114,13 +119,13 @@ export default function TextToSpeech() {
     utterance.onend = () => {
       setSpeaking(false);
       setPaused(false);
-      setSuccess("Finished speaking.");
+      setSuccess(t(K + "finished"));
     };
     utterance.onerror = (e) => {
       setSpeaking(false);
       setPaused(false);
       if (e.error !== "canceled") {
-        setError(`Speech error: ${e.error}`);
+        setError(t(K + "errSpeech", { error: e.error }));
       }
     };
 
@@ -157,8 +162,8 @@ export default function TextToSpeech() {
   const handleSample = () => {
     clearAlerts();
     handleStop();
-    setText(SAMPLE_TEXT);
-    setSuccess("Sample text loaded.");
+    setText(sampleText());
+    setSuccess(t(K + "sampleLoaded"));
   };
 
   // Group voices by language
@@ -182,7 +187,7 @@ export default function TextToSpeech() {
         <TextField
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Type or paste the text you want to hear spoken aloud..."
+          placeholder={t(K + "placeholder")}
           multiline
           fullWidth
           minRows={8}
@@ -198,29 +203,27 @@ export default function TextToSpeech() {
 
         {text.trim() && (
           <Typography variant="body2" color="text.secondary">
-            {text.trim().split(/\s+/).length} words &middot;{" "}
-            {text.length} characters &middot; Est. duration:{" "}
-            {estimateDuration(text, rate)}
+            {t(K + "stats", { words: text.trim().split(/\s+/).length, chars: text.length, time: estimateDuration(text, rate) })}
           </Typography>
         )}
 
         <FormControl size="small" fullWidth>
-          <InputLabel>Voice</InputLabel>
+          <InputLabel>{t(K + "voice")}</InputLabel>
           <Select
             value={voiceUri}
-            label="Voice"
+            label={t(K + "voice")}
             onChange={(e) => setVoiceUri(e.target.value)}
           >
             {sortedLangs.map((lang) =>
               voicesByLang[lang].map((v) => (
                 <MenuItem key={v.voiceURI} value={v.voiceURI}>
-                  {v.name} ({v.lang}){v.default ? " — Default" : ""}
+                  {v.name} ({v.lang}){v.default ? t(K + "default") : ""}
                 </MenuItem>
               )),
             )}
             {voices.length === 0 && (
               <MenuItem value="" disabled>
-                No voices available
+                {t(K + "noVoices")}
               </MenuItem>
             )}
           </Select>
@@ -233,7 +236,7 @@ export default function TextToSpeech() {
         >
           <Stack spacing={0.5} sx={{ flex: 1 }}>
             <Typography variant="body2" color="text.secondary">
-              Speed: {rate.toFixed(1)}x
+              {t(K + "speed", { rate: rate.toFixed(1) })}
             </Typography>
             <Slider
               value={rate}
@@ -246,7 +249,7 @@ export default function TextToSpeech() {
           </Stack>
           <Stack spacing={0.5} sx={{ flex: 1 }}>
             <Typography variant="body2" color="text.secondary">
-              Pitch: {pitch.toFixed(1)}
+              {t(K + "pitch", { pitch: pitch.toFixed(1) })}
             </Typography>
             <Slider
               value={pitch}
@@ -259,7 +262,7 @@ export default function TextToSpeech() {
           </Stack>
           <Stack spacing={0.5} sx={{ flex: 1 }}>
             <Typography variant="body2" color="text.secondary">
-              Volume: {Math.round(volume * 100)}%
+              {t(K + "volume", { volume: Math.round(volume * 100) })}
             </Typography>
             <Slider
               value={volume}
@@ -274,19 +277,19 @@ export default function TextToSpeech() {
 
         <FlexWrapRow>
           {!speaking && (
-            <ActionButton onClick={handleSpeak}>Speak</ActionButton>
+            <ActionButton onClick={handleSpeak}>{t(K + "speak")}</ActionButton>
           )}
           {speaking && !paused && (
-            <TransparentButton label="Pause" onClick={handlePause} />
+            <TransparentButton label={t(K + "pause")} onClick={handlePause} />
           )}
           {speaking && paused && (
-            <ActionButton onClick={handleResume}>Resume</ActionButton>
+            <ActionButton onClick={handleResume}>{t(K + "resume")}</ActionButton>
           )}
           {speaking && (
-            <TransparentButton label="Stop" onClick={handleStop} />
+            <TransparentButton label={t(K + "stop")} onClick={handleStop} />
           )}
-          <TransparentButton label="Load Sample" onClick={handleSample} />
-          <TransparentButton label="Clear" onClick={handleClear} />
+          <TransparentButton label={t(K + "loadSample")} onClick={handleSample} />
+          <TransparentButton label={t(K + "clear")} onClick={handleClear} />
         </FlexWrapRow>
       </Stack>
     </PageContainer>

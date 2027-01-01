@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -15,14 +17,20 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import FileDropZone from "../components/inputs/FileDropZone";
 import { apiFetch } from "../utils/api";
 
+const K = "tools.videoToAudio.";
+
 const ACCEPT_TYPES =
   "video/*,.mp4,.mov,.mkv,.webm,.avi,.m4v,.mpg,.mpeg,.3gp,.wmv,.flv,.ogv";
 
 type OutputFormat = "mp3" | "wav";
 
 const formatLabel: Record<OutputFormat, string> = {
-  mp3: "MP3 (small, compatible)",
-  wav: "WAV (lossless, larger)",
+  get mp3() {
+      return i18n.t(K + "fmtMp3");
+    },
+  get wav() {
+      return i18n.t(K + "fmtWav");
+    },
 };
 
 function formatBytes(bytes: number) {
@@ -32,6 +40,7 @@ function formatBytes(bytes: number) {
 }
 
 export default function VideoToAudio() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState<OutputFormat>("mp3");
   const [loading, setLoading] = useState(false);
@@ -80,7 +89,7 @@ export default function VideoToAudio() {
       });
 
       if (!initResponse.ok) {
-        let msg = `Server error (${initResponse.status})`;
+        let msg = t(K + "errServer", { status: initResponse.status });
         try {
           const data = await initResponse.json();
           msg = data?.error || msg;
@@ -94,7 +103,7 @@ export default function VideoToAudio() {
       const uploadUrl = initPayload?.uploadUrl as string;
       const objectKey = initPayload?.objectKey as string;
       if (!uploadUrl || !objectKey) {
-        throw new Error("Upload initialization failed. Please try again.");
+        throw new Error(t(K + "errInit"));
       }
 
       const uploadResponse = await fetch(uploadUrl, {
@@ -106,7 +115,7 @@ export default function VideoToAudio() {
       });
 
       if (!uploadResponse.ok) {
-        throw new Error(`Upload failed (${uploadResponse.status}).`);
+        throw new Error(t(K + "errUpload", { status: uploadResponse.status }));
       }
 
       const convertResponse = await apiFetch("/api/video-convert/from-r2/", {
@@ -116,7 +125,7 @@ export default function VideoToAudio() {
       });
 
       if (!convertResponse.ok) {
-        let msg = `Server error (${convertResponse.status})`;
+        let msg = t(K + "errServer", { status: convertResponse.status });
         try {
           const data = await convertResponse.json();
           msg = data?.error || msg;
@@ -128,7 +137,7 @@ export default function VideoToAudio() {
 
       const payload = await convertResponse.json();
       if (!payload?.downloadUrl) {
-        throw new Error("Conversion succeeded but no download URL was returned.");
+        throw new Error(t(K + "errNoUrl"));
       }
 
       setDownloadUrl(payload.downloadUrl as string);
@@ -138,9 +147,9 @@ export default function VideoToAudio() {
       );
       const sizeLabel =
         typeof payload.size === "number" ? ` - ${formatBytes(payload.size)}` : "";
-      setSuccess(`Converted successfully${sizeLabel}`);
+      setSuccess(t(K + "done", { size: sizeLabel }));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Conversion failed.");
+      setError(err instanceof Error ? err.message : t(K + "errConvert"));
     } finally {
       setLoading(false);
     }
@@ -171,7 +180,7 @@ export default function VideoToAudio() {
             onClear={clearSelection}
             clearDisabled={loading || !file}
             fileType="video"
-            label={file ? file.name : "Drag & drop a video here, or tap to browse"}
+            label={file ? file.name : t(K + "drop")}
           />
           {file && (
             <Typography
@@ -185,10 +194,10 @@ export default function VideoToAudio() {
         </Box>
 
         <FormControl size="small" sx={{ maxWidth: 260 }}>
-          <InputLabel id="video-output-format">Output Format</InputLabel>
+          <InputLabel id="video-output-format">{t(K + "outputFormat")}</InputLabel>
           <Select
             labelId="video-output-format"
-            label="Output Format"
+            label={t(K + "outputFormat")}
             value={outputFormat}
             onChange={(event) =>
               setOutputFormat(event.target.value as OutputFormat)
@@ -204,7 +213,7 @@ export default function VideoToAudio() {
           disabled={!file || loading}
           startIcon={<AudiotrackIcon />}
         >
-          {loading ? "Extracting…" : "Extract Audio"}
+          {loading ? t(K + "extracting") : t(K + "extract")}
         </ActionButton>
 
         {loading && (
@@ -215,7 +224,7 @@ export default function VideoToAudio() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Converting with FFmpeg - this may take a few seconds.
+              {t(K + "running")}
             </Typography>
           </Box>
         )}
@@ -226,7 +235,7 @@ export default function VideoToAudio() {
             startIcon={<DownloadIcon />}
             variant="outlined"
           >
-            Download {resultName || "audio"}
+            {t(K + "download", { name: resultName || "audio" })}
           </ActionButton>
         )}
       </Stack>

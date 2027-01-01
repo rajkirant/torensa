@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 import Box from "@mui/material/Box";
@@ -25,6 +27,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import useToolStatus from "../hooks/useToolStatus";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.easyShare.";
 
 const CODE_LENGTH = 4;
 const MAX_TEXT_LENGTH = 20000;
@@ -358,6 +362,7 @@ const ReceivedFileCard: React.FC<ReceivedFileCardProps> = ({
 // ── Main Component ──────────────────────────────────────────────────────────
 
 const TextShareContent: React.FC = () => {
+  const { t } = useTranslation();
   const [mode, setMode] = useState<"" | "send" | "receive">("");
   const [code, setCode] = useState("");
   const [text, setText] = useState("");
@@ -379,7 +384,7 @@ const TextShareContent: React.FC = () => {
     useToolStatus();
 
   const remainingChars = useMemo(
-    () => `${text.length}/${MAX_TEXT_LENGTH} characters`,
+    () => i18n.t(K + "chars", { n: text.length, max: MAX_TEXT_LENGTH }),
     [text.length],
   );
 
@@ -427,7 +432,7 @@ const TextShareContent: React.FC = () => {
             setError(
               data && typeof data === "object" && "error" in data
                 ? String((data as { error?: unknown }).error || "")
-                : "Selected files exceed the configured limit.",
+                : t(K + "errLimit"),
             );
             return;
           }
@@ -435,9 +440,9 @@ const TextShareContent: React.FC = () => {
             data && typeof data === "object" && "error" in data
               ? String(
                   (data as { error?: unknown }).error ||
-                    "Unable to prepare the upload.",
+                    t(K + "errPrepare"),
                 )
-              : "Unable to prepare the upload.",
+              : t(K + "errPrepare"),
           );
           return;
         }
@@ -449,7 +454,7 @@ const TextShareContent: React.FC = () => {
           : [];
 
         if (uploadTargets.length !== files.length) {
-          setError("Upload session is incomplete. Try again.");
+          setError(t(K + "errSession"));
           return;
         }
 
@@ -470,7 +475,7 @@ const TextShareContent: React.FC = () => {
                 method: "DELETE",
               }).catch(() => {});
             }
-            setError(`Upload failed for ${file.name}.`);
+            setError(t(K + "errUpload", { name: file.name }));
             return;
           }
         }
@@ -497,8 +502,8 @@ const TextShareContent: React.FC = () => {
         if (res.status === 413) {
           setError(
             hasFiles
-              ? "Upload rejected by the configured File Share size limit."
-              : "Upload rejected by the deployed API gateway/server. The infrastructure limit is lower than the app limit for this endpoint.",
+              ? t(K + "errRejected")
+              : t(K + "errRejectedServer"),
           );
           return;
         }
@@ -506,9 +511,9 @@ const TextShareContent: React.FC = () => {
           data && typeof data === "object" && "error" in data
             ? String(
                 (data as { error?: unknown }).error ||
-                  "Unable to generate a code.",
+                  t(K + "errCode"),
               )
-            : "Unable to generate a code.",
+            : t(K + "errCode"),
         );
         return;
       }
@@ -540,11 +545,11 @@ const TextShareContent: React.FC = () => {
       );
       setSuccess(
         hasFiles
-          ? "Code generated after uploading to Cloudflare. Share it with the other device."
-          : "Code generated. Share it with the other device.",
+          ? t(K + "codeCloud")
+          : t(K + "code"),
       );
     } catch {
-      setError("Unable to reach the server. Try again.");
+      setError(t(K + "errServer"));
     } finally {
       setIsSharing(false);
     }
@@ -554,7 +559,7 @@ const TextShareContent: React.FC = () => {
 
   const fetchText = async (value: string) => {
     if (value.length !== CODE_LENGTH) {
-      setError("Enter a 4-digit code.");
+      setError(t(K + "errDigits"));
       return;
     }
     setIsFetching(true);
@@ -565,7 +570,7 @@ const TextShareContent: React.FC = () => {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        setError(data?.error || "Code not found or expired.");
+        setError(data?.error || t(K + "errNotFound"));
         return;
       }
       skipShareRef.current = true;
@@ -574,9 +579,9 @@ const TextShareContent: React.FC = () => {
       setReceivedFileInfo(normalizeFileInfo(data.file));
       setSelectedFiles([]);
       setFileShared(Boolean(data.file));
-      setSuccess("Text loaded from the shared code.");
+      setSuccess(t(K + "textLoaded"));
     } catch {
-      setError("Unable to reach the server. Try again.");
+      setError(t(K + "errServer"));
     } finally {
       setIsFetching(false);
     }
@@ -595,7 +600,7 @@ const TextShareContent: React.FC = () => {
       setReceivedFileInfo(normalizeFileInfo(data.file));
       setSelectedFiles([]);
       setFileShared(Boolean(data.file));
-      setSuccess("Loaded the latest shared text for this network.");
+      setSuccess(t(K + "latestLoaded"));
     } catch {
       // Silent fail
     } finally {
@@ -614,7 +619,7 @@ const TextShareContent: React.FC = () => {
       );
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        setError(data?.error || "Unable to download file.");
+        setError(data?.error || t(K + "errDownload"));
         return;
       }
 
@@ -622,19 +627,19 @@ const TextShareContent: React.FC = () => {
       if (contentType.includes("application/json")) {
         const data = await res.json().catch(() => null);
         if (!isDownloadTarget(data)) {
-          setError("Unable to prepare file download.");
+          setError(t(K + "errDownloadPrep"));
           return;
         }
         triggerDirectDownload(data.downloadUrl);
-        setSuccess("Download started from Cloudflare.");
+        setSuccess(t(K + "downloadStarted"));
         return;
       }
 
       const blob = await res.blob();
       downloadBlob(blob, fileName);
-      setSuccess("File downloaded.");
+      setSuccess(t(K + "downloaded"));
     } catch {
-      setError("Unable to reach the server. Try again.");
+      setError(t(K + "errServer"));
     } finally {
       setIsFetching(false);
     }
@@ -688,7 +693,7 @@ const TextShareContent: React.FC = () => {
   const addFiles = (incoming: File[]) => {
     const oversized = incoming.filter((f) => f.size > MAX_FILE_SIZE);
     if (oversized.length) {
-      setError(`${oversized[0].name} exceeds the 1 GB per-file limit.`);
+      setError(t(K + "errOversized", { name: oversized[0].name }));
       return;
     }
     setSelectedFiles((prev) => {
@@ -769,18 +774,18 @@ const TextShareContent: React.FC = () => {
       >
         <FormControl fullWidth>
           <InputLabel id="file-share-mode-label" shrink>
-            Mode
+            {t(K + "mode")}
           </InputLabel>
           <Select
             labelId="file-share-mode-label"
             value={mode}
-            label="Mode"
+            label={t(K + "mode")}
             renderValue={(selected) =>
               selected === ""
-                ? "Select mode"
+                ? t(K + "selectMode")
                 : selected === "send"
-                  ? "Send a file/text"
-                  : "Receive a file/text"
+                  ? t(K + "modeSend")
+                  : t(K + "modeReceive")
             }
             onChange={(e) => {
               const next = e.target.value as "" | "send" | "receive";
@@ -808,10 +813,10 @@ const TextShareContent: React.FC = () => {
             displayEmpty
           >
             <MenuItem value="" disabled>
-              Select mode
+              {t(K + "selectMode")}
             </MenuItem>
-            <MenuItem value="send">Send a file/text</MenuItem>
-            <MenuItem value="receive">Receive a file/text</MenuItem>
+            <MenuItem value="send">{t(K + "modeSend")}</MenuItem>
+            <MenuItem value="receive">{t(K + "modeReceive")}</MenuItem>
           </Select>
         </FormControl>
 
@@ -830,8 +835,8 @@ const TextShareContent: React.FC = () => {
                 sx={{ fontWeight: 600, flex: "1 1 260px" }}
               >
                 {isFetching
-                  ? "Checking for recent shares on this network..."
-                  : "Enter a 4-digit code to load content from sender device."}
+                  ? t(K + "checking")
+                  : t(K + "receiveHint")}
                 <Box
                   component="span"
                   sx={{
@@ -850,7 +855,7 @@ const TextShareContent: React.FC = () => {
               </Typography>
               <Box sx={{ width: 120 }}>
                 <TextField
-                  aria-label="Access Code"
+                  aria-label={t(K + "accessCode")}
                   value={code}
                   onChange={(e) => handleCodeChange(e.target.value)}
                   inputProps={{
@@ -866,7 +871,7 @@ const TextShareContent: React.FC = () => {
                     endAdornment: (
                       <InputAdornment position="end">
                         <IconButton
-                          aria-label="Load latest shared content"
+                          aria-label={t(K + "loadLatest")}
                           onClick={() => void fetchLatestByIp()}
                           disabled={isFetching}
                           edge="end"
@@ -895,8 +900,8 @@ const TextShareContent: React.FC = () => {
               fileType="file"
               label={
                 selectedFiles.length >= MAX_FILES
-                  ? `Limit reached (${MAX_FILES} files) - remove a file to add more`
-                  : "Drag & drop up to 5 files here, or tap to browse. Each file can be up to 1 GB and uploads directly to Cloudflare."
+                  ? t(K + "limitReached", { max: MAX_FILES })
+                  : t(K + "drop")
               }
             />
 
@@ -928,14 +933,14 @@ const TextShareContent: React.FC = () => {
               </Box>
             )}
             <TextField
-              label="Text to share (optional)"
+              label={t(K + "text")}
               value={text}
               onChange={(e) => {
                 const next = e.target.value.slice(0, MAX_TEXT_LENGTH);
                 setText(next);
                 setInfo("");
               }}
-              placeholder="Paste or type text here to generate a code."
+              placeholder={t(K + "textPh")}
               multiline
               minRows={2}
               fullWidth
@@ -956,12 +961,11 @@ const TextShareContent: React.FC = () => {
                 alignItems="center"
               >
                 <Typography variant="caption" color="text.secondary">
-                  {receivedFileInfo.length} shared file
-                  {receivedFileInfo.length > 1 ? "s" : ""} — tap to download
+                  {t(K + "received", { count: receivedFileInfo.length })}
                 </Typography>
                 <IconButton
                   size="small"
-                  aria-label="Clear received files"
+                  aria-label={t(K + "clearReceived")}
                   onClick={() => setReceivedFileInfo(null)}
                 >
                   <CloseIcon sx={{ fontSize: 16 }} />
@@ -996,13 +1000,13 @@ const TextShareContent: React.FC = () => {
 
         {mode === "receive" && text.trim().length > 0 && (
           <TextField
-            label="Shared text"
+            label={t(K + "sharedText")}
             value={text}
             InputProps={{ readOnly: true }}
             multiline
             minRows={2}
             fullWidth
-            helperText={`${text.length}/${MAX_TEXT_LENGTH} characters`}
+            helperText={t(K + "chars", { n: text.length, max: MAX_TEXT_LENGTH })}
           />
         )}
 
@@ -1019,14 +1023,14 @@ const TextShareContent: React.FC = () => {
               {isSharing ? (
                 <Stack direction="row" spacing={1} alignItems="center">
                   <CircularProgress size={16} thickness={5} />
-                  <span>Generating...</span>
+                  <span>{t(K + "generating")}</span>
                 </Stack>
               ) : (
-                "Generate Code"
+                t(K + "generate")
               )}
             </Button>
             <Button variant="text" onClick={handleClearAll}>
-              Clear
+              {t(K + "clear")}
             </Button>
             {!isSharing && code.length === CODE_LENGTH && (
               <Stack
@@ -1040,7 +1044,7 @@ const TextShareContent: React.FC = () => {
                   color="error.main"
                   sx={{ whiteSpace: "nowrap", fontWeight: 700 }}
                 >
-                  On the receiver side, use this code to get the file/text{" "}
+                  {t(K + "codeHint")}{" "}
                   <Box
                     component="span"
                     sx={{
@@ -1059,7 +1063,7 @@ const TextShareContent: React.FC = () => {
                 </Typography>
                 <Box sx={{ width: 100 }}>
                   <TextField
-                    label="Access Code"
+                    label={t(K + "accessCode")}
                     value={code}
                     inputProps={{ readOnly: true }}
                     InputProps={{
@@ -1073,9 +1077,7 @@ const TextShareContent: React.FC = () => {
               </Stack>
             )}
             <Typography variant="caption" color="text.secondary">
-              Share text plus up to {MAX_FILES} files, with a{" "}
-              {MAX_FILE_SIZE / 1_073_741_824} GB limit per file. Codes expire
-              after about 1 hour.
+              {t(K + "limits", { files: MAX_FILES, size: MAX_FILE_SIZE / 1_073_741_824 })}
             </Typography>
           </Stack>
         )}
@@ -1083,7 +1085,7 @@ const TextShareContent: React.FC = () => {
         {/* Expiry */}
         {mode === "send" && expiresAt && (
           <Typography variant="caption" color="text.secondary">
-            Code expires around {new Date(expiresAt).toLocaleTimeString()}.
+            {t(K + "expires", { time: new Date(expiresAt).toLocaleTimeString() })}
           </Typography>
         )}
       </Stack>

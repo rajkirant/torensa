@@ -543,7 +543,7 @@ function homeMain(lang) {
     t(lang, "nav.allCategories"),
     ...categories
       .filter((category) => usedCategories.has(category.id))
-      .map((category) => category.label),
+      .map((category) => t(lang, `categories.${category.id}`)),
   ];
   const chips = chipLabels
     .map(
@@ -580,7 +580,7 @@ function homeMain(lang) {
     .map((category) => {
       const inCategory = tools.filter((card) => card.categoryId === category.id);
       if (inCategory.length === 0) return "";
-      return `<section><h2>${escapeHtml(category.label)}</h2>${toolList(lang, inCategory, true)}</section>`;
+      return `<section><h2>${escapeHtml(t(lang, `categories.${category.id}`))}</h2>${toolList(lang, inCategory, true)}</section>`;
     })
     .join("");
   const uncategorised = tools.filter(

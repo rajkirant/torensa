@@ -538,7 +538,7 @@ export default function ToolChatWidget() {
         <Box
           component="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Open tool assistant"
+          aria-label={t("chat.open")}
           sx={{
             position: "fixed",
             right: 20,

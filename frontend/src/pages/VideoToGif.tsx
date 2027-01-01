@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
 
@@ -17,6 +18,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.videoToGif.";
 
 const MAX_SECONDS = 15;
 
@@ -38,6 +41,7 @@ function fmt(t: number) {
 }
 
 export default function VideoToGif() {
+  const { t } = useTranslation();
   const [url, setUrl] = useState("");
   const [name, setName] = useState("clip");
   const [duration, setDuration] = useState(0);
@@ -79,7 +83,7 @@ export default function VideoToGif() {
     const [start, end] = range;
     const len = end - start;
     if (len <= 0) {
-      setError("Choose a start and end time.");
+      setError(t(K + "errRange"));
       return;
     }
     setBusy(true);
@@ -111,9 +115,9 @@ export default function VideoToGif() {
       enc.finish();
       const blob = new Blob([enc.bytes() as BlobPart], { type: "image/gif" });
       setGif(blob);
-      setSuccess(`GIF ready: ${w} x ${h}, ${frames} frames, ${(blob.size / 1024 / 1024).toFixed(1)} MB.`);
+      setSuccess(t(K + "ready", { w, h, frames, size: (blob.size / 1024 / 1024).toFixed(1) }));
     } catch (e) {
-      setError(`Could not make the GIF. ${e instanceof Error ? e.message : ""}`);
+      setError(t(K + "errGif", { message: e instanceof Error ? e.message : "" }));
     } finally {
       setBusy(false);
     }
@@ -129,22 +133,22 @@ export default function VideoToGif() {
   return (
     <PageContainer maxWidth={820}>
       <Stack spacing={2.5}>
-        <FileDropZone accept="video/*" fileType="video" disabled={busy} onFilesSelected={onFiles} onClear={() => { setUrl(""); setGif(null); }} clearDisabled={!url || busy} label="Drop a video (MP4, MOV, WEBM) or click to choose" />
+        <FileDropZone accept="video/*" fileType="video" disabled={busy} onFilesSelected={onFiles} onClear={() => { setUrl(""); setGif(null); }} clearDisabled={!url || busy} label={t(K + "drop")} />
         {url && (
           <>
             <Box component="video" ref={videoRef} src={url} controls muted playsInline onLoadedMetadata={onLoaded} sx={{ width: "100%", maxHeight: 420, borderRadius: 1, bgcolor: "#000" }} />
             <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-              <Typography variant="subtitle2">Clip: {fmt(range[0])} to {fmt(range[1])} ({(range[1] - range[0]).toFixed(1)} s, max {MAX_SECONDS} s)</Typography>
+              <Typography variant="subtitle2">{t(K + "clip", { from: fmt(range[0]), to: fmt(range[1]), len: (range[1] - range[0]).toFixed(1), max: MAX_SECONDS })}</Typography>
               <Slider value={range} min={0} max={duration || 1} step={0.1} onChange={setRangeSafe} disabled={busy || !duration} valueLabelDisplay="auto" valueLabelFormat={fmt} />
               <Stack direction={{ xs: "column", sm: "row" }} spacing={3}>
                 <Box>
-                  <Typography variant="subtitle2" sx={{ mb: 1 }}>Frames per second</Typography>
+                  <Typography variant="subtitle2" sx={{ mb: 1 }}>{t(K + "fps")}</Typography>
                   <ToggleButtonGroup exclusive size="small" value={fps} onChange={(_, v) => v && setFps(v)} disabled={busy}>
                     {[5, 10, 15].map((n) => <ToggleButton key={n} value={n}>{n}</ToggleButton>)}
                   </ToggleButtonGroup>
                 </Box>
                 <Box>
-                  <Typography variant="subtitle2" sx={{ mb: 1 }}>Width</Typography>
+                  <Typography variant="subtitle2" sx={{ mb: 1 }}>{t(K + "width")}</Typography>
                   <ToggleButtonGroup exclusive size="small" value={width} onChange={(_, v) => v && setWidth(v)} disabled={busy}>
                     {[320, 480, 640].map((n) => <ToggleButton key={n} value={n}>{n}px</ToggleButton>)}
                   </ToggleButtonGroup>
@@ -152,16 +156,16 @@ export default function VideoToGif() {
               </Stack>
             </Paper>
             <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
-              <ActionButton onClick={make} disabled={busy || !duration} loading={busy} startIcon={<GifBoxIcon />}>Make GIF</ActionButton>
-              {gif && <ActionButton onClick={() => downloadBlob(gif, `${name}.gif`)} startIcon={<DownloadIcon />}>Download GIF</ActionButton>}
+              <ActionButton onClick={make} disabled={busy || !duration} loading={busy} startIcon={<GifBoxIcon />}>{t(K + "make")}</ActionButton>
+              {gif && <ActionButton onClick={() => downloadBlob(gif, `${name}.gif`)} startIcon={<DownloadIcon />}>{t(K + "download")}</ActionButton>}
             </Stack>
             {busy && <LinearProgress variant="determinate" value={progress * 100} />}
-            {gifUrl && <Box component="img" src={gifUrl} alt="GIF preview" sx={{ maxWidth: "100%", borderRadius: 1, alignSelf: "flex-start" }} />}
+            {gifUrl && <Box component="img" src={gifUrl} alt={t(K + "alt")} sx={{ maxWidth: "100%", borderRadius: 1, alignSelf: "flex-start" }} />}
           </>
         )}
         <ToolStatusAlerts error={error} success={success} />
         <Typography variant="body2" color="text.secondary">
-          The GIF is made in your browser. Your video is never uploaded. Shorter clips and smaller widths give smaller files.
+          {t(K + "privacy")}
         </Typography>
       </Stack>
     </PageContainer>

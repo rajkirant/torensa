@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
+import { countryName } from "../utils/localizedNames";
 import { useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -10,6 +13,8 @@ import Link from "@mui/material/Link";
 import Chip from "@mui/material/Chip";
 import PageContainer from "../components/PageContainer";
 import rules from "../data/transitRules.json";
+
+const K = "tools.transitVisaChecker.";
 
 type Source = { label: string; url: string };
 type Hub = {
@@ -40,7 +45,15 @@ type Result = { status: Status; headline: string; details: string[]; exemptions?
 
 const COUNTRIES = rules.countries as unknown as Country[];
 const HUBS = rules.hubs as unknown as Hub[];
-const nameOf = (code: string) => COUNTRIES.find((c) => c.code === code)?.name ?? code;
+const nameOf = (code: string) =>
+  countryName(code, COUNTRIES.find((c) => c.code === code)?.name ?? code);
+
+/** Hub label with its country name in the page's language. */
+const hubLabel = (label: string) => {
+  const [country, ...rest] = label.split(" (");
+  const code = COUNTRIES.find((c) => c.name === country)?.code;
+  return code ? [countryName(code, country), ...rest].join(" (") : label;
+};
 
 const SEVERITY: Record<Status, "success" | "info" | "warning" | "error"> = {
   free: "success",
@@ -56,88 +69,88 @@ function evaluate(hub: Hub, nat: string): Result {
       return needs
         ? {
             status: "visa",
-            headline: `With a ${nameOf(nat)} passport you need a ${hub.visaName} to change planes here, even without leaving the airport.`,
+            headline: i18n.t(K + "needVisa", { nat: nameOf(nat), visa: hub.visaName }),
             details: [...(hub.conditions ?? []), hub.landside ?? ""].filter(Boolean),
             exemptions: hub.exemptions,
           }
         : {
             status: "free",
-            headline: `No transit visa needed if you stay airside (in the international transit area).`,
+            headline: i18n.t(K + "airside"),
             details: [...(hub.conditions ?? []), hub.landside ?? ""].filter(Boolean),
           };
     }
     case "usa": {
-      if (nat === "US") return { status: "free", headline: "US citizens don't need anything to connect in the US.", details: [] };
+      if (nat === "US") return { status: "free", headline: i18n.t(K + "usCitizen"), details: [] };
       if (hub.visaFree?.includes(nat))
-        return { status: "free", headline: `With a ${nameOf(nat)} passport you generally don't need a visa to connect in the US.`, details: hub.conditions ?? [] };
+        return { status: "free", headline: i18n.t(K + "usFree", { nat: nameOf(nat) }), details: hub.conditions ?? [] };
       if (hub.vwp?.includes(nat))
         return {
           status: "authorisation",
-          headline: "You need an approved ESTA (Visa Waiver Program), even just to change planes.",
-          details: ["Apply on the official ESTA website and answer Yes to the question about transit.", ...(hub.conditions ?? [])],
+          headline: i18n.t(K + "esta"),
+          details: [i18n.t(K + "estaHow"), ...(hub.conditions ?? [])],
         };
       return {
         status: "visa",
-        headline: "You need a US visa to change planes in the US: a C-1 transit visa, or a valid B-1/B-2 visitor visa.",
+        headline: i18n.t(K + "usVisa"),
         details: hub.conditions ?? [],
       };
     }
     case "canada": {
-      if (nat === "CA") return { status: "free", headline: "Canadian citizens don't need anything to connect in Canada.", details: [] };
+      if (nat === "CA") return { status: "free", headline: i18n.t(K + "caCitizen"), details: [] };
       if (nat === "US")
-        return { status: "free", headline: "US citizens can transit Canada without a visa or eTA.", details: ["US permanent residents need an eTA when flying."] };
+        return { status: "free", headline: i18n.t(K + "caUs"), details: [i18n.t(K + "caUsPr")] };
       if (hub.eta?.includes(nat))
-        return { status: "authorisation", headline: "You need an eTA (electronic travel authorisation) to connect in Canada.", details: hub.conditions ?? [] };
+        return { status: "authorisation", headline: i18n.t(K + "caEta"), details: hub.conditions ?? [] };
       const details: string[] = [];
       let status: Status = "visa";
       if (hub.etaConditional?.includes(nat)) {
         status = "conditional";
         details.push(
-          "You may be able to use an eTA instead of a visa if you've held a Canadian visa in the last 10 years or now hold a valid US non-immigrant visa, and you're flying.",
+          i18n.t(K + "caEtaMaybe"),
         );
       }
       if (hub.twov?.includes(nat)) {
         status = "conditional";
         details.push(
-          "You may transit without a visa under the Transit Without Visa or China Transit Program if you're flying to or from the US, hold a valid US visa, and connect at an approved airport on an approved airline. Your airline checks this before boarding.",
+          i18n.t(K + "caTwov"),
         );
       }
       return {
         status,
         headline:
           status === "visa"
-            ? "You need a Canadian transit visa to change planes in Canada (free, for 48 hours or less)."
-            : "You normally need a Canadian transit visa, but you might qualify for an exception.",
+            ? i18n.t(K + "caVisa")
+            : i18n.t(K + "caVisaMaybe"),
         details: [...details, ...(hub.conditions ?? [])],
       };
     }
     case "australia": {
-      if (nat === "AU") return { status: "free", headline: "Australian citizens don't need anything to connect in Australia.", details: [] };
+      if (nat === "AU") return { status: "free", headline: i18n.t(K + "auCitizen"), details: [] };
       if (hub.twov?.includes(nat))
         return {
           status: "conditional",
-          headline: "No visa needed if your onward flight leaves within 8 hours and you stay in the transit lounge.",
-          details: [...(hub.conditions ?? []), "For longer layovers, or if you must clear immigration, you need a transit visa (subclass 771) or another visa."],
+          headline: i18n.t(K + "auFree"),
+          details: [...(hub.conditions ?? []), i18n.t(K + "auLonger")],
         };
       return {
         status: "visa",
-        headline: "You need an Australian transit visa (subclass 771) or another Australian visa, even to change planes.",
+        headline: i18n.t(K + "auVisa"),
         details: hub.conditions ?? [],
       };
     }
     case "newzealand": {
-      if (nat === "NZ") return { status: "free", headline: "New Zealand citizens don't need anything to connect in Auckland.", details: [] };
+      if (nat === "NZ") return { status: "free", headline: i18n.t(K + "nzCitizen"), details: [] };
       if (nat === "AU")
-        return { status: "free", headline: "Australian citizens don't need a visa or NZeTA to transit New Zealand.", details: hub.conditions ?? [] };
+        return { status: "free", headline: i18n.t(K + "nzAu"), details: hub.conditions ?? [] };
       if (hub.visaWaiver?.includes(nat) || hub.transitWaiver?.includes(nat))
         return {
           status: "authorisation",
-          headline: "No transit visa needed, but you must get an NZeTA before you fly.",
+          headline: i18n.t(K + "nzEta"),
           details: hub.conditions ?? [],
         };
       return {
         status: "visa",
-        headline: "You need a New Zealand transit visa to change planes in Auckland.",
+        headline: i18n.t(K + "nzVisa"),
         details: hub.conditions ?? [],
       };
     }
@@ -146,15 +159,16 @@ function evaluate(hub: Hub, nat: string): Result {
       if (hub.exceptions?.codes.includes(nat))
         return {
           status: "conditional",
-          headline: hub.headline ?? "Usually no visa if you stay in the transit area.",
+          headline: hub.headline ?? i18n.t(K + "openUsually"),
           details: [hub.exceptions.text, ...(hub.conditions ?? [])],
         };
-      return { status: "free", headline: hub.headline ?? "No visa needed if you stay in the transit area.", details: hub.conditions ?? [] };
+      return { status: "free", headline: hub.headline ?? i18n.t(K + "openFree"), details: hub.conditions ?? [] };
     }
   }
 }
 
 export default function TransitVisaChecker() {
+  const { t } = useTranslation();
   const [nationality, setNationality] = useState<Country | null>(null);
   const [hub, setHub] = useState<Hub | null>(null);
 
@@ -168,34 +182,33 @@ export default function TransitVisaChecker() {
             options={COUNTRIES}
             value={nationality}
             onChange={(_, v) => setNationality(v)}
-            getOptionLabel={(o) => o.name}
+            getOptionLabel={(o) => countryName(o.code, o.name)}
             isOptionEqualToValue={(a, b) => a.code === b.code}
-            renderInput={(params) => <TextField {...params} label="Your passport (nationality)" />}
+            renderInput={(params) => <TextField {...params} label={t(K + "passport")} />}
           />
           <Autocomplete
             options={HUBS}
             value={hub}
             onChange={(_, v) => setHub(v)}
-            getOptionLabel={(o) => o.label}
+            getOptionLabel={(o) => hubLabel(o.label)}
             isOptionEqualToValue={(a, b) => a.id === b.id}
             renderOption={(props, o) => (
               <li {...props} key={o.id}>
                 <Box>
-                  <Typography>{o.label}</Typography>
+                  <Typography>{hubLabel(o.label)}</Typography>
                   <Typography variant="caption" color="text.secondary">
                     {o.airports}
                   </Typography>
                 </Box>
               </li>
             )}
-            renderInput={(params) => <TextField {...params} label="Where you change planes" />}
+            renderInput={(params) => <TextField {...params} label={t(K + "hub")} />}
           />
         </Box>
 
         {!result && (
           <Typography variant="body2" color="text.secondary">
-            Pick your passport and the country where you connect to see whether you need a transit visa. This covers
-            connecting between international flights at the same airport, without leaving it.
+            {t(K + "intro")}
           </Typography>
         )}
 
@@ -208,7 +221,7 @@ export default function TransitVisaChecker() {
 
               {result.exemptions && result.exemptions.length > 0 && (
                 <Box>
-                  <Typography fontWeight={600}>You don't need it if you hold:</Typography>
+                  <Typography fontWeight={600}>{t(K + "exempt")}</Typography>
                   <Box component="ul" sx={{ mt: 0.5, mb: 0, pl: 3 }}>
                     {result.exemptions.map((e) => (
                       <li key={e}>
@@ -221,7 +234,7 @@ export default function TransitVisaChecker() {
 
               {result.details.length > 0 && (
                 <Box>
-                  <Typography fontWeight={600}>Good to know</Typography>
+                  <Typography fontWeight={600}>{t(K + "goodToKnow")}</Typography>
                   <Box component="ul" sx={{ mt: 0.5, mb: 0, pl: 3 }}>
                     {result.details.map((d) => (
                       <li key={d}>
@@ -233,7 +246,7 @@ export default function TransitVisaChecker() {
               )}
 
               <Box>
-                <Typography fontWeight={600}>Official sources</Typography>
+                <Typography fontWeight={600}>{t(K + "sources")}</Typography>
                 <Box component="ul" sx={{ mt: 0.5, mb: 0, pl: 3 }}>
                   {hub.sources.map((s) => (
                     <li key={s.url}>
@@ -246,19 +259,18 @@ export default function TransitVisaChecker() {
               </Box>
 
               <Box sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}>
-                <Chip size="small" label={`Rules last checked ${hub.checked}`} />
+                <Chip size="small" label={t(K + "checked", { date: hub.checked })} />
               </Box>
             </Stack>
           </Paper>
         )}
 
         <Alert severity="info" variant="outlined">
-          Rules change often and depend on your full itinerary. Separate tickets, changing airports or terminals, and
-          collecting bags usually mean entering the country. Always confirm with your airline or the{" "}
+          {t(K + "disclaimer")}{" "}
           <Link href="https://www.iata.org/en/publications/timatic/" target="_blank" rel="noopener noreferrer">
-            IATA Travel Centre
+            {t(K + "iata")}
           </Link>{" "}
-          before you fly.
+          {t(K + "beforeFly")}
         </Alert>
       </Stack>
     </PageContainer>

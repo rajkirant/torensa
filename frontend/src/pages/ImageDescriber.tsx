@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -15,15 +17,17 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import FileDropZone from "../components/inputs/FileDropZone";
 import { apiFetch } from "../utils/api";
 
+const K = "tools.imageDescriber.";
+
 const MAX_SIDE = 1024;
 
 type Mode = "short" | "normal" | "long" | "question";
 
-const QUICK_QUESTIONS = [
-  "What text is written in this image?",
-  "Write alt text for this image in one sentence.",
-  "How many people are in this picture?",
-  "What objects can you see?",
+const quickQuestions = () => [
+  i18n.t(K + "q1"),
+  i18n.t(K + "q2"),
+  i18n.t(K + "q3"),
+  i18n.t(K + "q4"),
 ];
 
 // Shrink the photo in the browser so uploads stay small and fast.
@@ -43,6 +47,7 @@ async function toDataUri(file: File): Promise<string> {
 }
 
 export default function ImageDescriber() {
+  const { t } = useTranslation();
   const [image, setImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
   const [mode, setMode] = useState<Mode>("normal");
@@ -60,7 +65,7 @@ export default function ImageDescriber() {
       setImage(await toDataUri(files[0]));
       setFileName(files[0].name);
     } catch {
-      setError("This image couldn't be opened. Try a JPG, PNG or WebP file.");
+      setError(t(K + "errOpen"));
     }
   };
 
@@ -69,7 +74,7 @@ export default function ImageDescriber() {
     const q = (askQuestion ?? question).trim();
     const asking = mode === "question" || Boolean(askQuestion);
     if (asking && !q) {
-      setError("Type a question about the image first.");
+      setError(t(K + "errQuestion"));
       return;
     }
     setLoading(true);
@@ -85,12 +90,12 @@ export default function ImageDescriber() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError(data.error || "The image couldn't be described. Please try again.");
+        setError(data.error || t(K + "errFailed"));
         return;
       }
       setAnswer(data.text || "");
     } catch {
-      setError("Network error. Please try again.");
+      setError(t(K + "errNetwork"));
     } finally {
       setLoading(false);
     }
@@ -112,14 +117,14 @@ export default function ImageDescriber() {
           }}
           clearDisabled={loading || !image}
           fileType="image"
-          label={fileName || "Drag & drop an image, or tap to browse"}
+          label={fileName || t(K + "drop")}
         />
 
         {image && (
           <Box
             component="img"
             src={image}
-            alt={answer || "Uploaded image"}
+            alt={answer || t(K + "alt")}
             sx={{ maxWidth: "100%", maxHeight: 360, objectFit: "contain", borderRadius: 2, alignSelf: "center" }}
           />
         )}
@@ -131,16 +136,16 @@ export default function ImageDescriber() {
           onChange={(_, value) => value && setMode(value)}
           sx={{ flexWrap: "wrap" }}
         >
-          <ToggleButton value="short">Short (alt text)</ToggleButton>
-          <ToggleButton value="normal">Description</ToggleButton>
-          <ToggleButton value="long">Detailed</ToggleButton>
-          <ToggleButton value="question">Ask a question</ToggleButton>
+          <ToggleButton value="short">{t(K + "modeShort")}</ToggleButton>
+          <ToggleButton value="normal">{t(K + "modeNormal")}</ToggleButton>
+          <ToggleButton value="long">{t(K + "modeLong")}</ToggleButton>
+          <ToggleButton value="question">{t(K + "modeQuestion")}</ToggleButton>
         </ToggleButtonGroup>
 
         {mode === "question" && (
           <Stack spacing={1}>
             <TextField
-              label="Your question about the image"
+              label={t(K + "question")}
               value={question}
               onChange={(e) => setQuestion(e.target.value.slice(0, 500))}
               fullWidth
@@ -149,7 +154,7 @@ export default function ImageDescriber() {
               }}
             />
             <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
-              {QUICK_QUESTIONS.map((q) => (
+              {quickQuestions().map((q) => (
                 <Button
                   key={q}
                   size="small"
@@ -170,7 +175,7 @@ export default function ImageDescriber() {
 
         <Box>
           <ActionButton onClick={() => describe()} loading={loading} disabled={!image} startIcon={<ImageSearchIcon />}>
-            {mode === "question" ? "Ask" : "Describe Image"}
+            {mode === "question" ? t(K + "ask") : t(K + "describe")}
           </ActionButton>
         </Box>
 
@@ -186,15 +191,14 @@ export default function ImageDescriber() {
                 setCopied(true);
               }}
             >
-              {copied ? "Copied" : "Copy"}
+              {copied ? t(K + "copied") : t(K + "copy")}
             </Button>
           </Paper>
         )}
 
         {!image && (
           <Typography variant="caption" color="text.secondary">
-            Upload a photo, screenshot or chart. The AI describes it, writes alt text, reads the text in it
-            or answers your questions. Images are shrunk in your browser before upload and aren't stored.
+            {t(K + "intro")}
           </Typography>
         )}
       </Stack>

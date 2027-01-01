@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -20,18 +22,45 @@ import PageContainer from "../components/PageContainer";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { apiFetch } from "../utils/api";
 
+const K = "tools.aiHumaniser.";
+
 type Tone = "casual" | "formal" | "conversational" | "academic" | "friendly" | "professional";
 
 const TONES: { value: Tone; label: string; description: string }[] = [
-  { value: "casual",         label: "Casual",         description: "Relaxed, everyday language" },
-  { value: "conversational", label: "Conversational",  description: "Warm, direct, like talking to someone" },
-  { value: "friendly",       label: "Friendly",        description: "Upbeat and approachable" },
-  { value: "professional",   label: "Professional",    description: "Polished and confident" },
-  { value: "formal",         label: "Formal",          description: "Business or official writing" },
-  { value: "academic",       label: "Academic",        description: "Scholarly and precise" },
+  { value: "casual",         get label() {
+      return i18n.t(K + "casual");
+    },         get description() {
+      return i18n.t(K + "casualD");
+    } },
+  { value: "conversational", get label() {
+      return i18n.t(K + "conversational");
+    },  get description() {
+      return i18n.t(K + "conversationalD");
+    } },
+  { value: "friendly",       get label() {
+      return i18n.t(K + "friendly");
+    },        get description() {
+      return i18n.t(K + "friendlyD");
+    } },
+  { value: "professional",   get label() {
+      return i18n.t(K + "professional");
+    },    get description() {
+      return i18n.t(K + "professionalD");
+    } },
+  { value: "formal",         get label() {
+      return i18n.t(K + "formal");
+    },          get description() {
+      return i18n.t(K + "formalD");
+    } },
+  { value: "academic",       get label() {
+      return i18n.t(K + "academic");
+    },        get description() {
+      return i18n.t(K + "academicD");
+    } },
 ];
 
 export default function AiHumaniser() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [inputText, setInputText] = useState("");
   const [tone, setTone] = useState<Tone>("conversational");
@@ -57,14 +86,14 @@ export default function AiHumaniser() {
       const data = await response.json();
 
       if (!response.ok) {
-        setStatusMessage({ error: data.error || "Failed to humanise text. Please try again." });
+        setStatusMessage({ error: data.error || t(K + "errFailed") });
         return;
       }
 
       setResult(data.result || "");
-      setStatusMessage({ success: "Text humanised successfully." });
+      setStatusMessage({ success: t(K + "done") });
     } catch {
-      setStatusMessage({ error: "Network error. Please try again." });
+      setStatusMessage({ error: t(K + "errNetwork") });
     } finally {
       setLoading(false);
     }
@@ -98,7 +127,7 @@ export default function AiHumaniser() {
         {/* Tone selector */}
         <Box>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5, fontWeight: 500 }}>
-            Tone
+            {t(K + "tone")}
           </Typography>
           <ToggleButtonGroup
             value={tone}
@@ -137,14 +166,14 @@ export default function AiHumaniser() {
           >
             <Box sx={{ px: 2, py: 1.25, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: 1, borderColor: "divider" }}>
               <Typography variant="body2" fontWeight={600} color="text.secondary">
-                AI-generated text
+                {t(K + "input")}
               </Typography>
               <Stack direction="row" spacing={0.5} alignItems="center">
                 <Typography variant="caption" color="text.disabled">
-                  {wordCount(inputText)} words
+                  {t(K + "wordsIn", { n: wordCount(inputText) })}
                 </Typography>
                 {inputText && (
-                  <Tooltip title="Clear">
+                  <Tooltip title={t(K + "clear")}>
                     <IconButton size="small" onClick={handleClear}>
                       <DeleteOutlineIcon fontSize="small" />
                     </IconButton>
@@ -157,7 +186,7 @@ export default function AiHumaniser() {
               fullWidth
               minRows={12}
               maxRows={24}
-              placeholder="Paste your AI-generated text here..."
+              placeholder={t(K + "inputPh")}
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               variant="standard"
@@ -176,7 +205,7 @@ export default function AiHumaniser() {
               startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <AutoFixHighIcon />}
               sx={{ borderRadius: 2, px: 3, py: 1, fontWeight: 600, textTransform: "none", whiteSpace: "nowrap" }}
             >
-              {loading ? "Humanising..." : "Humanise"}
+              {loading ? t(K + "running") : t(K + "start")}
             </Button>
             <Divider orientation="vertical" flexItem sx={{ display: { xs: "none", md: "block" } }} />
           </Stack>
@@ -188,16 +217,16 @@ export default function AiHumaniser() {
           >
             <Box sx={{ px: 2, py: 1.25, display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: 1, borderColor: "divider" }}>
               <Typography variant="body2" fontWeight={600} color="text.secondary">
-                Humanised text
+                {t(K + "output")}
               </Typography>
               <Stack direction="row" spacing={0.5} alignItems="center">
                 {result && (
                   <Typography variant="caption" color="text.disabled">
-                    {wordCount(result)} words
+                    {t(K + "wordsOut", { n: wordCount(result) })}
                   </Typography>
                 )}
                 {result && (
-                  <Tooltip title={copied ? "Copied!" : "Copy"}>
+                  <Tooltip title={copied ? t(K + "copied") : t(K + "copy")}>
                     <IconButton size="small" onClick={handleCopy}>
                       {copied
                         ? <CheckCircleIcon fontSize="small" color="success" />
@@ -212,7 +241,7 @@ export default function AiHumaniser() {
                 <Stack alignItems="center" justifyContent="center" sx={{ height: "100%", minHeight: 200 }}>
                   <CircularProgress size={32} />
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-                    Rewriting text...
+                    {t(K + "runningHint")}
                   </Typography>
                 </Stack>
               ) : result ? (
@@ -224,7 +253,7 @@ export default function AiHumaniser() {
                 </Typography>
               ) : (
                 <Typography variant="body2" color="text.disabled" sx={{ fontStyle: "italic" }}>
-                  Your humanised text will appear here...
+                  {t(K + "outputPh")}
                 </Typography>
               )}
             </Box>
