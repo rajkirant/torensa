@@ -1085,7 +1085,7 @@ const TextShareContent: React.FC = () => {
         {/* Expiry */}
         {mode === "send" && expiresAt && (
           <Typography variant="caption" color="text.secondary">
-            {t(K + "expires", { time: new Date(expiresAt).toLocaleTimeString() })}
+            {t(K + "expires", { time: new Date(expiresAt).toLocaleTimeString(i18n.language === "en" ? undefined : i18n.language) })}
           </Typography>
         )}
       </Stack>

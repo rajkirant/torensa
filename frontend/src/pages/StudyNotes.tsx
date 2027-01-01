@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import AddIcon from "@mui/icons-material/Add";
@@ -53,6 +54,8 @@ import {
   type StudyNote,
 } from "../utils/studyNotesStore";
 
+const K = "tools.studyNotes.";
+
 /* ---------- explanation rendering ---------- */
 
 type Segment = { kind: "text" | "code"; content: string };
@@ -73,10 +76,11 @@ function splitCode(body: string): Segment[] {
 }
 
 function NoteBody({ body, query }: { body: string; query: string }) {
+  const { t } = useTranslation();
   if (!body.trim()) {
     return (
       <Typography variant="body2" color="text.secondary" sx={{ fontStyle: "italic" }}>
-        No explanation yet.
+        {t(K + "noExplanation")}
       </Typography>
     );
   }
@@ -145,6 +149,7 @@ function NoteEditor({
   onSave,
   onCancel,
 }: EditorProps) {
+  const { t } = useTranslation();
   const [title, setTitle] = useState(initialTitle);
   const [body, setBody] = useState(initialBody);
   const [groupId, setGroupId] = useState(initialGroupId);
@@ -166,8 +171,8 @@ function NoteEditor({
       }}
     >
       <TextField
-        label="Topic"
-        placeholder="e.g. What does @Transactional do?"
+        label={t(K + "topic")}
+        placeholder={t(K + "topicPh")}
         value={title}
         onChange={(event) => setTitle(event.target.value)}
         onKeyDown={onKeyDown}
@@ -177,8 +182,8 @@ function NoteEditor({
         fullWidth
       />
       <TextField
-        label="Explanation"
-        placeholder={"Write the answer in your own words.\n\nPut code between ``` lines to show it as code."}
+        label={t(K + "explanation")}
+        placeholder={t(K + "explanationPh")}
         value={body}
         onChange={(event) => setBody(event.target.value)}
         onKeyDown={onKeyDown}
@@ -187,12 +192,12 @@ function NoteEditor({
         minRows={6}
         maxRows={24}
         fullWidth
-        helperText="Tip: put code between ``` lines to show it in a code box. Ctrl+Enter saves."
+        helperText={t(K + "tip")}
       />
       {groups && groups.length > 1 && groupId !== undefined && (
         <TextField
           select
-          label="Group"
+          label={t(K + "group")}
           size="small"
           value={groupId}
           onChange={(event) => setGroupId(event.target.value)}
@@ -207,7 +212,7 @@ function NoteEditor({
       )}
       <Stack direction="row" spacing={1} justifyContent="flex-end">
         <Button onClick={onCancel} disabled={saving} sx={{ textTransform: "none" }}>
-          Cancel
+          {t(K + "cancel")}
         </Button>
         <ActionButton onClick={save} loading={saving} disabled={!title.trim()}>
           {submitLabel}
@@ -268,10 +273,11 @@ function highlightTitle(title: string, query: string): React.ReactNode {
 
 /** Checkbox under a search box: also look inside the explanations. */
 function SearchBodiesToggle({ checked, onChange }: { checked: boolean; onChange: (value: boolean) => void }) {
+  const { t } = useTranslation();
   return (
     <FormControlLabel
       control={<Checkbox size="small" checked={checked} onChange={(event) => onChange(event.target.checked)} />}
-      label="Search explanations too"
+      label={t(K + "searchBodies")}
       slotProps={{ typography: { variant: "body2", color: "text.secondary" } }}
       sx={{ alignSelf: "flex-start", ml: -0.75, mr: 0 }}
     />
@@ -299,6 +305,7 @@ type TopicCardProps = {
 
 /** A topic: its title opens and closes the explanation; star, edit and delete beside it. */
 function TopicCard(props: TopicCardProps) {
+  const { t } = useTranslation();
   const { domId, note, groupName, titleQuery, bodyQuery, open, active } = props;
   const preview = props.preview && !open ? snippet(note.body, bodyQuery) : "";
   return (
@@ -351,8 +358,8 @@ function TopicCard(props: TopicCardProps) {
           )}
         </ButtonBase>
         {active && <EnterHint />}
-        <Tooltip title={note.favourite ? "Remove from favourites" : "Add to favourites"}>
-          <IconButton size="small" aria-label={`Favourite ${note.title}`} aria-pressed={note.favourite} onClick={props.onFavourite}>
+        <Tooltip title={note.favourite ? t(K + "unfav") : t(K + "fav")}>
+          <IconButton size="small" aria-label={t(K + "favAria", { title: note.title })} aria-pressed={note.favourite} onClick={props.onFavourite}>
             {note.favourite ? (
               <StarIcon fontSize="small" sx={{ color: "#f59e0b" }} />
             ) : (
@@ -361,15 +368,15 @@ function TopicCard(props: TopicCardProps) {
           </IconButton>
         </Tooltip>
         {props.onEdit && (
-          <Tooltip title="Edit topic">
-            <IconButton size="small" aria-label={`Edit ${note.title}`} onClick={props.onEdit}>
+          <Tooltip title={t(K + "edit")}>
+            <IconButton size="small" aria-label={t(K + "editAria", { title: note.title })} onClick={props.onEdit}>
               <EditOutlinedIcon fontSize="small" />
             </IconButton>
           </Tooltip>
         )}
         {props.onDelete && (
-          <Tooltip title="Delete topic">
-            <IconButton size="small" aria-label={`Delete ${note.title}`} onClick={props.onDelete}>
+          <Tooltip title={t(K + "del")}>
+            <IconButton size="small" aria-label={t(K + "delAria", { title: note.title })} onClick={props.onDelete}>
               <DeleteOutlineIcon fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -385,7 +392,7 @@ function TopicCard(props: TopicCardProps) {
               onClick={props.onOpenInGroup}
               sx={{ mt: 1, textTransform: "none" }}
             >
-              Open in {groupName}
+              {t(K + "openIn", { group: groupName })}
             </Button>
           )}
         </Box>
@@ -396,6 +403,7 @@ function TopicCard(props: TopicCardProps) {
 
 /** Empty search result, with a shortcut when only explanations contain the text. */
 function NoMatches({ message, hiddenHits, onSearchBodies }: { message: string; hiddenHits: number; onSearchBodies: () => void }) {
+  const { t } = useTranslation();
   return (
     <Stack spacing={1} alignItems="center" sx={{ py: 3 }} aria-live="polite">
       <Typography color="text.secondary" sx={{ textAlign: "center" }}>
@@ -403,7 +411,7 @@ function NoMatches({ message, hiddenHits, onSearchBodies }: { message: string; h
       </Typography>
       {hiddenHits > 0 && (
         <Button size="small" onClick={onSearchBodies} sx={{ textTransform: "none" }}>
-          Show {hiddenHits} {hiddenHits === 1 ? "match" : "matches"} in explanations
+          {t(K + "hiddenHits", { n: hiddenHits })}
         </Button>
       )}
     </Stack>
@@ -423,6 +431,7 @@ const activeResultSx = {
 };
 
 export default function StudyNotes() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const location = useLocation();
   const store = user ? accountStore : browserStore;
@@ -477,7 +486,7 @@ export default function StudyNotes() {
     try {
       await action();
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Something went wrong.");
+      setError(reason instanceof Error ? reason.message : t(K + "errGeneric"));
     } finally {
       setBusy(false);
     }
@@ -507,11 +516,11 @@ export default function StudyNotes() {
 
   const askDeleteGroup = (group: StudyGroup) =>
     setConfirm({
-      title: `Delete "${group.name}"?`,
+      title: t(K + "confirmGroup", { name: group.name }),
       message:
         group.notes.length === 0
-          ? "This group is empty."
-          : `Its ${group.notes.length} topic${group.notes.length === 1 ? "" : "s"} will be deleted too. This can't be undone.`,
+          ? t(K + "groupEmpty")
+          : t(K + "groupTopics", { count: group.notes.length }),
       action: async () => {
         await store.deleteGroup(group.id);
         setGroups((current) => current.filter((g) => g.id !== group.id));
@@ -557,14 +566,14 @@ export default function StudyNotes() {
       setEditing(null);
       if (moving) {
         const target = groups.find((g) => g.id === groupId);
-        setInfo(`Moved "${updated.title}" to ${target?.name ?? "the other group"}.`);
+        setInfo(t(K + "moved", { title: updated.title, group: target?.name ?? "the other group" }));
       }
     });
 
   const askDeleteNote = (note: StudyNote, groupId: string) =>
     setConfirm({
-      title: "Delete this topic?",
-      message: `"${note.title}" and its explanation will be deleted. This can't be undone.`,
+      title: t(K + "confirmTopic"),
+      message: t(K + "confirmTopicBody", { title: note.title }),
       action: async () => {
         await store.deleteNote(note.id);
         setGroups((current) =>
@@ -586,8 +595,8 @@ export default function StudyNotes() {
       setBrowserLeftovers([]);
       setInfo(
         result.addedNotes === 0
-          ? "Those topics were already in your account. Removed the copy from this browser."
-          : `Copied ${result.addedNotes} topic${result.addedNotes === 1 ? "" : "s"} to your account.`,
+          ? t(K + "alreadyCopied")
+          : t(K + "copiedTopics", { count: result.addedNotes }),
       );
     });
 
@@ -677,7 +686,7 @@ export default function StudyNotes() {
       await store.updateNote(note.id, { favourite: !note.favourite });
     } catch (reason) {
       setStar(note.favourite);
-      setError(reason instanceof Error ? reason.message : "Couldn't update favourites.");
+      setError(reason instanceof Error ? reason.message : t(K + "errFav"));
     }
   };
 
@@ -719,7 +728,7 @@ export default function StudyNotes() {
           <Stack direction="row" spacing={1} alignItems="center" sx={{ color: "text.secondary" }}>
             <CloudDoneOutlinedIcon fontSize="small" color="success" />
             <Typography variant="body2">
-              Saved to your Torensa account, so your notes are on every device you sign in on.
+              {t(K + "savedAccount")}
             </Typography>
           </Stack>
         ) : (
@@ -727,12 +736,11 @@ export default function StudyNotes() {
             severity="info"
             action={
               <Button color="inherit" size="small" href={signInHref} sx={{ textTransform: "none" }}>
-                Sign in
+                {t(K + "signIn")}
               </Button>
             }
           >
-            Your notes are saved in this browser only. Sign in to keep them in your account and use
-            them on any device.
+            {t(K + "savedBrowser")}
           </Alert>
         )}
 
@@ -741,12 +749,11 @@ export default function StudyNotes() {
             severity="warning"
             action={
               <Button color="inherit" size="small" onClick={copyLeftovers} disabled={busy} sx={{ textTransform: "none" }}>
-                Copy to my account
+                {t(K + "copyAccount")}
               </Button>
             }
           >
-            You have {leftoverCount} topic{leftoverCount === 1 ? "" : "s"} saved in this browser
-            from before you signed in.
+            {t(K + "leftover", { n: leftoverCount })}
           </Alert>
         )}
 
@@ -777,8 +784,8 @@ export default function StudyNotes() {
               }}
             >
               <TextField
-                label="New group"
-                placeholder="e.g. Java, Spring Boot, SQL"
+                label={t(K + "newGroup")}
+                placeholder={t(K + "newGroupPh")}
                 value={newGroupName}
                 onChange={(event) => setNewGroupName(event.target.value)}
                 onKeyDown={(event) => event.key === "Enter" && newGroupName.trim() && addGroup()}
@@ -787,7 +794,7 @@ export default function StudyNotes() {
                 sx={{ flex: 1 }}
               />
               <ActionButton onClick={addGroup} disabled={!newGroupName.trim() || busy} startIcon={<AddIcon />}>
-                Add group
+                {t(K + "addGroup")}
               </ActionButton>
             </Stack>
 
@@ -798,7 +805,7 @@ export default function StudyNotes() {
                   onChange={setSearch}
                   onKeyDown={onSearchKeyDown}
                   enterKeyHint="go"
-                  placeholder={searchBodies ? "Search topics and explanations" : "Search topics"}
+                  placeholder={searchBodies ? t(K + "searchAll") : t(K + "searchTopics")}
                 />
                 <SearchBodiesToggle checked={searchBodies} onChange={changeSearchBodies} />
               </Stack>
@@ -809,8 +816,8 @@ export default function StudyNotes() {
                 <NoMatches
                   message={
                     searchBodies
-                      ? `No topics match "${search.trim()}".`
-                      : `No topic titles match "${search.trim()}".`
+                      ? t(K + "noMatch", { search: search.trim() })
+                      : t(K + "noTitleMatch", { search: search.trim() })
                   }
                   hiddenHits={explanationOnlyHits}
                   onSearchBodies={() => changeSearchBodies(true)}
@@ -818,8 +825,7 @@ export default function StudyNotes() {
               ) : (
                 <Stack spacing={1}>
                   <Typography variant="body2" color="text.secondary" aria-live="polite">
-                    Found {searchResults.length} topic{searchResults.length === 1 ? "" : "s"}. Press Enter to show or
-                    hide the highlighted answer.
+                    {t(K + "found", { count: searchResults.length })}
                   </Typography>
                   {searchResults.map(({ group, note }, index) => (
                     <TopicCard
@@ -845,10 +851,9 @@ export default function StudyNotes() {
             ) : groups.length === 0 ? (
               <Box sx={{ textAlign: "center", py: 7, opacity: 0.75 }}>
                 <MenuBookOutlinedIcon sx={{ fontSize: 48, mb: 1, color: "primary.main" }} />
-                <Typography variant="h6">Start with a group</Typography>
+                <Typography variant="h6">{t(K + "startTitle")}</Typography>
                 <Typography variant="body2" color="text.secondary">
-                  Make a group for each subject you're learning, like Java or Spring Boot, then add
-                  topics and their explanations to it.
+                  {t(K + "startBody")}
                 </Typography>
               </Box>
             ) : (
@@ -864,7 +869,7 @@ export default function StudyNotes() {
                     <Stack key={group.id} spacing={1} sx={{ p: 1.5, borderRadius: 2, border: "1px solid", borderColor: "primary.main" }}>
                       <TextField
                         size="small"
-                        label="Group name"
+                        label={t(K + "groupName")}
                         value={renaming.name}
                         autoFocus
                         inputProps={{ maxLength: LIMITS.groupName }}
@@ -876,10 +881,10 @@ export default function StudyNotes() {
                       />
                       <Stack direction="row" spacing={1} justifyContent="flex-end">
                         <Button size="small" onClick={() => setRenaming(null)} sx={{ textTransform: "none" }}>
-                          Cancel
+                          {t(K + "cancel")}
                         </Button>
                         <ActionButton size="small" onClick={renameGroup} loading={busy} disabled={!renaming.name.trim()}>
-                          Save
+                          {t(K + "save")}
                         </ActionButton>
                       </Stack>
                     </Stack>
@@ -899,7 +904,7 @@ export default function StudyNotes() {
                       }}
                     >
                       <ButtonBase
-                        aria-label={`Open ${group.name}`}
+                        aria-label={t(K + "openAria", { name: group.name })}
                         onClick={() => {
                           setOpenGroupId(group.id);
                           setEditing(null);
@@ -923,21 +928,21 @@ export default function StudyNotes() {
                             {group.name}
                           </Typography>
                           <Typography component="span" display="block" variant="body2" color="text.secondary">
-                            {group.notes.length} topic{group.notes.length === 1 ? "" : "s"}
+                            {t(K + "topics", { count: group.notes.length })}
                           </Typography>
                         </Box>
                       </ButtonBase>
-                      <Tooltip title="Rename group">
+                      <Tooltip title={t(K + "rename")}>
                         <IconButton
                           size="small"
-                          aria-label={`Rename ${group.name}`}
+                          aria-label={t(K + "renameAria", { name: group.name })}
                           onClick={() => setRenaming({ id: group.id, name: group.name })}
                         >
                           <EditOutlinedIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
-                      <Tooltip title="Delete group">
-                        <IconButton size="small" aria-label={`Delete ${group.name}`} onClick={() => askDeleteGroup(group)}>
+                      <Tooltip title={t(K + "delGroup")}>
+                        <IconButton size="small" aria-label={t(K + "delGroupAria", { name: group.name })} onClick={() => askDeleteGroup(group)}>
                           <DeleteOutlineIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
@@ -951,9 +956,9 @@ export default function StudyNotes() {
               <Stack spacing={1}>
                 <Stack direction="row" spacing={1} alignItems="center">
                   <StarIcon fontSize="small" sx={{ color: "#f59e0b" }} />
-                  <Typography fontWeight={700}>Favourites</Typography>
+                  <Typography fontWeight={700}>{t(K + "favourites")}</Typography>
                   <Typography variant="body2" color="text.secondary">
-                    {favourites.length} topic{favourites.length === 1 ? "" : "s"}
+                    {t(K + "favTopics", { count: favourites.length })}
                   </Typography>
                 </Stack>
                 {favourites.map(({ group, note }) => (
@@ -988,7 +993,7 @@ export default function StudyNotes() {
                 }}
                 sx={{ textTransform: "none", ml: -1 }}
               >
-                All groups
+                {t(K + "allGroups")}
               </Button>
               <Stack direction="row" spacing={1.5} alignItems="baseline">
                 <Typography
@@ -1002,7 +1007,7 @@ export default function StudyNotes() {
                   {openGroup.name}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
-                  {openGroup.notes.length} topic{openGroup.notes.length === 1 ? "" : "s"}
+                  {t(K + "topics", { count: openGroup.notes.length })}
                 </Typography>
               </Stack>
             </Box>
@@ -1010,13 +1015,13 @@ export default function StudyNotes() {
             {editing === "new" ? (
               <NoteEditor
                 saving={busy}
-                submitLabel="Add topic"
+                submitLabel={t(K + "addTopic")}
                 onSave={(title, body) => addNote(title, body)}
                 onCancel={() => setEditing(null)}
               />
             ) : (
               <ActionButton startIcon={<AddIcon />} onClick={() => setEditing("new")} sx={{ alignSelf: "flex-start" }}>
-                Add topic
+                {t(K + "addTopic")}
               </ActionButton>
             )}
 
@@ -1029,7 +1034,7 @@ export default function StudyNotes() {
                       onChange={setSearch}
                       onKeyDown={onSearchKeyDown}
                       enterKeyHint="go"
-                      placeholder={`Search in ${openGroup.name}`}
+                      placeholder={t(K + "searchIn", { name: openGroup.name })}
                     />
                   </Box>
                   <Stack direction="row" spacing={0.5}>
@@ -1040,10 +1045,10 @@ export default function StudyNotes() {
                       startIcon={favouritesOnly ? <StarIcon sx={{ color: "#f59e0b" }} /> : <StarBorderIcon />}
                       sx={{ textTransform: "none", whiteSpace: "nowrap" }}
                     >
-                      Favourites only
+                      {t(K + "favOnly")}
                     </Button>
                     <Button onClick={toggleAll} size="small" sx={{ textTransform: "none", whiteSpace: "nowrap" }}>
-                      {allExpanded ? "Hide all answers" : "Show all answers"}
+                      {allExpanded ? t(K + "hideAll") : t(K + "showAll")}
                     </Button>
                   </Stack>
                 </Stack>
@@ -1053,18 +1058,18 @@ export default function StudyNotes() {
 
             {openGroup.notes.length === 0 && editing !== "new" ? (
               <Typography color="text.secondary" sx={{ textAlign: "center", py: 5 }}>
-                No topics in {openGroup.name} yet. Add your first one.
+                {t(K + "emptyGroup", { name: openGroup.name })}
               </Typography>
             ) : favouritesOnly && groupScope.length === 0 ? (
               <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }}>
-                No favourites in {openGroup.name} yet. Tap the star on a topic to add it.
+                {t(K + "emptyFav", { name: openGroup.name })}
               </Typography>
             ) : query && visibleNotes.length === 0 ? (
               <NoMatches
                 message={
                   searchBodies
-                    ? `No topics in ${openGroup.name} match "${search.trim()}".`
-                    : `No topic titles in ${openGroup.name} match "${search.trim()}".`
+                    ? t(K + "noMatchIn", { name: openGroup.name, search: search.trim() })
+                    : t(K + "noTitleMatchIn", { name: openGroup.name, search: search.trim() })
                 }
                 hiddenHits={explanationOnlyHits}
                 onSearchBodies={() => changeSearchBodies(true)}
@@ -1073,8 +1078,7 @@ export default function StudyNotes() {
               <Stack spacing={1.25}>
                 {query && (
                   <Typography variant="body2" color="text.secondary" aria-live="polite">
-                    {visibleNotes.length} of {groupScope.length} {favouritesOnly ? "favourites" : "topics"} match. Press
-                    Enter to show or hide the highlighted answer.
+                    {t(K + "matches", { n: visibleNotes.length, total: groupScope.length })}
                   </Typography>
                 )}
                 {visibleNotes.map((note, index) =>
@@ -1086,7 +1090,7 @@ export default function StudyNotes() {
                       groups={groups}
                       initialGroupId={openGroup.id}
                       saving={busy}
-                      submitLabel="Save changes"
+                      submitLabel={t(K + "saveChanges")}
                       onSave={(title, body, groupId) => saveNote(note, openGroup.id, title, body, groupId)}
                       onCancel={() => setEditing(null)}
                     />
@@ -1123,7 +1127,7 @@ export default function StudyNotes() {
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setConfirm(null)} disabled={busy} sx={{ textTransform: "none" }}>
-            Cancel
+            {t(K + "cancel")}
           </Button>
           <ActionButton
             color="error"
@@ -1140,7 +1144,7 @@ export default function StudyNotes() {
               });
             }}
           >
-            Delete
+            {t(K + "delete")}
           </ActionButton>
         </DialogActions>
       </Dialog>

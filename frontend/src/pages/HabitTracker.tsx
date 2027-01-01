@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
@@ -32,6 +34,8 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
+
+const K = "tools.habitTracker.";
 
 /* ── types ─────────────────────────────────────────────── */
 
@@ -68,6 +72,7 @@ const BAR_COLORS = [
 /* ── component ─────────────────────────────────────────── */
 
 const HabitTracker: React.FC = () => {
+  const { t } = useTranslation();
   const [habits, setHabits] = useState<Habit[]>([]);
   const [deletedHabits, setDeletedHabits] = useState<Habit[]>([]);
   const [log, setLog] = useState<DailyLog>({});
@@ -104,12 +109,12 @@ const HabitTracker: React.FC = () => {
           setDeletedHabits(all.filter((h) => h.deleted));
           setLog(logs);
           lastLoad.current = Date.now();
-          if (opts.manual) setSuccess("Habits refreshed.");
+          if (opts.manual) setSuccess(i18n.t(K + "refreshed"));
         } else {
-          setError("Failed to load habits.");
+          setError(i18n.t(K + "errLoad"));
         }
       } catch {
-        if (mounted.current) setError("Network error.");
+        if (mounted.current) setError(i18n.t(K + "errNetwork"));
       } finally {
         inFlight.current = false;
         if (mounted.current) {
@@ -147,12 +152,12 @@ const HabitTracker: React.FC = () => {
     clear();
     const name = newName.trim();
     if (!name) {
-      setError("Enter a habit name.");
+      setError(t(K + "errName"));
       return;
     }
     const pts = Number(newPoints);
     if (!pts || pts < 1 || pts > 1000) {
-      setError("Points must be between 1 and 1000.");
+      setError(t(K + "errPoints"));
       return;
     }
 
@@ -164,15 +169,15 @@ const HabitTracker: React.FC = () => {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to add habit.");
+        setError(data.error || t(K + "errAdd"));
         return;
       }
       setHabits((prev) => [...prev, data]);
       setNewName("");
       setNewPoints(1);
-      setSuccess(`Added "${name}" (+${pts} pts).`);
+      setSuccess(t(K + "added", { name, pts }));
     } catch {
-      setError("Network error.");
+      setError(t(K + "errNetwork"));
     }
   };
 
@@ -186,7 +191,7 @@ const HabitTracker: React.FC = () => {
         method: "DELETE",
       });
       if (!res.ok) {
-        setError("Failed to remove habit.");
+        setError(t(K + "errRemove"));
         return;
       }
       const removed = habits.find((h) => h.id === id);
@@ -200,7 +205,7 @@ const HabitTracker: React.FC = () => {
         return { ...prev, [key]: done.filter((hid) => hid !== id) };
       });
     } catch {
-      setError("Network error.");
+      setError(t(K + "errNetwork"));
     }
   };
 
@@ -234,7 +239,7 @@ const HabitTracker: React.FC = () => {
               : [...done, habitId];
             return { ...prev, [key]: next };
           });
-          setError("Failed to toggle habit.");
+          setError(i18n.t(K + "errToggle"));
         }
       } catch {
         // revert
@@ -245,7 +250,7 @@ const HabitTracker: React.FC = () => {
             : [...done, habitId];
           return { ...prev, [key]: next };
         });
-        setError("Network error.");
+        setError(i18n.t(K + "errNetwork"));
       }
     },
     [], // eslint-disable-line react-hooks/exhaustive-deps
@@ -283,7 +288,7 @@ const HabitTracker: React.FC = () => {
       0,
     );
     return {
-      date: d.toLocaleDateString(undefined, { month: "short", day: "numeric" }),
+      date: d.toLocaleDateString(i18n.language === "en" ? undefined : i18n.language, { month: "short", day: "numeric" }),
       points: pts,
       isToday: key === today(),
     };
@@ -321,13 +326,13 @@ const HabitTracker: React.FC = () => {
             mb={1.5}
           >
             <Typography variant="subtitle2" fontWeight={700}>
-              Add a new habit
+              {t(K + "addTitle")}
             </Typography>
-            <Tooltip title="Refresh">
+            <Tooltip title={t(K + "refresh")}>
               <span>
                 <IconButton
                   size="small"
-                  aria-label="Refresh habits"
+                  aria-label={t(K + "refreshAria")}
                   onClick={() => {
                     clear();
                     void load({ manual: true });
@@ -350,7 +355,7 @@ const HabitTracker: React.FC = () => {
             alignItems={{ sm: "flex-start" }}
           >
             <TextField
-              label="Habit name"
+              label={t(K + "name")}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && void addHabit()}
@@ -358,7 +363,7 @@ const HabitTracker: React.FC = () => {
               size="small"
             />
             <TextField
-              label="Points"
+              label={t(K + "points")}
               type="number"
               value={newPoints}
               onChange={(e) =>
@@ -369,7 +374,7 @@ const HabitTracker: React.FC = () => {
               size="small"
             />
             <ActionButton onClick={() => void addHabit()} startIcon={<AddIcon />}>
-              Add
+              {t(K + "add")}
             </ActionButton>
           </Stack>
         </Box>
@@ -398,11 +403,11 @@ const HabitTracker: React.FC = () => {
             >
               <Stack direction="row" spacing={1} alignItems="center">
                 <Typography variant="subtitle2" fontWeight={700}>
-                  Today's Habits
+                  {t(K + "today")}
                 </Typography>
                 <Chip
                   size="small"
-                  label={`${habits.length} habit${habits.length === 1 ? "" : "s"}`}
+                  label={t(K + "count", { count: habits.length })}
                   sx={{
                     bgcolor: "rgba(59,130,246,0.2)",
                     border: "1px solid rgba(59,130,246,0.45)",
@@ -415,7 +420,7 @@ const HabitTracker: React.FC = () => {
                   {todayPoints}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
-                  / {maxPossible} pts
+                  {t(K + "ofMax", { max: maxPossible })}
                 </Typography>
               </Stack>
             </Stack>
@@ -424,7 +429,7 @@ const HabitTracker: React.FC = () => {
               <SearchField
                 value={search}
                 onChange={setSearch}
-                placeholder="Search habits"
+                placeholder={t(K + "search")}
               />
             </Box>
 
@@ -433,7 +438,7 @@ const HabitTracker: React.FC = () => {
                 color="text.secondary"
                 sx={{ textAlign: "center", py: 3 }}
               >
-                No habits match "{search.trim()}".
+                {t(K + "noMatch", { search: search.trim() })}
               </Typography>
             )}
 
@@ -478,7 +483,7 @@ const HabitTracker: React.FC = () => {
                       variant={done ? "filled" : "outlined"}
                       sx={{ minWidth: 48, fontWeight: 700 }}
                     />
-                    <Tooltip title="Remove habit">
+                    <Tooltip title={t(K + "remove")}>
                       <IconButton
                         size="small"
                         onClick={() => void removeHabit(habit.id)}
@@ -512,7 +517,7 @@ const HabitTracker: React.FC = () => {
               }}
             >
               <Typography variant="subtitle2" fontWeight={700}>
-                Points — Last 14 Days
+                {t(K + "chart")}
               </Typography>
             </Box>
 
@@ -569,9 +574,9 @@ const HabitTracker: React.FC = () => {
 
         {habits.length === 0 && (
           <Box sx={{ textAlign: "center", py: 6, opacity: 0.5 }}>
-            <Typography variant="h6">No habits yet</Typography>
+            <Typography variant="h6">{t(K + "emptyTitle")}</Typography>
             <Typography variant="body2" color="text.secondary">
-              Add your first habit above to start tracking!
+              {t(K + "emptyBody")}
             </Typography>
           </Box>
         )}

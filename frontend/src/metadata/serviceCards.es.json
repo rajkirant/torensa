@@ -1337,7 +1337,7 @@
       "Selecciona el método HTTP (GET, POST, PUT, PATCH, DELETE) del desplegable.",
       "Introduce la URL completa del endpoint, incluidos los parámetros de ruta.",
       "Añade parámetros de consulta en la pestaña Params: cada par clave-valor se añade automáticamente a la URL.",
-      "Añade cabeceras personalizadas en la pestaña Headers (por ejemplo, Content-Type, Accept o cualquier cabecera de API).",
+      "Añade cabeceras personalizadas en la pestaña Cabeceras (por ejemplo, Content-Type, Accept o cualquier cabecera de API).",
       "Para peticiones POST/PUT/PATCH, cambia a la pestaña Body e introduce tu cuerpo JSON o sin formato.",
       "Para autenticarte con un token JWT Bearer, introdúcelo en la pestaña Authorization.",
       "Haz clic en Enviar para realizar la petición. El estado, las cabeceras y el cuerpo de la respuesta se muestran en el panel de respuesta."
@@ -1669,7 +1669,7 @@
       },
       {
         "q": "¿Puedo usar mi propia foto?",
-        "a": "Sí. Haz clic en «Use your own photo» y elige un JPG, PNG o WebP. Las fotos anchas se recortan en cuadrado y puedes poner el texto arriba o abajo. Tu foto solo se usa para crear el GIF y no se guarda."
+        "a": "Sí. Haz clic en «Usar tu propia foto» y elige un JPG, PNG o WebP. Las fotos anchas se recortan en cuadrado y puedes poner el texto arriba o abajo. Tu foto solo se usa para crear el GIF y no se guarda."
       }
     ]
   },
@@ -2689,12 +2689,12 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Escribe o pega tu LaTeX en el editor, elige un ejemplo en el menú Plantilla o haz clic en «Open .tex file» para cargar un documento de tu dispositivo.",
-      "Con «Live preview» activado, el documento se actualiza automáticamente poco después de dejar de escribir. Desactívalo y usa «Render» para actualizar manualmente.",
+      "Escribe o pega tu LaTeX en el editor, elige un ejemplo en el menú Plantilla o haz clic en «Abrir archivo .tex» para cargar un documento de tu dispositivo.",
+      "Con «Vista previa en directo» activado, el documento se actualiza automáticamente poco después de dejar de escribir. Desactívalo y usa «Renderizar» para actualizar manualmente.",
       "Los diagramas TikZ los dibuja un motor TeX que se ejecuta en tu navegador; el primero tarda unos segundos mientras se carga el motor. Las imágenes no forman parte del archivo .tex, así que aparecen como marcadores y se indican en una nota sobre la vista previa.",
-      "Usa «Pages» para ver el documento en páginas de tamaño papel con las mismas columnas que el PDF (por ejemplo, dos columnas en acmart sigconf o IEEEtran), o «Continuous» para leerlo en una sola columna continua.",
-      "Haz clic en «Fullscreen» para leer el documento sin distracciones.",
-      "Usa «Download .tex» para guardar el código, «Download HTML» para exportar una página web independiente o «Print / Save as PDF» para crear un PDF desde el diálogo de impresión."
+      "Usa «Páginas» para ver el documento en páginas de tamaño papel con las mismas columnas que el PDF (por ejemplo, dos columnas en acmart sigconf o IEEEtran), o «Continuo» para leerlo en una sola columna continua.",
+      "Haz clic en «Pantalla completa» para leer el documento sin distracciones.",
+      "Usa «Descargar .tex» para guardar el código, «Descargar HTML» para exportar una página web independiente o «Imprimir / guardar como PDF» para crear un PDF desde el diálogo de impresión."
     ],
     "faqs": [
       {
@@ -2707,7 +2707,7 @@
       },
       {
         "q": "¿Cómo convierto mi archivo .tex a PDF?",
-        "a": "Renderiza el documento, haz clic en «Print / Save as PDF» y elige «Guardar como PDF» en el diálogo de impresión. Para el diseño exacto de una revista, compila el archivo con una distribución TeX completa."
+        "a": "Renderiza el documento, haz clic en «Imprimir / guardar como PDF» y elige «Guardar como PDF» en el diálogo de impresión. Para el diseño exacto de una revista, compila el archivo con una distribución TeX completa."
       },
       {
         "q": "¿Por qué falta parte de mi documento en la vista previa?",
@@ -2745,25 +2745,25 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Elige una plantilla o 'Your own letter' para importar un .docx o pegar tu texto.",
+      "Elige una plantilla o 'Tu propia carta' para importar un .docx o pegar tu texto.",
       "Introduce tus datos, como tu nombre, la empresa, el puesto y tus habilidades clave. Sustituyen marcadores como {{company}}.",
-      "Marca las opciones que encajan, por ejemplo 'Different tech stack' para un puesto de .NET o 'Visa status'.",
-      "Pega la oferta y pulsa 'Tailor with AI'. Sobre la vista previa puedes cambiar entre tu carta y la versión de la IA, que puedes editar.",
-      "Inicia sesión y pulsa 'Save' para guardar la carta en tu cuenta y abrirla después en 'My saved letters'.",
+      "Marca las opciones que encajan, por ejemplo 'Otra tecnología' para un puesto de .NET o 'Situación del visado'.",
+      "Pega la oferta y pulsa 'Adaptar con IA'. Sobre la vista previa puedes cambiar entre tu carta y la versión de la IA, que puedes editar.",
+      "Inicia sesión y pulsa 'Guardar' para guardar la carta en tu cuenta y abrirla después en 'Mis cartas guardadas'.",
       "Copia la carta, descárgala en .docx o .txt o imprímela en PDF."
     ],
     "faqs": [
       {
         "q": "¿Cómo funciona la adaptación con IA?",
-        "a": "Pega la oferta y pulsa 'Tailor with AI'. La IA reescribe tu carta para destacar las habilidades que pide el puesto, mantiene tus datos y no inventa experiencia. Revisa siempre el resultado."
+        "a": "Pega la oferta y pulsa 'Adaptar con IA'. La IA reescribe tu carta para destacar las habilidades que pide el puesto, mantiene tus datos y no inventa experiencia. Revisa siempre el resultado."
       },
       {
         "q": "¿Puedo guardar mis cartas?",
-        "a": "Sí. Con la sesión iniciada, 'Save' guarda la carta con su plantilla, datos y opciones en tu cuenta para abrirla después desde cualquier dispositivo."
+        "a": "Sí. Con la sesión iniciada, 'Guardar' guarda la carta con su plantilla, datos y opciones en tu cuenta para abrirla después desde cualquier dispositivo."
       },
       {
         "q": "¿Puedo empezar con mi propia carta?",
-        "a": "Sí. Elige 'Your own letter', importa un .docx o pega el texto y luego adáptalo a una oferta con IA."
+        "a": "Sí. Elige 'Tu propia carta', importa un .docx o pega el texto y luego adáptalo a una oferta con IA."
       },
       {
         "q": "¿Mis datos son privados?",
@@ -2926,8 +2926,8 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Crea un grupo para una materia, por ejemplo Java o Spring Boot.",
-      "Abre el grupo y pulsa Add topic. Escribe el tema como título y la explicación debajo.",
-      "Pulsa un tema para mostrar u ocultar su explicación, o usa Show all answers para repasar todo el grupo.",
+      "Abre el grupo y pulsa Añadir tema. Escribe el tema como título y la explicación debajo.",
+      "Pulsa un tema para mostrar u ocultar su explicación, o usa Mostrar todas las respuestas para repasar todo el grupo.",
       "Busca en todos los grupos desde la página principal de la herramienta, y cambia un tema con los botones de editar y borrar.",
       "Inicia sesión para guardar tus apuntes en tu cuenta. Los apuntes creados antes de iniciar sesión se copian con un clic."
     ],
@@ -3080,7 +3080,7 @@
     "howTo": [
       "Elige el idioma de origen y el de destino.",
       "Escribe o pega tu texto, hasta 5.000 caracteres.",
-      "Pulsa Translate o Ctrl + Enter.",
+      "Pulsa Traducir o Ctrl + Enter.",
       "Copia la traducción o intercambia los idiomas para traducir de vuelta."
     ],
     "faqs": [
@@ -3114,7 +3114,7 @@
     "tips": [
       "Elige Corto (texto alternativo) para obtener una sola frase lista para pegar.",
       "Usa Detallado cuando necesites describir la escena completa.",
-      "Con Hacer una pregunta puedes pedir que lea el texto de la imagen.",
+      "Con «Hacer una pregunta» puedes pedir que lea el texto de la imagen.",
       "Para documentos largos, el Extractor de texto de PDF funciona mejor."
     ],
     "limits": [
@@ -3131,7 +3131,7 @@
     "offlineEnabled": false,
     "aiPowered": true,
     "authRequired": false,
-    "detailedDescription": "Descubre qué hay en cualquier imagen. Sube una foto, captura de pantalla o gráfico y la IA escribe un texto alternativo corto, una descripción o una descripción detallada. Con Ask a question puedes preguntar lo que quieras sobre la imagen, por ejemplo qué texto aparece o cuántas personas hay. Las respuestas están en inglés.",
+    "detailedDescription": "Descubre qué hay en cualquier imagen. Sube una foto, captura de pantalla o gráfico y la IA escribe un texto alternativo corto, una descripción o una descripción detallada. Con «Hacer una pregunta» puedes preguntar lo que quieras sobre la imagen, por ejemplo qué texto aparece o cuántas personas hay. Las respuestas están en inglés.",
     "categoryId": "utilities",
     "keywords": [
       "describir imagen",
@@ -3144,14 +3144,14 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Sube una imagen (JPG, PNG, WebP o GIF).",
-      "Elige Short para texto alternativo, Description o Detailed.",
-      "O elige Ask a question y escribe tu pregunta sobre la imagen.",
+      "Elige Breve para texto alternativo, Descripción o Detallada.",
+      "O elige «Hacer una pregunta» y escribe tu pregunta sobre la imagen.",
       "Copia la respuesta para tu web, publicación o notas."
     ],
     "faqs": [
       {
         "q": "¿Qué es el texto alternativo?",
-        "a": "Una descripción breve de la imagen que leen los lectores de pantalla y usan los buscadores. Con Short obtienes una frase para pegar."
+        "a": "Una descripción breve de la imagen que leen los lectores de pantalla y usan los buscadores. Con Breve obtienes una frase para pegar."
       },
       {
         "q": "¿En qué idioma son las respuestas?",
@@ -3179,7 +3179,7 @@
     "offlineEnabled": true,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Averigua si necesitas un visado solo para cambiar de avión. Elige tu nacionalidad y el país donde haces escala, y el verificador te dice si puedes quedarte en la zona de tránsito sin visado, si necesitas un visado de tránsito aeroportuario o una ESTA, eTA o NZeTA. Cubre el Reino Unido, España y otros países Schengen, Alemania, Francia, Países Bajos, EE. UU., Canadá, Australia, Nueva Zelanda, EAU, Catar, Singapur, Hong Kong, Turquía y más, con excepciones y enlaces a las páginas oficiales. Los resultados están en inglés.",
+    "detailedDescription": "Averigua si necesitas un visado solo para cambiar de avión. Elige tu nacionalidad y el país donde haces escala, y el verificador te dice si puedes quedarte en la zona de tránsito sin visado, si necesitas un visado de tránsito aeroportuario o una ESTA, eTA o NZeTA. Cubre el Reino Unido, España y otros países Schengen, Alemania, Francia, Países Bajos, EE. UU., Canadá, Australia, Nueva Zelanda, EAU, Catar, Singapur, Hong Kong, Turquía y más, con excepciones y enlaces a las páginas oficiales. Las excepciones y condiciones aparecen en inglés, como en las páginas oficiales.",
     "categoryId": "utilities",
     "keywords": [
       "visado de transito",
@@ -3416,7 +3416,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Pega un enlace y verás cuándo se registró el dominio, si el certificado HTTPS es válido, adónde lleva realmente el enlace y si la dirección imita a un banco o marca. Obtienes una valoración de riesgo clara sin abrir el enlace. También muestra el Domain Rating de Ahrefs, una puntuación de 0 a 100 según cuántas webs consolidadas enlazan al sitio. Los detalles están en inglés.",
+    "detailedDescription": "Pega un enlace y verás cuándo se registró el dominio, si el certificado HTTPS es válido, adónde lleva realmente el enlace y si la dirección imita a un banco o marca. Obtienes una valoración de riesgo clara sin abrir el enlace. También muestra el Domain Rating de Ahrefs, una puntuación de 0 a 100 según cuántas webs consolidadas enlazan al sitio.",
     "categoryId": "utilities",
     "keywords": [
       "es fiable esta web",

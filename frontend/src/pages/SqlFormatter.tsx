@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -10,6 +11,8 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import FlexWrapRow from "../components/layout/FlexWrapRow";
 import useToolStatus from "../hooks/useToolStatus";
+
+const K = "tools.sqlFormatter.";
 
 // ═══════════════════════════════════════════════════════════════
 // SQL Keywords (individual words for casing)
@@ -772,6 +775,7 @@ order by o.total_amount desc
 limit 50 offset 10;`;
 
 export default function SqlFormatter() {
+  const { t } = useTranslation();
   const [sqlText, setSqlText] = useState("");
   const [indentStyle, setIndentStyle] = useState<IndentStyle>("2spaces");
   const { error, success, info, setError, setSuccess, setInfo } =
@@ -785,54 +789,54 @@ export default function SqlFormatter() {
   const handleFormat = () => {
     clearAlerts();
     if (!sqlText.trim()) {
-      setInfo("Editor is empty.");
+      setInfo(t(K + "errEmpty"));
       return;
     }
     setSqlText(formatSql(sqlText, indentStyle));
-    setSuccess("SQL formatted.");
+    setSuccess(t(K + "formatted"));
   };
 
   const handleMinify = () => {
     clearAlerts();
     if (!sqlText.trim()) {
-      setInfo("Editor is empty.");
+      setInfo(t(K + "errEmpty"));
       return;
     }
     setSqlText(minifySql(sqlText));
-    setSuccess("SQL minified.");
+    setSuccess(t(K + "minified"));
   };
 
   const handleUppercase = () => {
     clearAlerts();
     if (!sqlText.trim()) {
-      setInfo("Editor is empty.");
+      setInfo(t(K + "errEmpty"));
       return;
     }
     setSqlText(changeKeywordCase(sqlText, true));
-    setSuccess("SQL keywords converted to UPPERCASE.");
+    setSuccess(t(K + "upper"));
   };
 
   const handleLowercase = () => {
     clearAlerts();
     if (!sqlText.trim()) {
-      setInfo("Editor is empty.");
+      setInfo(t(K + "errEmpty"));
       return;
     }
     setSqlText(changeKeywordCase(sqlText, false));
-    setSuccess("SQL keywords converted to lowercase.");
+    setSuccess(t(K + "lower"));
   };
 
   const handleCopy = async () => {
     clearAlerts();
     if (!sqlText.trim()) {
-      setInfo("Editor is empty.");
+      setInfo(t(K + "errEmpty"));
       return;
     }
     try {
       await navigator.clipboard.writeText(sqlText);
-      setSuccess("Copied to clipboard.");
+      setSuccess(t(K + "copied"));
     } catch {
-      setError("Copy failed. Clipboard permission may be blocked.");
+      setError(t(K + "errCopy"));
     }
   };
 
@@ -844,7 +848,7 @@ export default function SqlFormatter() {
   const handleSample = () => {
     clearAlerts();
     setSqlText(SAMPLE_SQL);
-    setSuccess("Sample SQL loaded.");
+    setSuccess(t(K + "sampleLoaded"));
   };
 
   return (
@@ -853,38 +857,38 @@ export default function SqlFormatter() {
         <ToolStatusAlerts error={error} success={success} info={info} />
 
         <FlexWrapRow>
-          <TransparentButton label="Format" onClick={handleFormat} />
-          <TransparentButton label="Minify" onClick={handleMinify} />
+          <TransparentButton label={t(K + "format")} onClick={handleFormat} />
+          <TransparentButton label={t(K + "minify")} onClick={handleMinify} />
           <TransparentButton
-            label="UPPERCASE Keywords"
+            label={t(K + "btnUpper")}
             onClick={handleUppercase}
           />
           <TransparentButton
-            label="lowercase keywords"
+            label={t(K + "btnLower")}
             onClick={handleLowercase}
           />
-          <TransparentButton label="Load Sample" onClick={handleSample} />
-          <TransparentButton label="Copy" onClick={handleCopy} />
-          <TransparentButton label="Clear" onClick={handleClear} />
+          <TransparentButton label={t(K + "sample")} onClick={handleSample} />
+          <TransparentButton label={t(K + "copy")} onClick={handleCopy} />
+          <TransparentButton label={t(K + "clear")} onClick={handleClear} />
         </FlexWrapRow>
 
         <FormControl size="small" sx={{ maxWidth: 200 }}>
-          <InputLabel>Indent Style</InputLabel>
+          <InputLabel>{t(K + "indent")}</InputLabel>
           <Select
             value={indentStyle}
-            label="Indent Style"
+            label={t(K + "indent")}
             onChange={(e) => setIndentStyle(e.target.value as IndentStyle)}
           >
-            <MenuItem value="2spaces">2 Spaces</MenuItem>
-            <MenuItem value="4spaces">4 Spaces</MenuItem>
-            <MenuItem value="tab">Tab</MenuItem>
+            <MenuItem value="2spaces">{t(K + "two")}</MenuItem>
+            <MenuItem value="4spaces">{t(K + "four")}</MenuItem>
+            <MenuItem value="tab">{t(K + "tab")}</MenuItem>
           </Select>
         </FormControl>
 
         <TextField
           value={sqlText}
           onChange={(event) => setSqlText(event.target.value)}
-          placeholder="Paste your SQL here, for example: SELECT * FROM users WHERE id = 1;"
+          placeholder={t(K + "ph")}
           multiline
           fullWidth
           minRows={16}

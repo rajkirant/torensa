@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useEffect, useState } from "react";
 
 import Alert from "@mui/material/Alert";
@@ -19,6 +21,9 @@ import PageContainer from "../components/PageContainer";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import { apiFetch } from "../utils/api";
+import { translateFinding } from "../utils/websiteFindings";
+
+const K = "tools.websiteChecker.";
 
 type Level = "high" | "medium" | "info" | "good";
 type Signal = { level: Level; text: string; attribution?: "ahrefs"; points?: number };
@@ -56,9 +61,21 @@ type Result = {
 };
 
 const VERDICT = {
-  high: { severity: "error" as const, title: "High risk: do not enter any details on this site", body: "We found strong warning signs that this site may be a scam or phishing page." },
-  caution: { severity: "warning" as const, title: "Be careful", body: "Some signs need a closer look. Check the details below before you pay or log in." },
-  low: { severity: "success" as const, title: "No major warning signs found", body: "That does not prove the site is safe. Scammers can use older domains too, so still check the seller, reviews and payment method." },
+  high: { severity: "error" as const, get title() {
+      return i18n.t(K + "highTitle");
+    }, get body() {
+      return i18n.t(K + "highBody");
+    } },
+  caution: { severity: "warning" as const, get title() {
+      return i18n.t(K + "cautionTitle");
+    }, get body() {
+      return i18n.t(K + "cautionBody");
+    } },
+  low: { severity: "success" as const, get title() {
+      return i18n.t(K + "lowTitle");
+    }, get body() {
+      return i18n.t(K + "lowBody");
+    } },
 };
 
 const LEVEL_ICON: Record<Level, React.ReactElement> = {
@@ -69,16 +86,17 @@ const LEVEL_ICON: Record<Level, React.ReactElement> = {
 };
 
 function ageText(days?: number | null) {
-  if (days == null) return "Unknown";
-  if (days < 60) return `${days} days`;
-  if (days < 730) return `${Math.round(days / 30)} months`;
-  return `${(days / 365).toFixed(1)} years`;
+  if (days == null) return i18n.t(K + "unknown");
+  if (days < 60) return i18n.t(K + "days", { n: days });
+  if (days < 730) return i18n.t(K + "months", { n: Math.round(days / 30) });
+  return i18n.t(K + "years", { n: (days / 365).toFixed(1) });
 }
 
 function AhrefsCredit() {
+  const { t } = useTranslation();
   return (
     <>
-      Domain Rating by{" "}
+      {t(K + "drBy")}{" "}
       <Link href="https://ahrefs.com/" target="_blank" rel="noopener">
         Ahrefs
       </Link>
@@ -89,14 +107,15 @@ function AhrefsCredit() {
 const SCORE_COLOR = { high: "error", caution: "warning", low: "success" } as const;
 
 function ScoreDial({ score, verdict }: { score: number; verdict: Result["verdict"] }) {
+  const { t } = useTranslation();
   const color = SCORE_COLOR[verdict];
   return (
-    <Box sx={{ position: "relative", display: "inline-flex", flexShrink: 0 }} role="img" aria-label={`Trust score ${score} out of 100`}>
+    <Box sx={{ position: "relative", display: "inline-flex", flexShrink: 0 }} role="img" aria-label={t(K + "scoreAria", { score })}>
       <CircularProgress variant="determinate" value={100} size={84} thickness={5} sx={{ color: "action.hover", position: "absolute" }} />
       <CircularProgress variant="determinate" value={Math.max(score, 2)} size={84} thickness={5} color={color} />
       <Box sx={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
         <Typography sx={{ fontWeight: 800, fontSize: 26, lineHeight: 1 }} color={`${color}.main`}>{score}</Typography>
-        <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>of 100</Typography>
+        <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.2 }}>{t(K + "of100")}</Typography>
       </Box>
     </Box>
   );
@@ -116,10 +135,11 @@ function PointsChip({ points }: { points?: number }) {
 }
 
 function Row({ label, value }: { label: string; value?: React.ReactNode }) {
+  const { t } = useTranslation();
   return (
     <Stack direction="row" spacing={2} sx={{ py: 0.5 }}>
       <Typography variant="body2" color="text.secondary" sx={{ minWidth: 130 }}>{label}</Typography>
-      <Typography variant="body2" sx={{ wordBreak: "break-word" }}>{value ?? "Not available"}</Typography>
+      <Typography variant="body2" sx={{ wordBreak: "break-word" }}>{value ?? t(K + "na")}</Typography>
     </Stack>
   );
 }
@@ -134,6 +154,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function WebsiteChecker() {
+  const { t } = useTranslation();
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -142,7 +163,7 @@ export default function WebsiteChecker() {
   const check = async (target?: string) => {
     const value = (target ?? url).trim();
     if (!value) {
-      setError("Paste a link or website address first.");
+      setError(t(K + "errEmpty"));
       return;
     }
     setBusy(true);
@@ -156,12 +177,12 @@ export default function WebsiteChecker() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "The check failed. Please try again.");
+        setError(data.error || t(K + "errFailed"));
         return;
       }
       setResult(data as Result);
     } catch {
-      setError("Could not reach the checker. Check your connection and try again.");
+      setError(t(K + "errReach"));
     } finally {
       setBusy(false);
     }
@@ -184,8 +205,8 @@ export default function WebsiteChecker() {
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
           <TextField
             fullWidth
-            label="Website or link"
-            placeholder="e.g. anz-secure-login.top or https://shop.example.com/deal"
+            label={t(K + "field")}
+            placeholder={t(K + "fieldPh")}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") void check(); }}
@@ -193,11 +214,11 @@ export default function WebsiteChecker() {
             inputProps={{ autoCapitalize: "none", autoCorrect: "off", spellCheck: false }}
           />
           <ActionButton onClick={() => check()} loading={busy} disabled={busy} startIcon={<TravelExploreIcon />} sx={{ minWidth: 170 }}>
-            Check website
+            {t(K + "check")}
           </ActionButton>
         </Stack>
         <Typography variant="caption" color="text.secondary">
-          We look the site up from our server. You never have to open the link yourself.
+          {t(K + "hint")}
         </Typography>
 
         <ToolStatusAlerts error={error} />
@@ -209,24 +230,24 @@ export default function WebsiteChecker() {
                 {typeof result.score === "number" && <ScoreDial score={result.score} verdict={result.verdict} />}
                 <Box>
                   {typeof result.score === "number" && (
-                    <Typography variant="overline" color="text.secondary" sx={{ lineHeight: 1.5 }}>Trust score</Typography>
+                    <Typography variant="overline" color="text.secondary" sx={{ lineHeight: 1.5 }}>{t(K + "trust")}</Typography>
                   )}
                   <Typography sx={{ fontWeight: 700 }}>{v.title}</Typography>
                   <Typography variant="body2">{v.body}</Typography>
                   <Typography variant="caption" color="text.secondary">
-                    {result.domain} · checked {new Date(result.checkedAt).toLocaleString()}
+                    {t(K + "checked", { domain: result.domain, time: new Date(result.checkedAt).toLocaleString(i18n.language === "en" ? undefined : i18n.language) })}
                   </Typography>
                 </Box>
               </Stack>
             </Alert>
 
-            <Section title="What we found">
+            <Section title={t(K + "found")}>
               <Stack spacing={1}>
                 {result.signals.map((s, i) => (
                   <Stack key={i} direction="row" spacing={1} alignItems="flex-start">
                     <Box sx={{ pt: "2px" }}>{LEVEL_ICON[s.level]}</Box>
                     <Typography variant="body2">
-                      {s.text}
+                      {translateFinding(s.text)}
                       {s.attribution === "ahrefs" && (
                         <Typography component="span" variant="caption" color="text.secondary" sx={{ ml: 0.75 }}>
                           (<AhrefsCredit />)
@@ -238,30 +259,30 @@ export default function WebsiteChecker() {
                 ))}
                 {typeof result.score === "number" && (
                   <Typography variant="caption" color="text.secondary">
-                    The trust score starts at 50 and adds or takes away the points shown next to each finding. Any serious warning keeps it at 35 or below.
+                    {t(K + "scoreHint")}
                   </Typography>
                 )}
               </Stack>
             </Section>
 
             <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
-              <Section title="Domain registration">
+              <Section title={t(K + "registration")}>
                 {result.registration.found ? (
                   <>
-                    <Row label="Domain age" value={<>{ageText(result.registration.ageDays)} {result.registration.ageDays != null && result.registration.ageDays < 30 && <Chip size="small" color="error" label="New" sx={{ ml: 1 }} />}</>} />
-                    <Row label="Registered" value={result.registration.created} />
-                    <Row label="Expires" value={result.registration.expires} />
-                    <Row label="Registrar" value={result.registration.registrar} />
+                    <Row label={t(K + "age")} value={<>{ageText(result.registration.ageDays)} {result.registration.ageDays != null && result.registration.ageDays < 30 && <Chip size="small" color="error" label={t(K + "new")} sx={{ ml: 1 }} />}</>} />
+                    <Row label={t(K + "registered")} value={result.registration.created} />
+                    <Row label={t(K + "expires")} value={result.registration.expires} />
+                    <Row label={t(K + "registrar")} value={result.registration.registrar} />
                   </>
                 ) : (
                   <Typography variant="body2" color="text.secondary">{result.registration.error}</Typography>
                 )}
                 {result.authority && (
                   <Row
-                    label="Domain Rating"
+                    label={t(K + "dr")}
                     value={
                       <>
-                        {result.authority.domainRating} of 100{" "}
+                        {`${result.authority.domainRating}/100`}{" "}
                         <Typography component="span" variant="caption" color="text.secondary">
                           (<AhrefsCredit />)
                         </Typography>
@@ -271,13 +292,13 @@ export default function WebsiteChecker() {
                 )}
                 {result.finalRegistration && (
                   <Row
-                    label="Destination"
+                    label={t(K + "destination")}
                     value={
                       <>
-                        {`${result.finalRegistration.domain}: ${ageText(result.finalRegistration.ageDays)} old`}
+                        {t(K + "destAge", { domain: result.finalRegistration.domain, age: ageText(result.finalRegistration.ageDays) })}
                         {result.finalAuthority && (
                           <>
-                            {`, Domain Rating ${result.finalAuthority.domainRating} of 100 `}
+                            {t(K + "destDr", { dr: result.finalAuthority.domainRating })}
                             <Typography component="span" variant="caption" color="text.secondary">
                               (<AhrefsCredit />)
                             </Typography>
@@ -289,23 +310,23 @@ export default function WebsiteChecker() {
                 )}
               </Section>
 
-              <Section title="Security certificate (HTTPS)">
+              <Section title={t(K + "cert")}>
                 {result.ssl.valid ? (
                   <>
-                    <Row label="Status" value={<Chip size="small" color="success" label="Valid" />} />
-                    <Row label="Issued by" value={result.ssl.issuer} />
-                    <Row label="Valid from" value={result.ssl.validFrom} />
-                    <Row label="Valid until" value={result.ssl.validTo} />
+                    <Row label={t(K + "status")} value={<Chip size="small" color="success" label={t(K + "valid")} />} />
+                    <Row label={t(K + "issuer")} value={result.ssl.issuer} />
+                    <Row label={t(K + "validFrom")} value={result.ssl.validFrom} />
+                    <Row label={t(K + "validTo")} value={result.ssl.validTo} />
                   </>
                 ) : (
                   <>
-                    <Row label="Status" value={<Chip size="small" color="error" label="Missing or invalid" />} />
+                    <Row label={t(K + "status")} value={<Chip size="small" color="error" label={t(K + "invalid")} />} />
                     <Typography variant="body2" color="text.secondary">{result.ssl.error}</Typography>
                   </>
                 )}
               </Section>
 
-              <Section title="Where the link goes">
+              <Section title={t(K + "redirects")}>
                 {result.redirects.hops.length ? (
                   <Stack spacing={0.5}>
                     {result.redirects.hops.map((h, i) => (
@@ -314,24 +335,24 @@ export default function WebsiteChecker() {
                         {h.url}
                       </Typography>
                     ))}
-                    {result.redirects.title && <Row label="Page title" value={result.redirects.title} />}
+                    {result.redirects.title && <Row label={t(K + "pageTitle")} value={result.redirects.title} />}
                   </Stack>
                 ) : (
-                  <Typography variant="body2" color="text.secondary">{result.redirects.error || "No response."}</Typography>
+                  <Typography variant="body2" color="text.secondary">{result.redirects.error || t(K + "noResponse")}</Typography>
                 )}
               </Section>
 
-              <Section title="Email and DNS">
-                <Row label="Email (MX)" value={result.dns.mx?.length ? result.dns.mx.join(", ") : "None"} />
-                <Row label="SPF" value={result.dns.spf ? "Yes" : "No"} />
-                <Row label="DMARC" value={result.dns.dmarc ? "Yes" : "No"} />
-                <Row label="IP addresses" value={result.dns.a?.length ? result.dns.a.join(", ") : undefined} />
+              <Section title={t(K + "dns")}>
+                <Row label={t(K + "mx")} value={result.dns.mx?.length ? result.dns.mx.join(", ") : t(K + "none")} />
+                <Row label="SPF" value={result.dns.spf ? t(K + "yes") : t(K + "no")} />
+                <Row label="DMARC" value={result.dns.dmarc ? t(K + "yes") : t(K + "no")} />
+                <Row label={t(K + "ips")} value={result.dns.a?.length ? result.dns.a.join(", ") : undefined} />
               </Section>
             </Box>
 
             <Typography variant="body2" color="text.secondary">
-              Got a suspicious message too? Paste it into the <Link href="/nz-scam-checker">NZ Scam Checker</Link>. In New Zealand you can report scam websites to{" "}
-              <Link href="https://netsafe.org.nz/report" target="_blank" rel="noopener noreferrer">Netsafe</Link> and forward scam texts to 7726.
+              {t(K + "nz1")}{" "} <Link href="/nz-scam-checker">{t(K + "nz2")}</Link>{t(K + "nz3")}{" "}
+              <Link href="https://netsafe.org.nz/report" target="_blank" rel="noopener noreferrer">Netsafe</Link> {" "}{t(K + "nz5")}
             </Typography>
           </Stack>
         )}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -8,6 +9,8 @@ import Typography from "@mui/material/Typography";
 import { apiFetch } from "../../utils/api";
 import { formatApiError } from "../../utils/apiError";
 import ToolStatusAlerts from "../../components/alerts/ToolStatusAlerts";
+
+const K = "tools.smtpSettingsAccordion.";
 
 type SMTPConfig = {
   id: number;
@@ -34,6 +37,7 @@ export default function SmtpSettingsAccordion({
   smtpConfigs = [],
   showConnect = true,
 }: Props) {
+  const { t } = useTranslation();
   const [oauthLoading, setOauthLoading] = useState(false);
   const [disconnectingId, setDisconnectingId] = useState<number | null>(null);
   const [error, setError] = useState("");
@@ -46,7 +50,7 @@ export default function SmtpSettingsAccordion({
     setError("");
 
     if (!canStartOauth) {
-      setError("Unable to resolve your Gmail address. Please re-login and try again.");
+      setError(t(K + "errResolve"));
       return;
     }
 
@@ -63,14 +67,14 @@ export default function SmtpSettingsAccordion({
 
       const data = await res.json();
       if (!res.ok || !data?.auth_url) {
-        setError(data?.error || "Failed to start Gmail connection");
+        setError(data?.error || t(K + "errStart"));
         return;
       }
 
       onConnected?.();
       window.location.assign(data.auth_url);
     } catch {
-      setError("Unable to connect Gmail right now");
+      setError(t(K + "errConnect"));
     } finally {
       setOauthLoading(false);
     }
@@ -79,7 +83,7 @@ export default function SmtpSettingsAccordion({
   async function handleDisconnect(config: SMTPConfig) {
     if (
       !window.confirm(
-        `Remove Gmail connection for ${config.smtp_email}?`,
+        t(K + "confirm", { email: config.smtp_email }),
       )
     ) {
       return;
@@ -98,7 +102,7 @@ export default function SmtpSettingsAccordion({
 
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        setError(formatApiError(data, "Failed to remove Gmail connection"));
+        setError(formatApiError(data, t(K + "errRemove1")));
         return;
       }
 
@@ -108,7 +112,7 @@ export default function SmtpSettingsAccordion({
           : config.smtp_email;
       onDisconnected?.(disconnectedEmail);
     } catch {
-      setError("Unable to remove Gmail connection right now");
+      setError(t(K + "errRemove2"));
     } finally {
       setDisconnectingId(null);
     }
@@ -119,7 +123,7 @@ export default function SmtpSettingsAccordion({
       {showConnect ? (
         <>
           <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
-            Connect your Gmail account with OAuth. You'll select the account on Google.
+            {t(K + "intro")}
           </Typography>
 
           <ToolStatusAlerts error={error} sx={{ mt: 2 }} />
@@ -140,10 +144,10 @@ export default function SmtpSettingsAccordion({
             {oauthLoading ? (
               <>
                 <CircularProgress size={20} sx={{ color: "inherit", mr: 1 }} />
-                Redirecting...
+                {t(K + "redirecting")}
               </>
             ) : (
-              "Connect Gmail"
+              t(K + "connect")
             )}
           </Button>
         </>
@@ -154,7 +158,7 @@ export default function SmtpSettingsAccordion({
       {smtpConfigs.length > 0 && (
         <Box sx={{ mt: showConnect ? 3 : 0 }}>
           <Typography variant="subtitle2" sx={{ mb: 1 }}>
-            Connected accounts
+            {t(K + "accounts")}
           </Typography>
 
           <Stack spacing={1.2}>
@@ -171,7 +175,7 @@ export default function SmtpSettingsAccordion({
                     onClick={() => handleDisconnect(config)}
                     sx={{ textTransform: "none", fontWeight: 700 }}
                   >
-                    {disconnectingId === config.id ? "Removing..." : "Remove connection"}
+                    {disconnectingId === config.id ? t(K + "removing") : t(K + "remove")}
                   </Button>
                 }
                 sx={{ alignItems: "center" }}

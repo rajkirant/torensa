@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/auth";
@@ -6,7 +7,10 @@ import { setCsrfToken } from "../utils/csrf";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useSearchParams } from "react-router-dom";
+
+const K = "tools.login.";
 export default function Login() {
+  const { t } = useTranslation();
   const { setUser } = useAuth();
   const navigate = useNavigate();
 
@@ -39,7 +43,7 @@ export default function Login() {
       });
 
       if (!res.ok) {
-        setError("Invalid username or password");
+        setError(t(K + "errInvalid"));
         return;
       }
 
@@ -53,7 +57,7 @@ export default function Login() {
       setUser(data.user);
       navigate(resolvedRedirect);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t(K + "errGeneric"));
     } finally {
       setLoading(false);
     }
@@ -61,19 +65,18 @@ export default function Login() {
 
   return (
     <div style={{ maxWidth: 400, margin: "80px auto" }}>
-      <h1>Login</h1>
+      <h1>{t(K + "login")}</h1>
       <p style={{ color: "#6b7280", marginBottom: 24, lineHeight: 1.6 }}>
-        Sign in to access tools that require an account, track your usage, and
-        manage your Torensa preferences. New here?{" "}
+        {t(K + "intro")}{" "}
         <a href="/signup" style={{ color: "#2563eb" }}>
-          Create a free account
+          {t(K + "create")}
         </a>
         .
       </p>
 
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: 16 }}>
-          <label>Username</label>
+          <label>{t(K + "username")}</label>
           <input
             autoComplete="username"
             type="text"
@@ -85,7 +88,7 @@ export default function Login() {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label>Password</label>
+          <label>{t(K + "password")}</label>
           <input
             autoComplete="current-password"
             type="password"
@@ -133,10 +136,10 @@ export default function Login() {
           {loading ? (
             <>
               <CircularProgress size={22} sx={{ color: "#ffffff", mr: 1 }} />
-              Logging in…
+              {t(K + "running")}
             </>
           ) : (
-            "Login"
+            t(K + "login")
           )}
         </Button>
       </form>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../utils/auth";
@@ -6,7 +7,10 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { apiFetch } from "../utils/api";
 import { setCsrfToken } from "../utils/csrf";
 
+const K = "tools.signup.";
+
 export default function Signup() {
+  const { t } = useTranslation();
   const { setUser } = useAuth();
   const navigate = useNavigate();
 
@@ -23,7 +27,7 @@ export default function Signup() {
     setError("");
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError(t(K + "errMatch"));
       return;
     }
 
@@ -45,7 +49,7 @@ export default function Signup() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        setError(data?.error || "Signup failed");
+        setError(data?.error || t(K + "errFailed"));
         return;
       }
 
@@ -56,7 +60,7 @@ export default function Signup() {
       setUser(data.user); // auto login
       navigate("/");
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t(K + "errGeneric"));
     } finally {
       setLoading(false);
     }
@@ -64,20 +68,18 @@ export default function Signup() {
 
   return (
     <div style={{ maxWidth: 420, margin: "80px auto" }}>
-      <h1>Create Account</h1>
+      <h1>{t(K + "title")}</h1>
       <p style={{ color: "#6b7280", marginBottom: 24, lineHeight: 1.6 }}>
-        Create a free Torensa account to unlock tools that require
-        authentication, save your preferences, and get the most out of
-        Torensa&apos;s privacy-first online tools. Already have an account?{" "}
+        {t(K + "intro")}{" "}
         <a href="/login" style={{ color: "#2563eb" }}>
-          Log in
+          {t(K + "login")}
         </a>
         .
       </p>
 
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: 16 }}>
-          <label>Username</label>
+          <label>{t(K + "username")}</label>
           <input
             autoComplete="username"
             type="text"
@@ -89,7 +91,7 @@ export default function Signup() {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label>Email</label>
+          <label>{t(K + "email")}</label>
           <input
             autoComplete="email"
             type="email"
@@ -101,7 +103,7 @@ export default function Signup() {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label>Password</label>
+          <label>{t(K + "password")}</label>
           <input
             autoComplete="new-password"
             type="password"
@@ -113,7 +115,7 @@ export default function Signup() {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label>Confirm Password</label>
+          <label>{t(K + "confirm")}</label>
           <input
             autoComplete="new-password"
             type="password"
@@ -154,10 +156,10 @@ export default function Signup() {
           {loading ? (
             <>
               <CircularProgress size={22} sx={{ color: "#ffffff", mr: 1 }} />
-              Creating account…
+              {t(K + "running")}
             </>
           ) : (
-            "Sign Up"
+            t(K + "signup")
           )}
         </Button>
       </form>

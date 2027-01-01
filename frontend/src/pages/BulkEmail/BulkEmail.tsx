@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useEffect, useRef, useState } from "react";
 import Typography from "@mui/material/Typography";
 import Divider from "@mui/material/Divider";
@@ -14,6 +16,8 @@ import { apiFetch } from "../../utils/api";
 import PageContainer from "../../components/PageContainer";
 import ToolStatusAlerts from "../../components/alerts/ToolStatusAlerts";
 import { useAuth } from "../../utils/auth";
+
+const K = "tools.bulkEmail.";
 
 type SMTPConfig = {
   id: number;
@@ -53,6 +57,7 @@ function lastSmtpEmailStorageKey(userId?: number) {
 }
 
 export default function BulkEmail() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const [expanded, setExpanded] = useState({
     contacts: false,
@@ -241,7 +246,7 @@ export default function BulkEmail() {
       setExpanded({ contacts: false, excel: true, send: false });
     } else {
       const rawError = params.get("error");
-      setOauthError(rawError || "Gmail connection failed");
+      setOauthError(rawError || i18n.t(K + "errGmail"));
       setExpanded({ contacts: false, excel: false, send: false });
     }
 
@@ -281,7 +286,7 @@ export default function BulkEmail() {
             }}
           >
             <Typography fontWeight={700} sx={{ color: "#60a5fa" }}>
-              Connect Gmail
+              {t(K + "connect")}
             </Typography>
           </Box>
           <Box sx={{ p: 2 }}>
@@ -305,7 +310,7 @@ export default function BulkEmail() {
 
       {!hasConnectedGmail ? (
         <Typography sx={{ mt: 2 }} variant="body2" color="text.secondary">
-          Connect Gmail to unlock Excel import.
+          {t(K + "connectHint")}
         </Typography>
       ) : null}
 
@@ -319,7 +324,7 @@ export default function BulkEmail() {
             }}
           >
             <Typography fontWeight={700} sx={{ color: "#60a5fa" }}>
-              Connected Gmail
+              {t(K + "connected")}
             </Typography>
           </Box>
           <Box sx={{ p: 2 }}>
@@ -400,7 +405,7 @@ export default function BulkEmail() {
         >
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
             <Typography fontWeight={700} sx={{ color: "#fbbf24" }}>
-              Excel to Bulk Email
+              {t(K + "excel")}
             </Typography>
           </AccordionSummary>
 

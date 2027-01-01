@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useEffect, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -28,6 +30,8 @@ import {
   normalizeQuery,
 } from "../utils/highlightMatch";
 
+const K = "tools.toDo.";
+
 type TodoItem = {
   id: number;
   text: string;
@@ -50,6 +54,7 @@ function loadHiddenCompleted(): Record<number, boolean> {
 }
 
 export default function ToDo() {
+  const { t } = useTranslation();
   const [categories, setCategories] = useState<TodoCategory[]>([]);
   const [categoryName, setCategoryName] = useState("");
   const [itemDrafts, setItemDrafts] = useState<Record<string, string>>({});
@@ -83,7 +88,7 @@ export default function ToDo() {
           throw new Error(
             formatApiError(
               data,
-              `Unable to load your To Do list (${response.status}).`,
+              i18n.t(K + "errLoad", { status: response.status }),
             ),
           );
         }
@@ -115,7 +120,7 @@ export default function ToDo() {
         setError(
           formatApiError(
             data,
-            `Unable to create category (${response.status}).`,
+            t(K + "errCategory", { status: response.status }),
           ),
         );
         return;
@@ -126,7 +131,7 @@ export default function ToDo() {
       setExpandedCategories((current) => ({ ...current, [category.id]: true }));
       setCategoryName("");
     } catch {
-      setError("Unable to reach the server. Please try again.");
+      setError(t(K + "errServer"));
     }
   };
 
@@ -145,7 +150,7 @@ export default function ToDo() {
       if (!response.ok) {
         const data = await response.json().catch(() => null);
         setError(
-          formatApiError(data, `Unable to add item (${response.status}).`),
+          formatApiError(data, t(K + "errAdd", { status: response.status })),
         );
         return;
       }
@@ -159,7 +164,7 @@ export default function ToDo() {
       );
       setItemDrafts((current) => ({ ...current, [categoryId]: "" }));
     } catch {
-      setError("Unable to reach the server. Please try again.");
+      setError(t(K + "errServer"));
     }
   };
 
@@ -203,12 +208,12 @@ export default function ToDo() {
         const data = await response.json().catch(() => null);
         setItemNote(categoryId, item.id, previous);
         setError(
-          formatApiError(data, `Unable to save note (${response.status}).`),
+          formatApiError(data, t(K + "errNote", { status: response.status })),
         );
       }
     } catch {
       setItemNote(categoryId, item.id, previous);
-      setError("Unable to reach the server. Please try again.");
+      setError(t(K + "errServer"));
     }
   };
 
@@ -249,7 +254,7 @@ export default function ToDo() {
             : entry,
         ),
       );
-      setError("Unable to update item.");
+      setError(t(K + "errUpdate"));
     }
   };
 
@@ -258,7 +263,7 @@ export default function ToDo() {
       method: "DELETE",
     });
     if (!response.ok) {
-      setError("Unable to remove item.");
+      setError(t(K + "errRemove"));
       return;
     }
     setCategories((current) =>
@@ -278,7 +283,7 @@ export default function ToDo() {
       method: "DELETE",
     });
     if (!response.ok) {
-      setError("Unable to remove category.");
+      setError(t(K + "errRemoveCat"));
       return;
     }
     setCategories((current) =>
@@ -341,8 +346,8 @@ export default function ToDo() {
         >
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
             <TextField
-              label="New category"
-              placeholder="e.g. Work, Home, Shopping"
+              label={t(K + "newCat")}
+              placeholder={t(K + "newCatPh")}
               value={categoryName}
               onChange={(event) => setCategoryName(event.target.value)}
               onKeyDown={(event) => event.key === "Enter" && addCategory()}
@@ -353,7 +358,7 @@ export default function ToDo() {
               onClick={addCategory}
               startIcon={<FolderOpenOutlinedIcon />}
             >
-              Create category
+              {t(K + "createCat")}
             </ActionButton>
           </Stack>
         </Box>
@@ -362,13 +367,13 @@ export default function ToDo() {
           <SearchField
             value={search}
             onChange={setSearch}
-            placeholder="Search items"
+            placeholder={t(K + "search")}
           />
         )}
 
         {searching && visibleCategories.length === 0 && (
           <Typography color="text.secondary" sx={{ textAlign: "center", py: 3 }}>
-            No items match "{search.trim()}".
+            {t(K + "noMatch", { search: search.trim() })}
           </Typography>
         )}
 
@@ -377,9 +382,9 @@ export default function ToDo() {
             <ListAltOutlinedIcon
               sx={{ fontSize: 48, mb: 1, color: "primary.main" }}
             />
-            <Typography variant="h6">Your list starts here</Typography>
+            <Typography variant="h6">{t(K + "emptyTitle")}</Typography>
             <Typography variant="body2" color="text.secondary">
-              Create a category to begin organizing your tasks.
+              {t(K + "emptyBody")}
             </Typography>
           </Box>
         ) : (
@@ -441,8 +446,8 @@ export default function ToDo() {
                     <Tooltip
                       title={
                         hidingCompleted
-                          ? "Show completed items"
-                          : "Hide completed items"
+                          ? t(K + "showDone")
+                          : t(K + "hideDone")
                       }
                     >
                       <IconButton
@@ -452,9 +457,7 @@ export default function ToDo() {
                           toggleHideCompleted(category.id);
                         }}
                         aria-pressed={hidingCompleted}
-                        aria-label={`${
-                          hidingCompleted ? "Show" : "Hide"
-                        } completed items in ${category.name}`}
+                        aria-label={hidingCompleted ? t(K + "showDoneIn", { name: category.name }) : t(K + "hideDoneIn", { name: category.name })}
                       >
                         {hidingCompleted ? (
                           <VisibilityOffOutlinedIcon fontSize="small" />
@@ -463,14 +466,14 @@ export default function ToDo() {
                         )}
                       </IconButton>
                     </Tooltip>
-                    <Tooltip title="Remove category">
+                    <Tooltip title={t(K + "removeCat")}>
                       <IconButton
                         size="small"
                         onClick={(event) => {
                           event.stopPropagation();
                           void removeCategory(category.id);
                         }}
-                        aria-label={`Remove ${category.name}`}
+                        aria-label={t(K + "removeCatAria", { name: category.name })}
                       >
                         <DeleteOutlineIcon fontSize="small" />
                       </IconButton>
@@ -521,7 +524,7 @@ export default function ToDo() {
                         </Typography>
                         {item.completed && (
                           <Tooltip
-                            title={note ? "Edit note" : "Add a note (optional)"}
+                            title={note ? t(K + "editNote") : t(K + "addNote")}
                           >
                             <IconButton
                               size="small"
@@ -531,19 +534,19 @@ export default function ToDo() {
                                   ? setNoteEditing(null)
                                   : startNote(item)
                               }
-                              aria-label={`${note ? "Edit" : "Add"} note for ${item.text}`}
+                              aria-label={t(K + "noteFor", { text: item.text })}
                             >
                               <EditNoteOutlinedIcon fontSize="small" />
                             </IconButton>
                           </Tooltip>
                         )}
-                        <Tooltip title="Remove item">
+                        <Tooltip title={t(K + "removeItem")}>
                           <IconButton
                             size="small"
                             onClick={() =>
                               void removeItem(category.id, item.id)
                             }
-                            aria-label={`Remove ${item.text}`}
+                            aria-label={t(K + "removeItemAria", { text: item.text })}
                           >
                             <DeleteOutlineIcon fontSize="small" />
                           </IconButton>
@@ -556,7 +559,7 @@ export default function ToDo() {
                           multiline
                           maxRows={4}
                           size="small"
-                          placeholder="Add a note (optional)"
+                          placeholder={t(K + "addNote")}
                           value={noteDraft}
                           onChange={(event) =>
                             setNoteDraft(
@@ -573,7 +576,7 @@ export default function ToDo() {
                               setNoteEditing(null);
                             }
                           }}
-                          inputProps={{ "aria-label": `Note for ${item.text}` }}
+                          inputProps={{ "aria-label": t(K + "noteFor", { text: item.text }) }}
                           sx={{ mt: 0.5, mb: 0.5, pl: 4.5 }}
                         />
                       ) : (
@@ -605,20 +608,20 @@ export default function ToDo() {
                         sx={{ px: 2, pt: 1 }}
                       >
                         <Typography variant="caption" color="text.secondary">
-                          {completed} completed {completed === 1 ? "item" : "items"} hidden
+                          {t(K + "hiddenDone", { n: completed })}
                         </Typography>
                         <Button
                           size="small"
                           onClick={() => toggleHideCompleted(category.id)}
                           sx={{ textTransform: "none", minWidth: 0 }}
                         >
-                          Show
+                          {t(K + "show")}
                         </Button>
                       </Stack>
                     )}
                     <Stack direction="row" spacing={1} sx={{ p: 1.5 }}>
                       <TextField
-                        label="Add item"
+                        label={t(K + "addItem")}
                         value={itemDrafts[category.id] || ""}
                         onChange={(event) =>
                           setItemDrafts((current) => ({
@@ -635,7 +638,7 @@ export default function ToDo() {
                       <IconButton
                         color="primary"
                         onClick={() => void addItem(category.id)}
-                        aria-label={`Add item to ${category.name}`}
+                        aria-label={t(K + "addItemTo", { name: category.name })}
                       >
                         <AddIcon />
                       </IconButton>

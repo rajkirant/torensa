@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Box from "@mui/material/Box";
@@ -31,6 +33,8 @@ import { formatApiError } from "../../utils/apiError";
 import FilePickerButton from "../../components/inputs/FilePickerButton";
 import { TransparentButton } from "../../components/buttons/TransparentButton";
 
+const K = "tools.importFromExcelAccordion.";
+
 type SMTPConfig = {
   id: number;
   smtp_email: string;
@@ -59,7 +63,7 @@ function headerToKey(header: string) {
 
 function ensureSupportedSpreadsheet(file: File) {
   if (!/\.(xlsx|csv)$/i.test(file.name)) {
-    throw new Error("Only .xlsx and .csv files are supported.");
+    throw new Error(i18n.t(K + "errType"));
   }
 }
 
@@ -97,7 +101,7 @@ function parseCsvFile(file: File): Promise<SpreadsheetRows> {
         reject(err);
       }
     };
-    reader.onerror = () => reject(new Error("Failed to read CSV file"));
+    reader.onerror = () => reject(new Error(i18n.t(K + "errCsvRead")));
     reader.readAsText(file);
   });
 }
@@ -120,17 +124,17 @@ function buildSchema(headers: string[]): Schema<ExcelRecord> {
 
 function validateHeaders(headers: string[]) {
   if (!headers.length || headers.every((h) => !h)) {
-    throw new Error("Header row is empty.");
+    throw new Error(i18n.t(K + "errHeader"));
   }
   if (headers.some((h) => !h)) {
-    throw new Error("Column headers must not be empty.");
+    throw new Error(i18n.t(K + "errHeaderEmpty"));
   }
 
   const seen = new Set<string>();
   for (const header of headers) {
     const normalized = header.toLowerCase();
     if (seen.has(normalized)) {
-      throw new Error(`Duplicate column header found: "${header}"`);
+      throw new Error(i18n.t(K + "errDup", { header }));
     }
     seen.add(normalized);
   }
@@ -204,6 +208,7 @@ export default function SendEmailAccordion({
   selectedConfigId,
   setSelectedConfigId,
 }: Props) {
+  const { t } = useTranslation();
   // Excel state
   const [fileName, setFileName] = useState<string | null>(null);
   const [headers, setHeaders] = useState<string[]>([]);
@@ -251,7 +256,7 @@ export default function SendEmailAccordion({
 
       if (/\.csv$/i.test(file.name)) {
         sheetRows = await parseCsvFile(file);
-        if (sheetRows.length === 0) throw new Error("CSV file is empty.");
+        if (sheetRows.length === 0) throw new Error(t(K + "errCsvEmpty"));
         const cleanHeaders = sheetRows[0].map((h) => String(h ?? "").trim());
         validateHeaders(cleanHeaders);
         sheetRows = [cleanHeaders, ...sheetRows.slice(1)];
@@ -271,7 +276,7 @@ export default function SendEmailAccordion({
         if (errors.length > 0) {
           const firstError = errors[0];
           throw new Error(
-            `Invalid value at row ${firstError.row}, column "${firstError.column}".`,
+            t(K + "errValue", { row: firstError.row, column: firstError.column }),
           );
         }
 
@@ -284,7 +289,7 @@ export default function SendEmailAccordion({
       }
 
       if (sheetRows.length <= 1) {
-        throw new Error("No data rows found below the header row.");
+        throw new Error(t(K + "errNoRows"));
       }
 
       const cleanHeaders = sheetRows[0];
@@ -305,7 +310,7 @@ export default function SendEmailAccordion({
       setRows([]);
       setEmailColumn("");
       setError(
-        err instanceof Error ? err.message : "Failed to read file",
+        err instanceof Error ? err.message : t(K + "errRead"),
       );
     }
   }
@@ -318,10 +323,10 @@ export default function SendEmailAccordion({
     try {
       const res = await apiFetch("/api/csv/", { credentials: "include" });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.detail ?? "Failed to load saved CSVs");
+      if (!res.ok) throw new Error(data?.detail ?? i18n.t(K + "errSaved"));
       setSavedCsvs(data);
     } catch (err) {
-      setCsvPickerError(err instanceof Error ? err.message : "Failed to load saved CSVs");
+      setCsvPickerError(err instanceof Error ? err.message : i18n.t(K + "errSaved"));
     } finally {
       setCsvPickerLoading(false);
     }
@@ -333,7 +338,7 @@ export default function SendEmailAccordion({
     try {
       const res = await apiFetch(`/api/csv/${id}/`, { credentials: "include" });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.detail ?? "Failed to load CSV");
+      if (!res.ok) throw new Error(data?.detail ?? i18n.t(K + "errLoad"));
 
       const content: string = data.content;
       const lines = content.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
@@ -358,11 +363,11 @@ export default function SendEmailAccordion({
       };
 
       const nonEmpty = lines.filter((l) => l.trim());
-      if (nonEmpty.length === 0) throw new Error("CSV is empty.");
+      if (nonEmpty.length === 0) throw new Error(i18n.t(K + "csvEmpty"));
       const sheetRows = nonEmpty.map(parseRow);
       const cleanHeaders = sheetRows[0].map((h) => String(h ?? "").trim());
       validateHeaders(cleanHeaders);
-      if (sheetRows.length <= 1) throw new Error("No data rows found below the header row.");
+      if (sheetRows.length <= 1) throw new Error(i18n.t(K + "errNoRows"));
 
       setFileName(name);
       setHeaders(cleanHeaders);
@@ -374,7 +379,7 @@ export default function SendEmailAccordion({
       setSuccess("");
       setCsvPickerOpen(false);
     } catch (err) {
-      setCsvPickerError(err instanceof Error ? err.message : "Failed to load CSV");
+      setCsvPickerError(err instanceof Error ? err.message : i18n.t(K + "errLoad"));
     } finally {
       setCsvPickerLoading(false);
     }
@@ -444,23 +449,23 @@ export default function SendEmailAccordion({
     setSuccess("");
 
     if (!selectedConfigId) {
-      setError("Please select an SMTP configuration");
+      setError(t(K + "errSmtp"));
       return;
     }
     if (!hasExcel) {
-      setError("Please import an Excel file first");
+      setError(t(K + "errImport"));
       return;
     }
     if (!recipientsPayload.length) {
-      setError("No recipient emails found. Check the selected email column.");
+      setError(t(K + "errNoEmails"));
       return;
     }
     if (subject.trim().length < 3) {
-      setError("Subject must be at least 3 characters long");
+      setError(t(K + "errSubject"));
       return;
     }
     if (body.trim().length < 10) {
-      setError("Message must be at least 10 characters long");
+      setError(t(K + "errMessage"));
       return;
     }
 
@@ -478,23 +483,23 @@ export default function SendEmailAccordion({
     setSuccess("");
 
     if (!selectedConfigId) {
-      setError("Please select an SMTP configuration");
+      setError(t(K + "errSmtp"));
       return;
     }
     if (!hasExcel) {
-      setError("Please import an Excel file first");
+      setError(t(K + "errImport"));
       return;
     }
     if (!recipientsPayload.length) {
-      setError("No recipient emails found. Check the selected email column.");
+      setError(t(K + "errNoEmails"));
       return;
     }
     if (subject.trim().length < 3) {
-      setError("Subject must be at least 3 characters long");
+      setError(t(K + "errSubject"));
       return;
     }
     if (body.trim().length < 10) {
-      setError("Message must be at least 10 characters long");
+      setError(t(K + "errMessage"));
       return;
     }
 
@@ -523,17 +528,17 @@ export default function SendEmailAccordion({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(formatApiError(data, "Failed to send bulk email"));
+        setError(formatApiError(data, t(K + "errSend1")));
         return;
       }
 
       setSuccess(
-        `Bulk email processed for ${recipientsPayload.length} recipients`,
+        t(K + "sent", { n: recipientsPayload.length }),
       );
       setPreviewOpen(false);
     } catch (err) {
       console.error(err);
-      setError("Bulk email sending failed");
+      setError(t(K + "errSend2"));
     } finally {
       setSending(false);
     }
@@ -547,7 +552,7 @@ export default function SendEmailAccordion({
           <FilePickerButton
             variant="outlined"
             type="button"
-            label="Import Excel / CSV"
+            label={t(K + "import")}
             accept=".xlsx,.csv"
             onFilesSelected={handleExcelChange}
             resetAfterSelect
@@ -558,12 +563,12 @@ export default function SendEmailAccordion({
             onClick={openCsvPicker}
             type="button"
           >
-            Select from CSV Builder
+            {t(K + "fromBuilder")}
           </Button>
         </Stack>
         {fileName && (
           <Typography variant="caption" sx={{ display: "block", mt: 1 }}>
-            Selected file: {fileName}
+            {t(K + "selectedFile", { fileName })}
           </Typography>
         )}
       </Box>
@@ -571,7 +576,7 @@ export default function SendEmailAccordion({
       {/* CSV Builder picker dialog */}
       <Dialog open={csvPickerOpen} onClose={() => setCsvPickerOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>
-          Select a Saved CSV
+          {t(K + "selectSaved")}
           <IconButton
             onClick={() => setCsvPickerOpen(false)}
             sx={{ position: "absolute", right: 8, top: 8 }}
@@ -591,7 +596,7 @@ export default function SendEmailAccordion({
           )}
           {!csvPickerLoading && !csvPickerError && savedCsvs.length === 0 && (
             <Typography color="text.secondary" sx={{ p: 3, textAlign: "center" }}>
-              No saved CSVs found. Create one in the CSV Builder tool.
+              {t(K + "noSaved")}
             </Typography>
           )}
           {!csvPickerLoading && savedCsvs.length > 0 && (
@@ -601,7 +606,7 @@ export default function SendEmailAccordion({
                   <ListItemButton onClick={() => handleSelectSavedCsv(csv.id, csv.name)}>
                     <ListItemText
                       primary={csv.name}
-                      secondary={`Last updated: ${new Date(csv.updated_at).toLocaleString()}`}
+                      secondary={t(K + "updated", { time: new Date(csv.updated_at).toLocaleString() })}
                     />
                   </ListItemButton>
                   {i < savedCsvs.length - 1 && <Divider />}
@@ -611,7 +616,7 @@ export default function SendEmailAccordion({
           )}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setCsvPickerOpen(false)}>Cancel</Button>
+          <Button onClick={() => setCsvPickerOpen(false)}>{t(K + "cancel")}</Button>
         </DialogActions>
       </Dialog>
 
@@ -619,13 +624,12 @@ export default function SendEmailAccordion({
       {hasExcel && (
         <Box sx={{ mb: 2 }}>
           <Alert severity="info" sx={{ mb: 1 }}>
-            Click a column header chip to insert a placeholder (like{" "}
-            <b>$First_Name</b>) into the field where your cursor is (Subject or
-            Message). Use <b>$$</b> for a literal $.
+            {t(K + "chip1")}{" "}
+            <b>$First_Name</b>{t(K + "chip3")}{" "} <b>$$</b> {" "}{t(K + "chip4")}
           </Alert>
 
           <Typography variant="body2" sx={{ mb: 1 }}>
-            Column headers (click to insert):
+            {t(K + "headers")}
           </Typography>
 
           <Stack direction="row" spacing={1} flexWrap="wrap" sx={{ mb: 2 }}>
@@ -645,10 +649,10 @@ export default function SendEmailAccordion({
           </Stack>
 
           <FormControl fullWidth size="small">
-            <InputLabel id="email-column-label">Email column</InputLabel>
+            <InputLabel id="email-column-label">{t(K + "emailCol")}</InputLabel>
             <Select
               labelId="email-column-label"
-              label="Email column"
+              label={t(K + "emailCol")}
               value={emailColumn}
               onChange={(e) => setEmailColumn(e.target.value as string)}
             >
@@ -666,8 +670,7 @@ export default function SendEmailAccordion({
               sx={{ display: "block", mt: 1 }}
               color="text.secondary"
             >
-              Detected placeholders:{" "}
-              {placeholderKeys.map((k) => `$${k}`).join(", ")}
+              {t(K + "detected", { keys: placeholderKeys.map((k) => `$${k}`).join(", ") })}
             </Typography>
           )}
         </Box>
@@ -676,17 +679,17 @@ export default function SendEmailAccordion({
       {/* 3) SMTP selector */}
       <FormControl fullWidth sx={{ mb: 2 }} disabled={!hasExcel}>
         <InputLabel id="smtp-select-label">
-          Select SMTP Configuration
+          {t(K + "smtp")}
         </InputLabel>
         <Select
           labelId="smtp-select-label"
           value={selectedConfigId}
-          label="Select SMTP Configuration"
+          label={t(K + "smtp")}
           onChange={(e) => setSelectedConfigId(e.target.value as number)}
           required
         >
           <MenuItem value="">
-            <em>Choose Gmail account</em>
+            <em>{t(K + "account")}</em>
           </MenuItem>
           {smtpConfigs.map((cfg) => (
             <MenuItem key={cfg.id} value={cfg.id}>
@@ -700,26 +703,26 @@ export default function SendEmailAccordion({
       {hasExcel && (
         <>
           <TextField
-            label="Subject"
+            label={t(K + "subject")}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             fullWidth
             margin="normal"
-            helperText='Supports $Placeholders (e.g. "Hi $First_Name"). Use $$ for a literal $.'
+            helperText={t(K + "subjectHint")}
             inputRef={subjectRef}
             onFocus={() => setActiveField("subject")}
             onClick={() => setActiveField("subject")}
           />
 
           <TextField
-            label="Message"
+            label={t(K + "message")}
             multiline
             rows={6}
             value={body}
             onChange={(e) => setBody(e.target.value)}
             fullWidth
             margin="normal"
-            helperText="Supports the same $Placeholders as subject."
+            helperText={t(K + "messageHint")}
             inputRef={bodyRef}
             onFocus={() => setActiveField("body")}
             onClick={() => setActiveField("body")}
@@ -731,17 +734,17 @@ export default function SendEmailAccordion({
       {hasExcel && (
         <Box sx={{ mt: 2 }}>
           <Typography variant="body2" sx={{ mb: 1 }}>
-            Attachments (optional)
+            {t(K + "attachments")}
           </Typography>
           <FilePickerButton
             variant="outlined"
-            label="Choose files"
+            label={t(K + "choose")}
             multiple
             onFilesSelected={setFiles}
           />
           {files && (
             <Typography variant="caption" sx={{ ml: 2 }}>
-              {files.length} file(s) selected
+              {t(K + "selected", { n: files.length })}
             </Typography>
           )}
         </Box>
@@ -763,7 +766,7 @@ export default function SendEmailAccordion({
       {hasExcel && (
         <Stack direction="row" spacing={1} sx={{ mt: 3 }}>
           <TransparentButton
-            label="Preview"
+            label={t(K + "preview")}
             type="button"
             fullWidth
             disabled={sending || smtpConfigs.length === 0}
@@ -790,10 +793,10 @@ export default function SendEmailAccordion({
             {sending ? (
               <>
                 <CircularProgress size={20} sx={{ color: "inherit", mr: 1 }} />
-                Sending…
+                {t(K + "sending")}
               </>
             ) : (
-              "Send Bulk Email"
+              t(K + "send")
             )}
           </Button>
         </Stack>
@@ -802,12 +805,12 @@ export default function SendEmailAccordion({
       {/* Preview Dialog */}
       <Dialog open={previewOpen} onClose={closePreview} fullWidth maxWidth="md">
         <DialogTitle sx={{ pr: 6 }}>
-          Preview
+          {t(K + "preview")}
           <IconButton
             onClick={closePreview}
             size="small"
             sx={{ position: "absolute", right: 12, top: 12 }}
-            aria-label="End preview"
+            aria-label={t(K + "endPreview")}
           >
             <CloseIcon />
           </IconButton>
@@ -816,7 +819,7 @@ export default function SendEmailAccordion({
         <DialogContent dividers>
           {previewItems.length === 0 ? (
             <Alert severity="warning">
-              Nothing to preview. Check your email column and placeholders.
+              {t(K + "nothing")}
             </Alert>
           ) : (
             <>
@@ -827,14 +830,14 @@ export default function SendEmailAccordion({
                 sx={{ mb: 2 }}
               >
                 <Typography variant="body2" color="text.secondary">
-                  Email {previewIndex + 1} of {previewItems.length}
+                  {t(K + "emailOf", { n: previewIndex + 1, total: previewItems.length })}
                 </Typography>
 
                 <Stack direction="row" spacing={1} alignItems="center">
                   <IconButton
                     onClick={() => setPreviewIndex((i) => Math.max(0, i - 1))}
                     disabled={previewIndex === 0}
-                    aria-label="Previous"
+                    aria-label={t(K + "prev")}
                   >
                     <ChevronLeftIcon />
                   </IconButton>
@@ -845,7 +848,7 @@ export default function SendEmailAccordion({
                       )
                     }
                     disabled={previewIndex >= previewItems.length - 1}
-                    aria-label="Next"
+                    aria-label={t(K + "next")}
                   >
                     <ChevronRightIcon />
                   </IconButton>
@@ -855,7 +858,7 @@ export default function SendEmailAccordion({
               {current && (
                 <Box>
                   <Typography variant="body2" sx={{ mb: 0.5 }}>
-                    To:
+                    {t(K + "to")}
                   </Typography>
                   <Typography
                     variant="body2"
@@ -866,31 +869,31 @@ export default function SendEmailAccordion({
                   </Typography>
 
                   <Typography variant="body2" sx={{ mb: 0.5 }}>
-                    Subject:
+                    {t(K + "subjectL")}
                   </Typography>
                   <Typography
                     variant="body2"
                     color="text.secondary"
                     sx={{ mb: 2 }}
                   >
-                    {current.subject || "(empty subject after placeholders)"}
+                    {current.subject || t(K + "subjectEmpty")}
                   </Typography>
 
                   <Typography variant="body2" sx={{ mb: 0.5 }}>
-                    Message:
+                    {t(K + "messageL")}
                   </Typography>
                   <Typography
                     variant="body2"
                     color="text.secondary"
                     sx={{ whiteSpace: "pre-wrap" }}
                   >
-                    {current.body || "(empty body after placeholders)"}
+                    {current.body || t(K + "bodyEmpty")}
                   </Typography>
 
                   {!!Object.keys(current.vars).length && (
                     <Box sx={{ mt: 2 }}>
                       <Typography variant="caption" color="text.secondary">
-                        Vars used for this recipient:
+                        {t(K + "vars")}
                       </Typography>
                       <Typography
                         variant="caption"
@@ -909,7 +912,7 @@ export default function SendEmailAccordion({
 
         <DialogActions>
           <Button onClick={closePreview} variant="outlined">
-            End Preview
+            {t(K + "endPreview2")}
           </Button>
         </DialogActions>
       </Dialog>

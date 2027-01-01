@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -11,6 +12,8 @@ import Divider from "@mui/material/Divider";
 import DeleteIcon from "@mui/icons-material/Delete";
 import AddIcon from "@mui/icons-material/Add";
 import { apiFetch } from "../../utils/api";
+
+const K = "tools.contactGroupsAccordion.";
 
 type Props = {
   onSaved: () => void;
@@ -28,6 +31,7 @@ type ContactGroup = {
 };
 
 export default function ContactGroupsAccordion({ onSaved }: Props) {
+  const { t } = useTranslation();
   const [groupName, setGroupName] = useState("");
   const [contacts, setContacts] = useState<ContactRow[]>([
     { name: "", email: "" },
@@ -77,13 +81,13 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
       const data = await res.json();
 
       if (!res.ok) {
-        setGroupsError(data?.error || "Failed to load contact groups");
+        setGroupsError(data?.error || t(K + "errLoad1"));
         return;
       }
 
       setGroups(data.groups || []);
     } catch {
-      setGroupsError("Unable to load contact groups");
+      setGroupsError(t(K + "errLoad2"));
     } finally {
       setLoadingGroups(false);
     }
@@ -100,7 +104,7 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
     setSuccess("");
 
     if (!groupName.trim()) {
-      setError("Please enter a group name");
+      setError(t(K + "errName"));
       return;
     }
 
@@ -109,7 +113,7 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
     );
 
     if (!validContacts.length) {
-      setError("Please add at least one valid contact with name and email");
+      setError(t(K + "errContact"));
       return;
     }
 
@@ -131,19 +135,19 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data?.error || "Failed to save contact group");
+        setError(data?.error || t(K + "errSave1"));
         return;
       }
 
       setGroupName("");
       setContacts([{ name: "", email: "" }]);
-      setSuccess("Contact group saved");
+      setSuccess(t(K + "saved"));
 
       // 🔁 Refresh list after saving
       fetchGroups();
       onSaved();
     } catch {
-      setError("Unable to save contact group");
+      setError(t(K + "errSave2"));
     } finally {
       setSaving(false);
     }
@@ -154,12 +158,11 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
       {/* Form */}
       <Box component="form" onSubmit={handleSave}>
         <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
-          Create a contact group so you can quickly select recipients when
-          sending bulk emails.
+          {t(K + "intro")}
         </Typography>
 
         <TextField
-          label='Group name (e.g. "Newsletter Subscribers")'
+          label={t(K + "namePh")}
           value={groupName}
           onChange={(e) => setGroupName(e.target.value)}
           fullWidth
@@ -167,27 +170,27 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
         />
 
         <Typography variant="subtitle2" sx={{ mt: 2, mb: 1 }}>
-          Contacts
+          {t(K + "contacts")}
         </Typography>
 
         <Stack spacing={1.5}>
           {contacts.map((row, index) => (
             <Stack key={index} direction="row" spacing={1} alignItems="center">
               <TextField
-                label="Name"
+                label={t(K + "name")}
                 value={row.name}
                 onChange={(e) => updateContact(index, "name", e.target.value)}
                 fullWidth
               />
               <TextField
-                label="Email"
+                label={t(K + "email")}
                 type="email"
                 value={row.email}
                 onChange={(e) => updateContact(index, "email", e.target.value)}
                 fullWidth
               />
               <IconButton
-                aria-label="Remove contact"
+                aria-label={t(K + "remove")}
                 onClick={() => removeRow(index)}
                 disabled={contacts.length === 1}
               >
@@ -203,7 +206,7 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
           startIcon={<AddIcon />}
           sx={{ mt: 1, mb: 2, textTransform: "none" }}
         >
-          Add another contact
+          {t(K + "addAnother")}
         </Button>
 
         {error && (
@@ -234,10 +237,10 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
           {saving ? (
             <>
               <CircularProgress size={20} sx={{ color: "inherit", mr: 1 }} />
-              Saving…
+              {t(K + "saving")}
             </>
           ) : (
-            "Save Contact Group"
+            t(K + "save")
           )}
         </Button>
       </Box>
@@ -246,13 +249,13 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
       <Divider sx={{ my: 3 }} />
 
       <Typography variant="subtitle1" sx={{ mb: 1 }}>
-        Saved contact groups
+        {t(K + "savedTitle")}
       </Typography>
 
       {loadingGroups && (
         <Stack direction="row" alignItems="center" spacing={1}>
           <CircularProgress size={18} />
-          <Typography variant="body2">Loading groups…</Typography>
+          <Typography variant="body2">{t(K + "loading")}</Typography>
         </Stack>
       )}
 
@@ -264,7 +267,7 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
 
       {!loadingGroups && !groupsError && groups.length === 0 && (
         <Typography variant="body2" sx={{ color: "text.secondary" }}>
-          No contact groups yet. Create one above.
+          {t(K + "empty")}
         </Typography>
       )}
 
@@ -281,8 +284,7 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
           >
             <Typography variant="subtitle2">{group.group_name}</Typography>
             <Typography variant="caption" sx={{ color: "text.secondary" }}>
-              {group.contacts.length} contact
-              {group.contacts.length === 1 ? "" : "s"}
+              {t(K + "count", { count: group.contacts.length })}
             </Typography>
 
             {group.contacts.length > 0 && (
@@ -301,7 +303,7 @@ export default function ContactGroupsAccordion({ onSaved }: Props) {
                     variant="caption"
                     sx={{ color: "text.secondary" }}
                   >
-                    + {group.contacts.length - 3} more…
+                    {t(K + "more", { n: group.contacts.length - 3 })}
                   </Typography>
                 )}
               </Stack>
