@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useMemo, useState } from "react";
 import JSZip from "jszip";
 import { PDFDocument } from "pdf-lib";
@@ -18,6 +20,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import ProgressStatusBlock from "../components/tools/ProgressStatusBlock";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.pdfSplitter.";
 
 type ProgressState = {
   done: number;
@@ -54,7 +58,7 @@ function parsePageRanges(input: string, pageCount: number): number[] {
   const trimmed = input.trim();
   if (!trimmed) {
     throw new Error(
-      "Enter page ranges like 1-3,5,8-10 before extracting pages.",
+      i18n.t(K + "errRangeEmpty"),
     );
   }
 
@@ -67,7 +71,7 @@ function parsePageRanges(input: string, pageCount: number): number[] {
 
   if (tokens.length === 0) {
     throw new Error(
-      "Enter page ranges like 1-3,5,8-10 before extracting pages.",
+      i18n.t(K + "errRangeEmpty"),
     );
   }
 
@@ -81,7 +85,7 @@ function parsePageRanges(input: string, pageCount: number): number[] {
 
       if (start < 1 || end > pageCount) {
         throw new Error(
-          `Range "${token}" is outside the valid page range (1-${pageCount}).`,
+          i18n.t(K + "errRange", { token, max: pageCount }),
         );
       }
 
@@ -95,14 +99,14 @@ function parsePageRanges(input: string, pageCount: number): number[] {
 
     if (!/^\d+$/.test(token)) {
       throw new Error(
-        `Invalid token "${token}". Use numbers and ranges like 1-3,5,8-10.`,
+        i18n.t(K + "errToken", { token }),
       );
     }
 
     const page = Number(token);
     if (page < 1 || page > pageCount) {
       throw new Error(
-        `Page "${token}" is outside the valid page range (1-${pageCount}).`,
+        i18n.t(K + "errPage", { token, max: pageCount }),
       );
     }
 
@@ -113,7 +117,7 @@ function parsePageRanges(input: string, pageCount: number): number[] {
   }
 
   if (orderedPages.length === 0) {
-    throw new Error("No valid pages were selected.");
+    throw new Error(i18n.t(K + "errNone"));
   }
 
   return orderedPages;
@@ -124,6 +128,7 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
 }
 
 export default function PdfSplitter() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
   const [pageCount, setPageCount] = useState(0);
@@ -161,7 +166,7 @@ export default function PdfSplitter() {
     setProgress(null);
 
     if (!isPdfFile(pickedFile)) {
-      setError("Please choose a valid PDF file.");
+      setError(t(K + "errNotPdf"));
       return;
     }
 
@@ -171,7 +176,7 @@ export default function PdfSplitter() {
       const count = pdf.getPageCount();
 
       if (count < 1) {
-        throw new Error("The selected PDF has no pages.");
+        throw new Error(t(K + "errNoPages"));
       }
 
       setFile(pickedFile);
@@ -179,7 +184,7 @@ export default function PdfSplitter() {
       setPageCount(count);
       setRangeInput(`1-${count}`);
       setSuccess(
-        `Loaded "${pickedFile.name}" (${count} ${plural(count, "page")}).`,
+        t(K + "loaded", { name: pickedFile.name, count }),
       );
     } catch (err) {
       setFile(null);
@@ -189,7 +194,7 @@ export default function PdfSplitter() {
       setError(
         toErrorMessage(
           err,
-          "Unable to read this PDF. The file may be encrypted or unsupported.",
+          t(K + "errRead"),
         ),
       );
     }
@@ -197,7 +202,7 @@ export default function PdfSplitter() {
 
   function requirePdfState() {
     if (!file || !pdfBytes || pageCount < 1) {
-      throw new Error("Upload a PDF file first.");
+      throw new Error(t(K + "errUploadFirst"));
     }
     return { file, pdfBytes, pageCount };
   }
@@ -230,13 +235,10 @@ export default function PdfSplitter() {
       );
 
       setSuccess(
-        `Extracted ${selectedPages.length} ${plural(
-          selectedPages.length,
-          "page",
-        )} into one PDF.`,
+        t(K + "extracted", { count: selectedPages.length }),
       );
     } catch (err) {
-      setError(toErrorMessage(err, "Failed to extract pages from this PDF."));
+      setError(toErrorMessage(err, t(K + "errExtract")));
     } finally {
       setBusy(false);
       setActiveAction(null);
@@ -258,7 +260,7 @@ export default function PdfSplitter() {
       const zip = new JSZip();
       const totalParts = state.pageCount;
 
-      setProgress({ done: 0, total: totalParts, label: "Preparing files..." });
+      setProgress({ done: 0, total: totalParts, label: t(K + "preparing") });
 
       for (let partIndex = 0; partIndex < totalParts; partIndex += 1) {
         const pageNumber = partIndex + 1;
@@ -278,7 +280,7 @@ export default function PdfSplitter() {
         setProgress({
           done: partIndex + 1,
           total: totalParts,
-          label: `Built ${partIndex + 1} of ${totalParts} files...`,
+          label: t(K + "built", { done: partIndex + 1, total: totalParts }),
         });
       }
 
@@ -286,10 +288,10 @@ export default function PdfSplitter() {
       downloadBlob(zipBlob, `${baseName}-split.zip`);
 
       setSuccess(
-        `Created ${totalParts} ${plural(totalParts, "file")} (one page per PDF) in a ZIP download.`,
+        t(K + "created", { count: totalParts }),
       );
     } catch (err) {
-      setError(toErrorMessage(err, "Failed to split this PDF."));
+      setError(toErrorMessage(err, t(K + "errSplit")));
     } finally {
       setBusy(false);
       setActiveAction(null);
@@ -311,12 +313,12 @@ export default function PdfSplitter() {
           spacing={1.5}
         >
           <Typography variant="h6" sx={{ fontWeight: 700 }}>
-            1) Upload PDF
+            {t(K + "uploadTitle")}
           </Typography>
 
           <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
             <TransparentButton
-              label="Clear"
+              label={t(K + "clear")}
               startIcon={<DeleteOutlineIcon />}
               onClick={clearAll}
               disabled={busy || (!file && !error && !success)}
@@ -331,7 +333,7 @@ export default function PdfSplitter() {
           onClear={clearAll}
           clearDisabled={busy || (!file && !error && !success)}
           fileType="pdf"
-          label={file ? file.name : "Drag & drop a PDF here, or tap to browse"}
+          label={file ? file.name : t(K + "drop")}
         />
 
         <Stack
@@ -340,14 +342,14 @@ export default function PdfSplitter() {
           alignItems={{ sm: "center" }}
         >
           <Chip
-            label={file ? file.name : "No PDF selected"}
+            label={file ? file.name : t(K + "noPdf")}
             variant={file ? "filled" : "outlined"}
           />
           <Chip
             label={
               file
                 ? `${pageCount} ${plural(pageCount, "page")}`
-                : "Upload a PDF to continue"
+                : t(K + "uploadToContinue")
             }
             variant="outlined"
           />
@@ -358,21 +360,21 @@ export default function PdfSplitter() {
 
       <Stack spacing={2}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
-          2) Split options
+          {t(K + "optionsTitle")}
         </Typography>
 
         <Stack spacing={1}>
           <Typography variant="body2" sx={{ fontWeight: 600 }}>
-            Extract specific pages into one PDF
+            {t(K + "extractHint")}
           </Typography>
           <TextField
             size="small"
-            label="Page ranges"
+            label={t(K + "pageRanges")}
             placeholder="1-3,5,8-10"
             value={rangeInput}
             onChange={(event) => setRangeInput(event.target.value)}
             disabled={busy}
-            helperText={`Use 1-${Math.max(1, pageCount)}. Example: 1-3,5,8-10`}
+            helperText={t(K + "rangeHelp", { max: Math.max(1, pageCount) })}
             fullWidth
           />
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
@@ -383,7 +385,7 @@ export default function PdfSplitter() {
               loading={busy && activeAction === "extract"}
               sx={{ alignSelf: "flex-start" }}
             >
-              Extract Selected Pages
+              {t(K + "extract")}
             </ActionButton>
 
             <ActionButton
@@ -393,7 +395,7 @@ export default function PdfSplitter() {
               loading={busy && activeAction === "split"}
               sx={{ alignSelf: "flex-start" }}
             >
-              One PDF Per Page (ZIP)
+              {t(K + "perPage")}
             </ActionButton>
           </Stack>
         </Stack>

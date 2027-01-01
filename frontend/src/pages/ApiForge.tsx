@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -13,6 +14,8 @@ import Typography from "@mui/material/Typography";
 import PageContainer from "../components/PageContainer";
 import { ActionButton } from "../components/buttons/ActionButton";
 import { TransparentButton } from "../components/buttons/TransparentButton";
+
+const K = "tools.apiForge.";
 
 type HttpMethod =
   | "GET"
@@ -89,6 +92,7 @@ function ParamEditor({
   rows: KeyValueRow[];
   setRows: React.Dispatch<React.SetStateAction<KeyValueRow[]>>;
 }) {
+  const { t } = useTranslation();
   return (
     <Paper variant="outlined" sx={{ borderColor: "divider", p: 1.25 }}>
       <Stack spacing={1}>
@@ -100,7 +104,7 @@ function ParamEditor({
             onClick={() => setRows((current) => [...current, createRow()])}
             sx={{ textTransform: "none" }}
           >
-            Add
+            {t(K + "add")}
           </Button>
         </Stack>
         {rows.map((row) => (
@@ -108,7 +112,7 @@ function ParamEditor({
             <TextField
               fullWidth
               size="small"
-              label="Key"
+              label={t(K + "key")}
               value={row.key}
               onChange={(event) =>
                 setRows((current) =>
@@ -121,7 +125,7 @@ function ParamEditor({
             <TextField
               fullWidth
               size="small"
-              label="Value"
+              label={t(K + "value")}
               value={row.value}
               onChange={(event) =>
                 setRows((current) =>
@@ -144,7 +148,7 @@ function ParamEditor({
               }
               sx={{ minWidth: 74, textTransform: "none" }}
             >
-              Remove
+              {t(K + "remove")}
             </Button>
           </Stack>
         ))}
@@ -154,6 +158,7 @@ function ParamEditor({
 }
 
 const ApiForge: React.FC = () => {
+  const { t } = useTranslation();
   const [method, setMethod] = useState<HttpMethod>("GET");
   const [requestUrl, setRequestUrl] = useState("");
   const [pathRows, setPathRows] = useState<KeyValueRow[]>([createRow()]);
@@ -171,7 +176,7 @@ const ApiForge: React.FC = () => {
   const sendRequest = async () => {
     const rawUrl = requestUrl.trim();
     if (!rawUrl) {
-      setRunError("Request URL is required.");
+      setRunError(t(K + "errUrl"));
       return;
     }
     setRunError("");
@@ -192,12 +197,12 @@ const ApiForge: React.FC = () => {
       resolvedUrl = resolvedUrl.replace(tokenRegex, encodeURIComponent(value));
     }
     if (missingPathValues.length) {
-      setRunError(`Missing path values for: ${missingPathValues.join(", ")}`);
+      setRunError(t(K + "errPath", { names: missingPathValues.join(", ") }));
       return;
     }
     const unresolved = resolvedUrl.match(/\{[^}]+\}/g);
     if (unresolved?.length) {
-      setRunError(`Unresolved URL placeholders: ${unresolved.join(", ")}`);
+      setRunError(t(K + "errPlaceholders", { names: unresolved.join(", ") }));
       return;
     }
 
@@ -207,7 +212,7 @@ const ApiForge: React.FC = () => {
         ? new URL(resolvedUrl)
         : new URL(resolvedUrl, window.location.origin);
     } catch {
-      setRunError("Invalid request URL.");
+      setRunError(t(K + "errUrlInvalid"));
       return;
     }
 
@@ -227,7 +232,7 @@ const ApiForge: React.FC = () => {
         try {
           body = JSON.stringify(JSON.parse(requestBody));
         } catch {
-          setRunError("Request body is not valid JSON.");
+          setRunError(t(K + "errJson"));
           return;
         }
       } else {
@@ -273,7 +278,7 @@ const ApiForge: React.FC = () => {
       });
     } catch {
       setRunError(
-        "Request failed. Common causes: CORS, invalid host, SSL issues, or network errors.",
+        t(K + "errFailed"),
       );
     } finally {
       setRunning(false);
@@ -285,7 +290,7 @@ const ApiForge: React.FC = () => {
       <Stack spacing={2}>
         <Paper variant="outlined" sx={{ borderColor: "divider", p: 2 }}>
           <Stack spacing={2}>
-            <Typography variant="h6">API Tester</Typography>
+            <Typography variant="h6">{t(K + "title")}</Typography>
             <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
               <Select
                 size="small"
@@ -302,20 +307,20 @@ const ApiForge: React.FC = () => {
               <TextField
                 fullWidth
                 size="small"
-                label="Request URL"
+                label={t(K + "url")}
                 placeholder="https://api.example.com/users/{id}"
                 value={requestUrl}
                 onChange={(event) => setRequestUrl(event.target.value)}
               />
               <ActionButton onClick={sendRequest} disabled={running}>
-                {running ? "Sending..." : "Send"}
+                {running ? t(K + "sending") : t(K + "send")}
               </ActionButton>
             </Stack>
 
             <TextField
               fullWidth
               size="small"
-              label="JWT Bearer Token (optional)"
+              label={t(K + "token")}
               value={bearerToken}
               onChange={(event) => setBearerToken(event.target.value)}
               placeholder="eyJhbGciOi..."
@@ -323,7 +328,7 @@ const ApiForge: React.FC = () => {
 
             <Stack direction="row" spacing={1} flexWrap="wrap">
               <TransparentButton
-                label="Clear Request"
+                label={t(K + "clearRequest")}
                 onClick={() => {
                   setMethod("GET");
                   setRequestUrl("");
@@ -337,7 +342,7 @@ const ApiForge: React.FC = () => {
                 }}
               />
               <TransparentButton
-                label="Clear Response"
+                label={t(K + "clearResponse")}
                 onClick={() => {
                   setRunError("");
                   setResponse(null);
@@ -352,19 +357,19 @@ const ApiForge: React.FC = () => {
                 gridTemplateColumns: { xs: "1fr", lg: "1fr 1fr 1fr" },
               }}
             >
-              <ParamEditor title="Path Params" rows={pathRows} setRows={setPathRows} />
+              <ParamEditor title={t(K + "pathParams")} rows={pathRows} setRows={setPathRows} />
               <ParamEditor
-                title="Query Params"
+                title={t(K + "queryParams")}
                 rows={queryRows}
                 setRows={setQueryRows}
               />
-              <ParamEditor title="Headers" rows={headerRows} setRows={setHeaderRows} />
+              <ParamEditor title={t(K + "headers")} rows={headerRows} setRows={setHeaderRows} />
             </Box>
 
             <Paper variant="outlined" sx={{ borderColor: "divider", p: 1.25 }}>
               <Stack spacing={1}>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-                  <Typography variant="subtitle2">Request Body</Typography>
+                  <Typography variant="subtitle2">{t(K + "body")}</Typography>
                   <Box sx={{ flex: 1 }} />
                   <Select
                     size="small"
@@ -373,19 +378,19 @@ const ApiForge: React.FC = () => {
                     sx={{ minWidth: 140 }}
                   >
                     <MenuItem value="json">JSON</MenuItem>
-                    <MenuItem value="raw">Raw Text</MenuItem>
+                    <MenuItem value="raw">{t(K + "raw")}</MenuItem>
                   </Select>
                 </Stack>
                 <TextField
                   fullWidth
                   multiline
                   minRows={8}
-                  label={`Body (${bodyMode.toUpperCase()})`}
+                  label={t(K + "bodyMode", { mode: bodyMode.toUpperCase() })}
                   value={requestBody}
                   onChange={(event) => setRequestBody(event.target.value)}
                   disabled={!canHaveBody}
                   helperText={
-                    canHaveBody ? "Included in request." : "GET/HEAD ignore body."
+                    canHaveBody ? t(K + "bodyIncluded") : t(K + "bodyIgnored")
                   }
                   InputProps={{
                     sx: {
@@ -404,10 +409,10 @@ const ApiForge: React.FC = () => {
 
         <Paper variant="outlined" sx={{ borderColor: "divider", p: 2 }}>
           <Stack spacing={1.2}>
-            <Typography variant="h6">Response</Typography>
+            <Typography variant="h6">{t(K + "response")}</Typography>
             {!response ? (
               <Typography color="text.secondary">
-                Send a request to see status, timing, headers, and body.
+                {t(K + "responseHint")}
               </Typography>
             ) : (
               <>
@@ -434,7 +439,7 @@ const ApiForge: React.FC = () => {
                   fullWidth
                   multiline
                   minRows={3}
-                  label="Response Headers"
+                  label={t(K + "responseHeaders")}
                   value={
                     response.headers.length
                       ? response.headers.map(([k, v]) => `${k}: ${v}`).join("\n")
@@ -446,8 +451,8 @@ const ApiForge: React.FC = () => {
                   fullWidth
                   multiline
                   minRows={10}
-                  label="Response Body"
-                  value={response.body || "(empty response body)"}
+                  label={t(K + "responseBody")}
+                  value={response.body || t(K + "emptyBody")}
                   InputProps={{
                     readOnly: true,
                     sx: {

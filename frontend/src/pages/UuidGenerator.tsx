@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
@@ -12,9 +13,12 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import useToolStatus from "../hooks/useToolStatus";
 
+const K = "tools.uuidGenerator.";
+
 const generateUuid = () => crypto.randomUUID();
 
 const UuidGenerator: React.FC = () => {
+  const { t } = useTranslation();
   const [count, setCount] = useState(1);
   const [uppercase, setUppercase] = useState(false);
   const [noHyphens, setNoHyphens] = useState(false);
@@ -32,29 +36,29 @@ const UuidGenerator: React.FC = () => {
     clear();
 
     if (!Number.isInteger(count) || count < 1 || count > 1000) {
-      setError("Count must be between 1 and 1000.");
+      setError(t(K + "errCount"));
       return;
     }
 
     const list = Array.from({ length: count }, () => format(generateUuid()));
     setUuids(list);
-    setSuccess(`Generated ${list.length} UUID${list.length > 1 ? "s" : ""}.`);
+    setSuccess(t(K + "generated", { count: list.length }));
   };
 
   const copyAll = async () => {
     try {
       await navigator.clipboard.writeText(uuids.join("\n"));
       setError();
-      setSuccess("Copied all UUIDs.");
+      setSuccess(t(K + "copied"));
     } catch {
-      setError("Failed to copy to clipboard.");
+      setError(t(K + "errCopy"));
     }
   };
 
   const clearResults = () => {
     setUuids([]);
     setError();
-    setSuccess("Cleared results.");
+    setSuccess(t(K + "cleared"));
   };
 
   return (
@@ -76,7 +80,7 @@ const UuidGenerator: React.FC = () => {
               alignItems={{ xs: "stretch", md: "flex-start" }}
             >
               <TextField
-                label="Count"
+                label={t(K + "count")}
                 type="number"
                 value={count}
                 onChange={(e) => setCount(Number(e.target.value))}
@@ -93,7 +97,7 @@ const UuidGenerator: React.FC = () => {
                       onChange={(e) => setUppercase(e.target.checked)}
                     />
                   }
-                  label="Uppercase"
+                  label={t(K + "uppercase")}
                 />
                 <FormControlLabel
                   control={
@@ -102,7 +106,7 @@ const UuidGenerator: React.FC = () => {
                       onChange={(e) => setNoHyphens(e.target.checked)}
                     />
                   }
-                  label="Remove hyphens"
+                  label={t(K + "noHyphens")}
                 />
               </Stack>
 
@@ -110,15 +114,15 @@ const UuidGenerator: React.FC = () => {
 
               <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
                 <ActionButton onClick={generate}>
-                  Generate UUIDs
+                  {t(K + "generate")}
                 </ActionButton>
                 <TransparentButton
-                  label="Copy all"
+                  label={t(K + "copyAll")}
                   onClick={() => void copyAll()}
                   disabled={uuids.length === 0}
                 />
                 <TransparentButton
-                  label="Clear"
+                  label={t(K + "clear")}
                   onClick={clearResults}
                   disabled={uuids.length === 0}
                 />
@@ -149,11 +153,11 @@ const UuidGenerator: React.FC = () => {
               }}
             >
               <Typography variant="subtitle2" fontWeight={700}>
-                Generated UUIDs
+                {t(K + "results")}
               </Typography>
               <Chip
                 size="small"
-                label={`${uuids.length} item${uuids.length === 1 ? "" : "s"}`}
+                label={t(K + "items", { count: uuids.length })}
                 sx={{
                   bgcolor: "rgba(59,130,246,0.2)",
                   border: "1px solid rgba(59,130,246,0.45)",

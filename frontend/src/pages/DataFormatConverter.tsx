@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useMemo, useState } from "react";
 import JSZip from "jszip";
 import readXlsxFile, { type CellValue } from "read-excel-file";
@@ -13,6 +15,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.dataFormatConverter.";
 
 type Format = "xlsx" | "csv" | "json";
 type JsonRecord = Record<string, string>;
@@ -78,7 +82,7 @@ function parseCsv(content: string): string[][] {
   }
 
   if (inQuotes) {
-    throw new Error("Invalid CSV: unmatched quote in file.");
+    throw new Error(i18n.t(K + "errQuote"));
   }
 
   row.push(value);
@@ -88,17 +92,17 @@ function parseCsv(content: string): string[][] {
 
 function validateHeaders(headers: string[]) {
   if (!headers.length || headers.every((h) => h === "")) {
-    throw new Error("Header row is empty.");
+    throw new Error(i18n.t(K + "errHeader"));
   }
   if (headers.some((h) => h === "")) {
-    throw new Error("Column headers must not be empty.");
+    throw new Error(i18n.t(K + "errHeaderEmpty"));
   }
 
   const seen = new Set<string>();
   for (const header of headers) {
     const normalized = header.toLowerCase();
     if (seen.has(normalized)) {
-      throw new Error(`Duplicate column header found: "${header}"`);
+      throw new Error(i18n.t(K + "errDup", { header }));
     }
     seen.add(normalized);
   }
@@ -109,7 +113,7 @@ function normalizeTabularRows(rows: string[][]): {
   records: JsonRecord[];
 } {
   if (!rows.length) {
-    throw new Error("Input file is empty.");
+    throw new Error(i18n.t(K + "errEmpty"));
   }
 
   const headers = rows[0].map((cell) => cell.trim());
@@ -120,7 +124,7 @@ function normalizeTabularRows(rows: string[][]): {
     .filter((row) => row.some((cell) => cell.trim() !== ""));
 
   if (!dataRows.length) {
-    throw new Error("No data rows found below the header row.");
+    throw new Error(i18n.t(K + "errNoRows"));
   }
 
   const records = dataRows.map((row) => {
@@ -290,25 +294,25 @@ async function parseInputFile(
   try {
     parsed = JSON.parse(raw);
   } catch {
-    throw new Error("Invalid JSON format.");
+    throw new Error(i18n.t(K + "errJson"));
   }
 
   if (!Array.isArray(parsed) || parsed.length === 0) {
-    throw new Error("JSON must be a non-empty array of objects.");
+    throw new Error(i18n.t(K + "errJsonArray"));
   }
 
   const headers: string[] = [];
   const seen = new Set<string>();
   const records: JsonRecord[] = parsed.map((item) => {
     if (item === null || typeof item !== "object" || Array.isArray(item)) {
-      throw new Error("JSON must be a non-empty array of objects.");
+      throw new Error(i18n.t(K + "errJsonArray"));
     }
 
     const record: JsonRecord = {};
     Object.entries(item as Record<string, unknown>).forEach(([key, value]) => {
       const header = key.trim();
       if (!header) {
-        throw new Error("JSON object keys must not be empty.");
+        throw new Error(i18n.t(K + "errJsonKeys"));
       }
 
       const normalized = header.toLowerCase();
@@ -349,6 +353,7 @@ const formatLabel: Record<Format, string> = {
 };
 
 export default function CsvToJsonConverter() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [sourceFormat, setSourceFormat] = useState<Format>("csv");
   const [targetFormat, setTargetFormat] = useState<Format>("json");
@@ -393,12 +398,12 @@ export default function CsvToJsonConverter() {
 
   const handleConvert = async () => {
     if (!file) {
-      setError("Please select a file.");
+      setError(t(K + "errNoFile"));
       return;
     }
 
     if (sourceFormat === targetFormat) {
-      setError("Input and output formats must be different.");
+      setError(t(K + "errSame"));
       return;
     }
 
@@ -429,10 +434,10 @@ export default function CsvToJsonConverter() {
       }
 
       setSuccess(
-        `Converted ${records.length} row(s) from ${formatLabel[sourceFormat]} to ${formatLabel[targetFormat]}.`,
+        t(K + "converted", { n: records.length, from: formatLabel[sourceFormat], to: formatLabel[targetFormat] }),
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to convert file.");
+      setError(err instanceof Error ? err.message : t(K + "errConvert"));
     } finally {
       setLoading(false);
     }
@@ -447,15 +452,15 @@ export default function CsvToJsonConverter() {
         onClear={clearSelection}
         clearDisabled={loading || !file}
         fileType="file"
-        label={file ? file.name : "Drag & drop a file here, or tap to browse"}
+        label={file ? file.name : t(K + "drop")}
       />
 
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
         <FormControl fullWidth size="small">
-          <InputLabel id="source-format-label">From</InputLabel>
+          <InputLabel id="source-format-label">{t(K + "from")}</InputLabel>
           <Select
             labelId="source-format-label"
-            label="From"
+            label={t(K + "from")}
             value={sourceFormat}
             onChange={(event) =>
               handleSourceFormatChange(event.target.value as Format)
@@ -468,10 +473,10 @@ export default function CsvToJsonConverter() {
         </FormControl>
 
         <FormControl fullWidth size="small">
-          <InputLabel id="target-format-label">To</InputLabel>
+          <InputLabel id="target-format-label">{t(K + "to")}</InputLabel>
           <Select
             labelId="target-format-label"
-            label="To"
+            label={t(K + "to")}
             value={targetFormat}
             onChange={(event) => setTargetFormat(event.target.value as Format)}
           >
@@ -489,7 +494,7 @@ export default function CsvToJsonConverter() {
         onClick={handleConvert}
         loading={loading}
       >
-        Convert & Download
+        {t(K + "convert")}
       </ActionButton>
 
       <ToolStatusAlerts error={error} success={success} />

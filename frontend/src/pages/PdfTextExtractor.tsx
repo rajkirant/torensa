@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -19,17 +21,19 @@ import {
   type ExtractProgress,
 } from "../utils/pdfTextExtract";
 
+const K = "tools.pdfTextExtractor.";
+
 const ACCEPT_TYPES = ".pdf,application/pdf";
 
 function progressLabel(p: ExtractProgress | null) {
-  if (!p) return "Opening the PDF…";
+  if (!p) return i18n.t(K + "opening");
   if (p.stage === "loading-ocr") {
-    return "Page " + p.page + " is a scan. Loading the OCR engine (first time only)…";
+    return i18n.t(K + "loadingOcr", { page: p.page });
   }
   if (p.stage === "ocr") {
-    return "Recognising text on scanned page " + p.page + " of " + p.pages + "…";
+    return i18n.t(K + "ocr", { page: p.page, pages: p.pages });
   }
-  return "Reading page " + p.page + " of " + p.pages + "…";
+  return i18n.t(K + "reading", { page: p.page, pages: p.pages });
 }
 
 function formatBytes(bytes: number) {
@@ -39,6 +43,7 @@ function formatBytes(bytes: number) {
 }
 
 export default function PdfTextExtractor() {
+  const { t } = useTranslation();
   const { language } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState<ExtractProgress | null>(null);
@@ -78,25 +83,27 @@ export default function PdfTextExtractor() {
       setExtractedText(result.text);
       if (result.text.length === 0) {
         setSuccess(
-          "No text found in this PDF. Its pages may contain only pictures without readable words.",
+          t(K + "noText"),
         );
       } else {
         const scanned =
           result.ocrPages > 0
-            ? `, ${result.ocrPages} scanned page${result.ocrPages === 1 ? "" : "s"} read with OCR`
+            ? t(K + "ocrCount", { n: result.ocrPages })
             : "";
         setSuccess(
-          `Extracted ${result.text.length.toLocaleString()} characters from ${result.pages} page${result.pages === 1 ? "" : "s"}${scanned}.`,
+          t(K + "extracted", { chars: result.text.length.toLocaleString(), pages: result.pages, scanned }),
         );
       }
     } catch (err: unknown) {
       if (err instanceof PdfPasswordError) {
-        setError(err.message);
+        setError(
+          t(K + "errPassword"),
+        );
       } else {
         setError(
           err instanceof Error && err.message
-            ? `Text extraction failed: ${err.message}`
-            : "Text extraction failed.",
+            ? t(K + "errFailedMsg", { message: err.message })
+            : t(K + "errFailed"),
         );
       }
     } finally {
@@ -111,7 +118,7 @@ export default function PdfTextExtractor() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setError("Failed to copy text to clipboard.");
+      setError(t(K + "errCopy"));
     }
   };
 
@@ -138,7 +145,7 @@ export default function PdfTextExtractor() {
             onClear={clearSelection}
             clearDisabled={loading || !file}
             fileType="pdf"
-            label={file ? file.name : "Drag & drop a PDF here, or tap to browse"}
+            label={file ? file.name : t(K + "drop")}
           />
           {file && (
             <Typography
@@ -156,7 +163,7 @@ export default function PdfTextExtractor() {
           disabled={!file || loading}
           startIcon={<TextSnippetIcon />}
         >
-          {loading ? "Extracting…" : "Extract Text"}
+          {loading ? t(K + "extracting") : t(K + "extract")}
         </ActionButton>
 
         {loading && (
@@ -181,7 +188,7 @@ export default function PdfTextExtractor() {
               fullWidth
               value={extractedText}
               slotProps={{ input: { readOnly: true } }}
-              label="Extracted Text"
+              label={t(K + "result")}
             />
 
             <Stack direction="row" spacing={2}>
@@ -190,14 +197,14 @@ export default function PdfTextExtractor() {
                 startIcon={<ContentCopyIcon />}
                 variant="outlined"
               >
-                {copied ? "Copied!" : "Copy Text"}
+                {copied ? t(K + "copied") : t(K + "copy")}
               </ActionButton>
               <ActionButton
                 onClick={handleDownload}
                 startIcon={<DownloadIcon />}
                 variant="outlined"
               >
-                Download .txt
+                {t(K + "download")}
               </ActionButton>
             </Stack>
           </>

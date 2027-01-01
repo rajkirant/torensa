@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -21,6 +22,8 @@ import FlexWrapRow from "../components/layout/FlexWrapRow";
 import FileDropZone from "../components/inputs/FileDropZone";
 import useToolStatus from "../hooks/useToolStatus";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.springBootLogAnalyzer.";
 
 const LOG_LEVELS = [
   "TRACE",
@@ -595,6 +598,7 @@ function analyzeLogText(text: string): AnalysisResult | null {
 }
 
 export default function SpringBootLogAnalyzer() {
+  const { t } = useTranslation();
   const [logText, setLogText] = useState("");
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const { error, success, info, setError, setSuccess, setInfo } =
@@ -609,33 +613,33 @@ export default function SpringBootLogAnalyzer() {
   const handleAnalyze = () => {
     clearAlerts();
     if (!logText.trim()) {
-      setError("Log input is empty.");
+      setError(t(K + "errEmpty"));
       setAnalysis(null);
       return;
     }
 
     const result = analyzeLogText(logText);
     if (!result) {
-      setError("No parseable log entries found.");
+      setError(t(K + "errNoEntries"));
       setAnalysis(null);
       return;
     }
 
     setAnalysis(result);
     setSuccess(
-      `Analyzed ${result.entryCount} entries with ${result.errorCount} potential error entries.`,
+      t(K + "analyzed", { n: result.entryCount, errors: result.errorCount }),
     );
 
     if (result.primaryFailure) {
       const location = result.primaryFailure.location
-        ? ` at ${result.primaryFailure.location}`
+        ? t(K + "atLocation", { location: result.primaryFailure.location })
         : "";
       setInfo(
-        `Likely first failure: ${result.primaryFailure.message}${location}`,
+        t(K + "firstFailureMsg", { message: result.primaryFailure.message, location }),
       );
     } else {
       setInfo(
-        "No strong error signal found. Review WARN entries and correlation groups.",
+        t(K + "noSignal"),
       );
     }
   };
@@ -644,7 +648,7 @@ export default function SpringBootLogAnalyzer() {
     clearAlerts();
     setLogText(SAMPLE_LOG);
     setAnalysis(null);
-    setSuccess("Sample Spring Boot log loaded.");
+    setSuccess(t(K + "sampleLoaded"));
   };
 
   const handleClear = () => {
@@ -656,22 +660,22 @@ export default function SpringBootLogAnalyzer() {
   const handleCopyReport = async () => {
     clearAlerts();
     if (!analysis) {
-      setInfo("Run analysis first.");
+      setInfo(t(K + "errRunFirst"));
       return;
     }
 
     try {
       await navigator.clipboard.writeText(analysis.reportText);
-      setSuccess("Incident report copied.");
+      setSuccess(t(K + "reportCopied"));
     } catch {
-      setError("Copy failed. Clipboard permission may be blocked.");
+      setError(t(K + "errCopy"));
     }
   };
 
   const handleExportJson = () => {
     clearAlerts();
     if (!analysis) {
-      setInfo("Run analysis first.");
+      setInfo(t(K + "errRunFirst"));
       return;
     }
 
@@ -708,14 +712,14 @@ export default function SpringBootLogAnalyzer() {
     });
     downloadBlob(blob, "spring-boot-log-analysis.json");
 
-    setSuccess("JSON report exported.");
+    setSuccess(t(K + "jsonExported"));
   };
 
   const handleFilesSelected = async (files: FileList | null) => {
     clearAlerts();
     const file = files?.[0];
     if (!file) {
-      setInfo("No file selected.");
+      setInfo(t(K + "errNoFile"));
       return;
     }
 
@@ -723,31 +727,30 @@ export default function SpringBootLogAnalyzer() {
       const text = await file.text();
       setLogText(text);
       setAnalysis(null);
-      setSuccess(`Loaded ${file.name}.`);
+      setSuccess(t(K + "loaded", { name: file.name }));
     } catch {
-      setError("Could not read the selected file.");
+      setError(t(K + "errRead"));
     }
   };
 
   return (
     <PageContainer maxWidth={1200}>
       <Stack spacing={2.25}>
-        <Typography variant="h5">Spring Boot Log Analyzer</Typography>
+        <Typography variant="h5">{t(K + "title")}</Typography>
         <Typography variant="body2" color="text.secondary">
-          Paste or upload Spring Boot logs to locate likely first failure, root
-          cause chain, stack frame hints, and correlation id clusters.
+          {t(K + "intro")}
         </Typography>
 
         <ToolStatusAlerts error={error} success={success} info={info} />
 
         <FlexWrapRow>
-          <TransparentButton label="Analyze Log" onClick={handleAnalyze} />
-          <TransparentButton label="Load Sample" onClick={handleSample} />
-          <TransparentButton label="Copy Report" onClick={handleCopyReport} />
+          <TransparentButton label={t(K + "analyze")} onClick={handleAnalyze} />
+          <TransparentButton label={t(K + "sample")} onClick={handleSample} />
+          <TransparentButton label={t(K + "copyReport")} onClick={handleCopyReport} />
           <ActionButton startIcon={<DownloadIcon />} onClick={handleExportJson}>
-            Export JSON
+            {t(K + "exportJson")}
           </ActionButton>
-          <TransparentButton label="Clear" onClick={handleClear} />
+          <TransparentButton label={t(K + "clear")} onClick={handleClear} />
         </FlexWrapRow>
 
         <FileDropZone
@@ -756,13 +759,13 @@ export default function SpringBootLogAnalyzer() {
           onClear={handleClear}
           clearDisabled={!logText}
           fileType="file"
-          label="Drag & drop a log file here, or tap to browse"
+          label={t(K + "drop")}
         />
 
         <TextField
           value={logText}
           onChange={(event) => setLogText(event.target.value)}
-          placeholder="Paste Spring Boot logs here..."
+          placeholder={t(K + "paste")}
           multiline
           fullWidth
           minRows={15}
@@ -781,37 +784,36 @@ export default function SpringBootLogAnalyzer() {
         {analysis && (
           <Stack spacing={2}>
             <Paper variant="outlined" sx={{ p: 2 }}>
-              <Typography variant="h6">Analysis Summary</Typography>
+              <Typography variant="h6">{t(K + "summary")}</Typography>
               <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", mt: 1.5 }}>
-                <Chip label={`Entries: ${analysis.entryCount}`} />
-                <Chip label={`Errors: ${analysis.errorCount}`} color="error" />
+                <Chip label={t(K + "entries", { n: analysis.entryCount })} />
+                <Chip label={t(K + "errors", { n: analysis.errorCount })} color="error" />
                 <Chip
-                  label={`Warnings: ${analysis.warningCount}`}
+                  label={t(K + "warnings", { n: analysis.warningCount })}
                   color="warning"
                 />
                 <Chip
-                  label={`No Correlation IDs: ${analysis.missingCorrelationErrors}`}
+                  label={t(K + "noCorrelation", { n: analysis.missingCorrelationErrors })}
                 />
                 <Chip
-                  label={`Out-of-Order Timestamps: ${analysis.outOfOrderCount}`}
+                  label={t(K + "outOfOrder", { n: analysis.outOfOrderCount })}
                 />
               </Box>
 
               {analysis.primaryFailure ? (
                 <Alert severity="error" sx={{ mt: 2 }}>
-                  <strong>Likely first failure:</strong>{" "}
+                  <strong>{t(K + "firstFailure")}</strong>{" "}
                   {analysis.primaryFailure.message}
                   {analysis.primaryFailure.exception
-                    ? ` | Exception: ${analysis.primaryFailure.exception}`
+                    ? t(K + "exception", { exception: analysis.primaryFailure.exception })
                     : ""}
                   {analysis.primaryFailure.location
-                    ? ` | Location: ${analysis.primaryFailure.location}`
+                    ? t(K + "location", { location: analysis.primaryFailure.location })
                     : ""}
                 </Alert>
               ) : (
                 <Alert severity="info" sx={{ mt: 2 }}>
-                  No strong error signal detected. Try logs that include stack
-                  traces or ERROR lines.
+                  {t(K + "noSignalHint")}
                 </Alert>
               )}
             </Paper>
@@ -820,10 +822,10 @@ export default function SpringBootLogAnalyzer() {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell>Top Exceptions</TableCell>
-                    <TableCell align="right">Count</TableCell>
-                    <TableCell>Top Loggers</TableCell>
-                    <TableCell align="right">Count</TableCell>
+                    <TableCell>{t(K + "topExceptions")}</TableCell>
+                    <TableCell align="right">{t(K + "count")}</TableCell>
+                    <TableCell>{t(K + "topLoggers")}</TableCell>
+                    <TableCell align="right">{t(K + "count")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -856,16 +858,16 @@ export default function SpringBootLogAnalyzer() {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell>Correlation ID</TableCell>
-                    <TableCell align="right">Error Entries</TableCell>
-                    <TableCell align="right">Total Entries</TableCell>
+                    <TableCell>{t(K + "correlationId")}</TableCell>
+                    <TableCell align="right">{t(K + "errorEntries")}</TableCell>
+                    <TableCell align="right">{t(K + "totalEntries")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {analysis.correlationRows.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={3}>
-                        No correlation ids found in current logs.
+                        {t(K + "noIds")}
                       </TableCell>
                     </TableRow>
                   ) : (
@@ -886,18 +888,18 @@ export default function SpringBootLogAnalyzer() {
                 <TableHead>
                   <TableRow>
                     <TableCell>#</TableCell>
-                    <TableCell>Timestamp</TableCell>
-                    <TableCell>Level</TableCell>
-                    <TableCell>Logger</TableCell>
-                    <TableCell>Message</TableCell>
-                    <TableCell>Likely Location</TableCell>
+                    <TableCell>{t(K + "timestamp")}</TableCell>
+                    <TableCell>{t(K + "level")}</TableCell>
+                    <TableCell>{t(K + "logger")}</TableCell>
+                    <TableCell>{t(K + "message")}</TableCell>
+                    <TableCell>{t(K + "likelyLocation")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {analysis.errorEntries.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={6}>
-                        No error entries detected.
+                        {t(K + "noErrors")}
                       </TableCell>
                     </TableRow>
                   ) : (
