@@ -39,7 +39,7 @@ export default function BackButton({ fallbackTo = "/" }: BackButtonProps) {
         borderRadius: 999,
         boxShadow: "0 8px 20px rgba(0,0,0,0.2)",
       }}
-      aria-label="Go back"
+      aria-label={t("tool.back")}
     >
       {t("tool.back")}
     </Button>

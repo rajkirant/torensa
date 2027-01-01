@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState, useRef, useCallback } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -25,6 +27,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.voiceChanger.";
+
 const ACCEPT_TYPES =
   "audio/*,.mp3,.wav,.m4a,.mp4,.flac,.ogg,.webm,.amr,.aac";
 
@@ -32,15 +36,27 @@ type OutputFormat = "mp3" | "wav";
 type PresetId = "chipmunk" | "deep" | "husky" | "old-lady";
 
 const formatLabel: Record<OutputFormat, string> = {
-  mp3: "MP3 (small, compatible)",
-  wav: "WAV (lossless, larger)",
+  get mp3() {
+      return i18n.t(K + "fmtMp3");
+    },
+  get wav() {
+      return i18n.t(K + "fmtWav");
+    },
 };
 
 const presetLabel: Record<PresetId, string> = {
-  deep: "Space Captain (deep)",
-  chipmunk: "Tiny Alien (chipmunk)",
-  husky: "Husky Man",
-  "old-lady": "Old Lady",
+  get deep() {
+      return i18n.t(K + "captain");
+    },
+  get chipmunk() {
+      return i18n.t(K + "alien");
+    },
+  get husky() {
+      return i18n.t(K + "husky");
+    },
+  get "old-lady"() {
+      return i18n.t(K + "oldLady");
+    },
 };
 
 function formatBytes(bytes: number) {
@@ -63,6 +79,7 @@ function buildOutputName(
 type InputMode = "upload" | "mic";
 
 export default function VoiceChanger() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [inputMode, setInputMode] = useState<InputMode>("upload");
   const [file, setFile] = useState<File | null>(null);
@@ -133,7 +150,7 @@ export default function VoiceChanger() {
     setLastName(null);
 
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError("Your browser does not support microphone access.");
+      setError(i18n.t(K + "errMicSupport"));
       return;
     }
 
@@ -167,7 +184,7 @@ export default function VoiceChanger() {
           });
           setFile(recordedFile);
           setLastName(recordedFile.name);
-          setSuccess("Recording saved. Choose a preset and change your voice!");
+          setSuccess(i18n.t(K + "recordingSaved"));
         }
       };
 
@@ -182,10 +199,10 @@ export default function VoiceChanger() {
     } catch (err: any) {
       if (err.name === "NotAllowedError") {
         setError(
-          "Microphone access denied. Please allow microphone access in your browser settings.",
+          i18n.t(K + "errMicDenied"),
         );
       } else {
-        setError("Could not access microphone. Please check your device.");
+        setError(i18n.t(K + "errMic"));
       }
     }
   }, []);
@@ -204,7 +221,7 @@ export default function VoiceChanger() {
 
   const handleShareWhatsApp = async () => {
     if (!resultBlob) {
-      setError("No converted audio available to share.");
+      setError(t(K + "errNoShare"));
       return;
     }
 
@@ -223,13 +240,13 @@ export default function VoiceChanger() {
 
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        throw new Error(data?.error || "Failed to create share link.");
+        throw new Error(data?.error || t(K + "errShareLink"));
       }
 
       const { code } = await res.json();
       const downloadLink = `${window.location.origin}/api/text-share/file/${code}/download/`;
       const toolLink = `${window.location.origin}/voice-changer`;
-      const text = `Listen to this! 🎙️\n${downloadLink}\n\nMade with ${toolLink}`;
+      const text = t(K + "shareMsg", { link: downloadLink, tool: toolLink });
 
       window.open(
         `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
@@ -237,7 +254,7 @@ export default function VoiceChanger() {
         "noopener,noreferrer",
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to share audio.");
+      setError(err instanceof Error ? err.message : t(K + "errShare"));
     }
   };
 
@@ -254,7 +271,7 @@ export default function VoiceChanger() {
     });
 
     if (!response.ok) {
-      let msg = `Server error (${response.status})`;
+      let msg = t(K + "errServer", { status: response.status });
       try {
         const data = await response.json();
         msg = data?.error || msg;
@@ -269,7 +286,7 @@ export default function VoiceChanger() {
     setResultBlob(blob);
     setResultName(outputName);
     downloadBlob(blob, outputName);
-    setSuccess("Voice conversion complete. Your download should start now.");
+    setSuccess(t(K + "doneDownload"));
   };
 
   const handleConvert = async () => {
@@ -295,7 +312,7 @@ export default function VoiceChanger() {
       });
 
       if (!initResponse.ok) {
-        let msg = `Server error (${initResponse.status})`;
+        let msg = t(K + "errServer", { status: initResponse.status });
         try {
           const data = await initResponse.json();
           msg = data?.error || msg;
@@ -313,7 +330,7 @@ export default function VoiceChanger() {
       const uploadUrl = initPayload?.uploadUrl as string;
       const objectKey = initPayload?.objectKey as string;
       if (!uploadUrl || !objectKey) {
-        throw new Error("Upload initialization failed. Please try again.");
+        throw new Error(t(K + "errInit"));
       }
 
       const uploadResponse = await fetch(uploadUrl, {
@@ -325,7 +342,7 @@ export default function VoiceChanger() {
       });
 
       if (!uploadResponse.ok) {
-        throw new Error(`Upload failed (${uploadResponse.status}).`);
+        throw new Error(t(K + "errUpload", { status: uploadResponse.status }));
       }
 
       const convertResponse = await apiFetch("/api/voice-change/from-r2/", {
@@ -335,7 +352,7 @@ export default function VoiceChanger() {
       });
 
       if (!convertResponse.ok) {
-        let msg = `Server error (${convertResponse.status})`;
+        let msg = t(K + "errServer", { status: convertResponse.status });
         try {
           const data = await convertResponse.json();
           msg = data?.error || msg;
@@ -347,7 +364,7 @@ export default function VoiceChanger() {
 
       const payload = await convertResponse.json();
       if (!payload?.downloadUrl) {
-        throw new Error("Conversion succeeded but no download URL was returned.");
+        throw new Error(t(K + "errNoUrl"));
       }
 
       const dlUrl = payload.downloadUrl as string;
@@ -367,9 +384,9 @@ export default function VoiceChanger() {
 
       const sizeLabel =
         typeof payload.size === "number" ? ` - ${formatBytes(payload.size)}` : "";
-      setSuccess(`Converted successfully${sizeLabel}`);
+      setSuccess(t(K + "done", { size: sizeLabel }));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Conversion failed.");
+      setError(err instanceof Error ? err.message : t(K + "errFailed"));
     } finally {
       setLoading(false);
     }
@@ -394,10 +411,10 @@ export default function VoiceChanger() {
           size="small"
         >
           <ToggleButton value="upload">
-            <UploadFileIcon sx={{ mr: 0.5 }} /> Upload File
+            <UploadFileIcon sx={{ mr: 0.5 }} /> {" "}{t(K + "tabUpload")}
           </ToggleButton>
           <ToggleButton value="mic">
-            <MicIcon sx={{ mr: 0.5 }} /> Record Mic
+            <MicIcon sx={{ mr: 0.5 }} /> {" "}{t(K + "tabRecord")}
           </ToggleButton>
         </ToggleButtonGroup>
 
@@ -412,7 +429,7 @@ export default function VoiceChanger() {
               clearDisabled={loading || !file}
               fileType="audio"
               label={
-                file ? file.name : "Drag & drop an audio file, or tap to browse"
+                file ? file.name : t(K + "drop")
               }
             />
             {file && (
@@ -479,10 +496,10 @@ export default function VoiceChanger() {
 
             <Typography variant="body2" color="text.secondary">
               {recording
-                ? `Recording... ${elapsed}s — tap to stop`
+                ? t(K + "recording", { s: elapsed })
                 : file
-                  ? `Recording saved (${formatBytes(file.size)})`
-                  : "Tap to start recording"}
+                  ? t(K + "recorded", { size: formatBytes(file.size) })
+                  : t(K + "tapRecord")}
             </Typography>
 
             {file && !recording && (
@@ -493,7 +510,7 @@ export default function VoiceChanger() {
                 variant="text"
                 size="small"
               >
-                Discard & re-record
+                {t(K + "discard")}
               </ActionButton>
             )}
           </Box>
@@ -501,10 +518,10 @@ export default function VoiceChanger() {
 
         <Stack direction="row" spacing={2} sx={{ flexWrap: "wrap" }}>
           <FormControl size="small" sx={{ minWidth: 220 }}>
-            <InputLabel id="voice-preset">Character Preset</InputLabel>
+            <InputLabel id="voice-preset">{t(K + "preset")}</InputLabel>
             <Select
               labelId="voice-preset"
-              label="Character Preset"
+              label={t(K + "preset")}
               value={preset}
               onChange={(event) =>
                 setPreset(event.target.value as PresetId)
@@ -519,10 +536,10 @@ export default function VoiceChanger() {
           </FormControl>
 
           <FormControl size="small" sx={{ minWidth: 200 }}>
-            <InputLabel id="voice-output-format">Output Format</InputLabel>
+            <InputLabel id="voice-output-format">{t(K + "outputFormat")}</InputLabel>
             <Select
               labelId="voice-output-format"
-              label="Output Format"
+              label={t(K + "outputFormat")}
               value={outputFormat}
               onChange={(event) =>
                 setOutputFormat(event.target.value as OutputFormat)
@@ -539,7 +556,7 @@ export default function VoiceChanger() {
           disabled={!file || loading}
           startIcon={<RecordVoiceOverIcon />}
         >
-          {loading ? "Changing Voice..." : "Change Voice"}
+          {loading ? t(K + "running") : t(K + "start")}
         </ActionButton>
 
         {loading && (
@@ -550,14 +567,14 @@ export default function VoiceChanger() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Converting with FFmpeg. Larger files may take longer.
+              {t(K + "runningHint")}
             </Typography>
           </Box>
         )}
 
         {lastName && (
           <Typography variant="caption" color="text.secondary">
-            Output name: {buildOutputName(lastName, preset, outputFormat)}
+            {t(K + "outputName", { name: buildOutputName(lastName, preset, outputFormat) })}
           </Typography>
         )}
 
@@ -569,10 +586,10 @@ export default function VoiceChanger() {
                 startIcon={<DownloadIcon />}
                 variant="outlined"
               >
-                Download {resultName || "audio"}
+                {t(K + "download", { name: resultName || "audio" })}
               </ActionButton>
             )}
-            <Tooltip title="Share on WhatsApp">
+            <Tooltip title={t(K + "whatsapp")}>
               <IconButton
                 onClick={handleShareWhatsApp}
                 size="small"

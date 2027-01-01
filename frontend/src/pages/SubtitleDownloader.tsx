@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -12,6 +13,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.subtitleDownloader.";
+
 function parseFilename(disposition: string | null) {
   if (!disposition) return "";
   const match = /filename="([^"]+)"/i.exec(disposition);
@@ -19,6 +22,7 @@ function parseFilename(disposition: string | null) {
 }
 
 export default function SubtitleDownloader() {
+  const { t } = useTranslation();
   const [url, setUrl] = useState("");
   const [language, setLanguage] = useState("en");
   const [loading, setLoading] = useState(false);
@@ -38,7 +42,7 @@ export default function SubtitleDownloader() {
 
   const handleFetch = async () => {
     if (!url.trim()) {
-      setError("Please enter a video URL.");
+      setError(t(K + "errUrl"));
       return;
     }
 
@@ -55,7 +59,7 @@ export default function SubtitleDownloader() {
       });
 
       if (!response.ok) {
-        let msg = `Server error (${response.status})`;
+        let msg = t(K + "errServer", { status: response.status });
         try {
           const data = await response.json();
           msg = data?.error || msg;
@@ -71,9 +75,9 @@ export default function SubtitleDownloader() {
         "subtitles.srt";
       setResultBlob(blob);
       setResultName(name);
-      setSuccess("Subtitles ready. Download the SRT file below.");
+      setSuccess(t(K + "ready"));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Download failed.");
+      setError(err instanceof Error ? err.message : t(K + "errDownload"));
     } finally {
       setLoading(false);
     }
@@ -85,7 +89,7 @@ export default function SubtitleDownloader() {
 
       <Stack spacing={3} sx={{ maxWidth: 640 }}>
         <TextField
-          label="Video URL"
+          label={t(K + "url")}
           placeholder="https://..."
           value={url}
           onChange={(event) => setUrl(event.target.value)}
@@ -93,8 +97,8 @@ export default function SubtitleDownloader() {
         />
 
         <TextField
-          label="Subtitle Language"
-          helperText="Use a language code like en, es, fr. We try existing captions first, then auto-generated."
+          label={t(K + "lang")}
+          helperText={t(K + "langHelp")}
           value={language}
           onChange={(event) => setLanguage(event.target.value)}
           sx={{ maxWidth: 280 }}
@@ -106,7 +110,7 @@ export default function SubtitleDownloader() {
           loading={loading}
           startIcon={<SubtitlesIcon />}
         >
-          Download Subtitles
+          {t(K + "download")}
         </ActionButton>
 
         {loading && (
@@ -117,7 +121,7 @@ export default function SubtitleDownloader() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Fetching subtitles. This may take a few seconds.
+              {t(K + "running")}
             </Typography>
           </Box>
         )}
@@ -128,7 +132,7 @@ export default function SubtitleDownloader() {
             startIcon={<DownloadIcon />}
             variant="outlined"
           >
-            Download {resultName || "subtitles.srt"}
+            {t(K + "downloadFile", { name: resultName || "subtitles.srt" })}
           </ActionButton>
         )}
       </Stack>

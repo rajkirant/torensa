@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -10,6 +12,8 @@ import PageContainer from "../components/PageContainer";
 import { ActionButton } from "../components/buttons/ActionButton";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import useToolStatus from "../hooks/useToolStatus";
+
+const K = "tools.bmiCalculator.";
 
 /* ── types ─────────────────────────────────────────────── */
 
@@ -45,16 +49,16 @@ function calculateBmi(
   let category: string;
   let color: string;
   if (bmi < 18.5) {
-    category = "Underweight";
+    category = i18n.t(K + "under");
     color = "#3b82f6";
   } else if (bmi < 25) {
-    category = "Normal weight";
+    category = i18n.t(K + "normalWeight");
     color = "#22c55e";
   } else if (bmi < 30) {
-    category = "Overweight";
+    category = i18n.t(K + "over");
     color = "#f59e0b";
   } else {
-    category = "Obese";
+    category = i18n.t(K + "obese");
     color = "#ef4444";
   }
 
@@ -64,10 +68,18 @@ function calculateBmi(
 /* ── BMI scale bar ─────────────────────────────────────── */
 
 const BMI_RANGES = [
-  { label: "Underweight", min: 0, max: 18.5, color: "#3b82f6" },
-  { label: "Normal", min: 18.5, max: 25, color: "#22c55e" },
-  { label: "Overweight", min: 25, max: 30, color: "#f59e0b" },
-  { label: "Obese", min: 30, max: 40, color: "#ef4444" },
+  { get label() {
+      return i18n.t(K + "under");
+    }, min: 0, max: 18.5, color: "#3b82f6" },
+  { get label() {
+      return i18n.t(K + "normal");
+    }, min: 18.5, max: 25, color: "#22c55e" },
+  { get label() {
+      return i18n.t(K + "over");
+    }, min: 25, max: 30, color: "#f59e0b" },
+  { get label() {
+      return i18n.t(K + "obese");
+    }, min: 30, max: 40, color: "#ef4444" },
 ];
 
 function BmiScale({ bmi }: { bmi: number | null }) {
@@ -140,6 +152,7 @@ function BmiScale({ bmi }: { bmi: number | null }) {
 /* ── component ─────────────────────────────────────────── */
 
 const BmiCalculator: React.FC = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
   const { error, success, setError, setSuccess, clear } = useToolStatus();
@@ -171,7 +184,9 @@ const BmiCalculator: React.FC = () => {
     const w = parseFloat(weight);
     if (!w || w <= 0) {
       setError(
-        `Enter a valid weight in ${unit === "metric" ? "kilograms" : "pounds"}.`,
+        unit === "metric"
+          ? t(K + "errKg")
+          : t(K + "errLb"),
       );
       return;
     }
@@ -180,7 +195,7 @@ const BmiCalculator: React.FC = () => {
     if (unit === "metric") {
       h = parseFloat(height);
       if (!h || h <= 0) {
-        setError("Enter a valid height in centimeters.");
+        setError(t(K + "errCm"));
         return;
       }
     } else {
@@ -188,19 +203,19 @@ const BmiCalculator: React.FC = () => {
       const inches = parseFloat(heightIn) || 0;
       h = ft * 12 + inches;
       if (h <= 0) {
-        setError("Enter a valid height in feet and inches.");
+        setError(t(K + "errFt"));
         return;
       }
     }
 
     const bmiResult = calculateBmi(w, h, unit);
     if (!bmiResult) {
-      setError("Could not calculate BMI. Check your inputs.");
+      setError(t(K + "errBmi"));
       return;
     }
 
     setResult(bmiResult);
-    setSuccess(`Your BMI is ${bmiResult.bmi} — ${bmiResult.category}.`);
+    setSuccess(t(K + "result", { bmi: bmiResult.bmi, category: bmiResult.category }));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -230,15 +245,15 @@ const BmiCalculator: React.FC = () => {
             onChange={handleUnitChange}
             size="small"
           >
-            <ToggleButton value="metric">Metric (kg / cm)</ToggleButton>
-            <ToggleButton value="imperial">Imperial (lbs / ft)</ToggleButton>
+            <ToggleButton value="metric">{t(K + "metric")}</ToggleButton>
+            <ToggleButton value="imperial">{t(K + "imperial")}</ToggleButton>
           </ToggleButtonGroup>
         </Stack>
 
         {/* Weight */}
         <TextField
           fullWidth
-          label={unit === "metric" ? "Weight (kg)" : "Weight (lbs)"}
+          label={unit === "metric" ? t(K + "weightKg") : t(K + "weightLb")}
           type="number"
           value={weight}
           onChange={(e) => setWeight(e.target.value)}
@@ -250,7 +265,7 @@ const BmiCalculator: React.FC = () => {
         {unit === "metric" ? (
           <TextField
             fullWidth
-            label="Height (cm)"
+            label={t(K + "heightCm")}
             type="number"
             value={height}
             onChange={(e) => setHeight(e.target.value)}
@@ -261,7 +276,7 @@ const BmiCalculator: React.FC = () => {
           <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
             <TextField
               fullWidth
-              label="Feet"
+              label={t(K + "feet")}
               type="number"
               value={heightFt}
               onChange={(e) => setHeightFt(e.target.value)}
@@ -269,7 +284,7 @@ const BmiCalculator: React.FC = () => {
             />
             <TextField
               fullWidth
-              label="Inches"
+              label={t(K + "inches")}
               type="number"
               value={heightIn}
               onChange={(e) => setHeightIn(e.target.value)}
@@ -279,7 +294,7 @@ const BmiCalculator: React.FC = () => {
         )}
 
         <ActionButton fullWidth onClick={handleCalculate}>
-          Calculate BMI
+          {t(K + "calc")}
         </ActionButton>
 
         {/* Result */}

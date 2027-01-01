@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { languageName } from "../utils/localizedNames";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -13,6 +15,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import FileDropZone from "../components/inputs/FileDropZone";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.transcribe.";
 
 const ACCEPT_TYPES =
   "audio/*,.mp3,.wav,.m4a,.mp4,.flac,.ogg,.webm,.amr,.aac";
@@ -37,6 +41,7 @@ function formatBytes(bytes: number) {
 }
 
 export default function AwsTranscribe() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [sourceName, setSourceName] = useState<string | null>(null);
   const [language, setLanguage] = useState("en-US");
@@ -84,7 +89,7 @@ export default function AwsTranscribe() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data?.error || "Transcription failed.");
+        setError(data?.error || t(K + "errFailed"));
         return;
       }
 
@@ -92,12 +97,12 @@ export default function AwsTranscribe() {
       setTranscript(text);
       setSuccess(
         text
-          ? `Transcription complete (${text.length.toLocaleString()} characters).`
-          : "Transcription complete, but no text was detected.",
+          ? t(K + "done", { n: text.length.toLocaleString() })
+          : t(K + "empty"),
       );
       setFile(null);
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Network error.");
+      setError(err instanceof Error ? err.message : t(K + "errNetwork"));
     } finally {
       setLoading(false);
     }
@@ -109,7 +114,7 @@ export default function AwsTranscribe() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setError("Failed to copy text to clipboard.");
+      setError(t(K + "errCopy"));
     }
   };
 
@@ -137,7 +142,7 @@ export default function AwsTranscribe() {
             clearDisabled={loading || !file}
             fileType="audio"
             label={
-              file ? file.name : "Drag & drop an audio file, or tap to browse"
+              file ? file.name : t(K + "drop")
             }
           />
           {file && (
@@ -153,7 +158,7 @@ export default function AwsTranscribe() {
 
         <TextField
           select
-          label="Language"
+          label={t(K + "language")}
           value={language}
           onChange={(event) => setLanguage(event.target.value)}
           sx={{ maxWidth: 280 }}
@@ -161,7 +166,7 @@ export default function AwsTranscribe() {
         >
           {LANGUAGES.map((lang) => (
             <option key={lang.code} value={lang.code}>
-              {lang.label}
+              {languageName(lang.code, lang.label)}
             </option>
           ))}
         </TextField>
@@ -172,7 +177,7 @@ export default function AwsTranscribe() {
           loading={loading}
           startIcon={<RecordVoiceOverIcon />}
         >
-          Transcribe Audio
+          {t(K + "start")}
         </ActionButton>
 
         {loading && (
@@ -183,7 +188,7 @@ export default function AwsTranscribe() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Transcribing audio. Longer files may take a few minutes.
+              {t(K + "running")}
             </Typography>
           </Box>
         )}
@@ -197,7 +202,7 @@ export default function AwsTranscribe() {
               fullWidth
               value={transcript}
               slotProps={{ input: { readOnly: true } }}
-              label="Transcript"
+              label={t(K + "transcript")}
             />
 
             <Stack direction="row" spacing={2}>
@@ -206,14 +211,14 @@ export default function AwsTranscribe() {
                 startIcon={<ContentCopyIcon />}
                 variant="outlined"
               >
-                {copied ? "Copied!" : "Copy Text"}
+                {copied ? t(K + "copied") : t(K + "copy")}
               </ActionButton>
               <ActionButton
                 onClick={handleDownload}
                 startIcon={<DownloadIcon />}
                 variant="outlined"
               >
-                Download .txt
+                {t(K + "download")}
               </ActionButton>
             </Stack>
           </>

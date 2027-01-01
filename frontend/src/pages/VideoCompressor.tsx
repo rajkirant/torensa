@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ALL_FORMATS,
@@ -30,6 +31,8 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.videoCompressor.";
+
 type Res = "original" | "1080" | "720" | "480";
 type Q = "high" | "medium" | "low";
 
@@ -41,6 +44,7 @@ function formatBytes(bytes: number) {
 }
 
 export default function VideoCompressor() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [res, setRes] = useState<Res>("720");
   const [quality, setQuality] = useState<Q>("medium");
@@ -83,7 +87,7 @@ export default function VideoCompressor() {
     try {
       const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
       const track = await input.getPrimaryVideoTrack();
-      if (!track) throw new Error("No video track was found in this file.");
+      if (!track) throw new Error(t(K + "errTrack"));
       const target = new BufferTarget();
       const output = new Output({ format: new Mp4OutputFormat({ fastStart: "in-memory" }), target });
       const maxH = res === "original" ? Infinity : Number(res);
@@ -106,24 +110,25 @@ export default function VideoCompressor() {
         audio: { bitrate: 96_000 },
       });
       if (!conversion.isValid) {
-        throw new Error("This browser cannot convert this video. Try Chrome or Edge on a computer.");
+        throw new Error(t(K + "errBrowser"));
       }
       const lostAudio = conversion.discardedTracks.some((t) => t.track.type === "audio" && t.reason !== "discarded_by_user");
       conversionRef.current = conversion;
       conversion.onProgress = (p) => setProgress(p);
       await conversion.execute();
       const buf = target.buffer;
-      if (!buf) throw new Error("Nothing was produced.");
+      if (!buf) throw new Error(t(K + "errNothing"));
       const blob = new Blob([buf], { type: "video/mp4" });
       setResult(blob);
       if (blob.size >= file.size) {
-        setSuccess("The new file is not smaller. Try a lower resolution or quality.");
+        setSuccess(t(K + "errNotSmaller"));
       } else {
-        setSuccess(`${lostAudio ? "Note: this browser could not encode the audio, so the video has no sound. " : ""}Done. ${formatBytes(file.size)} to ${formatBytes(blob.size)} (${Math.round((1 - blob.size / file.size) * 100)}% smaller).`);
+        const sound = lostAudio ? t(K + "noAudio") : "";
+        setSuccess(t(K + "done", { sound, from: formatBytes(file.size), to: formatBytes(blob.size), pct: Math.round((1 - blob.size / file.size) * 100) }));
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      if (!/cancel/i.test(msg)) setError(`Could not compress this video. ${msg}`);
+      if (!/cancel/i.test(msg)) setError(t(K + "errCompress", { msg }));
     } finally {
       conversionRef.current = null;
       setBusy(false);
@@ -134,9 +139,9 @@ export default function VideoCompressor() {
     <PageContainer maxWidth={760}>
       <Stack spacing={2.5}>
         {supported === false && (
-          <ToolStatusAlerts warning="Your browser does not support video encoding (WebCodecs). Please use a recent Chrome, Edge, or Safari 17+." />
+          <ToolStatusAlerts warning={t(K + "errCodecs")} />
         )}
-        <FileDropZone accept="video/*" fileType="video" disabled={busy} onFilesSelected={onFiles} onClear={() => { setFile(null); setResult(null); }} clearDisabled={!file || busy} label="Drop a video (MP4, MOV, WEBM, MKV) or click to choose" />
+        <FileDropZone accept="video/*" fileType="video" disabled={busy} onFilesSelected={onFiles} onClear={() => { setFile(null); setResult(null); }} clearDisabled={!file || busy} label={t(K + "drop")} />
         {file && (
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
             <Typography variant="body2" sx={{ fontWeight: 600 }}>{file.name}</Typography>
@@ -144,31 +149,31 @@ export default function VideoCompressor() {
           </Stack>
         )}
         <Box>
-          <Typography variant="subtitle2" sx={{ mb: 1 }}>Resolution</Typography>
+          <Typography variant="subtitle2" sx={{ mb: 1 }}>{t(K + "resolution")}</Typography>
           <ToggleButtonGroup exclusive size="small" value={res} onChange={(_, v) => v && setRes(v)} disabled={busy}>
-            <ToggleButton value="original">Original</ToggleButton>
+            <ToggleButton value="original">{t(K + "original")}</ToggleButton>
             <ToggleButton value="1080">1080p</ToggleButton>
             <ToggleButton value="720">720p</ToggleButton>
             <ToggleButton value="480">480p</ToggleButton>
           </ToggleButtonGroup>
         </Box>
         <Box>
-          <Typography variant="subtitle2" sx={{ mb: 1 }}>Quality</Typography>
+          <Typography variant="subtitle2" sx={{ mb: 1 }}>{t(K + "quality")}</Typography>
           <ToggleButtonGroup exclusive size="small" value={quality} onChange={(_, v) => v && setQuality(v)} disabled={busy}>
-            <ToggleButton value="high">High</ToggleButton>
-            <ToggleButton value="medium">Balanced</ToggleButton>
-            <ToggleButton value="low">Smallest</ToggleButton>
+            <ToggleButton value="high">{t(K + "high")}</ToggleButton>
+            <ToggleButton value="medium">{t(K + "balanced")}</ToggleButton>
+            <ToggleButton value="low">{t(K + "smallest")}</ToggleButton>
           </ToggleButtonGroup>
         </Box>
         <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
           {!busy ? (
-            <ActionButton onClick={run} disabled={!file || supported === false} startIcon={<CompressIcon />}>Compress video</ActionButton>
+            <ActionButton onClick={run} disabled={!file || supported === false} startIcon={<CompressIcon />}>{t(K + "compress")}</ActionButton>
           ) : (
-            <ActionButton onClick={() => conversionRef.current?.cancel()} startIcon={<StopIcon />}>Cancel</ActionButton>
+            <ActionButton onClick={() => conversionRef.current?.cancel()} startIcon={<StopIcon />}>{t(K + "cancel")}</ActionButton>
           )}
           {result && file && (
             <ActionButton onClick={() => downloadBlob(result, `${file.name.replace(/\.[^.]+$/, "")}-compressed.mp4`)} startIcon={<DownloadIcon />}>
-              Download MP4 ({formatBytes(result.size)})
+              {t(K + "download", { size: formatBytes(result.size) })}
             </ActionButton>
           )}
         </Stack>
@@ -181,7 +186,7 @@ export default function VideoCompressor() {
         {result && <Box component="video" src={resultUrl} controls sx={{ width: "100%", borderRadius: 1 }} />}
         <ToolStatusAlerts error={error} success={success} />
         <Typography variant="body2" color="text.secondary">
-          Your video is compressed by your own device using the browser's built in encoder. Nothing is uploaded.
+          {t(K + "privacy")}
         </Typography>
       </Stack>
     </PageContainer>

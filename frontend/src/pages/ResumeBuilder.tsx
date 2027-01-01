@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useRef, useState } from "react";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
@@ -22,6 +24,8 @@ import { TransparentButton } from "../components/buttons/TransparentButton";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import useToolStatus from "../hooks/useToolStatus";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.resumeBuilder.";
 
 /* ===================== TYPES ===================== */
 
@@ -62,9 +66,15 @@ const STORAGE_KEY = "torensa_resume_builder_v1";
 const makeId = () => crypto.randomUUID();
 
 const TEMPLATES = [
-  { value: "professional", label: "Professional" },
-  { value: "modern", label: "Modern" },
-  { value: "minimal", label: "Minimal" },
+  { value: "professional", get label() {
+      return i18n.t(K + "tplPro");
+    } },
+  { value: "modern", get label() {
+      return i18n.t(K + "tplModern");
+    } },
+  { value: "minimal", get label() {
+      return i18n.t(K + "tplMinimal");
+    } },
 ] as const;
 
 /* ===================== HELPERS ===================== */
@@ -212,7 +222,7 @@ async function generatePdf(data: ResumeData): Promise<Uint8Array> {
   /* ── Header ── */
   const nameSize = data.template === "modern" ? 22 : 20;
   ensureSpace(nameSize + 20);
-  page.drawText(data.fullName || "Your Name", {
+  page.drawText(data.fullName || i18n.t(K + "yourName"), {
     x: MARGIN,
     y,
     size: nameSize,
@@ -230,17 +240,17 @@ async function generatePdf(data: ResumeData): Promise<Uint8Array> {
 
   /* ── Summary ── */
   if (data.summary.trim()) {
-    drawSectionTitle("Professional Summary");
+    drawSectionTitle(i18n.t(K + "hSummary"));
     drawText(data.summary, fonts.regular, 10);
   }
 
   /* ── Experience ── */
   const validExp = data.experiences.filter((e) => e.jobTitle || e.company);
   if (validExp.length) {
-    drawSectionTitle("Work Experience");
+    drawSectionTitle(i18n.t(K + "hWork"));
     for (const exp of validExp) {
       ensureSpace(40);
-      page.drawText(exp.jobTitle || "Job Title", { x: MARGIN, y, size: 11, font: fonts.bold, color: rgb(0.15, 0.15, 0.15) });
+      page.drawText(exp.jobTitle || i18n.t(K + "jobTitle"), { x: MARGIN, y, size: 11, font: fonts.bold, color: rgb(0.15, 0.15, 0.15) });
       y -= 14;
 
       const dateStr = [exp.startDate, exp.endDate].filter(Boolean).join(" – ") || "";
@@ -260,10 +270,10 @@ async function generatePdf(data: ResumeData): Promise<Uint8Array> {
   /* ── Education ── */
   const validEdu = data.educations.filter((e) => e.degree || e.institution);
   if (validEdu.length) {
-    drawSectionTitle("Education");
+    drawSectionTitle(i18n.t(K + "hEducation"));
     for (const edu of validEdu) {
       ensureSpace(40);
-      page.drawText(edu.degree || "Degree", { x: MARGIN, y, size: 11, font: fonts.bold, color: rgb(0.15, 0.15, 0.15) });
+      page.drawText(edu.degree || i18n.t(K + "degree"), { x: MARGIN, y, size: 11, font: fonts.bold, color: rgb(0.15, 0.15, 0.15) });
       y -= 14;
 
       const dateStr = [edu.startDate, edu.endDate].filter(Boolean).join(" – ") || "";
@@ -282,7 +292,7 @@ async function generatePdf(data: ResumeData): Promise<Uint8Array> {
 
   /* ── Skills ── */
   if (data.skills.trim()) {
-    drawSectionTitle("Skills");
+    drawSectionTitle(i18n.t(K + "hSkills"));
     drawText(data.skills, fonts.regular, 10);
   }
 
@@ -292,6 +302,7 @@ async function generatePdf(data: ResumeData): Promise<Uint8Array> {
 /* ===================== COMPONENT ===================== */
 
 const ResumeBuilder: React.FC = () => {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
   const { error, success, setError, setSuccess, clear } = useToolStatus();
@@ -345,7 +356,7 @@ const ResumeBuilder: React.FC = () => {
   const handleDownload = async () => {
     clear();
     if (!data.fullName.trim()) {
-      setError("Please enter your full name before downloading.");
+      setError(t(K + "errName"));
       return;
     }
     try {
@@ -353,9 +364,9 @@ const ResumeBuilder: React.FC = () => {
       const blob = new Blob([pdfBytes.slice().buffer as ArrayBuffer], { type: "application/pdf" });
       const fileName = `${data.fullName.replace(/\s+/g, "_")}_Resume.pdf`;
       downloadBlob(blob, fileName);
-      setSuccess("Resume downloaded successfully!");
+      setSuccess(t(K + "done"));
     } catch (err) {
-      setError("Failed to generate PDF. Please try again.");
+      setError(t(K + "errPdf"));
     }
   };
 
@@ -369,7 +380,7 @@ const ResumeBuilder: React.FC = () => {
       previewRef.current = url;
       setPreviewUrl(url);
     } catch {
-      setError("Failed to generate preview.");
+      setError(t(K + "errPreview"));
     }
   };
 
@@ -400,7 +411,7 @@ const ResumeBuilder: React.FC = () => {
         <TextField
           select
           fullWidth
-          label="Resume Template"
+          label={t(K + "template")}
           value={data.template}
           onChange={(e) => update("template", e.target.value as ResumeData["template"])}
         >
@@ -414,17 +425,17 @@ const ResumeBuilder: React.FC = () => {
         {/* ── Personal Information ── */}
         <Box sx={sectionBox}>
           <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
-            Personal Information
+            {t(K + "personal")}
           </Typography>
           <Stack spacing={2}>
-            <TextField fullWidth label="Full Name" value={data.fullName} onChange={(e) => update("fullName", e.target.value)} />
+            <TextField fullWidth label={t(K + "fullName")} value={data.fullName} onChange={(e) => update("fullName", e.target.value)} />
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-              <TextField fullWidth label="Email" type="email" value={data.email} onChange={(e) => update("email", e.target.value)} />
-              <TextField fullWidth label="Phone" value={data.phone} onChange={(e) => update("phone", e.target.value)} />
+              <TextField fullWidth label={t(K + "email")} type="email" value={data.email} onChange={(e) => update("email", e.target.value)} />
+              <TextField fullWidth label={t(K + "phone")} value={data.phone} onChange={(e) => update("phone", e.target.value)} />
             </Stack>
             <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-              <TextField fullWidth label="Location" placeholder="City, Country" value={data.location} onChange={(e) => update("location", e.target.value)} />
-              <TextField fullWidth label="Website / LinkedIn" placeholder="https://..." value={data.website} onChange={(e) => update("website", e.target.value)} />
+              <TextField fullWidth label={t(K + "location")} placeholder={t(K + "locationPh")} value={data.location} onChange={(e) => update("location", e.target.value)} />
+              <TextField fullWidth label={t(K + "website")} placeholder="https://..." value={data.website} onChange={(e) => update("website", e.target.value)} />
             </Stack>
           </Stack>
         </Box>
@@ -432,15 +443,15 @@ const ResumeBuilder: React.FC = () => {
         {/* ── Professional Summary ── */}
         <Box sx={sectionBox}>
           <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
-            Professional Summary
+            {t(K + "hSummary")}
           </Typography>
           <TextField
             fullWidth
             multiline
             minRows={3}
             maxRows={6}
-            label="Summary"
-            placeholder="Brief overview of your experience, strengths, and career goals..."
+            label={t(K + "summary")}
+            placeholder={t(K + "summaryPh")}
             value={data.summary}
             onChange={(e) => update("summary", e.target.value)}
           />
@@ -450,9 +461,9 @@ const ResumeBuilder: React.FC = () => {
         <Box sx={sectionBox}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
             <Typography variant="subtitle1" fontWeight={700}>
-              Work Experience
+              {t(K + "hWork")}
             </Typography>
-            <TransparentButton label="Add" startIcon={<AddIcon />} onClick={addExperience} size="small" />
+            <TransparentButton label={t(K + "add")} startIcon={<AddIcon />} onClick={addExperience} size="small" />
           </Stack>
 
           {data.experiences.map((exp, idx) => (
@@ -468,20 +479,20 @@ const ResumeBuilder: React.FC = () => {
                   )}
                 </Stack>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                  <TextField fullWidth label="Job Title" value={exp.jobTitle} onChange={(e) => updateExperience(exp.id, "jobTitle", e.target.value)} />
-                  <TextField fullWidth label="Company" value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} />
+                  <TextField fullWidth label={t(K + "jobTitle")} value={exp.jobTitle} onChange={(e) => updateExperience(exp.id, "jobTitle", e.target.value)} />
+                  <TextField fullWidth label={t(K + "company")} value={exp.company} onChange={(e) => updateExperience(exp.id, "company", e.target.value)} />
                 </Stack>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                  <TextField fullWidth label="Start Date" placeholder="Jan 2020" value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} />
-                  <TextField fullWidth label="End Date" placeholder="Present" value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} />
+                  <TextField fullWidth label={t(K + "startDate")} placeholder={t(K + "startPh")} value={exp.startDate} onChange={(e) => updateExperience(exp.id, "startDate", e.target.value)} />
+                  <TextField fullWidth label={t(K + "endDate")} placeholder={t(K + "present")} value={exp.endDate} onChange={(e) => updateExperience(exp.id, "endDate", e.target.value)} />
                 </Stack>
                 <TextField
                   fullWidth
                   multiline
                   minRows={2}
                   maxRows={5}
-                  label="Description"
-                  placeholder="Key responsibilities and achievements..."
+                  label={t(K + "description")}
+                  placeholder={t(K + "descPh")}
                   value={exp.description}
                   onChange={(e) => updateExperience(exp.id, "description", e.target.value)}
                 />
@@ -494,9 +505,9 @@ const ResumeBuilder: React.FC = () => {
         <Box sx={sectionBox}>
           <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 2 }}>
             <Typography variant="subtitle1" fontWeight={700}>
-              Education
+              {t(K + "hEducation")}
             </Typography>
-            <TransparentButton label="Add" startIcon={<AddIcon />} onClick={addEducation} size="small" />
+            <TransparentButton label={t(K + "add")} startIcon={<AddIcon />} onClick={addEducation} size="small" />
           </Stack>
 
           {data.educations.map((edu, idx) => (
@@ -512,20 +523,20 @@ const ResumeBuilder: React.FC = () => {
                   )}
                 </Stack>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                  <TextField fullWidth label="Degree / Qualification" value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} />
-                  <TextField fullWidth label="Institution" value={edu.institution} onChange={(e) => updateEducation(edu.id, "institution", e.target.value)} />
+                  <TextField fullWidth label={t(K + "degreeQ")} value={edu.degree} onChange={(e) => updateEducation(edu.id, "degree", e.target.value)} />
+                  <TextField fullWidth label={t(K + "institution")} value={edu.institution} onChange={(e) => updateEducation(edu.id, "institution", e.target.value)} />
                 </Stack>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                  <TextField fullWidth label="Start Date" placeholder="Sep 2016" value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} />
-                  <TextField fullWidth label="End Date" placeholder="Jun 2020" value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} />
+                  <TextField fullWidth label={t(K + "startDate")} placeholder={t(K + "eduStart")} value={edu.startDate} onChange={(e) => updateEducation(edu.id, "startDate", e.target.value)} />
+                  <TextField fullWidth label={t(K + "endDate")} placeholder={t(K + "eduEnd")} value={edu.endDate} onChange={(e) => updateEducation(edu.id, "endDate", e.target.value)} />
                 </Stack>
                 <TextField
                   fullWidth
                   multiline
                   minRows={2}
                   maxRows={4}
-                  label="Details"
-                  placeholder="Relevant coursework, honours, GPA..."
+                  label={t(K + "details")}
+                  placeholder={t(K + "detailsPh")}
                   value={edu.details}
                   onChange={(e) => updateEducation(edu.id, "details", e.target.value)}
                 />
@@ -537,15 +548,15 @@ const ResumeBuilder: React.FC = () => {
         {/* ── Skills ── */}
         <Box sx={sectionBox}>
           <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 2 }}>
-            Skills
+            {t(K + "hSkills")}
           </Typography>
           <TextField
             fullWidth
             multiline
             minRows={2}
             maxRows={4}
-            label="Skills"
-            placeholder="JavaScript, React, Project Management, Data Analysis..."
+            label={t(K + "hSkills")}
+            placeholder={t(K + "skillsPh")}
             value={data.skills}
             onChange={(e) => update("skills", e.target.value)}
           />
@@ -554,10 +565,10 @@ const ResumeBuilder: React.FC = () => {
         {/* ── Actions ── */}
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
           <ActionButton fullWidth startIcon={<DownloadIcon />} onClick={handleDownload}>
-            Download PDF
+            {t(K + "download")}
           </ActionButton>
-          <TransparentButton label="Preview" fullWidth startIcon={<VisibilityIcon />} onClick={handlePreview} />
-          <TransparentButton label="Reset" fullWidth onClick={handleReset} color="error" />
+          <TransparentButton label={t(K + "preview")} fullWidth startIcon={<VisibilityIcon />} onClick={handlePreview} />
+          <TransparentButton label={t(K + "reset")} fullWidth onClick={handleReset} color="error" />
         </Stack>
 
         {/* ── Preview ── */}
@@ -570,7 +581,7 @@ const ResumeBuilder: React.FC = () => {
               height: 600,
             }}
           >
-            <iframe src={previewUrl} title="Resume Preview" width="100%" height="100%" style={{ border: "none" }} />
+            <iframe src={previewUrl} title={t(K + "previewTitle")} width="100%" height="100%" style={{ border: "none" }} />
           </Box>
         )}
       </Stack>

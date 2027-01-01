@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -16,6 +17,8 @@ import FlexWrapRow from "../components/layout/FlexWrapRow";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.aiImageGenerator.";
+
 function base64ToBlob(b64: string, mime: string): Blob {
   const byteChars = atob(b64);
   const byteArray = new Uint8Array(byteChars.length);
@@ -26,6 +29,7 @@ function base64ToBlob(b64: string, mime: string): Blob {
 }
 
 export default function AiImageGenerator() {
+  const { t } = useTranslation();
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
   const [imageData, setImageData] = useState<string | null>(null);
@@ -53,19 +57,19 @@ export default function AiImageGenerator() {
 
       if (!response.ok) {
         setStatusMessage({
-          error: data.error || "Failed to generate image.",
+          error: data.error || t(K + "errFailed"),
         });
         return;
       }
 
       const b64 = (data.image || "").trim();
       if (!b64) {
-        setStatusMessage({ error: "No image returned. Please try again." });
+        setStatusMessage({ error: t(K + "errEmpty") });
         return;
       }
 
       setImageData(b64);
-      setStatusMessage({ success: "Image generated successfully." });
+      setStatusMessage({ success: t(K + "done") });
       setTimeout(() => {
         imageRef.current?.scrollIntoView({
           behavior: "smooth",
@@ -73,7 +77,7 @@ export default function AiImageGenerator() {
         });
       }, 100);
     } catch {
-      setStatusMessage({ error: "Network error. Please try again." });
+      setStatusMessage({ error: t(K + "errNetwork") });
     } finally {
       setLoading(false);
     }
@@ -99,7 +103,7 @@ export default function AiImageGenerator() {
     try {
       await navigator.share({
         files: [file],
-        text: `Generated from ${SHARE_URL}`,
+        text: t(K + "shareFrom", { url: SHARE_URL }),
       });
     } catch {
       // user cancelled
@@ -110,7 +114,7 @@ export default function AiImageGenerator() {
     if (!imageData) return;
     const blob = base64ToBlob(imageData, "image/png");
     downloadBlob(blob, "generated-image.png");
-    const text = `Check out this AI-generated image! Generated from ${SHARE_URL}`;
+    const text = t(K + "shareMsg", { url: SHARE_URL });
     window.open(
       `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`,
       "_blank",
@@ -127,10 +131,10 @@ export default function AiImageGenerator() {
         />
 
         <TextField
-          label="Describe the image you want"
+          label={t(K + "prompt")}
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
-          placeholder='e.g. "a lion flying with golden wings over a sunset mountain range"'
+          placeholder={t(K + "promptPh")}
           fullWidth
           multiline
           minRows={2}
@@ -145,7 +149,7 @@ export default function AiImageGenerator() {
 
         <FlexWrapRow>
           <TransparentButton
-            label={loading ? "Generating…" : "Generate Image"}
+            label={loading ? t(K + "generating") : t(K + "generate")}
             onClick={handleGenerate}
             disabled={loading || !prompt.trim()}
             startIcon={
@@ -158,7 +162,7 @@ export default function AiImageGenerator() {
 
         {!loading && !imageData && !statusMessage.error && (
           <Typography variant="caption" color="text.secondary">
-            Describe what you want to see and click Generate.
+            {t(K + "hint")}
           </Typography>
         )}
 
@@ -182,7 +186,7 @@ export default function AiImageGenerator() {
             <Box
               component="img"
               src={`data:image/png;base64,${imageData}`}
-              alt="AI generated image"
+              alt={t(K + "alt")}
               sx={{
                 maxWidth: "100%",
                 maxHeight: 600,
@@ -201,11 +205,11 @@ export default function AiImageGenerator() {
               }}
             >
               <TransparentButton
-                label="Download PNG"
+                label={t(K + "download")}
                 onClick={handleDownload}
                 startIcon={<DownloadIcon />}
               />
-              <Tooltip title="Share on WhatsApp">
+              <Tooltip title={t(K + "whatsapp")}>
                 <IconButton
                   onClick={handleShareWhatsApp}
                   size="small"

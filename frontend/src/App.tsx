@@ -280,7 +280,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
           size="small"
           value={themeName}
           onChange={(e) => setThemeName(e.target.value as ThemeName)}
-          inputProps={{ "aria-label": "Theme selection" }}
+          inputProps={{ "aria-label": t("nav.aria_theme") }}
           sx={themeSelectSx(theme, isMobile, headerTextColor)}
         >
           {Object.keys(themes).map((name) => {
@@ -328,7 +328,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
               { replace: true },
             );
           }}
-          inputProps={{ "aria-label": "Language selection" }}
+          inputProps={{ "aria-label": t("nav.aria_language") }}
           sx={themeSelectSx(theme, isMobile, headerTextColor)}
         >
           <MenuItem value="en">English</MenuItem>
@@ -343,7 +343,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
             size="small"
             value={selectedCategoryId}
             onChange={(e) => handleCategoryChange(e.target.value)}
-            inputProps={{ "aria-label": "Category selection" }}
+            inputProps={{ "aria-label": t("nav.aria_category") }}
             sx={{
               ...themeSelectSx(theme, isMobile, headerTextColor),
               minWidth: 170,
@@ -361,7 +361,7 @@ export default function App({ themeName, setThemeName }: AppProps) {
                 value={category.id}
                 onClick={() => handleCategoryOptionClick(category.id)}
               >
-                {category.label}
+                {t(`categories.${category.id}`, category.label)}
               </MenuItem>
             ))}
           </Select>

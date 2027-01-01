@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { languageName } from "../utils/localizedNames";
 import { useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -14,6 +16,8 @@ import PageContainer from "../components/PageContainer";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import { apiFetch } from "../utils/api";
+
+const K = "tools.aiTranslator.";
 
 const MAX_CHARS = 5000;
 
@@ -110,6 +114,7 @@ const LANGUAGES: Language[] = [
 const byCode = (code: string) => LANGUAGES.find((l) => l.code === code) ?? LANGUAGES[0];
 
 export default function AiTranslator() {
+  const { t } = useTranslation();
   const [text, setText] = useState("");
   const [source, setSource] = useState("en");
   const [target, setTarget] = useState("ml");
@@ -155,12 +160,12 @@ export default function AiTranslator() {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError(data.error || "Translation failed. Please try again.");
+        setError(data.error || t(K + "errFailed"));
         return;
       }
       setTranslation(data.translation || "");
     } catch {
-      setError("Network error. Please try again.");
+      setError(t(K + "errNetwork"));
     } finally {
       setLoading(false);
     }
@@ -177,7 +182,7 @@ export default function AiTranslator() {
       options={options}
       value={byCode(value)}
       onChange={(_, option) => option && onChange(option.code)}
-      getOptionLabel={(o) => o.label}
+      getOptionLabel={(o) => languageName(o.code, o.label)}
       isOptionEqualToValue={(a, b) => a.code === b.code}
       disableClearable
       sx={{ flex: 1, minWidth: 180 }}
@@ -191,20 +196,20 @@ export default function AiTranslator() {
         <ToolStatusAlerts error={error} />
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, flexWrap: "wrap" }}>
-          {languagePicker("From", source, sourceOptions, changeSource)}
-          <Tooltip title={canSwap ? "Swap languages" : "This language can only be translated from English"}>
+          {languagePicker(t(K + "from"), source, sourceOptions, changeSource)}
+          <Tooltip title={canSwap ? t(K + "swap") : t(K + "onlyEnglish")}>
             <span>
               <IconButton onClick={swap} disabled={!canSwap}>
                 <SwapHorizIcon />
               </IconButton>
             </span>
           </Tooltip>
-          {languagePicker("To", target, targetOptions, setTarget)}
+          {languagePicker(t(K + "to"), target, targetOptions, setTarget)}
         </Box>
 
         <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" } }}>
           <TextField
-            label={`Text in ${byCode(source).label}`}
+            label={t(K + "textIn", { label: languageName(source, byCode(source).label) })}
             value={text}
             onChange={(e) => setText(e.target.value.slice(0, MAX_CHARS))}
             multiline
@@ -216,7 +221,7 @@ export default function AiTranslator() {
             }}
           />
           <TextField
-            label={`${byCode(target).label} translation`}
+            label={t(K + "translation", { label: languageName(target, byCode(target).label) })}
             value={translation}
             multiline
             minRows={8}
@@ -228,7 +233,7 @@ export default function AiTranslator() {
 
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", alignItems: "center" }}>
           <ActionButton onClick={runTranslate} loading={loading} disabled={!text.trim()} startIcon={<TranslateIcon />}>
-            Translate
+            {t(K + "translate")}
           </ActionButton>
           {translation && (
             <Button
@@ -239,11 +244,11 @@ export default function AiTranslator() {
                 setCopied(true);
               }}
             >
-              {copied ? "Copied" : "Copy translation"}
+              {copied ? t(K + "copied") : t(K + "copy")}
             </Button>
           )}
           <Typography variant="caption" color="text.secondary">
-            Ctrl + Enter translates. AI translation can make mistakes, so check anything important.
+            {t(K + "hint")}
           </Typography>
         </Box>
       </Stack>

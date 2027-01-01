@@ -56,9 +56,9 @@ type ValidationResult =
 
 /** Short month name (1 = January) in the page's language. */
 const monthName = (month: number) =>
-  new Date(2024, month - 1, 1).toLocaleDateString(i18n.language, {
-    month: "short",
-  });
+  new Date(2024, month - 1, 1)
+    .toLocaleDateString(i18n.language, { month: "short" })
+    .replace(/\.$/, "");
 
 /** Short weekday name (0 = Sunday) in the page's language. */
 const weekdayName = (day: number) =>
@@ -379,7 +379,11 @@ function describeTime(
     }
     return i18n.t(K + "secondAt", { second: describeField(SECOND_FIELD_CONFIG, second), time: baseTime });
   }
-  const minuteHourDescription = i18n.t(K + "minuteAndHour", { minute: describeField(FIELD_CONFIGS[0], minute), hour: describeField(FIELD_CONFIGS[1], hour) });
+  const minuteHourDescription = allHours
+    ? describeField(FIELD_CONFIGS[0], minute)
+    : allMinutes
+      ? describeField(FIELD_CONFIGS[1], hour)
+      : i18n.t(K + "minuteAndHour", { minute: describeField(FIELD_CONFIGS[0], minute), hour: describeField(FIELD_CONFIGS[1], hour) });
   if (!hasSeconds) return minuteHourDescription;
   if (seconds.length === 1) {
     return i18n.t(K + "atSecondThen", { s: seconds[0], rest: minuteHourDescription });

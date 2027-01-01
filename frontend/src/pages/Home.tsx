@@ -348,7 +348,7 @@ export default function Home() {
   }, [selectedCategoryId, location.pathname, location.search, navigate]);
 
   const categoryChips = visibleCategoryOptions.length > 0 && (
-    <div style={categoriesWrapperStyle} role="group" aria-label="Categories">
+    <div style={categoriesWrapperStyle} role="group" aria-label={t("nav.aria_category")}>
       <button
         type="button"
         style={
@@ -371,7 +371,7 @@ export default function Home() {
             aria-pressed={isActive}
             onClick={() => setSelectedCategoryId(category.id)}
           >
-            {category.label}
+            {t(`categories.${category.id}`, category.label)}
           </button>
         );
       })}
@@ -385,7 +385,7 @@ export default function Home() {
         value={searchTerm}
         onChange={(event) => setSearchTerm(event.target.value)}
         placeholder={t("home.searchPlaceholder")}
-        aria-label="Search tools"
+        aria-label={t("home.searchPlaceholder")}
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">

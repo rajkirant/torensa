@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -37,6 +39,8 @@ import downloadBlob from "../utils/downloadBlob";
 import { apiFetch } from "../utils/api";
 import { useAuth } from "../utils/auth";
 
+const K = "tools.csvBuilder.";
+
 type Mode = "choose" | "new" | "from-text" | "from-csv";
 
 type CsvData = {
@@ -56,7 +60,7 @@ function parseCsvText(text: string): CsvData {
   const normalised = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   const lines = normalised.split("\n").filter((l) => l.trim());
 
-  if (lines.length === 0) throw new Error("No data found in the CSV text.");
+  if (lines.length === 0) throw new Error(i18n.t(K + "errNoData"));
 
   const parseRow = (line: string): string[] => {
     const cells: string[] = [];
@@ -83,7 +87,7 @@ function parseCsvText(text: string): CsvData {
   };
 
   const headers = parseRow(lines[0]);
-  if (headers.every((h) => !h)) throw new Error("Header row is empty.");
+  if (headers.every((h) => !h)) throw new Error(i18n.t(K + "errHeader"));
 
   const rows = lines.slice(1).map(parseRow);
   const colCount = headers.length;
@@ -99,7 +103,7 @@ function parseCsvFile(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => resolve(e.target?.result as string);
-    reader.onerror = () => reject(new Error("Failed to read file."));
+    reader.onerror = () => reject(new Error(i18n.t(K + "errRead")));
     reader.readAsText(file);
   });
 }
@@ -170,6 +174,7 @@ function SpreadsheetEditor({
   data: CsvData;
   onChange: (data: CsvData) => void;
 }) {
+  const { t } = useTranslation();
   const [editingHeader, setEditingHeader] = useState<number | null>(null);
   const [editingCell, setEditingCell] = useState<{ row: number; col: number } | null>(null);
   const [draftValue, setDraftValue] = useState("");
@@ -208,7 +213,7 @@ function SpreadsheetEditor({
   };
 
   const addColumn = () => {
-    const newHeaders = [...data.headers, `Column ${data.headers.length + 1}`];
+    const newHeaders = [...data.headers, t(K + "columnN", { n: data.headers.length + 1 })];
     const newRows = data.rows.map((r) => [...r, ""]);
     onChange({ headers: newHeaders, rows: newRows });
   };
@@ -299,7 +304,7 @@ function SpreadsheetEditor({
                   ) : (
                     <Stack direction="row" alignItems="center" spacing={0.5}>
                       <span style={{ flex: 1 }}>{header || "(empty)"}</span>
-                      <Tooltip title="Rename column">
+                      <Tooltip title={t(K + "renameCol")}>
                         <IconButton
                           size="small"
                           onClick={() => startEditHeader(colIdx)}
@@ -309,7 +314,7 @@ function SpreadsheetEditor({
                         </IconButton>
                       </Tooltip>
                       {colCount > 1 && (
-                        <Tooltip title="Delete column">
+                        <Tooltip title={t(K + "deleteCol")}>
                           <IconButton
                             size="small"
                             color="error"
@@ -326,7 +331,7 @@ function SpreadsheetEditor({
               ))}
 
               <TableCell sx={{ bgcolor: "action.hover", width: 44, textAlign: "center" }}>
-                <Tooltip title="Add column">
+                <Tooltip title={t(K + "addCol")}>
                   <IconButton size="small" onClick={addColumn} color="primary">
                     <AddIcon fontSize="small" />
                   </IconButton>
@@ -381,7 +386,7 @@ function SpreadsheetEditor({
                 ))}
 
                 <TableCell sx={{ textAlign: "center" }}>
-                  <Tooltip title="Delete row">
+                  <Tooltip title={t(K + "deleteRow")}>
                     <IconButton
                       size="small"
                       color="error"
@@ -404,7 +409,7 @@ function SpreadsheetEditor({
         onClick={addRow}
         sx={{ mt: 1, textTransform: "none" }}
       >
-        Add row
+        {t(K + "addRow")}
       </Button>
     </Box>
   );
@@ -423,6 +428,7 @@ function SaveDialog({
   onClose: () => void;
   onSave: (name: string) => void;
 }) {
+  const { t } = useTranslation();
   const [name, setName] = useState(initialName);
 
   useEffect(() => {
@@ -431,24 +437,24 @@ function SaveDialog({
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
-      <DialogTitle>Save CSV</DialogTitle>
+      <DialogTitle>{t(K + "saveTitle")}</DialogTitle>
       <DialogContent>
         <TextField
           autoFocus
           fullWidth
-          label="File name"
+          label={t(K + "fileName")}
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter" && name.trim()) onSave(name.trim());
           }}
           sx={{ mt: 1 }}
-          helperText="Saving with an existing name will overwrite it."
+          helperText={t(K + "overwrite")}
         />
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} variant="outlined" sx={{ textTransform: "none" }}>
-          Cancel
+          {t(K + "cancel")}
         </Button>
         <Button
           onClick={() => name.trim() && onSave(name.trim())}
@@ -456,7 +462,7 @@ function SaveDialog({
           disabled={!name.trim()}
           sx={{ textTransform: "none" }}
         >
-          Save
+          {t(K + "save")}
         </Button>
       </DialogActions>
     </Dialog>
@@ -474,6 +480,7 @@ function LoadDialog({
   onClose: () => void;
   onLoad: (id: number, name: string) => void;
 }) {
+  const { t } = useTranslation();
   const [list, setList] = useState<SavedCsvMeta[]>([]);
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState<number | null>(null);
@@ -484,11 +491,11 @@ function LoadDialog({
     setError(null);
     try {
       const res = await apiFetch("/api/csv/");
-      if (!res.ok) throw new Error("Failed to load saved CSVs.");
+      if (!res.ok) throw new Error(i18n.t(K + "errLoadList"));
       const data: SavedCsvMeta[] = await res.json();
       setList(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load.");
+      setError(err instanceof Error ? err.message : i18n.t(K + "errLoad"));
     } finally {
       setLoading(false);
     }
@@ -504,7 +511,7 @@ function LoadDialog({
       await apiFetch(`/api/csv/${id}/`, { method: "DELETE" });
       setList((prev) => prev.filter((f) => f.id !== id));
     } catch {
-      setError("Failed to delete.");
+      setError(t(K + "errDelete"));
     } finally {
       setDeleting(null);
     }
@@ -512,7 +519,7 @@ function LoadDialog({
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
-      <DialogTitle>Load saved CSV</DialogTitle>
+      <DialogTitle>{t(K + "loadTitle")}</DialogTitle>
       <DialogContent dividers sx={{ p: 0 }}>
         {loading && (
           <Box sx={{ display: "flex", justifyContent: "center", py: 4 }}>
@@ -526,7 +533,7 @@ function LoadDialog({
         )}
         {!loading && !error && list.length === 0 && (
           <Typography variant="body2" color="text.secondary" sx={{ p: 3, textAlign: "center" }}>
-            No saved CSVs yet.
+            {t(K + "noSaved")}
           </Typography>
         )}
         {!loading && list.map((item, idx) => (
@@ -552,9 +559,9 @@ function LoadDialog({
                 onClick={() => onLoad(item.id, item.name)}
                 sx={{ textTransform: "none", flexShrink: 0 }}
               >
-                Open
+                {t(K + "open")}
               </Button>
-              <Tooltip title="Delete">
+              <Tooltip title={t(K + "delete")}>
                 <span>
                   <IconButton
                     size="small"
@@ -576,7 +583,7 @@ function LoadDialog({
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} sx={{ textTransform: "none" }}>
-          Close
+          {t(K + "close")}
         </Button>
       </DialogActions>
     </Dialog>
@@ -586,6 +593,7 @@ function LoadDialog({
 // ─── Main component ───────────────────────────────────────────────────────────
 
 const CsvBuilderContent: React.FC = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const isLoggedIn = !!user;
 
@@ -615,7 +623,7 @@ const CsvBuilderContent: React.FC = () => {
   // ── New blank CSV ────────────────────────────────────────────────────────
   const startNew = () => {
     setCsvData({
-      headers: ["Column 1", "Column 2", "Column 3"],
+      headers: [t(K + "col1"), t(K + "col2"), t(K + "col3")],
       rows: [["", "", ""], ["", "", ""]],
     });
     setCurrentSaveName("");
@@ -631,7 +639,7 @@ const CsvBuilderContent: React.FC = () => {
       setCsvData(data);
       setCurrentSaveName("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to parse text.");
+      setError(err instanceof Error ? err.message : t(K + "errParse"));
     }
   };
 
@@ -640,7 +648,7 @@ const CsvBuilderContent: React.FC = () => {
     const file = files?.[0];
     if (!file) return;
     if (!/\.csv$/i.test(file.name)) {
-      setError("Please upload a .csv file.");
+      setError(t(K + "errCsv"));
       return;
     }
     setError(null);
@@ -650,7 +658,7 @@ const CsvBuilderContent: React.FC = () => {
       setCsvData(data);
       setCurrentSaveName(file.name.replace(/\.csv$/i, ""));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to read file.");
+      setError(err instanceof Error ? err.message : t(K + "errRead"));
     }
   };
 
@@ -679,13 +687,13 @@ const CsvBuilderContent: React.FC = () => {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to save.");
+        setError(data.error || t(K + "errSave"));
         return;
       }
       setCurrentSaveName(name);
-      setSaveSuccess(`Saved as "${name}"`);
+      setSaveSuccess(t(K + "saved", { name }));
     } catch {
-      setError("Failed to save.");
+      setError(t(K + "errSave"));
     } finally {
       setSaving(false);
     }
@@ -698,13 +706,13 @@ const CsvBuilderContent: React.FC = () => {
     setSaveSuccess(null);
     try {
       const res = await apiFetch(`/api/csv/${id}/`);
-      if (!res.ok) throw new Error("Failed to load.");
+      if (!res.ok) throw new Error(t(K + "errLoad"));
       const data = await res.json();
       const parsed = parseCsvText(data.content);
       setCsvData(parsed);
       setCurrentSaveName(name);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load.");
+      setError(err instanceof Error ? err.message : t(K + "errLoad"));
     }
   };
 
@@ -719,8 +727,7 @@ const CsvBuilderContent: React.FC = () => {
               <strong>{currentSaveName}</strong>
             ) : null}
             {" "}
-            {csvData.headers.length} col{csvData.headers.length !== 1 ? "s" : ""},{" "}
-            {csvData.rows.length} row{csvData.rows.length !== 1 ? "s" : ""}
+            {t(K + "size", { cols: csvData.headers.length, rows: csvData.rows.length })}
           </Typography>
 
           {isLoggedIn && (
@@ -731,7 +738,7 @@ const CsvBuilderContent: React.FC = () => {
               onClick={() => setLoadDialogOpen(true)}
               sx={{ textTransform: "none" }}
             >
-              My CSVs
+              {t(K + "myCsvs")}
             </Button>
           )}
 
@@ -741,7 +748,7 @@ const CsvBuilderContent: React.FC = () => {
             onClick={reset}
             sx={{ textTransform: "none" }}
           >
-            Start over
+            {t(K + "startOver")}
           </Button>
         </Stack>
 
@@ -764,7 +771,7 @@ const CsvBuilderContent: React.FC = () => {
               disabled={saving}
               sx={{ textTransform: "none", fontWeight: 700, borderRadius: 2, flex: 1 }}
             >
-              {saving ? "Saving…" : "Save to account"}
+              {saving ? t(K + "saving") : t(K + "saveAccount")}
             </Button>
           )}
 
@@ -774,13 +781,13 @@ const CsvBuilderContent: React.FC = () => {
             onClick={handleDownload}
             sx={{ textTransform: "none", fontWeight: 700, borderRadius: 2, flex: 1 }}
           >
-            Download CSV
+            {t(K + "download")}
           </Button>
         </Stack>
 
         {!isLoggedIn && (
           <Typography variant="caption" color="text.secondary" textAlign="center">
-            <a href="/login" style={{ color: "inherit" }}>Log in</a> to save CSVs to your account.
+            <a href="/login" style={{ color: "inherit" }}>{t(K + "login")}</a> {" "}{t(K + "loginRest")}
           </Typography>
         )}
 
@@ -807,20 +814,20 @@ const CsvBuilderContent: React.FC = () => {
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2} flexWrap="wrap">
           <ModeCard
             icon={<TableRowsIcon fontSize="inherit" />}
-            label="Start new CSV"
-            description="Create a blank spreadsheet from scratch"
+            label={t(K + "newTitle")}
+            description={t(K + "newDesc")}
             onClick={startNew}
           />
           <ModeCard
             icon={<TextSnippetIcon fontSize="inherit" />}
-            label="From text"
-            description="Paste CSV text and convert it to a spreadsheet"
+            label={t(K + "textTitle")}
+            description={t(K + "textDesc")}
             onClick={() => { setMode("from-text"); setError(null); }}
           />
           <ModeCard
             icon={<UploadFileIcon fontSize="inherit" />}
-            label="From existing CSV"
-            description="Upload a .csv file and edit it"
+            label={t(K + "fileTitle")}
+            description={t(K + "fileDesc")}
             onClick={() => { setMode("from-csv"); setError(null); }}
           />
         </Stack>
@@ -835,7 +842,7 @@ const CsvBuilderContent: React.FC = () => {
                 onClick={() => setLoadDialogOpen(true)}
                 sx={{ textTransform: "none" }}
               >
-                Open saved CSV
+                {t(K + "openSaved")}
               </Button>
             </Stack>
           </>
@@ -861,10 +868,10 @@ const CsvBuilderContent: React.FC = () => {
             onClick={reset}
             sx={{ textTransform: "none", ml: -0.5 }}
           >
-            ← Back
+            {t(K + "back")}
           </Button>
           <Typography variant="subtitle2" color="text.secondary">
-            Paste CSV text
+            {t(K + "pasteTitle")}
           </Typography>
         </Stack>
 
@@ -873,11 +880,11 @@ const CsvBuilderContent: React.FC = () => {
           minRows={8}
           maxRows={16}
           fullWidth
-          placeholder={`name,email,city\nAlice,alice@example.com,Amsterdam\nBob,bob@example.com,Berlin`}
+          placeholder={t(K + "samplePh")}
           value={pastedText}
           onChange={(e) => { setPastedText(e.target.value); setError(null); }}
           inputProps={{ style: { fontFamily: "monospace", fontSize: 13 } }}
-          helperText="First row is treated as headers. Separate columns with commas."
+          helperText={t(K + "pasteHint")}
         />
 
         {error && <Alert severity="error">{error}</Alert>}
@@ -888,7 +895,7 @@ const CsvBuilderContent: React.FC = () => {
           onClick={handleParseText}
           sx={{ textTransform: "none", fontWeight: 700, borderRadius: 2 }}
         >
-          Build spreadsheet
+          {t(K + "build")}
         </Button>
       </Stack>
     );
@@ -905,10 +912,10 @@ const CsvBuilderContent: React.FC = () => {
             onClick={reset}
             sx={{ textTransform: "none", ml: -0.5 }}
           >
-            ← Back
+            {t(K + "back")}
           </Button>
           <Typography variant="subtitle2" color="text.secondary">
-            Upload a CSV file
+            {t(K + "uploadTitle")}
           </Typography>
         </Stack>
 
@@ -928,11 +935,11 @@ const CsvBuilderContent: React.FC = () => {
         >
           <UploadFileIcon sx={{ fontSize: 40, color: "text.secondary", mb: 1 }} />
           <Typography variant="body2" color="text.secondary" gutterBottom>
-            Choose a .csv file from your device
+            {t(K + "uploadHint")}
           </Typography>
           <FilePickerButton
             variant="contained"
-            label="Browse file"
+            label={t(K + "browse")}
             accept=".csv"
             onFilesSelected={handleFileUpload}
             inputRef={fileInputRef}

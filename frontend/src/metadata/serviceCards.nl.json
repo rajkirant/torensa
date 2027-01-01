@@ -160,7 +160,7 @@
   {
     "id": "bulk-email",
     "component": "BulkEmail/BulkEmail",
-    "name": "Bulk Email Sender",
+    "name": "Bulkmail versturen",
     "title": "Bulk Email Sender - Verzend massaal e-mails gratis online",
     "description": "Verstuur bulk-e-mailcampagnes vanuit Excel of CSV met je eigen Gmail-account via OAuth. Personaliseer berichten met placeholders en voeg bijlagen toe.",
     "path": "/bulk-email",

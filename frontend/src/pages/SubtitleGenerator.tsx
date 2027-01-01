@@ -1,3 +1,6 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
+import { languageName } from "../utils/localizedNames";
 import { useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -19,6 +22,8 @@ import FlexWrapRow from "../components/layout/FlexWrapRow";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.subtitleGenerator.";
+
 const ACCEPT_TYPES =
   "audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov,.mkv,.webm,.ogg,.flac,.aac";
 const SAMPLE_RATE = 16000;
@@ -29,7 +34,9 @@ const MAX_CUE_CHARS = 84;
 const MAX_CUE_SECONDS = 6;
 
 const LANGUAGES = [
-  { code: "", label: "Detect automatically" },
+  { code: "", get label() {
+      return i18n.t(K + "detect");
+    } },
   { code: "en", label: "English" },
   { code: "hi", label: "Hindi" },
   { code: "ml", label: "Malayalam" },
@@ -159,6 +166,7 @@ function toVtt(cues: Cue[]): string {
 }
 
 export default function SubtitleGenerator() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [language, setLanguage] = useState("");
   const [translate, setTranslate] = useState(false);
@@ -179,7 +187,7 @@ export default function SubtitleGenerator() {
     setCues([]);
     setSuccess("");
     if (picked.size > MAX_FILE_MB * 1024 * 1024) {
-      setError(`Please choose a file under ${MAX_FILE_MB} MB.`);
+      setError(t(K + "errBig", { max: MAX_FILE_MB }));
       return;
     }
     setError("");
@@ -194,18 +202,18 @@ export default function SubtitleGenerator() {
     setCues([]);
     cancelRef.current = false;
     try {
-      setStage("Reading the audio…");
+      setStage(t(K + "reading"));
       setProgress(0);
       let samples: Float32Array;
       try {
         samples = await decodeToMono16k(file);
       } catch {
-        setError("This file's audio couldn't be read. Try an MP3, WAV, M4A or MP4 file.");
+        setError(t(K + "errRead"));
         return;
       }
       const seconds = samples.length / SAMPLE_RATE;
       if (seconds > MAX_MINUTES * 60) {
-        setError(`Files can be up to ${MAX_MINUTES} minutes long. This one is ${Math.round(seconds / 60)} minutes.`);
+        setError(t(K + "errLong", { max: MAX_MINUTES, n: Math.round(seconds / 60) }));
         return;
       }
       const chunkSize = CHUNK_SECONDS * SAMPLE_RATE;
@@ -213,10 +221,10 @@ export default function SubtitleGenerator() {
       const segments: Segment[] = [];
       for (let i = 0; i < total; i++) {
         if (cancelRef.current) {
-          setError("Stopped.");
+          setError(t(K + "stopped"));
           return;
         }
-        setStage(`Writing subtitles… part ${i + 1} of ${total}`);
+        setStage(t(K + "writing", { part: i + 1, total }));
         const chunk = samples.subarray(i * chunkSize, Math.min(samples.length, (i + 1) * chunkSize));
         const response = await apiFetch("/ai/subtitles/", {
           method: "POST",
@@ -230,7 +238,7 @@ export default function SubtitleGenerator() {
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-          setError(data.error || "Subtitles couldn't be generated. Please try again.");
+          setError(data.error || t(K + "errFailed"));
           if (segments.length) setCues(toCues(segments));
           return;
         }
@@ -239,12 +247,12 @@ export default function SubtitleGenerator() {
         setCues(toCues(segments));
       }
       if (!segments.length) {
-        setError("No speech was found in this file.");
+        setError(t(K + "noSpeech"));
         return;
       }
-      setSuccess("Subtitles are ready. Download them as SRT or VTT below.");
+      setSuccess(t(K + "ready"));
     } catch {
-      setError("Network error. Please try again.");
+      setError(t(K + "errNetwork"));
     } finally {
       setBusy(false);
       setStage("");
@@ -276,18 +284,17 @@ export default function SubtitleGenerator() {
           }}
           clearDisabled={busy || !file}
           fileType="video"
-          label={file ? file.name : "Drag & drop a video or audio file, or tap to browse"}
+          label={file ? file.name : t(K + "drop")}
         />
         <Typography variant="caption" color="text.secondary">
-          MP4, MOV, MKV, WebM, MP3, WAV, M4A and more, up to {MAX_MINUTES} minutes. The sound is
-          extracted in your browser, so the video itself is never uploaded.
+          {t(K + "hint", { max: MAX_MINUTES })}
         </Typography>
 
         <FlexWrapRow>
           <TextField
             select
             size="small"
-            label="Spoken language"
+            label={t(K + "spoken")}
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             disabled={busy}
@@ -295,23 +302,23 @@ export default function SubtitleGenerator() {
           >
             {LANGUAGES.map((l) => (
               <MenuItem key={l.code} value={l.code}>
-                {l.label}
+                {languageName(l.code, l.label)}
               </MenuItem>
             ))}
           </TextField>
           <FormControlLabel
             control={<Checkbox checked={translate} onChange={(e) => setTranslate(e.target.checked)} disabled={busy} />}
-            label="Translate subtitles into English"
+            label={t(K + "translate")}
           />
         </FlexWrapRow>
 
         <FlexWrapRow>
           <ActionButton onClick={generate} disabled={!file} loading={busy} startIcon={<SubtitlesIcon />}>
-            Generate Subtitles
+            {t(K + "generate")}
           </ActionButton>
           {busy && (
             <Button onClick={() => (cancelRef.current = true)} sx={{ textTransform: "none" }}>
-              Stop
+              {t(K + "stop")}
             </Button>
           )}
         </FlexWrapRow>
@@ -329,20 +336,20 @@ export default function SubtitleGenerator() {
           <Stack spacing={1.5}>
             <FlexWrapRow>
               <ActionButton onClick={() => download("srt")} startIcon={<DownloadIcon />} disabled={busy}>
-                Download SRT
+                {t(K + "srt")}
               </ActionButton>
               <Button variant="outlined" onClick={() => download("vtt")} startIcon={<DownloadIcon />} disabled={busy} sx={{ textTransform: "none" }}>
-                Download VTT
+                {t(K + "vtt")}
               </Button>
               <Button variant="outlined" onClick={() => download("txt")} startIcon={<DownloadIcon />} disabled={busy} sx={{ textTransform: "none" }}>
-                Download text
+                {t(K + "txt")}
               </Button>
               <Button
                 onClick={() => navigator.clipboard?.writeText(srt)}
                 startIcon={<ContentCopyIcon />}
                 sx={{ textTransform: "none" }}
               >
-                Copy SRT
+                {t(K + "copySrt")}
               </Button>
             </FlexWrapRow>
             <TextField
@@ -351,7 +358,7 @@ export default function SubtitleGenerator() {
               minRows={8}
               maxRows={20}
               fullWidth
-              label={`${cues.length} subtitle lines`}
+              label={t(K + "lines", { n: cues.length })}
               slotProps={{ input: { readOnly: true, sx: { fontFamily: "monospace", fontSize: 13 } } }}
             />
           </Stack>

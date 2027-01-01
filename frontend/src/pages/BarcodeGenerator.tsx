@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import JsBarcode from "jsbarcode";
 
@@ -16,6 +18,8 @@ import { TransparentButton } from "../components/buttons/TransparentButton";
 import useToolStatus from "../hooks/useToolStatus";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.barcodeGenerator.";
+
 type BarcodeFormat = "CODE128" | "CODE39" | "EAN13" | "EAN8" | "UPC";
 
 type FormatOption = {
@@ -29,31 +33,41 @@ const FORMAT_OPTIONS: FormatOption[] = [
   {
     value: "CODE128",
     label: "Code 128",
-    helperText: "Supports letters, numbers, and symbols.",
+    get helperText() {
+      return i18n.t(K + "help128");
+    },
     maxLength: 120,
   },
   {
     value: "CODE39",
     label: "Code 39",
-    helperText: "Use uppercase A-Z, 0-9, and - . space $ / + %.",
+    get helperText() {
+      return i18n.t(K + "help39");
+    },
     maxLength: 80,
   },
   {
     value: "EAN13",
     label: "EAN-13",
-    helperText: "Use 12 or 13 digits.",
+    get helperText() {
+      return i18n.t(K + "help13");
+    },
     maxLength: 13,
   },
   {
     value: "EAN8",
     label: "EAN-8",
-    helperText: "Use 7 or 8 digits.",
+    get helperText() {
+      return i18n.t(K + "help8");
+    },
     maxLength: 8,
   },
   {
     value: "UPC",
     label: "UPC-A",
-    helperText: "Use 11 or 12 digits.",
+    get helperText() {
+      return i18n.t(K + "helpUpc");
+    },
     maxLength: 12,
   },
 ];
@@ -65,30 +79,30 @@ const DEFAULT_SHOW_TEXT = true;
 
 const validateBarcodeInput = (format: BarcodeFormat, rawValue: string) => {
   const value = rawValue.trim();
-  if (!value) return "Enter a value to generate a barcode.";
+  if (!value) return i18n.t(K + "errEmpty");
 
   if (format === "CODE39") {
     const code39Pattern = /^[0-9A-Z\-. $/+%]+$/;
     if (!code39Pattern.test(value.toUpperCase())) {
-      return "Code 39 allows uppercase letters, digits, and - . space $ / + %.";
+      return i18n.t(K + "err39");
     }
   }
 
   if (format === "EAN13") {
     if (!/^\d{12,13}$/.test(value)) {
-      return "EAN-13 requires 12 or 13 digits.";
+      return i18n.t(K + "err13");
     }
   }
 
   if (format === "EAN8") {
     if (!/^\d{7,8}$/.test(value)) {
-      return "EAN-8 requires 7 or 8 digits.";
+      return i18n.t(K + "err8");
     }
   }
 
   if (format === "UPC") {
     if (!/^\d{11,12}$/.test(value)) {
-      return "UPC-A requires 11 or 12 digits.";
+      return i18n.t(K + "errUpc");
     }
   }
 
@@ -96,6 +110,7 @@ const validateBarcodeInput = (format: BarcodeFormat, rawValue: string) => {
 };
 
 const BarcodeGeneratorContent: React.FC = () => {
+  const { t } = useTranslation();
   const [value, setValue] = useState("TOR-2026-001");
   const [format, setFormat] = useState<BarcodeFormat>(DEFAULT_FORMAT);
   const [barWidth, setBarWidth] = useState(DEFAULT_BAR_WIDTH);
@@ -152,7 +167,7 @@ const BarcodeGeneratorContent: React.FC = () => {
       });
       setError();
     } catch {
-      setError("Unable to generate barcode with the current value and format.");
+      setError(i18n.t(K + "errGenerate"));
     }
   }, [
     effectiveFormat,
@@ -176,7 +191,7 @@ const BarcodeGeneratorContent: React.FC = () => {
     }
 
     if (!canvasRef.current) {
-      setError("Barcode preview is not ready yet.");
+      setError(t(K + "errPreview"));
       return;
     }
 
@@ -185,12 +200,12 @@ const BarcodeGeneratorContent: React.FC = () => {
     });
 
     if (!blob) {
-      setError("Failed to export barcode image.");
+      setError(t(K + "errExport"));
       return;
     }
 
     downloadBlob(blob, `barcode-${effectiveFormat.toLowerCase()}.png`);
-    setSuccess("Barcode downloaded as PNG.");
+    setSuccess(t(K + "downloaded"));
   };
 
   const clearAll = () => {
@@ -215,7 +230,7 @@ const BarcodeGeneratorContent: React.FC = () => {
         }}
       >
         <TextField
-          label="Barcode value"
+          label={t(K + "value")}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           fullWidth
@@ -227,7 +242,7 @@ const BarcodeGeneratorContent: React.FC = () => {
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               select
-              label="Format"
+              label={t(K + "format")}
               value={format}
               onChange={(e) => setFormat(e.target.value as BarcodeFormat)}
               sx={{ minWidth: { xs: "100%", sm: 180 } }}
@@ -240,7 +255,7 @@ const BarcodeGeneratorContent: React.FC = () => {
             </TextField>
 
             <TextField
-              label="Bar width"
+              label={t(K + "barWidth")}
               type="number"
               value={barWidth}
               onChange={(e) =>
@@ -253,7 +268,7 @@ const BarcodeGeneratorContent: React.FC = () => {
             />
 
             <TextField
-              label="Bar height"
+              label={t(K + "barHeight")}
               type="number"
               value={barHeight}
               onChange={(e) =>
@@ -272,13 +287,13 @@ const BarcodeGeneratorContent: React.FC = () => {
                   onChange={(e) => setShowText(e.target.checked)}
                 />
               }
-              label="Show text"
+              label={t(K + "showText")}
               sx={{ m: 0, alignSelf: { xs: "flex-start", sm: "center" } }}
             />
           </Stack>
         ) : (
           <Typography variant="body2" color="text.secondary">
-            Using defaults: Code 128, bar width 2, bar height 100, show text on.
+            {t(K + "defaults")}
           </Typography>
         )}
 
@@ -287,9 +302,9 @@ const BarcodeGeneratorContent: React.FC = () => {
             startIcon={<DownloadIcon />}
             onClick={() => void handleDownload()}
           >
-            Download PNG
+            {t(K + "download")}
           </ActionButton>
-          <TransparentButton label="Clear" onClick={clearAll} />
+          <TransparentButton label={t(K + "clear")} onClick={clearAll} />
         </Stack>
       </Stack>
 
@@ -318,7 +333,7 @@ const BarcodeGeneratorContent: React.FC = () => {
           />
         ) : (
           <Typography variant="body2" color="text.secondary">
-            Enter a value to preview barcode output.
+            {t(K + "previewHint")}
           </Typography>
         )}
       </Box>

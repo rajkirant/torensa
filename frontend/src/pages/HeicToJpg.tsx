@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -16,6 +17,8 @@ import FileDropZone from "../components/inputs/FileDropZone";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.heicToJpg.";
 
 type OutputFormat = "jpg" | "png";
 
@@ -54,6 +57,7 @@ function formatSize(bytes: number) {
 }
 
 export default function HeicToJpg() {
+  const { t } = useTranslation();
   const [format, setFormat] = useState<OutputFormat>("jpg");
   const [quality, setQuality] = useState(90);
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -83,13 +87,13 @@ export default function HeicToJpg() {
     setSuccess(null);
     let heic: HeicModule;
     try {
-      setInfo("Loading the converter (first time only)…");
+      setInfo(t(K + "loading"));
       heic = await loadHeic();
     } catch {
       setInfo(null);
-      setError("Couldn't load the converter. Check your connection and try again.");
+      setError(t(K + "errLoad"));
       batch.forEach((photo) =>
-        setPhoto(photo.id, { status: "error", message: "Not converted" }),
+        setPhoto(photo.id, { status: "error", message: t(K + "notConverted") }),
       );
       setBusy(false);
       return;
@@ -97,13 +101,13 @@ export default function HeicToJpg() {
 
     let converted = 0;
     for (const [index, photo] of batch.entries()) {
-      setInfo(`Converting ${index + 1} of ${batch.length}…`);
+      setInfo(t(K + "progress", { n: index + 1, total: batch.length }));
       setPhoto(photo.id, { status: "converting" });
       try {
         if (!(await heic.isHeic(photo.file))) {
           setPhoto(photo.id, {
             status: "error",
-            message: "This isn't a HEIC photo.",
+            message: t(K + "errNotHeic"),
           });
           continue;
         }
@@ -119,7 +123,7 @@ export default function HeicToJpg() {
       } catch {
         setPhoto(photo.id, {
           status: "error",
-          message: "Couldn't read this photo. It may be damaged or use an unusual HEIC format.",
+          message: t(K + "errRead"),
         });
       }
     }
@@ -127,7 +131,7 @@ export default function HeicToJpg() {
     setBusy(false);
     if (converted > 0) {
       setSuccess(
-        `${converted} ${converted === 1 ? "photo" : "photos"} converted to ${format.toUpperCase()}.`,
+        t(K + "converted", { count: converted, format: format.toUpperCase() }),
       );
     }
   };
@@ -173,7 +177,7 @@ export default function HeicToJpg() {
       const archive = await zip.generateAsync({ type: "blob" });
       downloadBlob(archive, `converted-photos-${format}.zip`);
     } catch {
-      setError("Couldn't create the ZIP file. Download the photos one by one instead.");
+      setError(t(K + "errZip"));
     } finally {
       setZipping(false);
     }
@@ -183,21 +187,21 @@ export default function HeicToJpg() {
     <PageContainer maxWidth={760}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={3} alignItems={{ sm: "center" }}>
         <FormControl size="small" sx={{ minWidth: 200 }} disabled={busy}>
-          <InputLabel id="heic-format-label">Convert to</InputLabel>
+          <InputLabel id="heic-format-label">{t(K + "convertTo")}</InputLabel>
           <Select
             labelId="heic-format-label"
-            label="Convert to"
+            label={t(K + "convertTo")}
             value={format}
             onChange={(event) => setFormat(event.target.value as OutputFormat)}
           >
-            <MenuItem value="jpg">JPG (smaller files)</MenuItem>
-            <MenuItem value="png">PNG (lossless, larger)</MenuItem>
+            <MenuItem value="jpg">{t(K + "jpg")}</MenuItem>
+            <MenuItem value="png">{t(K + "png")}</MenuItem>
           </Select>
         </FormControl>
         {format === "jpg" && (
           <Box sx={{ flex: 1, px: { xs: 1, sm: 0 } }}>
             <Typography variant="body2" color="text.secondary">
-              JPG quality: {quality}%
+              {t(K + "qualityValue", { quality })}
             </Typography>
             <Slider
               value={quality}
@@ -206,7 +210,7 @@ export default function HeicToJpg() {
               step={5}
               disabled={busy}
               onChange={(_, value) => setQuality(value as number)}
-              aria-label="JPG quality"
+              aria-label={t(K + "quality")}
             />
           </Box>
         )}
@@ -220,12 +224,11 @@ export default function HeicToJpg() {
         onClear={clearAll}
         clearDisabled={busy || photos.length === 0}
         fileType="image"
-        label="Drag & drop HEIC photos here, or tap to browse"
+        label={t(K + "drop")}
       />
 
       <Typography variant="body2" color="text.secondary">
-        Your photos are converted on this device and never uploaded. Location
-        and camera details (EXIF) are left out of the converted files.
+        {t(K + "privacy")}
       </Typography>
 
       <ToolStatusAlerts info={info} error={error} success={success} />
@@ -239,7 +242,7 @@ export default function HeicToJpg() {
               loading={zipping}
               disabled={busy}
             >
-              Download all ({done.length}) as ZIP
+              {t(K + "downloadAll", { n: done.length })}
             </ActionButton>
           )}
           {photos.map((photo) => (
@@ -277,8 +280,8 @@ export default function HeicToJpg() {
                   variant="body2"
                   color={photo.status === "error" ? "error" : "text.secondary"}
                 >
-                  {photo.status === "waiting" && "Waiting…"}
-                  {photo.status === "converting" && "Converting…"}
+                  {photo.status === "waiting" && t(K + "waiting")}
+                  {photo.status === "converting" && t(K + "converting")}
                   {photo.status === "done" &&
                     `${formatSize(photo.file.size)} HEIC → ${formatSize(photo.blob!.size)} ${photo.name.split(".").pop()!.toUpperCase()}`}
                   {photo.status === "error" && photo.message}
@@ -292,7 +295,7 @@ export default function HeicToJpg() {
                   onClick={() => downloadBlob(photo.blob!, photo.name)}
                   sx={{ textTransform: "none", flexShrink: 0 }}
                 >
-                  Download
+                  {t(K + "download")}
                 </Button>
               )}
             </Stack>

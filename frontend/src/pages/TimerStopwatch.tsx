@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
@@ -15,6 +17,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import useToolStatus from "../hooks/useToolStatus";
+
+const K = "tools.timerStopwatch.";
 
 const TICK_MS = 40;
 const MONOSPACE =
@@ -158,6 +162,7 @@ function saveState(state: SavedState) {
 }
 
 const TimerStopwatch: React.FC = () => {
+  const { t } = useTranslation();
   // Read once on mount; everything below is initialised from it.
   const [initial] = useState(loadState);
   const [tab, setTab] = useState<"stopwatch" | "timer">(initial.tab);
@@ -204,7 +209,7 @@ const TimerStopwatch: React.FC = () => {
     setSwElapsed(0);
     setLaps([]);
     clear();
-    setInfo("Stopwatch reset.");
+    setInfo(t(K + "swReset"));
   };
 
   const recordLap = () => {
@@ -236,10 +241,10 @@ const TimerStopwatch: React.FC = () => {
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       clear();
-      setSuccess("Lap times copied to the clipboard.");
+      setSuccess(t(K + "copied"));
     } catch {
       clear();
-      setError("Failed to copy to the clipboard.");
+      setError(t(K + "errCopy"));
     }
   };
 
@@ -326,7 +331,7 @@ const TimerStopwatch: React.FC = () => {
     setRemaining(0);
     endsAtRef.current = 0;
     clear();
-    setSuccess("Time is up!");
+    setSuccess(t(K + "timeUp"));
     setFinished(true);
     if (soundEnabledRef.current) {
       // Normally already ringing from the audio clock; if the alarm was never
@@ -362,7 +367,7 @@ const TimerStopwatch: React.FC = () => {
     const target = remaining > 0 ? remaining : parsedDuration;
 
     if (target <= 0) {
-      setError("Set a countdown longer than zero seconds.");
+      setError(t(K + "errZero"));
       return;
     }
 
@@ -387,7 +392,7 @@ const TimerStopwatch: React.FC = () => {
     setDuration(0);
     endsAtRef.current = 0;
     clear();
-    setInfo("Timer reset.");
+    setInfo(t(K + "timerReset"));
   };
 
   const applyPreset = (totalSeconds: number) => {
@@ -413,7 +418,7 @@ const TimerStopwatch: React.FC = () => {
       setRemaining(0);
       endsAtRef.current = 0;
       setTab("timer");
-      setSuccess(`Time is up! The countdown finished at ${finishedAt}.`);
+      setSuccess(i18n.t(K + "finishedAt", { time: finishedAt }));
       setFinished(true);
       if (initial.timer.sound) {
         alarm.schedule(0);
@@ -448,7 +453,7 @@ const TimerStopwatch: React.FC = () => {
   // Browser tab title: show the live time while something is running, so it
   // can be followed from other tabs. Only changes once per second.
   const titleParts: string[] = [];
-  if (finished) titleParts.push("\u23f0 Time's up!");
+  if (finished) titleParts.push(t(K + "tabTimeUp"));
   else if (timerRunning) titleParts.push(`\u23f3 ${formatDuration(remaining, false)}`);
   if (swRunning) titleParts.push(`\u23f1 ${formatDuration(swElapsed, false)}`);
   // Nothing running: show the paused time of the open tab, if any.
@@ -457,7 +462,7 @@ const TimerStopwatch: React.FC = () => {
     if (paused > 0) titleParts.push(`\u23f8 ${formatDuration(paused, false)}`);
   }
   const pageTitle = titleParts.length
-    ? `${titleParts.join(" \u00b7 ")} \u2013 Timer & Stopwatch`
+    ? t(K + "pageTitle", { time: titleParts.join(" \u00b7 ") })
     : "";
   const titleElement = useMemo(
     () =>
@@ -536,12 +541,12 @@ const TimerStopwatch: React.FC = () => {
         >
           <Tab
             value="stopwatch"
-            label={"Stopwatch"}
+            label={t(K + "stopwatch")}
             sx={{ textTransform: "none", fontWeight: 600 }}
           />
           <Tab
             value="timer"
-            label={"Countdown timer"}
+            label={t(K + "countdown")}
             sx={{ textTransform: "none", fontWeight: 600 }}
           />
         </Tabs>
@@ -580,23 +585,23 @@ const TimerStopwatch: React.FC = () => {
               >
                 <ActionButton onClick={toggleStopwatch}>
                   {swRunning
-                    ? "Pause"
+                    ? t(K + "pause")
                     : swElapsed > 0
-                      ? "Resume"
-                      : "Start"}
+                      ? t(K + "resume")
+                      : t(K + "start")}
                 </ActionButton>
                 <TransparentButton
-                  label={"Lap"}
+                  label={t(K + "lap")}
                   onClick={recordLap}
                   disabled={swElapsed === 0}
                 />
                 <TransparentButton
-                  label={"Reset"}
+                  label={t(K + "reset")}
                   onClick={resetStopwatch}
                   disabled={swElapsed === 0 && laps.length === 0}
                 />
                 <TransparentButton
-                  label={"Copy laps"}
+                  label={t(K + "copyLaps")}
                   onClick={() => void copyLaps()}
                   disabled={laps.length === 0}
                 />
@@ -642,8 +647,8 @@ const TimerStopwatch: React.FC = () => {
                   </Typography>
                   <Typography variant="caption" color="text.secondary">
                     {timerRunning || remaining > 0
-                      ? "Remaining"
-                      : "Ready to start"}
+                      ? t(K + "remaining")
+                      : t(K + "ready")}
                   </Typography>
                 </Box>
               </Box>
@@ -655,19 +660,19 @@ const TimerStopwatch: React.FC = () => {
                 sx={{ width: "100%" }}
               >
                 <TextField
-                  label={"Hours"}
+                  label={t(K + "hours")}
                   value={hours}
                   onChange={(e) => setHours(e.target.value)}
                   {...numberFieldProps}
                 />
                 <TextField
-                  label={"Minutes"}
+                  label={t(K + "minutes")}
                   value={minutes}
                   onChange={(e) => setMinutes(e.target.value)}
                   {...numberFieldProps}
                 />
                 <TextField
-                  label={"Seconds"}
+                  label={t(K + "seconds")}
                   value={seconds}
                   onChange={(e) => setSeconds(e.target.value)}
                   {...numberFieldProps}
@@ -676,7 +681,7 @@ const TimerStopwatch: React.FC = () => {
 
               <Stack spacing={1} sx={{ width: "100%" }} alignItems="center">
                 <Typography variant="caption" color="text.secondary">
-                  {"Quick presets"}
+                  {t(K + "presets")}
                 </Typography>
                 <Stack
                   direction="row"
@@ -694,7 +699,7 @@ const TimerStopwatch: React.FC = () => {
                       label={
                         totalSeconds >= 3600
                           ? `${totalSeconds / 3600} h`
-                          : `${totalSeconds / 60} min`
+                          : t(K + "min", { n: totalSeconds / 60 })
                       }
                       sx={{
                         bgcolor: "rgba(59,130,246,0.2)",
@@ -714,19 +719,19 @@ const TimerStopwatch: React.FC = () => {
               >
                 <ActionButton onClick={timerRunning ? pauseTimer : startTimer}>
                   {timerRunning
-                    ? "Pause"
+                    ? t(K + "pause")
                     : remaining > 0
-                      ? "Resume"
-                      : "Start"}
+                      ? t(K + "resume")
+                      : t(K + "start")}
                 </ActionButton>
                 <TransparentButton
-                  label={"Reset"}
+                  label={t(K + "reset")}
                   onClick={resetTimer}
                   disabled={!timerRunning && remaining === 0 && duration === 0}
                 />
                 {ringing && (
                   <ActionButton color="error" onClick={stopAlarm}>
-                    Stop alarm
+                    {t(K + "stopAlarm")}
                   </ActionButton>
                 )}
               </Stack>
@@ -738,7 +743,7 @@ const TimerStopwatch: React.FC = () => {
                     onChange={(e) => toggleSound(e.target.checked)}
                   />
                 }
-                label={"Sound alert when time is up"}
+                label={t(K + "sound")}
               />
             </Stack>
           )}
@@ -766,7 +771,7 @@ const TimerStopwatch: React.FC = () => {
               }}
             >
               <Typography variant="subtitle2" fontWeight={700}>
-                {"Lap times"}
+                {t(K + "lapTimes")}
               </Typography>
               <Chip
                 size="small"
@@ -789,13 +794,13 @@ const TimerStopwatch: React.FC = () => {
               }}
             >
               <Typography variant="caption" color="text.secondary">
-                {"Lap"}
+                {t(K + "lap")}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                {"Lap time"}
+                {t(K + "lapTime")}
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                {"Total time"}
+                {t(K + "totalTime")}
               </Typography>
             </Box>
 
@@ -836,7 +841,7 @@ const TimerStopwatch: React.FC = () => {
                       {isFastest && (
                         <Chip
                           size="small"
-                          label={"Fastest"}
+                          label={t(K + "fastest")}
                           color="success"
                           variant="outlined"
                           sx={{ height: 20, fontSize: 11 }}
@@ -845,7 +850,7 @@ const TimerStopwatch: React.FC = () => {
                       {isSlowest && (
                         <Chip
                           size="small"
-                          label={"Slowest"}
+                          label={t(K + "slowest")}
                           color="warning"
                           variant="outlined"
                           sx={{ height: 20, fontSize: 11 }}
