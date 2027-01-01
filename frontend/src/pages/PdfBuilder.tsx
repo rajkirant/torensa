@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
@@ -34,6 +36,8 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import useToolStatus from "../hooks/useToolStatus";
 
+const K = "tools.pdfBuilder.";
+
 const FONT_SIZES = ["10", "12", "14", "16", "18", "20", "24", "28", "32", "36", "48", "64"];
 const FONT_FAMILIES = ["Arial", "Times New Roman", "Georgia", "Courier New", "Verdana", "Trebuchet MS"];
 const TEXT_COLORS = ["#000000", "#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#8b5cf6", "#ec4899", "#6b7280", "#ffffff"];
@@ -47,13 +51,14 @@ const PAGE_SIZES: Record<PageSize, { width: number; height: number; label: strin
   legal:  { width: 816,  height: 1344, label: "Legal" },
 };
 
-const INITIAL_HTML = `<h2 style="text-align:center;font-size:2em">Document Title</h2><p>Start typing your document here. Use the toolbar above to apply formatting — bold, italic, underline, lists, alignment, font size, and more.</p><p><br></p>`;
+const initialHtml = () => i18n.t(K + "initialHtml");
 
 function execFmt(command: string, value?: string) {
   document.execCommand(command, false, value);
 }
 
 const PdfBuilderContent: React.FC = () => {
+  const { t } = useTranslation();
   const editorRef = useRef<HTMLDivElement>(null);
   const colorInputRef = useRef<HTMLInputElement>(null);
   const { error, success, setError, setSuccess, clear } = useToolStatus();
@@ -66,7 +71,7 @@ const PdfBuilderContent: React.FC = () => {
 
   useEffect(() => {
     if (editorRef.current && !editorRef.current.innerHTML) {
-      editorRef.current.innerHTML = INITIAL_HTML;
+      editorRef.current.innerHTML = initialHtml();
     }
   }, []);
 
@@ -91,7 +96,7 @@ const PdfBuilderContent: React.FC = () => {
     const editor = editorRef.current;
     if (!editor) return;
     if (!editor.innerText.trim()) {
-      setError("The document is empty. Add some content before downloading.");
+      setError(i18n.t(K + "errEmpty"));
       return;
     }
     clear();
@@ -125,9 +130,9 @@ const PdfBuilderContent: React.FC = () => {
       }
       const name = fileName.trim() || "document";
       pdf.save(`${name}.pdf`);
-      setSuccess("PDF downloaded successfully.");
+      setSuccess(i18n.t(K + "done"));
     } catch {
-      setError("Failed to generate PDF. Please try again.");
+      setError(i18n.t(K + "errPdf"));
     } finally {
       setIsExporting(false);
     }
@@ -158,7 +163,7 @@ const PdfBuilderContent: React.FC = () => {
       >
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} alignItems={{ sm: "center" }} flexWrap="wrap" useFlexGap>
           <TextField
-            label="File name"
+            label={t(K + "fileName")}
             value={fileName}
             onChange={(e) => setFileName(e.target.value)}
             size="small"
@@ -180,10 +185,10 @@ const PdfBuilderContent: React.FC = () => {
               onClick={() => void handleDownloadPdf()}
               disabled={isExporting}
             >
-              {isExporting ? "Exporting…" : "Download PDF"}
+              {isExporting ? t(K + "exporting") : t(K + "download")}
             </ActionButton>
             <TransparentButton
-              label="Clear"
+              label={t(K + "clear")}
               onClick={clearDocument}
               startIcon={<DeleteOutlineIcon />}
             />
@@ -250,22 +255,22 @@ const PdfBuilderContent: React.FC = () => {
           <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
           {/* Basic formatting */}
-          <Tooltip title="Bold (Ctrl+B)">
+          <Tooltip title={t(K + "bold")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("bold"); }}>
               <FormatBoldIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Italic (Ctrl+I)">
+          <Tooltip title={t(K + "italic")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("italic"); }}>
               <FormatItalicIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Underline (Ctrl+U)">
+          <Tooltip title={t(K + "underline")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("underline"); }}>
               <FormatUnderlinedIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Strikethrough">
+          <Tooltip title={t(K + "strike")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("strikeThrough"); }}>
               <StrikethroughSIcon fontSize="small" />
             </IconButton>
@@ -275,7 +280,7 @@ const PdfBuilderContent: React.FC = () => {
 
           {/* Headings */}
           {(["H1", "H2", "H3"] as const).map((h) => (
-            <Tooltip key={h} title={`Heading ${h.slice(1)}`}>
+            <Tooltip key={h} title={t(K + "heading", { level: h.slice(1) })}>
               <IconButton
                 size="small"
                 onMouseDown={(e) => { e.preventDefault(); execFmt("formatBlock", h); }}
@@ -285,7 +290,7 @@ const PdfBuilderContent: React.FC = () => {
               </IconButton>
             </Tooltip>
           ))}
-          <Tooltip title="Normal paragraph">
+          <Tooltip title={t(K + "paragraph")}>
             <IconButton
               size="small"
               onMouseDown={(e) => { e.preventDefault(); execFmt("formatBlock", "P"); }}
@@ -298,22 +303,22 @@ const PdfBuilderContent: React.FC = () => {
           <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
           {/* Alignment */}
-          <Tooltip title="Align left">
+          <Tooltip title={t(K + "alignLeft")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("justifyLeft"); }}>
               <FormatAlignLeftIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Align center">
+          <Tooltip title={t(K + "alignCenter")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("justifyCenter"); }}>
               <FormatAlignCenterIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Align right">
+          <Tooltip title={t(K + "alignRight")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("justifyRight"); }}>
               <FormatAlignRightIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Justify">
+          <Tooltip title={t(K + "justify")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("justifyFull"); }}>
               <FormatAlignJustifyIcon fontSize="small" />
             </IconButton>
@@ -322,12 +327,12 @@ const PdfBuilderContent: React.FC = () => {
           <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
           {/* Lists */}
-          <Tooltip title="Bullet list">
+          <Tooltip title={t(K + "bullets")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("insertUnorderedList"); }}>
               <FormatListBulletedIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Numbered list">
+          <Tooltip title={t(K + "numbered")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("insertOrderedList"); }}>
               <FormatListNumberedIcon fontSize="small" />
             </IconButton>
@@ -336,7 +341,7 @@ const PdfBuilderContent: React.FC = () => {
           <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
           {/* Text color */}
-          <Tooltip title="Text color">
+          <Tooltip title={t(K + "textColor")}>
             <Box sx={{ position: "relative" }}>
               <IconButton
                 size="small"
@@ -379,7 +384,7 @@ const PdfBuilderContent: React.FC = () => {
 
           {/* Highlight swatches */}
           <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>
-            BG
+            {t(K + "bg")}
           </Typography>
           <Stack direction="row" spacing={0.25} alignItems="center">
             {HIGHLIGHT_COLORS.map((c) => (
@@ -407,12 +412,12 @@ const PdfBuilderContent: React.FC = () => {
           <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
 
           {/* Undo / Redo */}
-          <Tooltip title="Undo (Ctrl+Z)">
+          <Tooltip title={t(K + "undo")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("undo"); }}>
               <UndoIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Redo (Ctrl+Y)">
+          <Tooltip title={t(K + "redo")}>
             <IconButton size="small" onMouseDown={(e) => { e.preventDefault(); execFmt("redo"); }}>
               <RedoIcon fontSize="small" />
             </IconButton>

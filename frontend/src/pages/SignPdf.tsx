@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorkerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -28,6 +30,8 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { ActionButton } from "../components/buttons/ActionButton";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.signPdf.";
+
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 type Item = {
@@ -41,9 +45,15 @@ type Item = {
 };
 
 const SIGNATURE_FONTS = [
-  { label: "Handwriting 1", css: '"Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive' },
-  { label: "Handwriting 2", css: '"Lucida Handwriting", "Apple Chancery", "Segoe Script", cursive' },
-  { label: "Plain", css: 'Georgia, "Times New Roman", serif' },
+  { get label() {
+      return i18n.t(K + "hand1");
+    }, css: '"Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive' },
+  { get label() {
+      return i18n.t(K + "hand2");
+    }, css: '"Lucida Handwriting", "Apple Chancery", "Segoe Script", cursive' },
+  { get label() {
+      return i18n.t(K + "plain");
+    }, css: 'Georgia, "Times New Roman", serif' },
 ];
 
 const INK_COLORS = ["#111111", "#0b3d91", "#1a5e20"];
@@ -103,6 +113,7 @@ function dataUrlToBytes(dataUrl: string) {
 }
 
 function DrawPad({ color, onChange }: { color: string; onChange: (c: HTMLCanvasElement | null) => void }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const last = useRef<{ x: number; y: number } | null>(null);
@@ -162,7 +173,7 @@ function DrawPad({ color, onChange }: { color: string; onChange: (c: HTMLCanvasE
       />
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography variant="caption" color="text.secondary">
-          Sign with your mouse, finger or stylus.
+          {t(K + "drawHint")}
         </Typography>
         <Button
           size="small"
@@ -174,7 +185,7 @@ function DrawPad({ color, onChange }: { color: string; onChange: (c: HTMLCanvasE
             onChange(null);
           }}
         >
-          Clear
+          {t(K + "clear")}
         </Button>
       </Stack>
     </Stack>
@@ -182,6 +193,7 @@ function DrawPad({ color, onChange }: { color: string; onChange: (c: HTMLCanvasE
 }
 
 export default function SignPdf() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [pdf, setPdf] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
   const [pageNum, setPageNum] = useState(1);
@@ -220,7 +232,7 @@ export default function SignPdf() {
     setError("");
     setSuccess("");
     if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") {
-      setError("Please choose a PDF file.");
+      setError(t(K + "errNotPdf"));
       return;
     }
     try {
@@ -232,7 +244,7 @@ export default function SignPdf() {
       setItems([]);
       setSelected(null);
     } catch {
-      setError("Could not open this PDF. If it has a password, remove it first.");
+      setError(t(K + "errOpen"));
     }
   };
 
@@ -340,9 +352,9 @@ export default function SignPdf() {
       }
       const out = await doc.save();
       downloadBlob(new Blob([out as BlobPart], { type: "application/pdf" }), `${file.name.replace(/\.pdf$/i, "")}-signed.pdf`);
-      setSuccess("Signed PDF downloaded.");
+      setSuccess(t(K + "done"));
     } catch (e) {
-      setError(`Could not save the PDF. ${e instanceof Error ? e.message : ""}`);
+      setError(t(K + "errSave", { message: e instanceof Error ? e.message : "" }));
     } finally {
       setBusy(false);
     }
@@ -359,12 +371,12 @@ export default function SignPdf() {
             accept="application/pdf,.pdf"
             fileType="pdf"
             onFilesSelected={onFiles}
-            label="Drop the PDF you want to sign, or click to choose"
+            label={t(K + "drop")}
           />
         ) : (
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
             <Typography variant="body2" sx={{ fontWeight: 600 }}>{file?.name}</Typography>
-            <Button size="small" onClick={reset}>Choose another PDF</Button>
+            <Button size="small" onClick={reset}>{t(K + "another")}</Button>
           </Stack>
         )}
 
@@ -372,17 +384,17 @@ export default function SignPdf() {
           <Box sx={{ display: "grid", gap: 2.5, gridTemplateColumns: { xs: "1fr", md: "320px 1fr" }, alignItems: "start" }}>
             <Stack spacing={2}>
               <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-                <Typography variant="subtitle2" sx={{ mb: 1 }}>1. Create your signature</Typography>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>{t(K + "step1")}</Typography>
                 <Tabs value={mode} onChange={(_, v) => setMode(v)} variant="fullWidth" sx={{ mb: 1.5, minHeight: 36, "& .MuiTab-root": { minHeight: 36 } }}>
-                  <Tab value="draw" label="Draw" />
-                  <Tab value="type" label="Type" />
-                  <Tab value="upload" label="Upload" />
+                  <Tab value="draw" label={t(K + "draw")} />
+                  <Tab value="type" label={t(K + "type")} />
+                  <Tab value="upload" label={t(K + "upload")} />
                 </Tabs>
                 {mode === "draw" && <DrawPad color={color} onChange={setDrawCanvas} />}
                 {mode === "type" && (
                   <Stack spacing={1.5}>
-                    <TextField size="small" label="Your name" value={typed} onChange={(e) => setTyped(e.target.value)} />
-                    <TextField select size="small" label="Style" value={font} onChange={(e) => setFont(Number(e.target.value))}>
+                    <TextField size="small" label={t(K + "yourName")} value={typed} onChange={(e) => setTyped(e.target.value)} />
+                    <TextField select size="small" label={t(K + "style")} value={font} onChange={(e) => setFont(Number(e.target.value))}>
                       {SIGNATURE_FONTS.map((f, i) => (
                         <MenuItem key={f.label} value={i} sx={{ fontFamily: f.css, fontSize: 20 }}>
                           {typed.trim() || f.label}
@@ -393,62 +405,62 @@ export default function SignPdf() {
                 )}
                 {mode === "upload" && (
                   <Stack spacing={1}>
-                    <FileDropZone accept="image/png,image/jpeg,image/webp" fileType="image" onFilesSelected={onUploadSignature} label="Signature image (PNG with a transparent background works best)" />
-                    {uploaded && <Box component="img" src={uploaded.dataUrl} alt="Uploaded signature" sx={{ maxHeight: 80, objectFit: "contain" }} />}
+                    <FileDropZone accept="image/png,image/jpeg,image/webp" fileType="image" onFilesSelected={onUploadSignature} label={t(K + "image")} />
+                    {uploaded && <Box component="img" src={uploaded.dataUrl} alt={t(K + "uploaded")} sx={{ maxHeight: 80, objectFit: "contain" }} />}
                   </Stack>
                 )}
                 {mode !== "upload" && (
                   <Stack direction="row" spacing={1} sx={{ mt: 1.5 }} alignItems="center">
-                    <Typography variant="caption" color="text.secondary">Ink</Typography>
+                    <Typography variant="caption" color="text.secondary">{t(K + "ink")}</Typography>
                     {INK_COLORS.map((c) => (
-                      <Box key={c} role="button" aria-label={`Ink colour ${c}`} onClick={() => setColor(c)} sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: c, cursor: "pointer", outline: color === c ? "2px solid" : "none", outlineColor: "primary.main", outlineOffset: 2 }} />
+                      <Box key={c} role="button" aria-label={t(K + "inkColour", { c })} onClick={() => setColor(c)} sx={{ width: 22, height: 22, borderRadius: "50%", bgcolor: c, cursor: "pointer", outline: color === c ? "2px solid" : "none", outlineColor: "primary.main", outlineOffset: 2 }} />
                     ))}
                   </Stack>
                 )}
                 <Button fullWidth variant="contained" startIcon={<AddIcon />} sx={{ mt: 2 }} onClick={() => {
                   const sig = currentSignature();
-                  if (!sig) { setError("Create a signature first."); return; }
+                  if (!sig) { setError(t(K + "errCreate")); return; }
                   setError("");
                   addItem(sig, 0.3);
                 }}>
-                  Place signature on page {pageNum}
+                  {t(K + "place", { page: pageNum })}
                 </Button>
               </Paper>
 
               <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-                <Typography variant="subtitle2" sx={{ mb: 1 }}>2. Add text or a date (optional)</Typography>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>{t(K + "step2")}</Typography>
                 <Stack direction="row" spacing={1}>
-                  <TextField size="small" fullWidth label="Text, e.g. your full name" value={extraText} onChange={(e) => setExtraText(e.target.value)} />
-                  <IconButton aria-label="Add text" disabled={!extraText.trim()} onClick={() => { addItem(textToImage(extraText.trim(), "Arial, Helvetica, sans-serif", "#111111", 64), 0.25); setExtraText(""); }}>
+                  <TextField size="small" fullWidth label={t(K + "textPh")} value={extraText} onChange={(e) => setExtraText(e.target.value)} />
+                  <IconButton aria-label={t(K + "addText")} disabled={!extraText.trim()} onClick={() => { addItem(textToImage(extraText.trim(), "Arial, Helvetica, sans-serif", "#111111", 64), 0.25); setExtraText(""); }}>
                     <TextFieldsIcon />
                   </IconButton>
                 </Stack>
                 <Button size="small" startIcon={<EventIcon />} sx={{ mt: 1 }} onClick={() => addItem(textToImage(new Date().toLocaleDateString(), "Arial, Helvetica, sans-serif", "#111111", 64), 0.16)}>
-                  Add today's date
+                  {t(K + "addDate")}
                 </Button>
               </Paper>
 
               {sel && (
                 <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-                  <Typography variant="subtitle2">Selected item size</Typography>
+                  <Typography variant="subtitle2">{t(K + "size")}</Typography>
                   <Slider size="small" min={0.05} max={0.8} step={0.01} value={sel.fw} onChange={(_, v) => setItems((prev) => prev.map((it) => (it.id === sel.id ? { ...it, fw: v as number, fx: Math.min(it.fx, 1 - (v as number)) } : it)))} />
                   <Button size="small" color="error" startIcon={<DeleteOutlineIcon />} onClick={() => { setItems((prev) => prev.filter((it) => it.id !== sel.id)); setSelected(null); }}>
-                    Remove
+                    {t(K + "remove")}
                   </Button>
                 </Paper>
               )}
 
               <ActionButton onClick={save} disabled={items.length === 0 || busy} loading={busy} startIcon={<DownloadIcon />}>
-                Download signed PDF
+                {t(K + "download")}
               </ActionButton>
               <ToolStatusAlerts error={error} success={success} />
             </Stack>
 
             <Stack spacing={1}>
               <Stack direction="row" alignItems="center" justifyContent="center" spacing={1}>
-                <IconButton aria-label="Previous page" disabled={pageNum <= 1} onClick={() => setPageNum((p) => p - 1)}><ChevronLeftIcon /></IconButton>
-                <Typography variant="body2">Page {pageNum} of {pdf.numPages}</Typography>
-                <IconButton aria-label="Next page" disabled={pageNum >= pdf.numPages} onClick={() => setPageNum((p) => p + 1)}><ChevronRightIcon /></IconButton>
+                <IconButton aria-label={t(K + "prev")} disabled={pageNum <= 1} onClick={() => setPageNum((p) => p - 1)}><ChevronLeftIcon /></IconButton>
+                <Typography variant="body2">{t(K + "pageOf", { page: pageNum, total: pdf.numPages })}</Typography>
+                <IconButton aria-label={t(K + "next")} disabled={pageNum >= pdf.numPages} onClick={() => setPageNum((p) => p + 1)}><ChevronRightIcon /></IconButton>
               </Stack>
               <Box
                 ref={stageRef}
@@ -464,7 +476,7 @@ export default function SignPdf() {
                     key={it.id}
                     component="img"
                     src={it.dataUrl}
-                    alt="Placed item"
+                    alt={t(K + "placed")}
                     draggable={false}
                     onPointerDown={(e: React.PointerEvent<HTMLImageElement>) => {
                       e.stopPropagation();
@@ -486,7 +498,7 @@ export default function SignPdf() {
                 ))}
               </Box>
               <Typography variant="caption" color="text.secondary" textAlign="center">
-                Drag items to move them. Everything stays on your device.
+                {t(K + "dragHint")}
               </Typography>
             </Stack>
           </Box>

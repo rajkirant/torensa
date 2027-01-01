@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -12,6 +13,8 @@ import ArticleIcon from "@mui/icons-material/Article";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.pdfToWord.";
+
 const ACCEPT_TYPES = ".pdf,application/pdf";
 
 // Uploads go through AWS Lambda, which rejects request bodies above about 4.5 MB.
@@ -24,6 +27,7 @@ function formatBytes(bytes: number) {
 }
 
 export default function PdfToWord() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +55,7 @@ export default function PdfToWord() {
     if (!file) return;
     if (file.size > MAX_UPLOAD_BYTES) {
       setError(
-        `This file is ${formatBytes(file.size)}. The limit is 4 MB. Shrink it with the PDF Compressor first, or split it into smaller parts.`,
+        t(K + "errSize", { size: formatBytes(file.size) }),
       );
       setSuccess(null);
       return;
@@ -73,7 +77,7 @@ export default function PdfToWord() {
       });
 
       if (!response.ok) {
-        let msg = `Server error (${response.status})`;
+        let msg = t(K + "errServer", { status: response.status });
         try {
           const data = await response.json();
           msg = data?.error || msg;
@@ -87,9 +91,9 @@ export default function PdfToWord() {
       const outputName = file.name.replace(/\.pdf$/i, ".docx");
       setResultBlob(blob);
       setResultName(outputName);
-      setSuccess(`Converted successfully — ${formatBytes(blob.size)}`);
+      setSuccess(t(K + "done", { size: formatBytes(blob.size) }));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Conversion failed.");
+      setError(err instanceof Error ? err.message : t(K + "errConvert"));
     } finally {
       setLoading(false);
     }
@@ -113,7 +117,7 @@ export default function PdfToWord() {
             onClear={clearSelection}
             clearDisabled={loading || !file}
             fileType="pdf"
-            label={file ? file.name : "Drag & drop a PDF here, or tap to browse"}
+            label={file ? file.name : t(K + "drop")}
           />
           {file && (
             <Typography
@@ -132,7 +136,7 @@ export default function PdfToWord() {
           disabled={!file || loading}
           startIcon={<ArticleIcon />}
         >
-          {loading ? "Converting…" : "Convert to Word"}
+          {loading ? t(K + "converting") : t(K + "convert")}
         </ActionButton>
 
         {/* Progress */}
@@ -144,7 +148,7 @@ export default function PdfToWord() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Running LibreOffice conversion — this may take a few seconds…
+              {t(K + "running")}
             </Typography>
           </Box>
         )}
@@ -156,7 +160,7 @@ export default function PdfToWord() {
             startIcon={<DownloadIcon />}
             variant="outlined"
           >
-            Download {resultName}
+            {t(K + "download", { name: resultName })}
           </ActionButton>
         )}
       </Stack>

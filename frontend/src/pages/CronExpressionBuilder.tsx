@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState } from "react";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
@@ -11,6 +13,8 @@ import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import FlexWrapRow from "../components/layout/FlexWrapRow";
 import { apiFetch } from "../utils/api";
+
+const K = "tools.cronExpressionBuilder.";
 
 type FieldKey =
   | "second"
@@ -50,79 +54,97 @@ type ValidationResult =
   | { ok: true; parsed: ParsedCron; summary: string; nextRuns: Date[] }
   | { ok: false; error: string };
 
-const MONTH_NAMES = [
-  "",
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
+/** Short month name (1 = January) in the page's language. */
+const monthName = (month: number) =>
+  new Date(2024, month - 1, 1).toLocaleDateString(i18n.language, {
+    month: "short",
+  });
 
-const WEEKDAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** Short weekday name (0 = Sunday) in the page's language. */
+const weekdayName = (day: number) =>
+  new Date(2024, 8, 1 + day).toLocaleDateString(i18n.language, {
+    weekday: "short",
+  });
 
 const SECOND_FIELD_CONFIG: FieldConfig = {
   key: "second",
-  label: "Second",
+  get label() {
+      return i18n.t(K + "second");
+    },
   min: 0,
   max: 59,
   unitSingular: "second",
-  unitPlural: "seconds",
+  get unitPlural() {
+      return i18n.t(K + "seconds");
+    },
 };
 
 const FIELD_CONFIGS: FieldConfig[] = [
   {
     key: "minute",
-    label: "Minute",
+    get label() {
+      return i18n.t(K + "minute");
+    },
     min: 0,
     max: 59,
     unitSingular: "minute",
-    unitPlural: "minutes",
+    get unitPlural() {
+      return i18n.t(K + "minutes");
+    },
   },
   {
     key: "hour",
-    label: "Hour",
+    get label() {
+      return i18n.t(K + "hour");
+    },
     min: 0,
     max: 23,
     unitSingular: "hour",
-    unitPlural: "hours",
+    get unitPlural() {
+      return i18n.t(K + "hours");
+    },
   },
   {
     key: "dayOfMonth",
-    label: "Day of month",
+    get label() {
+      return i18n.t(K + "dayOfMonth");
+    },
     min: 1,
     max: 31,
     unitSingular: "day",
-    unitPlural: "days",
+    get unitPlural() {
+      return i18n.t(K + "days");
+    },
   },
   {
     key: "month",
-    label: "Month",
+    get label() {
+      return i18n.t(K + "month");
+    },
     min: 1,
     max: 12,
     unitSingular: "month",
-    unitPlural: "months",
-    displayName: (value) => MONTH_NAMES[value] ?? String(value),
+    get unitPlural() {
+      return i18n.t(K + "months");
+    },
+    displayName: (value) => monthName(value),
   },
   {
     key: "dayOfWeek",
-    label: "Day of week",
+    get label() {
+      return i18n.t(K + "dayOfWeek");
+    },
     min: 0,
     max: 6,
     unitSingular: "weekday",
-    unitPlural: "weekdays",
-    displayName: (value) => WEEKDAY_NAMES[value] ?? String(value),
+    get unitPlural() {
+      return i18n.t(K + "weekdays");
+    },
+    displayName: (value) => weekdayName(value),
   },
 ];
 
-const PREVIEW_FORMATTER = new Intl.DateTimeFormat(undefined, {
+const PREVIEW_OPTIONS: Intl.DateTimeFormatOptions = {
   weekday: "short",
   month: "short",
   day: "2-digit",
@@ -131,19 +153,13 @@ const PREVIEW_FORMATTER = new Intl.DateTimeFormat(undefined, {
   minute: "2-digit",
   hour12: false,
   timeZoneName: "short",
-});
+};
 
-const PREVIEW_FORMATTER_WITH_SECONDS = new Intl.DateTimeFormat(undefined, {
-  weekday: "short",
-  month: "short",
-  day: "2-digit",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hour12: false,
-  timeZoneName: "short",
-});
+const formatPreview = (date: Date, withSeconds: boolean) =>
+  new Intl.DateTimeFormat(i18n.language === "en" ? undefined : i18n.language, {
+    ...PREVIEW_OPTIONS,
+    ...(withSeconds ? { second: "2-digit" } : {}),
+  }).format(date);
 
 function normalizeDayOfWeekValue(value: number): number {
   return value === 7 ? 0 : value;
@@ -162,7 +178,7 @@ function parseFieldSegment(
   if (wildcardStepMatch) {
     const step = Number(wildcardStepMatch[1]);
     if (!Number.isInteger(step) || step <= 0) {
-      throw new Error(`${fieldLabel}: step must be a positive integer.`);
+      throw new Error(i18n.t(K + "errStep", { field: fieldLabel }));
     }
 
     const values: number[] = [];
@@ -183,7 +199,7 @@ function parseFieldSegment(
       rawValue > (config.key === "dayOfWeek" ? 7 : config.max)
     ) {
       throw new Error(
-        `${fieldLabel}: value "${segment}" is out of range (${maxRange}).`,
+        i18n.t(K + "errValue", { field: fieldLabel, segment, maxRange }),
       );
     }
 
@@ -193,7 +209,7 @@ function parseFieldSegment(
       const maxRange =
         config.key === "dayOfWeek" ? "0-7" : `${config.min}-${config.max}`;
       throw new Error(
-        `${fieldLabel}: value "${segment}" is out of range (${maxRange}).`,
+        i18n.t(K + "errValue", { field: fieldLabel, segment, maxRange }),
       );
     }
     return [value];
@@ -209,7 +225,7 @@ function parseFieldSegment(
       config.key === "dayOfWeek" ? "0-7" : `${config.min}-${config.max}`;
 
     if (!Number.isInteger(step) || step <= 0) {
-      throw new Error(`${fieldLabel}: step must be a positive integer.`);
+      throw new Error(i18n.t(K + "errStep", { field: fieldLabel }));
     }
     if (
       !Number.isInteger(startRaw) ||
@@ -220,11 +236,11 @@ function parseFieldSegment(
       endRaw > maxBound
     ) {
       throw new Error(
-        `${fieldLabel}: range "${segment}" is out of range (${maxRange}).`,
+        i18n.t(K + "errRange", { field: fieldLabel, segment, maxRange }),
       );
     }
     if (startRaw > endRaw) {
-      throw new Error(`${fieldLabel}: range start must be <= range end.`);
+      throw new Error(i18n.t(K + "errOrder", { field: fieldLabel }));
     }
 
     const values: number[] = [];
@@ -239,14 +255,14 @@ function parseFieldSegment(
   }
 
   throw new Error(
-    `${fieldLabel}: unsupported token "${segment}". Use *, */n, a, a-b, a-b/n, or comma lists.`,
+    i18n.t(K + "errToken", { field: fieldLabel, segment }),
   );
 }
 
 function parseField(text: string, config: FieldConfig): ParsedField {
   const valueText = text.trim();
   if (!valueText) {
-    throw new Error(`${config.label}: value is empty.`);
+    throw new Error(i18n.t(K + "errEmpty", { label: config.label }));
   }
 
   if (valueText === "*") {
@@ -261,14 +277,14 @@ function parseField(text: string, config: FieldConfig): ParsedField {
   const segments = valueText.split(",").map((segment) => segment.trim());
   for (const segment of segments) {
     if (!segment) {
-      throw new Error(`${config.label}: empty list segment found.`);
+      throw new Error(i18n.t(K + "errSegment", { label: config.label }));
     }
     const parsedValues = parseFieldSegment(segment, config, config.label);
     parsedValues.forEach((entry) => values.add(entry));
   }
 
   if (values.size === 0) {
-    throw new Error(`${config.label}: no valid values resolved.`);
+    throw new Error(i18n.t(K + "errNoValues", { label: config.label }));
   }
 
   return { values, isWildcard: false };
@@ -278,7 +294,16 @@ function formatValue(config: FieldConfig, value: number): string {
   return config.displayName ? config.displayName(value) : String(value);
 }
 
+/** Field name inside a sentence; German nouns keep their capital. */
+function inlineLabel(config: FieldConfig): string {
+  return i18n.language === "de" ? config.label : config.label.toLowerCase();
+}
+
 function toOrdinal(value: number): string {
+  if (i18n.language === "de") return `${value}.`;
+  if (i18n.language === "nl") return `${value}e`;
+  if (i18n.language === "es") return String(value);
+  if (i18n.language === "ru") return `${value}-й`;
   const mod100 = value % 100;
   if (mod100 >= 11 && mod100 <= 13) return `${value}th`;
   const mod10 = value % 10;
@@ -293,11 +318,11 @@ function describeField(config: FieldConfig, parsed: ParsedField): string {
   const fullCount = config.max - config.min + 1;
 
   if (values.length === fullCount) {
-    return `every ${config.unitPlural}`;
+    return i18n.t(K + "everyUnit", { unit: config.unitPlural });
   }
 
   if (values.length === 1) {
-    return `${config.label.toLowerCase()} ${formatValue(config, values[0])}`;
+    return `${inlineLabel(config)} ${formatValue(config, values[0])}`;
   }
 
   let uniformStep = true;
@@ -315,11 +340,11 @@ function describeField(config: FieldConfig, parsed: ParsedField): string {
     values[0] === config.min &&
     values.length > 2
   ) {
-    return `every ${step} ${config.unitPlural}`;
+    return i18n.t(K + "everyStep", { step, unit: config.unitPlural });
   }
 
   const listed = values.map((value) => formatValue(config, value)).join(", ");
-  return `${config.label.toLowerCase()} in [${listed}]`;
+  return i18n.t(K + "inList", { field: inlineLabel(config), listed });
 }
 
 function describeTime(
@@ -335,38 +360,38 @@ function describeTime(
   const allHours = hours.length === 24;
 
   if (allMinutes && allHours) {
-    if (!hasSeconds) return "every minute";
-    if (seconds.length === 60) return "every second";
-    if (seconds.length === 1) return `at second ${seconds[0]} of every minute`;
-    return `${describeField(SECOND_FIELD_CONFIG, second)} of every minute`;
+    if (!hasSeconds) return i18n.t(K + "everyMinute");
+    if (seconds.length === 60) return i18n.t(K + "everySecond");
+    if (seconds.length === 1) return i18n.t(K + "atSecondEveryMinute", { s: seconds[0] });
+    return i18n.t(K + "secondOfMinute", { second: describeField(SECOND_FIELD_CONFIG, second) });
   }
   if (allHours && minutes.length === 1) {
-    return `at minute ${minutes[0]} of every hour`;
+    return i18n.t(K + "atMinuteEveryHour", { m: minutes[0] });
   }
   if (allMinutes && hours.length === 1) {
-    return `every minute during ${String(hours[0]).padStart(2, "0")}:00 hour`;
+    return i18n.t(K + "everyMinuteDuring", { h: String(hours[0]).padStart(2, "0") });
   }
   if (minutes.length === 1 && hours.length === 1) {
     const baseTime = `${String(hours[0]).padStart(2, "0")}:${String(minutes[0]).padStart(2, "0")}`;
-    if (!hasSeconds) return `at ${baseTime}`;
+    if (!hasSeconds) return i18n.t(K + "at", { time: baseTime });
     if (seconds.length === 1) {
-      return `at ${baseTime}:${String(seconds[0]).padStart(2, "0")}`;
+      return i18n.t(K + "atSec", { time: baseTime, s: String(seconds[0]).padStart(2, "0") });
     }
-    return `${describeField(SECOND_FIELD_CONFIG, second)} at ${baseTime}`;
+    return i18n.t(K + "secondAt", { second: describeField(SECOND_FIELD_CONFIG, second), time: baseTime });
   }
-  const minuteHourDescription = `${describeField(FIELD_CONFIGS[0], minute)} and ${describeField(FIELD_CONFIGS[1], hour)}`;
+  const minuteHourDescription = i18n.t(K + "minuteAndHour", { minute: describeField(FIELD_CONFIGS[0], minute), hour: describeField(FIELD_CONFIGS[1], hour) });
   if (!hasSeconds) return minuteHourDescription;
   if (seconds.length === 1) {
-    return `at second ${seconds[0]}, ${minuteHourDescription}`;
+    return i18n.t(K + "atSecondThen", { s: seconds[0], rest: minuteHourDescription });
   }
   return `${describeField(SECOND_FIELD_CONFIG, second)}, ${minuteHourDescription}`;
 }
 
 function describeDayOfMonth(parsed: ParsedField): string {
   const values = Array.from(parsed.values).sort((a, b) => a - b);
-  if (values.length === 31) return "every day of the month";
+  if (values.length === 31) return i18n.t(K + "everyDayOfMonth");
   if (values.length === 1)
-    return `on the ${toOrdinal(values[0])} day of the month`;
+    return i18n.t(K + "onDay", { day: toOrdinal(values[0]) });
   if (values.length > 1 && values[0] === 1) {
     const step = values[1] - values[0];
     const isStep =
@@ -374,26 +399,26 @@ function describeDayOfMonth(parsed: ParsedField): string {
       values.every(
         (value, index) => index === 0 || value - values[index - 1] === step,
       );
-    if (isStep && step > 1) return `every ${toOrdinal(step)} day of the month`;
+    if (isStep && step > 1) return i18n.t(K + "everyNthDay", { step: toOrdinal(step) });
   }
-  return `on day ${values.join(", ")} of the month`;
+  return i18n.t(K + "onDays", { days: values.join(", ") });
 }
 
 function describeMonth(parsed: ParsedField): string {
   const values = Array.from(parsed.values).sort((a, b) => a - b);
-  if (values.length === 12) return "every month";
-  if (values.length === 1) return `in ${MONTH_NAMES[values[0]]}`;
-  return `in ${values.map((month) => MONTH_NAMES[month]).join(", ")}`;
+  if (values.length === 12) return i18n.t(K + "everyMonth");
+  if (values.length === 1) return i18n.t(K + "inMonth", { month: monthName(values[0]) });
+  return i18n.t(K + "inMonths", { months: values.map((month) => monthName(month)).join(", ") });
 }
 
 function describeDayOfWeek(parsed: ParsedField): string {
   const values = Array.from(parsed.values).sort((a, b) => a - b);
-  if (values.length === 7) return "every day of the week";
+  if (values.length === 7) return i18n.t(K + "everyDayOfWeek");
   if (values.length === 5 && values.join(",") === "1,2,3,4,5")
-    return "on weekdays";
-  if (values.length === 2 && values.join(",") === "0,6") return "on weekends";
-  if (values.length === 1) return `on ${WEEKDAY_NAMES[values[0]]}`;
-  return `on ${values.map((day) => WEEKDAY_NAMES[day]).join(", ")}`;
+    return i18n.t(K + "onWeekdays");
+  if (values.length === 2 && values.join(",") === "0,6") return i18n.t(K + "onWeekends");
+  if (values.length === 1) return i18n.t(K + "onWeekday", { day: weekdayName(values[0]) });
+  return i18n.t(K + "onWeekdayList", { days: values.map((day) => weekdayName(day)).join(", ") });
 }
 
 function buildSentenceSummary(parsed: ParsedCron): string {
@@ -413,15 +438,15 @@ function buildSentenceSummary(parsed: ParsedCron): string {
   const monthSuffix = monWildcard ? "" : `, ${monthPart}`;
 
   if (domWildcard && dowWildcard) {
-    return `It runs ${timePart}${monthSuffix}.`;
+    return i18n.t(K + "runs1", { time: timePart, month: monthSuffix });
   }
   if (!domWildcard && dowWildcard) {
-    return `It runs ${timePart}, ${dayOfMonthPart}${monthSuffix}.`;
+    return i18n.t(K + "runs2", { time: timePart, day: dayOfMonthPart, month: monthSuffix });
   }
   if (domWildcard && !dowWildcard) {
-    return `It runs ${timePart}, ${dayOfWeekPart}${monthSuffix}.`;
+    return i18n.t(K + "runs3", { time: timePart, day: dayOfWeekPart, month: monthSuffix });
   }
-  return `It runs ${timePart}, ${dayOfMonthPart} and ${dayOfWeekPart}${monthSuffix}.`;
+  return i18n.t(K + "runs4", { time: timePart, day: dayOfMonthPart, weekday: dayOfWeekPart, month: monthSuffix });
 }
 
 function matchesCronWithoutSecond(date: Date, cron: ParsedCron): boolean {
@@ -504,7 +529,7 @@ function validateCron(expression: string): ValidationResult {
   if (parts.length !== 5 && parts.length !== 6) {
     return {
       ok: false,
-      error: `Cron must have 5 or 6 fields. Received ${parts.length}.`,
+      error: i18n.t(K + "errFields", { n: parts.length }),
     };
   }
 
@@ -540,18 +565,19 @@ function validateCron(expression: string): ValidationResult {
     return {
       ok: false,
       error:
-        error instanceof Error ? error.message : "Invalid cron expression.",
+        error instanceof Error ? error.message : i18n.t(K + "errInvalid"),
     };
   }
 }
 
 export default function CronExpressionBuilder() {
+  const { t } = useTranslation();
   const [expression, setExpression] = useState("*/5 * * * *");
   const [statusMessage, setStatusMessage] = useState<{
     info?: string;
     success?: string;
     error?: string;
-  }>({ info: "Enter a cron expression and choose an action." });
+  }>({ info: t(K + "intro") });
   const [explanation, setExplanation] = useState("");
   const [previewRuns, setPreviewRuns] = useState<Date[]>([]);
   const [previewIncludesSeconds, setPreviewIncludesSeconds] = useState(false);
@@ -579,13 +605,13 @@ export default function CronExpressionBuilder() {
       const data = await response.json();
 
       if (!response.ok) {
-        setAiError(data.error || "Failed to generate cron expression.");
+        setAiError(data.error || t(K + "errGenerate"));
         return;
       }
 
       const generated = (data.expression || "").trim();
       if (!generated) {
-        setAiError("AI returned an empty response. Please try rephrasing.");
+        setAiError(t(K + "errAiEmpty"));
         return;
       }
 
@@ -593,9 +619,9 @@ export default function CronExpressionBuilder() {
       setExplanation("");
       setPreviewRuns([]);
       setPreviewIncludesSeconds(false);
-      setStatusMessage({ success: "Cron expression generated by AI." });
+      setStatusMessage({ success: t(K + "generated") });
     } catch {
-      setAiError("Network error. Please try again.");
+      setAiError(t(K + "errNetwork"));
     } finally {
       setAiLoading(false);
     }
@@ -610,7 +636,7 @@ export default function CronExpressionBuilder() {
       setStatusMessage({ error: result.error });
       return;
     }
-    setStatusMessage({ success: "Cron expression is valid." });
+    setStatusMessage({ success: t(K + "valid") });
   };
 
   const handleExplain = () => {
@@ -623,7 +649,7 @@ export default function CronExpressionBuilder() {
       return;
     }
     setExplanation(result.summary);
-    setStatusMessage({ success: "Explanation generated." });
+    setStatusMessage({ success: t(K + "explained") });
   };
 
   const handlePreview = () => {
@@ -637,7 +663,7 @@ export default function CronExpressionBuilder() {
     }
     setPreviewRuns(result.nextRuns);
     setPreviewIncludesSeconds(result.parsed.hasSeconds);
-    setStatusMessage({ success: "Next run preview generated." });
+    setStatusMessage({ success: t(K + "previewed") });
   };
 
   return (
@@ -662,20 +688,19 @@ export default function CronExpressionBuilder() {
             }}
           >
             <AutoAwesomeRoundedIcon fontSize="small" />
-            AI Cron Generator
+            {t(K + "aiTitle")}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            Describe your schedule in plain English and let AI generate the cron
-            expression.
+            {t(K + "aiIntro")}
           </Typography>
           <TextField
-            label="Describe your schedule"
+            label={t(K + "aiLabel")}
             value={aiPrompt}
             onChange={(event) => {
               setAiPrompt(event.target.value);
               setAiError("");
             }}
-            placeholder='e.g. "every 4 minutes" or "every Sunday at 4 PM"'
+            placeholder={t(K + "aiPlaceholder")}
             fullWidth
             multiline
             minRows={1}
@@ -689,15 +714,15 @@ export default function CronExpressionBuilder() {
           />
           <TextField
             select
-            label="Cron format"
+            label={t(K + "cronFormat")}
             value={aiFields}
             onChange={(event) =>
               setAiFields(Number(event.target.value) as 5 | 6)
             }
             sx={{ minWidth: 220 }}
           >
-            <MenuItem value={5}>5 fields (standard)</MenuItem>
-            <MenuItem value={6}>6 fields (with seconds)</MenuItem>
+            <MenuItem value={5}>{t(K + "fields5")}</MenuItem>
+            <MenuItem value={6}>{t(K + "fields6")}</MenuItem>
           </TextField>
           {aiError && (
             <Typography variant="body2" color="error">
@@ -706,7 +731,7 @@ export default function CronExpressionBuilder() {
           )}
           <FlexWrapRow>
             <TransparentButton
-              label={aiLoading ? "Generating…" : "Generate"}
+              label={aiLoading ? t(K + "generating") : t(K + "generate")}
               onClick={handleGenerateFromAI}
               disabled={aiLoading || !aiPrompt.trim()}
               startIcon={
@@ -727,10 +752,10 @@ export default function CronExpressionBuilder() {
         />
 
         <TextField
-          label="Cron expression"
+          label={t(K + "expression")}
           value={expression}
           onChange={(event) => setExpression(event.target.value)}
-          placeholder="*/5 * * * * or 0 */5 * * * *"
+          placeholder={t(K + "exprPlaceholder")}
           fullWidth
           InputProps={{
             sx: {
@@ -738,19 +763,19 @@ export default function CronExpressionBuilder() {
                 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
             },
           }}
-          helperText="Formats: minute hour day-of-month month day-of-week OR second minute hour day-of-month month day-of-week"
+          helperText={t(K + "formats")}
         />
 
         <FlexWrapRow>
-          <TransparentButton label="Validate" onClick={handleValidate} />
-          <TransparentButton label="Explain" onClick={handleExplain} />
-          <TransparentButton label="Next Run Preview" onClick={handlePreview} />
+          <TransparentButton label={t(K + "validate")} onClick={handleValidate} />
+          <TransparentButton label={t(K + "explain")} onClick={handleExplain} />
+          <TransparentButton label={t(K + "nextRuns")} onClick={handlePreview} />
         </FlexWrapRow>
 
         {explanation && (
           <Stack spacing={1}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-              Human-readable interpretation
+              {t(K + "interpretation")}
             </Typography>
             <Typography variant="body2" color="text.secondary">
               {explanation}
@@ -761,7 +786,7 @@ export default function CronExpressionBuilder() {
         {previewRuns.length > 0 && (
           <Stack spacing={1}>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, mt: 1 }}>
-              Next run preview
+              {t(K + "nextRunsTitle")}
             </Typography>
             <Stack spacing={0.5}>
               {previewRuns.map((runAt, index) => (
@@ -771,8 +796,8 @@ export default function CronExpressionBuilder() {
                 >
                   {index + 1}.{" "}
                   {previewIncludesSeconds
-                    ? PREVIEW_FORMATTER_WITH_SECONDS.format(runAt)
-                    : PREVIEW_FORMATTER.format(runAt)}
+                    ? formatPreview(runAt, true)
+                    : formatPreview(runAt, false)}
                 </Typography>
               ))}
             </Stack>

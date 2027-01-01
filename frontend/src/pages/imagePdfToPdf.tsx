@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { PDFDocument, StandardFonts, degrees } from "pdf-lib";
 
@@ -26,6 +27,8 @@ import PageContainer from "../components/PageContainer";
 import { ActionButton } from "../components/buttons/ActionButton";
 import FileDropZone from "../components/inputs/FileDropZone";
 import downloadBlob from "../utils/downloadBlob";
+
+const K = "tools.imagePdfToPdf.";
 
 type ItemKind = "image" | "pdf";
 
@@ -125,6 +128,7 @@ const toArrayBuffer = (u8: Uint8Array): ArrayBuffer => {
 };
 
 const ImagePdfToPdf: React.FC = () => {
+  const { t } = useTranslation();
   const [items, setItems] = useState<QueueItem[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -196,14 +200,14 @@ const ImagePdfToPdf: React.FC = () => {
     }
 
     if (next.length === 0) {
-      setError("No supported files selected. Please choose images or PDFs.");
+      setError(t(K + "errNone"));
       return;
     }
 
     setItems((prev) => [...prev, ...next]);
 
     if (failed.length > 0) {
-      setError(`Skipped ${failed.length} PDF(s) that could not be read.`);
+      setError(t(K + "skipped", { n: failed.length }));
     }
   };
 
@@ -292,7 +296,7 @@ const ImagePdfToPdf: React.FC = () => {
     setError(null);
 
     if (items.length === 0) {
-      setError("Please add at least one image or PDF.");
+      setError(t(K + "errEmpty"));
       return;
     }
 
@@ -387,7 +391,7 @@ const ImagePdfToPdf: React.FC = () => {
     } catch (e: any) {
       setError(
         e?.message ||
-          "Failed to build PDF. Please try again with different files.",
+          t(K + "errBuild"),
       );
     } finally {
       setBusy(false);
@@ -424,7 +428,7 @@ const ImagePdfToPdf: React.FC = () => {
             disabled={items.length === 0 || busy}
             sx={{ textTransform: "none" }}
           >
-            Clear
+            {t(K + "clear")}
           </Button>
 
           <Stack
@@ -435,7 +439,7 @@ const ImagePdfToPdf: React.FC = () => {
           >
             <Chip
               size="small"
-              label={`${totalCount} page${totalCount === 1 ? "" : "s"}`}
+              label={t(K + "pageCount", { count: totalCount })}
               variant="outlined"
             />
             {busy && <BusyChip />}
@@ -450,7 +454,7 @@ const ImagePdfToPdf: React.FC = () => {
           onClear={clearAll}
           clearDisabled={items.length === 0 || busy}
           fileType="pdf"
-          label="Drag & drop images / PDFs here, or tap to browse"
+          label={t(K + "drop")}
         />
       </Stack>
 
@@ -458,7 +462,7 @@ const ImagePdfToPdf: React.FC = () => {
       {items.length > 0 && (
         <Stack spacing={1.25}>
           <Typography variant="subtitle1" fontWeight={700}>
-            Pages (drag and drop to reorder)
+            {t(K + "pagesTitle")}
           </Typography>
 
           <Stack spacing={1}>
@@ -531,13 +535,13 @@ const ImagePdfToPdf: React.FC = () => {
                         >
                           {idx + 1}. {it.name}
                           {it.kind === "pdf"
-                            ? ` (page ${it.pdfPageNumber})`
+                            ? t(K + "pageSuffix", { n: it.pdfPageNumber })
                             : ""}
                         </Typography>
 
                         <Chip
                           size="small"
-                          label={it.kind === "pdf" ? "PDF PAGE" : "IMAGE"}
+                          label={it.kind === "pdf" ? t(K + "chipPdf") : t(K + "chipImage")}
                           variant="outlined"
                           icon={
                             it.kind === "pdf" ? (
@@ -551,8 +555,8 @@ const ImagePdfToPdf: React.FC = () => {
 
                       <Typography variant="caption" color="text.secondary">
                         {it.kind === "pdf"
-                          ? `Page ${it.pdfPageNumber} of ${it.pdfPageCount}`
-                          : `Rotation: ${it.imageRotation} deg`}
+                          ? t(K + "pageOf", { n: it.pdfPageNumber, total: it.pdfPageCount })
+                          : t(K + "rotation", { deg: it.imageRotation })}
                       </Typography>
                     </Stack>
 
@@ -598,7 +602,7 @@ const ImagePdfToPdf: React.FC = () => {
       {/* Options */}
       <Stack spacing={2}>
         <Typography variant="subtitle1" fontWeight={800}>
-          Export options
+          {t(K + "exportTitle")}
         </Typography>
 
         <Stack
@@ -614,7 +618,7 @@ const ImagePdfToPdf: React.FC = () => {
                 disabled={busy}
               />
             }
-            label="Add page numbers"
+            label={t(K + "pageNumbers")}
           />
         </Stack>
       </Stack>
@@ -632,12 +636,12 @@ const ImagePdfToPdf: React.FC = () => {
           loading={busy}
           sx={{ fontWeight: 700 }}
         >
-          Build & Download PDF
+          {t(K + "build")}
         </ActionButton>
 
         {busy && (
           <Typography variant="body2" color="text.secondary">
-            Building PDF... (large PDFs can take a moment)
+            {t(K + "building")}
           </Typography>
         )}
       </Stack>

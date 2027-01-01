@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import CryptoJS from "crypto-js";
 import Box from "@mui/material/Box";
@@ -11,12 +12,15 @@ import { ActionButton } from "../components/buttons/ActionButton";
 import { TransparentButton } from "../components/buttons/TransparentButton";
 import { apiFetch } from "../utils/api";
 
+const K = "tools.stringEncryptor.";
+
 type Algorithm =
   | "CRYPTOJS_AES"
   | "PBKDF2_HMAC_SHA512_AES_256"
   | "JASYPT_PBEWITHHMACSHA512ANDAES_256";
 
 export default function StringEncryptor() {
+  const { t } = useTranslation();
   const [input, setInput] = useState("");
   const [secretKey, setSecretKey] = useState("");
   const [output, setOutput] = useState("");
@@ -38,16 +42,16 @@ export default function StringEncryptor() {
 
   const encrypt = async () => {
     clearStatus();
-    if (!input.trim()) return setError("Please enter text to encrypt.");
-    if (!secretKey.trim()) return setError("Please enter a secret key.");
+    if (!input.trim()) return setError(t(K + "errText"));
+    if (!secretKey.trim()) return setError(t(K + "errKey"));
 
     if (algorithm === "CRYPTOJS_AES") {
       try {
         const cipher = CryptoJS.AES.encrypt(input, secretKey).toString();
         setOutput(cipher);
-        setSuccess("Text encrypted successfully (CryptoJS AES).");
+        setSuccess(t(K + "encCrypto"));
       } catch (e: any) {
-        setError(e?.message ?? "Failed to encrypt text.");
+        setError(e?.message ?? t(K + "errEncrypt"));
       }
       return;
     }
@@ -66,17 +70,17 @@ export default function StringEncryptor() {
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) {
-        setError(data?.error || "Failed to encrypt text.");
+        setError(data?.error || t(K + "errEncrypt"));
         return;
       }
       setOutput(typeof data?.output === "string" ? data.output : "");
       setSuccess(
         algorithm === "JASYPT_PBEWITHHMACSHA512ANDAES_256"
-          ? "Text encrypted successfully (Jasypt default)."
-          : "Text encrypted successfully (PBKDF2-HMAC-SHA512 + AES-256).",
+          ? t(K + "encJasypt")
+          : t(K + "encPbkdf2"),
       );
     } catch {
-      setError("Network error. Could not reach encryption service.");
+      setError(t(K + "errNetEnc"));
     } finally {
       setBusy(false);
     }
@@ -84,21 +88,21 @@ export default function StringEncryptor() {
 
   const decrypt = async () => {
     clearStatus();
-    if (!input.trim()) return failDecrypt("Please enter encrypted text.");
-    if (!secretKey.trim()) return failDecrypt("Please enter a secret key.");
+    if (!input.trim()) return failDecrypt(t(K + "errCipher"));
+    if (!secretKey.trim()) return failDecrypt(t(K + "errKey"));
 
     if (algorithm === "CRYPTOJS_AES") {
       try {
         const bytes = CryptoJS.AES.decrypt(input, secretKey);
         const plain = bytes.toString(CryptoJS.enc.Utf8);
         if (!plain) {
-          failDecrypt("Failed to decrypt. Check encrypted text and secret key.");
+          failDecrypt(t(K + "errDecryptCheck"));
           return;
         }
         setOutput(plain);
-        setSuccess("Text decrypted successfully (CryptoJS AES).");
+        setSuccess(t(K + "decCrypto"));
       } catch (e: any) {
-        failDecrypt(e?.message ?? "Failed to decrypt text.");
+        failDecrypt(e?.message ?? t(K + "errDecrypt"));
       }
       return;
     }
@@ -117,17 +121,17 @@ export default function StringEncryptor() {
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) {
-        failDecrypt(data?.error || "Failed to decrypt text.");
+        failDecrypt(data?.error || t(K + "errDecrypt"));
         return;
       }
       setOutput(typeof data?.output === "string" ? data.output : "");
       setSuccess(
         algorithm === "JASYPT_PBEWITHHMACSHA512ANDAES_256"
-          ? "Text decrypted successfully (Jasypt default)."
-          : "Text decrypted successfully (PBKDF2-HMAC-SHA512 + AES-256).",
+          ? t(K + "decJasypt")
+          : t(K + "decPbkdf2"),
       );
     } catch {
-      failDecrypt("Network error. Could not reach decryption service.");
+      failDecrypt(t(K + "errNetDec"));
     } finally {
       setBusy(false);
     }
@@ -135,12 +139,12 @@ export default function StringEncryptor() {
 
   const copyOutput = async () => {
     clearStatus();
-    if (!output.trim()) return setError("Nothing to copy.");
+    if (!output.trim()) return setError(t(K + "errNothing"));
     try {
       await navigator.clipboard.writeText(output);
-      setSuccess("Output copied.");
+      setSuccess(t(K + "copied"));
     } catch {
-      setError("Copy failed. Clipboard permission may be blocked.");
+      setError(t(K + "errCopy"));
     }
   };
 
@@ -149,7 +153,7 @@ export default function StringEncryptor() {
       <Stack spacing={2}>
         <TextField
           select
-          label="Algorithm"
+          label={t(K + "algorithm")}
           value={algorithm}
           onChange={(e) => {
             setAlgorithm(e.target.value as Algorithm);
@@ -157,26 +161,26 @@ export default function StringEncryptor() {
           }}
           fullWidth
         >
-          <MenuItem value="CRYPTOJS_AES">CryptoJS AES (Local)</MenuItem>
+          <MenuItem value="CRYPTOJS_AES">{t(K + "optCrypto")}</MenuItem>
           <MenuItem value="PBKDF2_HMAC_SHA512_AES_256">
-            PBKDF2-HMAC-SHA512 + AES-256 (Server)
+            {t(K + "optPbkdf2")}
           </MenuItem>
           <MenuItem value="JASYPT_PBEWITHHMACSHA512ANDAES_256">
-            Jasypt Default (Spring Boot)
+            {t(K + "optJasypt")}
           </MenuItem>
         </TextField>
 
         <Typography variant="body2" color="text.secondary">
           {algorithm === "CRYPTOJS_AES"
-            ? "Runs fully in browser."
+            ? t(K + "hintCrypto")
             : algorithm === "JASYPT_PBEWITHHMACSHA512ANDAES_256"
-              ? "Jasypt-compatible defaults (ENC(...) format)."
-              : "Uses Python backend with PBKDF2-HMAC-SHA512 and AES-256-GCM."}
+              ? t(K + "hintJasypt")
+              : t(K + "hintPbkdf2")}
         </Typography>
 
         <TextField
-          label="Input Text"
-          placeholder="Enter plain text or encrypted text"
+          label={t(K + "input")}
+          placeholder={t(K + "inputPh")}
           value={input}
           onChange={(e) => {
             setInput(e.target.value);
@@ -188,9 +192,9 @@ export default function StringEncryptor() {
         />
 
         <TextField
-          label="Secret Key"
+          label={t(K + "key")}
           type="password"
-          placeholder="Enter secret key"
+          placeholder={t(K + "keyPh")}
           value={secretKey}
           onChange={(e) => {
             setSecretKey(e.target.value);
@@ -201,14 +205,14 @@ export default function StringEncryptor() {
 
         <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
           <ActionButton onClick={() => void encrypt()} loading={busy}>
-            Encrypt
+            {t(K + "encrypt")}
           </ActionButton>
           <ActionButton onClick={() => void decrypt()} loading={busy}>
-            Decrypt
+            {t(K + "decrypt")}
           </ActionButton>
-          <TransparentButton label="Copy Output" onClick={() => void copyOutput()} />
+          <TransparentButton label={t(K + "copy")} onClick={() => void copyOutput()} />
           <TransparentButton
-            label="Clear"
+            label={t(K + "clear")}
             onClick={() => {
               setInput("");
               setOutput("");
@@ -219,7 +223,7 @@ export default function StringEncryptor() {
         </Box>
 
         <TextField
-          label="Output"
+          label={t(K + "output")}
           value={output}
           onChange={(e) => setOutput(e.target.value)}
           multiline

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -12,6 +13,8 @@ import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
 import { apiFetch } from "../utils/api";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.excelToPdf.";
+
 const ACCEPT_TYPES =
   ".xls,.xlsx,.xlsm,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
@@ -25,6 +28,7 @@ function formatBytes(bytes: number) {
 }
 
 export default function ExcelToPdf() {
+  const { t } = useTranslation();
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +56,7 @@ export default function ExcelToPdf() {
     if (!file) return;
     if (file.size > MAX_UPLOAD_BYTES) {
       setError(
-        `This file is ${formatBytes(file.size)}. The limit is 4 MB. Try removing large pictures, or split the workbook into smaller files.`,
+        t(K + "errSize", { size: formatBytes(file.size) }),
       );
       setSuccess(null);
       return;
@@ -74,7 +78,7 @@ export default function ExcelToPdf() {
       });
 
       if (!response.ok) {
-        let msg = `Server error (${response.status})`;
+        let msg = t(K + "errServer", { status: response.status });
         try {
           const data = await response.json();
           msg = data?.error || msg;
@@ -88,9 +92,9 @@ export default function ExcelToPdf() {
       const outputName = file.name.replace(/\.(xlsx|xlsm|xls)$/i, ".pdf");
       setResultBlob(blob);
       setResultName(outputName);
-      setSuccess(`Converted successfully — ${formatBytes(blob.size)}`);
+      setSuccess(t(K + "done", { size: formatBytes(blob.size) }));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Conversion failed.");
+      setError(err instanceof Error ? err.message : t(K + "errConvert"));
     } finally {
       setLoading(false);
     }
@@ -116,7 +120,7 @@ export default function ExcelToPdf() {
             label={
               file
                 ? file.name
-                : "Drag & drop an Excel file here, or tap to browse"
+                : t(K + "drop")
             }
           />
           {file && (
@@ -135,7 +139,7 @@ export default function ExcelToPdf() {
           disabled={!file || loading}
           startIcon={<PictureAsPdfIcon />}
         >
-          {loading ? "Converting…" : "Convert to PDF"}
+          {loading ? t(K + "converting") : t(K + "convert")}
         </ActionButton>
 
         {loading && (
@@ -146,7 +150,7 @@ export default function ExcelToPdf() {
               color="text.secondary"
               sx={{ mt: 0.5 }}
             >
-              Running LibreOffice conversion — this may take a few seconds…
+              {t(K + "running")}
             </Typography>
           </Box>
         )}
@@ -157,7 +161,7 @@ export default function ExcelToPdf() {
             startIcon={<DownloadIcon />}
             variant="outlined"
           >
-            Download {resultName}
+            {t(K + "download", { name: resultName })}
           </ActionButton>
         )}
       </Stack>
