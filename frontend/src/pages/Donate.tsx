@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -14,6 +15,8 @@ import PageContainer from "../components/PageContainer";
 import ToolStatusAlerts from "../components/alerts/ToolStatusAlerts";
 import { apiFetch } from "../utils/api";
 
+const K = "tools.donate.";
+
 interface DonationConfig {
   donate_url: string;
   currency: string;
@@ -21,6 +24,7 @@ interface DonationConfig {
 }
 
 export default function Donate() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
 
@@ -47,7 +51,7 @@ export default function Donate() {
     setSuccess("");
 
     if (!config?.donate_url) {
-      setError("Donations are temporarily unavailable. Please try again later.");
+      setError(t(K + "errUnavailable"));
       return;
     }
 
@@ -65,7 +69,7 @@ export default function Donate() {
         }),
       }).catch(() => {});
 
-      setSuccess("Opening PayPal in a new tab — thank you!");
+      setSuccess(t(K + "opening"));
       window.open(config.donate_url, "_blank", "noopener,noreferrer");
     } finally {
       setSubmitting(false);
@@ -83,15 +87,14 @@ export default function Donate() {
           <Stack direction="row" justifyContent="center" alignItems="center" spacing={1} mb={1}>
             <FavoriteIcon sx={{ color: theme.palette.error.main }} />
             <Typography variant="overline" color="error" fontWeight={800} letterSpacing={2}>
-              Support Torensa
+              {t(K + "title")}
             </Typography>
           </Stack>
           <Typography variant="h4" fontWeight={900} gutterBottom>
-            Make a one-time donation
+            {t(K + "once")}
           </Typography>
           <Typography variant="body1" color="text.secondary" maxWidth={560} mx="auto">
-            Torensa is built and maintained by a small team. Every donation helps cover
-            hosting, AI inference costs, and keeps the tools free for everyone.
+            {t(K + "intro")}
           </Typography>
         </Box>
 
@@ -105,10 +108,10 @@ export default function Donate() {
         >
           <Box sx={{ p: 3, background: headerGradient, color: "#fff" }}>
             <Typography variant="h6" fontWeight={900}>
-              Donate via PayPal
+              {t(K + "via")}
             </Typography>
             <Typography variant="caption" sx={{ opacity: 0.85 }}>
-              You'll choose the amount securely on PayPal's donation page.
+              {t(K + "secure")}
             </Typography>
           </Box>
 
@@ -120,10 +123,10 @@ export default function Donate() {
             ) : (
               <Stack spacing={3}>
                 <TextField
-                  label="Leave a message (optional)"
+                  label={t(K + "message")}
                   value={message}
                   onChange={(e) => setMessage(e.target.value.slice(0, 500))}
-                  placeholder="Tell us what you love about Torensa"
+                  placeholder={t(K + "messagePh")}
                   multiline
                   minRows={2}
                   fullWidth
@@ -155,12 +158,11 @@ export default function Donate() {
                     "&:hover": { filter: "saturate(1.1)" },
                   }}
                 >
-                  Donate with PayPal
+                  {t(K + "button")}
                 </Button>
 
                 <Typography variant="caption" color="text.secondary" textAlign="center">
-                  You'll be redirected to PayPal to choose an amount and complete the
-                  donation. Torensa never sees your card details.
+                  {t(K + "redirect")}
                 </Typography>
               </Stack>
             )}

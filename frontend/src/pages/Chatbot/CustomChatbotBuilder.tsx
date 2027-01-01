@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useState, useEffect, useCallback } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -31,6 +33,8 @@ import ToolStatusAlerts from "../../components/alerts/ToolStatusAlerts";
 import { apiFetch } from "../../utils/api";
 import { useScrollBottom } from "../../hooks/useScrollTop";
 import { useNavigate, useSearchParams } from "react-router-dom";
+
+const K = "tools.customChatbotBuilder.";
 
 /* ── types ──────────────────────────────────────────────────────────────── */
 
@@ -69,6 +73,7 @@ const PLAN_COLORS: Record<string, string> = {
 /* ── component ───────────────────────────────────────────────────────────── */
 
 export default function CustomChatbotBuilder() {
+  const { t } = useTranslation();
   const theme = useTheme();
   const isDark = theme.palette.mode === "dark";
   const navigate = useNavigate();
@@ -128,7 +133,7 @@ export default function CustomChatbotBuilder() {
       const res = await apiFetch("/api/chatbots/");
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        setBotsError(data?.error || "Failed to load chatbots.");
+        setBotsError(data?.error || i18n.t(K + "errLoad"));
         return;
       }
       const data = await res.json();
@@ -144,7 +149,7 @@ export default function CustomChatbotBuilder() {
         });
       }
     } catch {
-      setBotsError("Network error. Please try again.");
+      setBotsError(i18n.t(K + "errNetwork"));
     } finally {
       setBotsLoading(false);
     }
@@ -187,11 +192,11 @@ export default function CustomChatbotBuilder() {
     const name = formName.trim();
     const metadata_text = formMeta.trim();
     if (!name) {
-      setFormError("Bot name is required.");
+      setFormError(t(K + "errName"));
       return;
     }
     if (!metadata_text) {
-      setFormError("Metadata text is required.");
+      setFormError(t(K + "errMeta"));
       return;
     }
 
@@ -210,7 +215,7 @@ export default function CustomChatbotBuilder() {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
-        setFormError(data?.error || "Failed to save chatbot.");
+        setFormError(data?.error || t(K + "errSave"));
         if (res.status === 402 && data?.upgrade_required) {
           // Leave form open so user sees the error + can navigate to plans
         }
@@ -223,7 +228,7 @@ export default function CustomChatbotBuilder() {
       }
       await loadBots();
     } catch {
-      setFormError("Network error. Please try again.");
+      setFormError(t(K + "errNetwork"));
     } finally {
       setFormSaving(false);
     }
@@ -233,7 +238,7 @@ export default function CustomChatbotBuilder() {
 
   const handleDeleteBot = async (bot: Chatbot) => {
     if (
-      !window.confirm(`Delete "${bot.name}"? This will erase all its messages.`)
+      !window.confirm(t(K + "confirmDelete", { name: bot.name }))
     )
       return;
     try {
@@ -300,14 +305,14 @@ export default function CustomChatbotBuilder() {
       const data = await res.json().catch(() => null);
       if (!res.ok) {
         if (res.status === 402 && data?.upgrade_required) {
-          setChatError(data.error || "Message limit reached. Please upgrade.");
+          setChatError(data.error || t(K + "errLimit"));
           void loadBots();
         } else {
-          setChatError(data?.error || "Request failed.");
+          setChatError(data?.error || t(K + "errRequest"));
         }
         return;
       }
-      const answer = (data?.answer || "").trim() || "No response.";
+      const answer = (data?.answer || "").trim() || t(K + "noResponse");
       setMessages((prev) => [...prev, { role: "assistant", content: answer }]);
       // update usage counter in UI
       if (data?.usage && planInfo) {
@@ -324,7 +329,7 @@ export default function CustomChatbotBuilder() {
         );
       }
     } catch {
-      setChatError("Network error. Please try again.");
+      setChatError(t(K + "errNetwork"));
     } finally {
       setChatSending(false);
     }
@@ -374,14 +379,13 @@ export default function CustomChatbotBuilder() {
                   fontWeight={800}
                   sx={{ fontFamily: CHAT_FONT, color: "success.dark" }}
                 >
-                  🎉 Plan upgraded successfully!
+                  {t(K + "upgraded")}
                 </Typography>
                 <Typography
                   variant="body2"
                   sx={{ color: "success.dark", mt: 0.3, opacity: 0.9 }}
                 >
-                  Your new limits are now active. Create more chatbots, paste
-                  larger knowledge bases, and enjoy more messages per month.
+                  {t(K + "upgradedBody")}
                 </Typography>
               </Box>
             </Stack>
@@ -409,11 +413,10 @@ export default function CustomChatbotBuilder() {
               fontWeight={800}
               sx={{ fontFamily: CHAT_FONT }}
             >
-              Custom Chatbot Builder
+              {t(K + "title")}
             </Typography>
             <Typography variant="body2" color="text.secondary" mt={0.5}>
-              Paste your FAQs, docs, or policies — get an AI chatbot that answers
-              strictly from your text. Share it via link or call it from your website via API.
+              {t(K + "intro")}
             </Typography>
           </Box>
           <Button
@@ -428,7 +431,7 @@ export default function CustomChatbotBuilder() {
               "&:hover": { filter: "saturate(1.1)" },
             }}
           >
-            New Chatbot
+            {t(K + "new")}
           </Button>
         </Stack>
 
@@ -472,10 +475,10 @@ export default function CustomChatbotBuilder() {
                 />
                 <Typography variant="body2" color="text.secondary">
                   <strong>{planInfo.usage.messages_used}</strong> /{" "}
-                  {planInfo.usage.messages_limit} messages this month
+                  {t(K + "messagesMonth", { n: planInfo.usage.messages_limit })}
                   &nbsp;·&nbsp;
-                  <strong>{bots.length}</strong> / {planInfo.limits.bots} bot
-                  {planInfo.limits.bots !== 1 ? "s" : ""}
+                  <strong>{bots.length}</strong>{" "}
+                  {`/ ${planInfo.limits.bots} chatbots`}
                 </Typography>
               </Stack>
               {planInfo.plan === "free" && (
@@ -492,7 +495,7 @@ export default function CustomChatbotBuilder() {
                     "&:hover": { filter: "saturate(1.1)" },
                   }}
                 >
-                  Upgrade plan
+                  {t(K + "upgrade")}
                 </Button>
               )}
               {planInfo.plan && planInfo.plan !== "free" && (
@@ -506,7 +509,7 @@ export default function CustomChatbotBuilder() {
                     fontSize: 12,
                   }}
                 >
-                  Manage plan
+                  {t(K + "manage")}
                 </Button>
               )}
               {!planInfo.plan && (
@@ -519,12 +522,12 @@ export default function CustomChatbotBuilder() {
                   }
                   sx={{ borderRadius: "9px", fontWeight: 700, fontSize: 12 }}
                 >
-                  Log in to upgrade
+                  {t(K + "loginUpgrade")}
                 </Button>
               )}
             </Stack>
             <Tooltip
-              title={`${planInfo.usage.messages_used} of ${planInfo.usage.messages_limit} messages used`}
+              title={t(K + "used", { n: planInfo.usage.messages_used, max: planInfo.usage.messages_limit })}
             >
               <LinearProgress
                 variant="determinate"
@@ -567,33 +570,33 @@ export default function CustomChatbotBuilder() {
               sx={{ fontFamily: CHAT_FONT }}
             >
               {editingBot
-                ? `Edit "${editingBot.name}"`
-                : "Create a new chatbot"}
+                ? t(K + "editTitle", { name: editingBot.name })
+                : t(K + "createTitle")}
             </Typography>
 
             <Stack spacing={2}>
               <TextField
-                label="Bot name"
+                label={t(K + "botName")}
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
                 fullWidth
                 size="small"
-                placeholder="e.g. Product Support Bot"
+                placeholder={t(K + "botNamePh")}
                 inputProps={{ maxLength: 200 }}
                 sx={{ "& .MuiOutlinedInput-root": { borderRadius: "10px" } }}
               />
 
               <TextField
-                label="Metadata (plain text)"
+                label={t(K + "meta")}
                 value={formMeta}
                 onChange={(e) => setFormMeta(e.target.value)}
                 fullWidth
                 multiline
                 minRows={6}
                 maxRows={16}
-                placeholder={`Paste your knowledge base here in plain text.\n\nExamples:\n- Product FAQs\n- Company policies\n- Documentation\n- Instructions\n- Any structured or unstructured text`}
+                placeholder={t(K + "metaPh")}
                 inputProps={{ maxLength: 8000 }}
-                helperText={`${formMeta.length} / 8000 characters`}
+                helperText={t(K + "chars", { n: formMeta.length })}
                 sx={{
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "10px",
@@ -617,7 +620,7 @@ export default function CustomChatbotBuilder() {
                         }
                         sx={{ borderRadius: "9px", fontWeight: 700 }}
                       >
-                        Log in
+                        {t(K + "login")}
                       </Button>
                       <Button
                         size="small"
@@ -626,7 +629,7 @@ export default function CustomChatbotBuilder() {
                         onClick={() => navigate("/chatbot-plans")}
                         sx={{ borderRadius: "9px", fontWeight: 700 }}
                       >
-                        View plans
+                        {t(K + "plans")}
                       </Button>
                     </Stack>
                   ) : formError.toLowerCase().includes("upgrade") ? (
@@ -641,7 +644,7 @@ export default function CustomChatbotBuilder() {
                         alignSelf: "flex-start",
                       }}
                     >
-                      View plans
+                      {t(K + "plans")}
                     </Button>
                   ) : null}
                 </Stack>
@@ -654,7 +657,7 @@ export default function CustomChatbotBuilder() {
                   disabled={formSaving}
                   sx={{ borderRadius: "10px" }}
                 >
-                  Cancel
+                  {t(K + "cancel")}
                 </Button>
                 <Button
                   variant="contained"
@@ -670,9 +673,9 @@ export default function CustomChatbotBuilder() {
                   {formSaving ? (
                     <CircularProgress size={18} sx={{ color: "#fff" }} />
                   ) : editingBot ? (
-                    "Save changes"
+                    t(K + "save")
                   ) : (
-                    "Create chatbot"
+                    t(K + "create")
                   )}
                 </Button>
               </Stack>
@@ -718,7 +721,7 @@ export default function CustomChatbotBuilder() {
                 color="#fff"
                 sx={{ fontFamily: CHAT_FONT }}
               >
-                My Chatbots
+                {t(K + "mine")}
               </Typography>
             </Box>
 
@@ -739,7 +742,7 @@ export default function CustomChatbotBuilder() {
                   color="text.secondary"
                   sx={{ p: 2, textAlign: "center" }}
                 >
-                  No chatbots yet. Create one to get started.
+                  {t(K + "empty")}
                 </Typography>
               )}
               {bots.map((bot) => {
@@ -804,7 +807,7 @@ export default function CustomChatbotBuilder() {
                         </Typography>
                       </Stack>
                       <Stack direction="row" spacing={0}>
-                        <Tooltip title="View API">
+                        <Tooltip title={t(K + "viewApi")}>
                           <IconButton
                             size="small"
                             onClick={async (e) => {
@@ -817,7 +820,7 @@ export default function CustomChatbotBuilder() {
                             <CodeIcon sx={{ fontSize: 14 }} />
                           </IconButton>
                         </Tooltip>
-                        <Tooltip title={copiedId === bot.id ? "Copied!" : "Copy share link"}>
+                        <Tooltip title={copiedId === bot.id ? t(K + "copied") : t(K + "copyLink")}>
                           <IconButton
                             size="small"
                             onClick={(e) => copyShareLink(bot, e)}
@@ -830,7 +833,7 @@ export default function CustomChatbotBuilder() {
                             <ContentCopyIcon sx={{ fontSize: 14 }} />
                           </IconButton>
                         </Tooltip>
-                        <Tooltip title="Open chat window">
+                        <Tooltip title={t(K + "openChat")}>
                           <IconButton
                             size="small"
                             onClick={(e) => {
@@ -872,7 +875,7 @@ export default function CustomChatbotBuilder() {
                       color="text.secondary"
                       sx={{ pl: 3.2, display: "block" }}
                     >
-                      {bot.metadata_text.length} chars of context
+                      {t(K + "context", { n: bot.metadata_text.length })}
                     </Typography>
                   </Box>
                 );
@@ -911,9 +914,9 @@ export default function CustomChatbotBuilder() {
                   color="text.secondary"
                   textAlign="center"
                 >
-                  Select a chatbot to chat with it or view its API endpoint,
+                  {t(K + "select1")}
                   <br />
-                  or create a new one with your text metadata.
+                  {t(K + "select2")}
                 </Typography>
               </Stack>
             ) : (
@@ -945,8 +948,7 @@ export default function CustomChatbotBuilder() {
                       <Typography
                         sx={{ fontSize: 11, color: "rgba(255,255,255,0.78)" }}
                       >
-                        {activeBot.metadata_text.length} chars · powered by AWS
-                        Bedrock
+                        {t(K + "bedrock", { n: activeBot.metadata_text.length })}
                       </Typography>
                     </Box>
                   </Stack>
@@ -954,7 +956,7 @@ export default function CustomChatbotBuilder() {
                     <IconButton
                       size="small"
                       onClick={() => void clearHistory()}
-                      title="Clear conversation"
+                      title={t(K + "clearChat")}
                       sx={{ color: "rgba(255,255,255,0.85)", "&:hover": { color: "#fff" } }}
                     >
                       <RefreshIcon fontSize="small" />
@@ -962,7 +964,7 @@ export default function CustomChatbotBuilder() {
                     <IconButton
                       size="small"
                       onClick={() => openEdit(activeBot)}
-                      title="Edit metadata"
+                      title={t(K + "editMeta")}
                       sx={{ color: "rgba(255,255,255,0.85)", "&:hover": { color: "#fff" } }}
                     >
                       <EditIcon fontSize="small" />
@@ -978,7 +980,7 @@ export default function CustomChatbotBuilder() {
                   }}
                 >
                   {([
-                    { key: "chat", label: "Chat", icon: <ChatBubbleOutlineIcon sx={{ fontSize: 13 }} /> },
+                    { key: "chat", label: t(K + "chat"), icon: <ChatBubbleOutlineIcon sx={{ fontSize: 13 }} /> },
                     { key: "api",  label: "API",  icon: <CodeIcon sx={{ fontSize: 13 }} /> },
                   ] as const).map(({ key, label, icon }) => (
                     <Box
@@ -1038,13 +1040,13 @@ console.log(answer);`;
                       <Stack spacing={2.5}>
                         <Box>
                           <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.8 }}>
-                            Endpoint
+                            {t(K + "endpoint")}
                           </Typography>
                           <Stack direction="row" alignItems="center" spacing={1} mt={0.5}>
                             <Box sx={{ ...codeSx, flex: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                               POST {endpoint}
                             </Box>
-                            <Tooltip title="Copy endpoint">
+                            <Tooltip title={t(K + "copyEndpoint")}>
                               <IconButton size="small" onClick={() => void navigator.clipboard.writeText(endpoint)}>
                                 <ContentCopyIcon sx={{ fontSize: 15 }} />
                               </IconButton>
@@ -1054,14 +1056,14 @@ console.log(answer);`;
 
                         <Box>
                           <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.8 }}>
-                            Request body
+                            {t(K + "reqBody")}
                           </Typography>
                           <Box sx={{ ...codeSx, mt: 0.5 }}>{`{ "message": "string" }`}</Box>
                         </Box>
 
                         <Box>
                           <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.8 }}>
-                            Response
+                            {t(K + "response")}
                           </Typography>
                           <Box sx={{ ...codeSx, mt: 0.5 }}>{responseExample}</Box>
                         </Box>
@@ -1069,9 +1071,9 @@ console.log(answer);`;
                         <Box>
                           <Stack direction="row" alignItems="center" justifyContent="space-between">
                             <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.8 }}>
-                              cURL example
+                              {t(K + "curl")}
                             </Typography>
-                            <Tooltip title="Copy">
+                            <Tooltip title={t(K + "copy")}>
                               <IconButton size="small" onClick={() => void navigator.clipboard.writeText(curlExample)}>
                                 <ContentCopyIcon sx={{ fontSize: 14 }} />
                               </IconButton>
@@ -1085,7 +1087,7 @@ console.log(answer);`;
                             <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: "uppercase", letterSpacing: 0.8 }}>
                               JavaScript / fetch
                             </Typography>
-                            <Tooltip title="Copy">
+                            <Tooltip title={t(K + "copy")}>
                               <IconButton size="small" onClick={() => void navigator.clipboard.writeText(jsExample)}>
                                 <ContentCopyIcon sx={{ fontSize: 14 }} />
                               </IconButton>
@@ -1103,7 +1105,7 @@ console.log(answer);`;
                           }}
                         >
                           <Typography variant="caption" color="warning.main" fontWeight={600}>
-                            Rate limit: visitors are limited to 20 messages per session. No API key required.
+                            {t(K + "rate")}
                           </Typography>
                         </Box>
                       </Stack>
@@ -1152,7 +1154,7 @@ console.log(answer);`;
                         color="text.secondary"
                         textAlign="center"
                       >
-                        Ask me anything about "{activeBot.name}"
+                        {t(K + "askAbout", { name: activeBot.name })}
                       </Typography>
                     </Box>
                   )}
@@ -1275,7 +1277,7 @@ console.log(answer);`;
                               fontSize: 11,
                             }}
                           >
-                            Log in
+                            {t(K + "login")}
                           </Button>
                           <Button
                             size="small"
@@ -1288,7 +1290,7 @@ console.log(answer);`;
                               fontSize: 11,
                             }}
                           >
-                            View plans
+                            {t(K + "plans")}
                           </Button>
                         </Stack>
                       )}
@@ -1298,7 +1300,7 @@ console.log(answer);`;
                     <TextField
                       fullWidth
                       size="small"
-                      placeholder={`Ask ${activeBot.name}…`}
+                      placeholder={t(K + "askPh", { name: activeBot.name })}
                       value={chatInput}
                       onChange={(e) => setChatInput(e.target.value)}
                       onKeyDown={(e) => {

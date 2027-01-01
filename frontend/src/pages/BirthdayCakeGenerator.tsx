@@ -16,16 +16,7 @@ import downloadBlob from "../utils/downloadBlob";
 
 const K = "tools.birthdayCake.";
 
-const CAKE_THEMES = [
-  "chocolate",
-  "vanilla",
-  "strawberry",
-  "rainbow",
-  "floral",
-  "galaxy",
-  "unicorn",
-  "elegant white",
-];
+
 
 function base64ToBlob(b64: string, mime: string): Blob {
   const byteChars = atob(b64);
@@ -174,7 +165,16 @@ export default function BirthdayCakeGenerator() {
           inputProps={{ maxLength: 100 }}
           helperText={
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5, mt: 0.5 }}>
-              {CAKE_THEMES.map((option) => (
+              {[
+                t(K + "theme1"),
+                t(K + "theme2"),
+                t(K + "theme3"),
+                t(K + "theme4"),
+                t(K + "theme5"),
+                t(K + "theme6"),
+                t(K + "theme7"),
+                t(K + "theme8"),
+              ].map((option) => (
                 <Box
                   key={option}
                   component="span"

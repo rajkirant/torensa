@@ -205,7 +205,7 @@
     "howTo": [
       "Melden Sie sich bei Ihrem Torensa-Konto an und öffnen Sie den Massen-E-Mail-Versand.",
       "Verbinden Sie Ihr Gmail-Konto per OAuth.",
-      "Öffnen Sie den Bereich 'Excel to Bulk Email' und importieren Sie eine Excel/CSV-Datei mit Empfängern.",
+      "Öffnen Sie den Bereich 'Von Excel zur Massen-E-Mail' und importieren Sie eine Excel/CSV-Datei mit Empfängern.",
       "Wählen Sie die Spalte aus, die die Empfänger-E-Mail-Adressen enthält.",
       "Geben Sie Betreff und Nachricht ein. Klicken Sie auf Spalten-Chips, um Platzhalter einzufügen (z. B. $First_Name).",
       "Hängen Sie optional Dateien an.",
@@ -1597,7 +1597,7 @@
       "Wählen Sie die HTTP‑Methode (GET, POST, PUT, PATCH, DELETE).",
       "Geben Sie die vollständige API‑URL inkl. Pfadparametern ein.",
       "Fügen Sie Query‑Parameter im Params‑Tab hinzu, sie werden automatisch an die URL angehängt.",
-      "Fügen Sie benutzerdefinierte Header im Headers‑Tab hinzu (z. B. Content‑Type, Accept oder API‑Spezialheader).",
+      "Fügen Sie benutzerdefinierte Header im Header‑Tab hinzu (z. B. Content‑Type, Accept oder API‑Spezialheader).",
       "Für POST/PUT/PATCH wechseln Sie zum Body‑Tab und geben JSON oder Raw‑Body ein.",
       "Für JWT‑Bearer‑Auth geben Sie den Token im Authorization‑Tab ein.",
       "Klicken Sie auf Senden. Status, Header und Body erscheinen im Antwortbereich."
@@ -1961,7 +1961,7 @@
       },
       {
         "q": "Kann ich mein eigenes Foto verwenden?",
-        "a": "Ja. Klicken Sie auf „Use your own photo“ und wählen Sie ein JPG, PNG oder WebP. Breite Fotos werden quadratisch zugeschnitten, und der Text kann oben oder unten stehen. Ihr Foto wird nur für das GIF verwendet und nicht gespeichert."
+        "a": "Ja. Klicken Sie auf „Eigenes Foto verwenden“ und wählen Sie ein JPG, PNG oder WebP. Breite Fotos werden quadratisch zugeschnitten, und der Text kann oben oder unten stehen. Ihr Foto wird nur für das GIF verwendet und nicht gespeichert."
       },
       {
         "q": "Wie verschicke ich das GIF per WhatsApp?",
@@ -2317,7 +2317,7 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Laden Sie eine Audiodatei hoch (MP3, WAV, M4A, AAC, OGG, FLAC, AMR oder WEBM).",
-      "Wählen Sie ein Charakter‑Preset wie Space Captain, Tiny Alien, Husky Man oder Old Lady.",
+      "Wählen Sie ein Charakter‑Preset wie Weltraumkapitän, Kleiner Alien, Mann mit rauer Stimme oder Alte Dame.",
       "Wählen Sie MP3 für kleinere Dateien oder WAV für verlustfreie Ausgabe.",
       "Klicken Sie auf Stimme ändern und warten Sie, bis die Konvertierung abgeschlossen ist.",
       "Laden Sie die konvertierte Audiodatei herunter."
@@ -3040,12 +3040,12 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Tippen oder fügen Sie Ihr LaTeX in den Editor ein, wählen Sie ein Beispiel im Menü Vorlage oder klicken Sie auf „Open .tex file“, um ein Dokument von Ihrem Gerät zu laden.",
-      "Bei aktivierter „Live preview“ aktualisiert sich das Dokument automatisch kurz nachdem Sie aufhören zu tippen. Schalten Sie sie aus und nutzen Sie „Render“ für manuelle Aktualisierungen.",
+      "Tippen oder fügen Sie Ihr LaTeX in den Editor ein, wählen Sie ein Beispiel im Menü Vorlage oder klicken Sie auf „.tex-Datei öffnen“, um ein Dokument von Ihrem Gerät zu laden.",
+      "Bei aktivierter „Live-Vorschau“ aktualisiert sich das Dokument automatisch kurz nachdem Sie aufhören zu tippen. Schalten Sie sie aus und nutzen Sie „Darstellen“ für manuelle Aktualisierungen.",
       "TikZ-Diagramme zeichnet eine TeX-Engine, die in Ihrem Browser läuft; das erste dauert einige Sekunden, während die Engine lädt. Bilder gehören nicht zur .tex-Datei, erscheinen als Platzhalter und werden in einem Hinweis über der Vorschau aufgeführt.",
-      "Mit „Pages“ sehen Sie das Dokument auf Seiten im Papierformat mit denselben Spalten wie im PDF (etwa zweispaltig bei acmart sigconf oder IEEEtran), mit „Continuous“ als eine durchgehende Spalte.",
-      "Klicken Sie auf „Fullscreen“, um das Dokument ohne Ablenkung zu lesen.",
-      "Mit „Download .tex“ speichern Sie den Quelltext, mit „Download HTML“ exportieren Sie eine eigenständige Webseite und mit „Print / Save as PDF“ erstellen Sie über den Druckdialog ein PDF."
+      "Mit „Seiten“ sehen Sie das Dokument auf Seiten im Papierformat mit denselben Spalten wie im PDF (etwa zweispaltig bei acmart sigconf oder IEEEtran), mit „Fortlaufend“ als eine durchgehende Spalte.",
+      "Klicken Sie auf „Vollbild“, um das Dokument ohne Ablenkung zu lesen.",
+      "Mit „.tex herunterladen“ speichern Sie den Quelltext, mit „HTML herunterladen“ exportieren Sie eine eigenständige Webseite und mit „Drucken / als PDF speichern“ erstellen Sie über den Druckdialog ein PDF."
     ],
     "faqs": [
       {
@@ -3058,7 +3058,7 @@
       },
       {
         "q": "Wie wandle ich meine .tex-Datei in ein PDF um?",
-        "a": "Lassen Sie das Dokument darstellen, klicken Sie auf „Print / Save as PDF“ und wählen Sie im Druckdialog „Als PDF speichern“. Für das exakte Layout einer Zeitschrift kompilieren Sie die Datei mit einer vollständigen TeX-Distribution."
+        "a": "Lassen Sie das Dokument darstellen, klicken Sie auf „Drucken / als PDF speichern“ und wählen Sie im Druckdialog „Als PDF speichern“. Für das exakte Layout einer Zeitschrift kompilieren Sie die Datei mit einer vollständigen TeX-Distribution."
       },
       {
         "q": "Warum fehlt ein Teil meines Dokuments in der Vorschau?",
@@ -3098,25 +3098,25 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Wähle eine Vorlage oder 'Your own letter', um eine .docx-Datei zu importieren oder deinen Text einzufügen.",
+      "Wähle eine Vorlage oder 'Ihr eigenes Anschreiben', um eine .docx-Datei zu importieren oder deinen Text einzufügen.",
       "Gib deine Daten ein, etwa Name, Firma, Stellenbezeichnung und wichtigste Fähigkeiten. Sie ersetzen Platzhalter wie {{company}}.",
-      "Kreuze passende Optionen an, zum Beispiel 'Different tech stack' für eine .NET-Stelle oder 'Visa status'.",
-      "Füge die Stellenanzeige ein und klicke auf 'Tailor with AI'. Über der Vorschau wechselst du zwischen deiner Version und der KI-Version, die du frei bearbeiten kannst.",
-      "Melde dich an und klicke auf 'Save', um das Anschreiben im Konto zu speichern und später unter 'My saved letters' zu öffnen.",
+      "Kreuze passende Optionen an, zum Beispiel 'Andere Technologien' für eine .NET-Stelle oder 'Aufenthaltsstatus'.",
+      "Füge die Stellenanzeige ein und klicke auf 'Mit KI anpassen'. Über der Vorschau wechselst du zwischen deiner Version und der KI-Version, die du frei bearbeiten kannst.",
+      "Melde dich an und klicke auf 'Speichern', um das Anschreiben im Konto zu speichern und später unter 'Meine gespeicherten Anschreiben' zu öffnen.",
       "Kopiere das Anschreiben, lade es als .docx oder .txt herunter oder drucke es als PDF."
     ],
     "faqs": [
       {
         "q": "Wie funktioniert die KI-Anpassung?",
-        "a": "Füge die Stellenanzeige ein und klicke auf 'Tailor with AI'. Die KI schreibt dein Anschreiben so um, dass die gefragten Fähigkeiten hervorgehoben werden, behält deine Fakten bei und erfindet keine Erfahrung. Prüfe das Ergebnis immer."
+        "a": "Füge die Stellenanzeige ein und klicke auf 'Mit KI anpassen'. Die KI schreibt dein Anschreiben so um, dass die gefragten Fähigkeiten hervorgehoben werden, behält deine Fakten bei und erfindet keine Erfahrung. Prüfe das Ergebnis immer."
       },
       {
         "q": "Kann ich meine Anschreiben speichern?",
-        "a": "Ja. Angemeldet speichert 'Save' das Anschreiben mit Vorlage, Daten und Optionen in deinem Konto, sodass du es später auf jedem Gerät öffnen kannst."
+        "a": "Ja. Angemeldet speichert 'Speichern' das Anschreiben mit Vorlage, Daten und Optionen in deinem Konto, sodass du es später auf jedem Gerät öffnen kannst."
       },
       {
         "q": "Kann ich mit meinem eigenen Anschreiben beginnen?",
-        "a": "Ja. Wähle 'Your own letter', importiere eine .docx-Datei oder füge den Text ein und passe ihn dann per KI an eine Stelle an."
+        "a": "Ja. Wähle 'Ihr eigenes Anschreiben', importiere eine .docx-Datei oder füge den Text ein und passe ihn dann per KI an eine Stelle an."
       },
       {
         "q": "Sind meine Daten privat?",
@@ -3279,8 +3279,8 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Legen Sie eine Gruppe für ein Fach an, zum Beispiel Java oder Spring Boot.",
-      "Öffnen Sie die Gruppe und klicken Sie auf Add topic. Schreiben Sie das Thema als Überschrift und die Erklärung darunter.",
-      "Klicken Sie auf ein Thema, um die Erklärung ein- oder auszublenden, oder zeigen Sie mit Show all answers alle Antworten der Gruppe.",
+      "Öffnen Sie die Gruppe und klicken Sie auf „Thema hinzufügen“. Schreiben Sie das Thema als Überschrift und die Erklärung darunter.",
+      "Klicken Sie auf ein Thema, um die Erklärung ein- oder auszublenden, oder zeigen Sie mit „Alle Antworten anzeigen“ alle Antworten der Gruppe.",
       "Durchsuchen Sie auf der Startseite des Tools alle Gruppen, und ändern Sie Themen mit den Schaltflächen zum Bearbeiten und Löschen.",
       "Melden Sie sich an, um Ihre Notizen im Konto zu speichern. Notizen von vor der Anmeldung lassen sich mit einem Klick übernehmen."
     ],
@@ -3397,7 +3397,7 @@
     "howTo": [
       "Wählen Sie die Ausgangs- und die Zielsprache.",
       "Geben Sie Ihren Text ein oder fügen Sie ihn ein, bis zu 5.000 Zeichen.",
-      "Klicken Sie auf Translate oder drücken Sie Strg + Enter.",
+      "Klicken Sie auf Übersetzen oder drücken Sie Strg + Enter.",
       "Kopieren Sie die Übersetzung oder tauschen Sie die Sprachen, um zurückzuübersetzen."
     ],
     "faqs": [
@@ -3431,7 +3431,7 @@
     "offlineEnabled": false,
     "aiPowered": true,
     "authRequired": false,
-    "detailedDescription": "Finden Sie heraus, was auf einem Bild zu sehen ist. Laden Sie ein Foto, einen Screenshot oder ein Diagramm hoch, und die KI schreibt einen kurzen Alt-Text, eine Beschreibung oder eine ausführliche Beschreibung. Mit Ask a question stellen Sie beliebige Fragen zum Bild, etwa welcher Text darauf steht oder wie viele Personen zu sehen sind. Die Antworten sind auf Englisch.",
+    "detailedDescription": "Finden Sie heraus, was auf einem Bild zu sehen ist. Laden Sie ein Foto, einen Screenshot oder ein Diagramm hoch, und die KI schreibt einen kurzen Alt-Text, eine Beschreibung oder eine ausführliche Beschreibung. Mit „Frage stellen“ stellen Sie beliebige Fragen zum Bild, etwa welcher Text darauf steht oder wie viele Personen zu sehen sind. Die Antworten sind auf Englisch.",
     "categoryId": "utilities",
     "keywords": [
       "bild beschreiben",
@@ -3444,14 +3444,14 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Laden Sie ein Bild hoch (JPG, PNG, WebP oder GIF).",
-      "Wählen Sie Short für Alt-Text, Description oder Detailed.",
-      "Oder wählen Sie Ask a question und stellen Sie eine Frage zum Bild.",
+      "Wählen Sie Kurz für Alt-Text, Beschreibung oder Ausführlich.",
+      "Oder wählen Sie „Frage stellen“ und stellen Sie eine Frage zum Bild.",
       "Kopieren Sie die Antwort für Ihre Website, Ihren Beitrag oder Ihre Notizen."
     ],
     "faqs": [
       {
         "q": "Was ist ein Alt-Text?",
-        "a": "Eine kurze Bildbeschreibung, die Screenreader vorlesen und Suchmaschinen auswerten. Mit Short erhalten Sie einen Satz zum Einfügen."
+        "a": "Eine kurze Bildbeschreibung, die Screenreader vorlesen und Suchmaschinen auswerten. Mit Kurz erhalten Sie einen Satz zum Einfügen."
       },
       {
         "q": "In welcher Sprache sind die Antworten?",
@@ -3479,7 +3479,7 @@
     "offlineEnabled": true,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Finden Sie heraus, ob Sie nur zum Umsteigen ein Visum brauchen. Wählen Sie Ihre Staatsangehörigkeit und das Land, in dem Sie umsteigen, und der Checker zeigt, ob Sie ohne Visum im Transitbereich bleiben können, ein Flughafentransitvisum brauchen oder eine ESTA, eTA oder NZeTA. Abgedeckt sind Großbritannien, Deutschland, die Niederlande, Frankreich und weitere Schengen-Staaten, die USA, Kanada, Australien, Neuseeland, die VAE, Katar, Singapur, Hongkong, die Türkei, Malaysia, Thailand, China und Japan, jeweils mit Ausnahmen und Links zu den offiziellen Seiten. Die Ergebnisse sind auf Englisch.",
+    "detailedDescription": "Finden Sie heraus, ob Sie nur zum Umsteigen ein Visum brauchen. Wählen Sie Ihre Staatsangehörigkeit und das Land, in dem Sie umsteigen, und der Checker zeigt, ob Sie ohne Visum im Transitbereich bleiben können, ein Flughafentransitvisum brauchen oder eine ESTA, eTA oder NZeTA. Abgedeckt sind Großbritannien, Deutschland, die Niederlande, Frankreich und weitere Schengen-Staaten, die USA, Kanada, Australien, Neuseeland, die VAE, Katar, Singapur, Hongkong, die Türkei, Malaysia, Thailand, China und Japan, jeweils mit Ausnahmen und Links zu den offiziellen Seiten. Ausnahmen und Bedingungen stehen wie auf den offiziellen Seiten auf Englisch.",
     "categoryId": "utilities",
     "keywords": [
       "transitvisum",
@@ -3731,7 +3731,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Fügen Sie einen Link ein und sehen Sie, wann die Domain registriert wurde, ob das HTTPS-Zertifikat gültig ist, wohin der Link wirklich führt und ob die Adresse eine Bank oder Marke imitiert. Sie erhalten eine klare Risikobewertung, ohne den Link selbst zu öffnen. Zusätzlich sehen Sie das Domain Rating von Ahrefs, einen Wert von 0 bis 100 dafür, wie viele etablierte Websites auf die Seite verlinken. Die Hinweise sind auf Englisch.",
+    "detailedDescription": "Fügen Sie einen Link ein und sehen Sie, wann die Domain registriert wurde, ob das HTTPS-Zertifikat gültig ist, wohin der Link wirklich führt und ob die Adresse eine Bank oder Marke imitiert. Sie erhalten eine klare Risikobewertung, ohne den Link selbst zu öffnen. Zusätzlich sehen Sie das Domain Rating von Ahrefs, einen Wert von 0 bis 100 dafür, wie viele etablierte Websites auf die Seite verlinken.",
     "categoryId": "utilities",
     "keywords": [
       "website seriös prüfen",

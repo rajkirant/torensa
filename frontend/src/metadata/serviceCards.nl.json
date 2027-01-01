@@ -175,7 +175,7 @@
     "howTo": [
       "Log in op uw Torensa-account en open Bulk Email Sender.",
       "Verbind uw Gmail-account via OAuth.",
-      "Open de sectie Excel naar Bulk Email en importeer een Excel/CSV-bestand met uw ontvangers.",
+      "Open de sectie 'Van Excel naar bulkmail' en importeer een Excel/CSV-bestand met uw ontvangers.",
       "Selecteer welke kolom de e-mailadressen van de ontvangers bevat.",
       "Voer een onderwerp en bericht in. Klik op kolom-chips om placeholders in te voegen (zoals $First_Name).",
       "Voeg optioneel bestanden toe voor het verzenden.",
@@ -1776,7 +1776,7 @@
       },
       {
         "q": "Kan ik mijn eigen foto gebruiken?",
-        "a": "Ja. Klik op 'Use your own photo' en kies een JPG, PNG of WebP. Brede foto's worden vierkant bijgesneden en je kunt de tekst boven of onder zetten. Je foto wordt alleen gebruikt om de GIF te maken en wordt niet opgeslagen."
+        "a": "Ja. Klik op 'Eigen foto gebruiken' en kies een JPG, PNG of WebP. Brede foto's worden vierkant bijgesneden en je kunt de tekst boven of onder zetten. Je foto wordt alleen gebruikt om de GIF te maken en wordt niet opgeslagen."
       }
     ]
   },
@@ -1811,7 +1811,7 @@
       "Klik op het uploadgebied of sleep je PDF-bestand naar de pagina.",
       "Klik op Tekst extraheren om te starten. Digitale tekst wordt direct geëxtraheerd; gescande pagina's worden automatisch met OCR verwerkt.",
       "Bekijk de geëxtraheerde tekst in het uitvoerpaneel eronder.",
-      "Klik op Tekst kopiëren om het resultaat naar je klembord te kopiëren, of Download .txt om het als tekstbestand op te slaan."
+      "Klik op Tekst kopiëren om het resultaat naar je klembord te kopiëren, of .txt downloaden om het als tekstbestand op te slaan."
     ],
     "faqs": [
       {
@@ -2799,12 +2799,12 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Typ of plak je LaTeX in de editor, kies een voorbeeld in het menu Sjabloon of klik op ‘Open .tex file’ om een document van je apparaat te laden.",
-      "Met ‘Live preview’ aan wordt het document automatisch bijgewerkt kort nadat je stopt met typen. Zet het uit en gebruik ‘Render’ om handmatig bij te werken.",
+      "Typ of plak je LaTeX in de editor, kies een voorbeeld in het menu Sjabloon of klik op ‘.tex-bestand openen’ om een document van je apparaat te laden.",
+      "Met ‘Live voorbeeld’ aan wordt het document automatisch bijgewerkt kort nadat je stopt met typen. Zet het uit en gebruik ‘Weergeven’ om handmatig bij te werken.",
       "TikZ-diagrammen worden getekend door een TeX-engine die in je browser draait; het eerste duurt een paar seconden terwijl de engine laadt. Afbeeldingen maken geen deel uit van het .tex-bestand, verschijnen als tijdelijke aanduiding en staan in een melding boven het voorbeeld.",
-      "Gebruik ‘Pages’ om het document op pagina's op papierformaat te zien met dezelfde kolommen als de PDF (bijvoorbeeld twee kolommen bij acmart sigconf of IEEEtran), of ‘Continuous’ om het als één doorlopende kolom te lezen.",
-      "Klik op ‘Fullscreen’ om het document zonder afleiding te lezen.",
-      "Gebruik ‘Download .tex’ om je bron op te slaan, ‘Download HTML’ om een zelfstandige webpagina te exporteren of ‘Print / Save as PDF’ om via het afdrukvenster een PDF te maken."
+      "Gebruik ‘Pagina's’ om het document op pagina's op papierformaat te zien met dezelfde kolommen als de PDF (bijvoorbeeld twee kolommen bij acmart sigconf of IEEEtran), of ‘Doorlopend’ om het als één doorlopende kolom te lezen.",
+      "Klik op ‘Volledig scherm’ om het document zonder afleiding te lezen.",
+      "Gebruik ‘.tex downloaden’ om je bron op te slaan, ‘HTML downloaden’ om een zelfstandige webpagina te exporteren of ‘Afdrukken / opslaan als PDF’ om via het afdrukvenster een PDF te maken."
     ],
     "faqs": [
       {
@@ -2817,7 +2817,7 @@
       },
       {
         "q": "Hoe zet ik mijn .tex-bestand om naar PDF?",
-        "a": "Laat het document weergeven, klik op ‘Print / Save as PDF’ en kies ‘Opslaan als PDF’ in het afdrukvenster. Compileer het bestand met een volledige TeX-distributie voor de exacte opmaak van een tijdschrift."
+        "a": "Laat het document weergeven, klik op ‘Afdrukken / opslaan als PDF’ en kies ‘Opslaan als PDF’ in het afdrukvenster. Compileer het bestand met een volledige TeX-distributie voor de exacte opmaak van een tijdschrift."
       },
       {
         "q": "Waarom ontbreekt een deel van mijn document in het voorbeeld?",
@@ -2856,25 +2856,25 @@
     "isActive": true,
     "advancedOptionsEnabled": false,
     "howTo": [
-      "Kies een sjabloon of 'Your own letter' om een .docx te importeren of je tekst te plakken.",
+      "Kies een sjabloon of 'Je eigen brief' om een .docx te importeren of je tekst te plakken.",
       "Vul je gegevens in, zoals je naam, het bedrijf, de functie en je belangrijkste vaardigheden. Ze vervangen plaatshouders zoals {{company}}.",
-      "Vink passende opties aan, bijvoorbeeld 'Different tech stack' voor een .NET-functie of 'Visa status'.",
-      "Plak de vacature en klik op 'Tailor with AI'. Boven het voorbeeld wissel je tussen je eigen brief en de AI-versie, die je vrij kunt bewerken.",
-      "Log in en klik op 'Save' om de brief in je account te bewaren en later te openen via 'My saved letters'.",
+      "Vink passende opties aan, bijvoorbeeld 'Andere technologie' voor een .NET-functie of 'Visumstatus'.",
+      "Plak de vacature en klik op 'Aanpassen met AI'. Boven het voorbeeld wissel je tussen je eigen brief en de AI-versie, die je vrij kunt bewerken.",
+      "Log in en klik op 'Opslaan' om de brief in je account te bewaren en later te openen via 'Mijn opgeslagen brieven'.",
       "Kopieer de brief, download hem als .docx of .txt of print hem als PDF."
     ],
     "faqs": [
       {
         "q": "Hoe werkt de AI-afstemming?",
-        "a": "Plak de vacature en klik op 'Tailor with AI'. AI herschrijft je brief zodat de gevraagde vaardigheden opvallen, behoudt je feiten en verzint geen ervaring. Controleer het resultaat altijd."
+        "a": "Plak de vacature en klik op 'Aanpassen met AI'. AI herschrijft je brief zodat de gevraagde vaardigheden opvallen, behoudt je feiten en verzint geen ervaring. Controleer het resultaat altijd."
       },
       {
         "q": "Kan ik mijn brieven bewaren?",
-        "a": "Ja. Als je bent ingelogd, bewaart 'Save' de brief met sjabloon, gegevens en opties in je account, zodat je hem later op elk apparaat kunt openen."
+        "a": "Ja. Als je bent ingelogd, bewaart 'Opslaan' de brief met sjabloon, gegevens en opties in je account, zodat je hem later op elk apparaat kunt openen."
       },
       {
         "q": "Kan ik met mijn eigen brief beginnen?",
-        "a": "Ja. Kies 'Your own letter', importeer een .docx of plak de tekst en stem hem daarna met AI af op een vacature."
+        "a": "Ja. Kies 'Je eigen brief', importeer een .docx of plak de tekst en stem hem daarna met AI af op een vacature."
       },
       {
         "q": "Zijn mijn gegevens privé?",
@@ -3037,8 +3037,8 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Maak een groep voor een vak, bijvoorbeeld Java of Spring Boot.",
-      "Open de groep en klik op Add topic. Schrijf het onderwerp als kop en de uitleg eronder.",
-      "Klik op een onderwerp om de uitleg te tonen of te verbergen, of gebruik Show all answers om de hele groep te herhalen.",
+      "Open de groep en klik op Onderwerp toevoegen. Schrijf het onderwerp als kop en de uitleg eronder.",
+      "Klik op een onderwerp om de uitleg te tonen of te verbergen, of gebruik Alle antwoorden tonen om de hele groep te herhalen.",
       "Doorzoek alle groepen vanaf de hoofdpagina van de tool, en pas onderwerpen aan met de knoppen voor bewerken en verwijderen.",
       "Log in om je notities in je account te bewaren. Notities van voor het inloggen kun je met één klik overzetten."
     ],
@@ -3150,7 +3150,7 @@
     "howTo": [
       "Kies de brontaal en de doeltaal.",
       "Typ of plak je tekst, tot 5.000 tekens.",
-      "Klik op Translate of druk op Ctrl + Enter.",
+      "Klik op Vertalen of druk op Ctrl + Enter.",
       "Kopieer de vertaling, of wissel de talen om terug te vertalen."
     ],
     "faqs": [
@@ -3184,7 +3184,7 @@
     "offlineEnabled": false,
     "aiPowered": true,
     "authRequired": false,
-    "detailedDescription": "Ontdek wat er op een afbeelding staat. Upload een foto, screenshot of grafiek en de AI schrijft een korte alt-tekst, een beschrijving of een uitgebreide beschrijving. Met Ask a question stel je elke vraag over de afbeelding, bijvoorbeeld welke tekst erop staat of hoeveel mensen erop staan. De antwoorden zijn in het Engels.",
+    "detailedDescription": "Ontdek wat er op een afbeelding staat. Upload een foto, screenshot of grafiek en de AI schrijft een korte alt-tekst, een beschrijving of een uitgebreide beschrijving. Met 'Stel een vraag' stel je elke vraag over de afbeelding, bijvoorbeeld welke tekst erop staat of hoeveel mensen erop staan. De antwoorden zijn in het Engels.",
     "categoryId": "utilities",
     "keywords": [
       "afbeelding beschrijven",
@@ -3196,14 +3196,14 @@
     "advancedOptionsEnabled": false,
     "howTo": [
       "Upload een afbeelding (JPG, PNG, WebP of GIF).",
-      "Kies Short voor alt-tekst, Description of Detailed.",
-      "Of kies Ask a question en stel een vraag over de afbeelding.",
+      "Kies Kort voor alt-tekst, Beschrijving of Uitgebreid.",
+      "Of kies 'Stel een vraag' en stel een vraag over de afbeelding.",
       "Kopieer het antwoord voor je website, bericht of notities."
     ],
     "faqs": [
       {
         "q": "Wat is alt-tekst?",
-        "a": "Een korte beschrijving van een afbeelding die schermlezers voorlezen en zoekmachines gebruiken. Met Short krijg je één zin om te plakken."
+        "a": "Een korte beschrijving van een afbeelding die schermlezers voorlezen en zoekmachines gebruiken. Met Kort krijg je één zin om te plakken."
       },
       {
         "q": "In welke taal zijn de antwoorden?",
@@ -3231,7 +3231,7 @@
     "offlineEnabled": true,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Ontdek of je een visum nodig hebt om alleen over te stappen. Kies je nationaliteit en het land waar je overstapt, en de checker laat zien of je zonder visum in de transitzone kunt blijven, een luchthaventransitvisum nodig hebt, of een ESTA, eTA of NZeTA. Gedekt zijn onder meer het VK, Nederland, Duitsland, Frankrijk, de VS, Canada, Australië, Nieuw-Zeeland, de VAE, Qatar, Singapore, Hongkong en Turkije, met uitzonderingen en links naar officiële pagina's. De resultaten zijn in het Engels.",
+    "detailedDescription": "Ontdek of je een visum nodig hebt om alleen over te stappen. Kies je nationaliteit en het land waar je overstapt, en de checker laat zien of je zonder visum in de transitzone kunt blijven, een luchthaventransitvisum nodig hebt, of een ESTA, eTA of NZeTA. Gedekt zijn onder meer het VK, Nederland, Duitsland, Frankrijk, de VS, Canada, Australië, Nieuw-Zeeland, de VAE, Qatar, Singapore, Hongkong en Turkije, met uitzonderingen en links naar officiële pagina's. De uitzonderingen en voorwaarden staan in het Engels, zoals op de officiële pagina's.",
     "categoryId": "utilities",
     "keywords": [
       "transitvisum",
@@ -3467,7 +3467,7 @@
     "offlineEnabled": false,
     "aiPowered": false,
     "authRequired": false,
-    "detailedDescription": "Plak een link en zie wanneer het domein is geregistreerd, of het HTTPS-certificaat geldig is, waar de link echt naartoe gaat en of het adres een bank of merk nadoet. Je krijgt een duidelijke risicobeoordeling zonder de link zelf te openen. Je ziet ook de Domain Rating van Ahrefs, een score van 0 tot 100 voor hoeveel gevestigde websites naar de site linken. De uitleg is in het Engels.",
+    "detailedDescription": "Plak een link en zie wanneer het domein is geregistreerd, of het HTTPS-certificaat geldig is, waar de link echt naartoe gaat en of het adres een bank of merk nadoet. Je krijgt een duidelijke risicobeoordeling zonder de link zelf te openen. Je ziet ook de Domain Rating van Ahrefs, een score van 0 tot 100 voor hoeveel gevestigde websites naar de site linken.",
     "categoryId": "utilities",
     "keywords": [
       "is deze website betrouwbaar",

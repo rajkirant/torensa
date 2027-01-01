@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import i18n from "i18next";
 import { useEffect, useMemo, useRef, useState } from "react";
 import AddIcon from "@mui/icons-material/Add";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
@@ -33,6 +35,8 @@ import { apiFetch } from "../utils/api";
 import { useAuth } from "../utils/auth";
 import downloadBlob from "../utils/downloadBlob";
 
+const K = "tools.coverLetterBuilder.";
+
 /* ── data ─────────────────────────────────────────────── */
 
 /** A value typed once and used as {{key}} in templates and option sentences. */
@@ -58,17 +62,27 @@ type Template = { id: string; name: string; summary: string; body: string };
 
 /** Details of the job being applied for: empty for every new letter. */
 const JOB_FIELDS: Field[] = [
-  { key: "company", label: "Company", required: true },
+  { key: "company", get label() {
+      return i18n.t(K + "company");
+    }, required: true },
   {
     key: "role",
-    label: "Job title",
-    placeholder: "e.g. Senior .NET Developer",
+    get label() {
+      return i18n.t(K + "role");
+    },
+    get placeholder() {
+      return i18n.t(K + "rolePh");
+    },
     required: true,
   },
   {
     key: "hiringManager",
-    label: "Hiring manager (optional)",
-    placeholder: "Leave empty for 'Hiring Manager'",
+    get label() {
+      return i18n.t(K + "manager");
+    },
+    get placeholder() {
+      return i18n.t(K + "managerPh");
+    },
   },
 ];
 
@@ -90,208 +104,167 @@ const REQUIRED_JOB_FIELDS = JOB_FIELDS.filter((field) => field.required);
 
 /** Details about the applicant, remembered between letters. */
 const DETAIL_FIELDS: Field[] = [
-  { key: "yourName", label: "Your name" },
-  { key: "yourEmail", label: "Your email" },
-  { key: "yourPhone", label: "Your phone" },
+  { key: "yourName", get label() {
+      return i18n.t(K + "yourName");
+    } },
+  { key: "yourEmail", get label() {
+      return i18n.t(K + "yourEmail");
+    } },
+  { key: "yourPhone", get label() {
+      return i18n.t(K + "yourPhone");
+    } },
   {
     key: "currentRole",
-    label: "Your current role",
-    placeholder: "e.g. Software Engineer",
+    get label() {
+      return i18n.t(K + "currentRole");
+    },
+    get placeholder() {
+      return i18n.t(K + "currentRolePh");
+    },
   },
   {
     key: "yearsExperience",
-    label: "Years of experience",
+    get label() {
+      return i18n.t(K + "years");
+    },
     placeholder: "e.g. 5",
   },
   {
     key: "keySkills",
-    label: "Key skills or achievements",
-    placeholder:
-      "e.g. building REST APIs and cloud services used by 2 million people",
+    get label() {
+      return i18n.t(K + "skills");
+    },
+    get placeholder() {
+      return i18n.t(K + "skillsPh");
+    },
     multiline: true,
   },
 ];
 
 /** Today's date as the browser writes it, e.g. "19 November 2026". */
 function todayText() {
-  return new Date().toLocaleDateString(undefined, {
+  return new Date().toLocaleDateString(i18n.language, {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 }
 
-const DEFAULT_OPTIONS: LetterOption[] = [
+/** Translations write {{key}} as <<key>>, as i18next fills double braces. */
+const letterText = (text: string) => text.replace(/<<(\w+)>>/g, "{{$1}}");
+
+const defaultOptions = (): LetterOption[] => [
   {
     key: "date",
-    label: "Date",
-    text: "{{letterDate}}",
+    label: i18n.t(K + "date"),
+    text: letterText("<<letterDate>>"),
     fields: [
       {
         key: "letterDate",
-        label: "Date (leave empty for today)",
+        label: i18n.t(K + "dateHint"),
         placeholder: todayText(),
       },
     ],
   },
   {
     key: "techTransfer",
-    label: "Different tech stack (e.g. .NET job)",
-    text: "Although most of my recent work has been in {{currentStack}} rather than {{targetTech}}, the fundamentals of software engineering carry over directly. Today, AI-assisted coding tools make it much faster to pick up a new language and its ecosystem, so I am confident I can transfer my skills quickly and become productive in {{targetTech}} early on.",
+    label: i18n.t(K + "optTech"),
+    text: letterText(i18n.t(K + "optTechText")),
     fields: [
       {
         key: "targetTech",
-        label: "Job's technology",
-        placeholder: "e.g. .NET",
+        label: i18n.t(K + "targetTech"),
+        placeholder: i18n.t(K + "targetTechPh"),
       },
       {
         key: "currentStack",
-        label: "Your current stack",
-        placeholder: "e.g. Java and Python",
+        label: i18n.t(K + "currentStack"),
+        placeholder: i18n.t(K + "currentStackPh"),
       },
     ],
   },
   {
     key: "visa",
-    label: "Visa status",
-    text: "I hold {{visaStatus}}, which gives me the right to work in {{workCountry}} without sponsorship.",
+    label: i18n.t(K + "visa"),
+    text: letterText(i18n.t(K + "visaText")),
     fields: [
       {
         key: "visaStatus",
-        label: "Visa status",
-        placeholder: "e.g. a Graduate visa valid until 2028",
+        label: i18n.t(K + "visa"),
+        placeholder: i18n.t(K + "visaPh"),
       },
-      { key: "workCountry", label: "Country", placeholder: "e.g. the UK" },
+      { key: "workCountry", label: i18n.t(K + "country"), placeholder: i18n.t(K + "countryPh") },
     ],
   },
   {
     key: "availability",
-    label: "Availability / notice period",
-    text: "I am available to start {{startDate}}.",
+    label: i18n.t(K + "availability"),
+    text: letterText(i18n.t(K + "availabilityText")),
     fields: [
       {
         key: "startDate",
-        label: "Start date",
-        placeholder: "e.g. immediately, or after a one-month notice period",
+        label: i18n.t(K + "startDate"),
+        placeholder: i18n.t(K + "startDatePh"),
       },
     ],
   },
   {
     key: "relocation",
-    label: "Open to relocation",
-    text: "I would be happy to relocate to {{location}} for this role.",
+    label: i18n.t(K + "relocation"),
+    text: letterText(i18n.t(K + "relocationText")),
     fields: [
-      { key: "location", label: "Location", placeholder: "e.g. London" },
+      { key: "location", label: i18n.t(K + "location"), placeholder: i18n.t(K + "locationPh") },
     ],
   },
   {
     key: "workMode",
-    label: "Remote / hybrid working",
-    text: "I am comfortable working remotely, on site or in a hybrid arrangement, whichever suits the team best.",
+    label: i18n.t(K + "workMode"),
+    text: letterText(i18n.t(K + "workModeText")),
   },
   {
     key: "referral",
-    label: "Referred by someone",
-    text: "{{referrer}} suggested that I apply for this position.",
+    label: i18n.t(K + "referral"),
+    text: letterText(i18n.t(K + "referralText")),
     fields: [
       {
         key: "referrer",
-        label: "Referred by",
-        placeholder: "e.g. Jane Doe, a developer on your team",
+        label: i18n.t(K + "referrer"),
+        placeholder: i18n.t(K + "referrerPh"),
       },
     ],
   },
 ];
 
-const TEMPLATES: Template[] = [
+const builtInTemplates = (): Template[] => [
   {
     id: "professional",
-    name: "Professional",
-    summary: "A classic four-paragraph letter for most applications.",
-    body: `{{yourName}}
-{{yourEmail}} | {{yourPhone}}
-
-{{date}}
-
-Dear {{hiringManager}},
-
-I am writing to apply for the {{role}} position at {{company}}. {{referral}} With {{yearsExperience}} years of experience as a {{currentRole}}, I have a strong track record in {{keySkills}}.
-
-{{techTransfer}}
-
-I am drawn to {{company}} because of the impact of its work, and I would welcome the chance to contribute to its goals while continuing to grow as an engineer. {{workMode}}
-
-{{visa}} {{availability}} {{relocation}}
-
-Thank you for considering my application. I would be glad to discuss how my experience can help your team.
-
-Kind regards,
-{{yourName}}`,
+    name: i18n.t(K + "tplPro"),
+    summary: i18n.t(K + "tplProD"),
+    body: letterText(i18n.t(K + "tplProBody")),
   },
   {
     id: "career-change",
-    name: "Career change",
-    summary: "Leads with transferable skills, for a new stack or field.",
-    body: `{{date}}
-
-Dear {{hiringManager}},
-
-I am excited to apply for the {{role}} role at {{company}}. {{referral}}
-
-In my {{yearsExperience}} years as a {{currentRole}}, I have focused on {{keySkills}}. {{techTransfer}}
-
-What I bring is a habit of learning quickly, solving problems carefully and working closely with others, skills that matter in any technology. {{workMode}}
-
-{{visa}} {{availability}} {{relocation}}
-
-I would love the opportunity to show what I can do. Thank you for your time and consideration.
-
-Best regards,
-{{yourName}}
-{{yourEmail}} | {{yourPhone}}`,
+    name: i18n.t(K + "tplChange"),
+    summary: i18n.t(K + "tplChangeD"),
+    body: letterText(i18n.t(K + "tplChangeBody")),
   },
   {
     id: "graduate",
-    name: "Graduate / entry level",
-    summary: "Highlights projects and eagerness to learn.",
-    body: `{{date}}
-
-Dear {{hiringManager}},
-
-I am writing to apply for the {{role}} position at {{company}}. {{referral}} As a {{currentRole}}, I have built a solid foundation in {{keySkills}}.
-
-{{techTransfer}}
-
-I am eager to learn from an experienced team and to take on real responsibility early. {{workMode}}
-
-{{visa}} {{availability}} {{relocation}}
-
-Thank you for reading my application. I look forward to hearing from you.
-
-Yours sincerely,
-{{yourName}}
-{{yourEmail}} | {{yourPhone}}`,
+    name: i18n.t(K + "tplGrad"),
+    summary: i18n.t(K + "tplGradD"),
+    body: letterText(i18n.t(K + "tplGradBody")),
   },
   {
     id: "short",
-    name: "Short email",
-    summary: "A brief note to paste into an email or application form.",
-    body: `Hi {{hiringManager}},
-
-I would like to apply for the {{role}} role at {{company}}. {{referral}} I have {{yearsExperience}} years of experience as a {{currentRole}}, with a focus on {{keySkills}}. {{techTransfer}}
-
-{{visa}} {{availability}} {{relocation}} {{workMode}}
-
-My CV is attached. Thank you for your time.
-
-Best,
-{{yourName}}`,
+    name: i18n.t(K + "tplShort"),
+    summary: i18n.t(K + "tplShortD"),
+    body: letterText(i18n.t(K + "tplShortBody")),
   },
   {
     id: "own",
-    name: "Your own letter",
+    name: i18n.t(K + "tplOwn"),
     summary:
-      "Start from your existing letter: import a .docx or paste the text.",
+      i18n.t(K + "tplOwnD"),
     body: "",
   },
 ];
@@ -491,6 +464,7 @@ const panelSx = {
 } as const;
 
 export default function CoverLetterBuilder() {
+  const { t } = useTranslation();
   const [initial] = useState(loadState);
   const [templateId, setTemplateId] = useState<string | null>(
     initial.templateId,
@@ -602,14 +576,14 @@ export default function CoverLetterBuilder() {
   );
   const allTemplates: Template[] = useMemo(
     () => [
-      ...TEMPLATES,
+      ...builtInTemplates(),
       ...myTemplates.map((entry) => ({
         id: entry.id,
         name: entry.name,
         summary:
           entry.source === "account"
-            ? "Your template, saved in your account."
-            : "Your template, saved in this browser.",
+            ? i18n.t(K + "mineAccount")
+            : i18n.t(K + "mineBrowser"),
         body: entry.body,
       })),
     ],
@@ -631,7 +605,7 @@ export default function CoverLetterBuilder() {
     if (mergedTemplatesRef.current.has(myTemplate.id)) return;
     mergedTemplatesRef.current.add(myTemplate.id);
     const known = new Set([
-      ...DEFAULT_OPTIONS.map((option) => option.key),
+      ...defaultOptions().map((option) => option.key),
       ...customOptions.map((option) => option.key),
     ]);
     const missing = myTemplate.options.filter(
@@ -650,7 +624,7 @@ export default function CoverLetterBuilder() {
 
   const options: LetterOption[] = useMemo(
     () => [
-      ...DEFAULT_OPTIONS.map((option) => ({
+      ...defaultOptions().map((option) => ({
         ...option,
         text: optionTexts[option.key] ?? option.text,
       })),
@@ -662,9 +636,9 @@ export default function CoverLetterBuilder() {
   const labels = useMemo(() => {
     const result: Record<string, string> = {};
     for (const field of [...JOB_FIELDS, ...DETAIL_FIELDS]) {
-      result[field.key] = field.label.replace(" (optional)", "");
+      result[field.key] = field.label.replace(/ \([^)]*\)$/, "");
     }
-    for (const option of DEFAULT_OPTIONS) {
+    for (const option of defaultOptions()) {
       for (const field of option.fields ?? []) result[field.key] = field.label;
     }
     return result;
@@ -676,7 +650,7 @@ export default function CoverLetterBuilder() {
     const filled = {
       ...values,
       letterDate: values.letterDate?.trim() || todayText(),
-      hiringManager: values.hiringManager?.trim() || "Hiring Manager",
+      hiringManager: values.hiringManager?.trim() || i18n.t(K + "defaultManager"),
     };
     return renderLetter(body, options, checked, filled, labels);
   }, [template, body, options, checked, values, labels]);
@@ -808,13 +782,13 @@ export default function CoverLetterBuilder() {
     const parts = [values.company, values.role]
       .map((part) => (part ?? "").trim())
       .filter(Boolean);
-    return parts.length ? parts.join(" - ") : "Cover letter";
+    return parts.length ? parts.join(" - ") : t(K + "docTitle");
   };
 
   const tailorWithAi = async () => {
     clear();
     if (!letter.trim()) {
-      setError("Write your letter first, then tailor it.");
+      setError(t(K + "errWriteFirst"));
       return;
     }
     setBusy("tailor");
@@ -829,17 +803,17 @@ export default function CoverLetterBuilder() {
       });
       if (!response.ok)
         throw new Error(
-          await errorFrom(response, "Could not tailor the letter"),
+          await errorFrom(response, t(K + "errTailor1")),
         );
       const data = await response.json();
       setTailored(data.coverLetter);
       setView("tailored");
       setSuccess(
-        "Tailored to the job description. Review and edit it before sending.",
+        t(K + "tailoredDone"),
       );
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not tailor the letter.",
+        err instanceof Error ? err.message : t(K + "errTailor"),
       );
     } finally {
       setBusy("");
@@ -859,16 +833,16 @@ export default function CoverLetterBuilder() {
         body: form,
       });
       if (!response.ok)
-        throw new Error(await errorFrom(response, "Could not open the file"));
+        throw new Error(await errorFrom(response, t(K + "errFile1")));
       const data = await response.json();
       cursorRef.current = null;
       setBody(data.coverLetter);
       setView("letter");
       setSuccess(
-        `Imported ${file.name}. Add {{placeholders}} or tick options to reuse it.`,
+        letterText(t(K + "imported", { file: file.name })),
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not open the file.");
+      setError(err instanceof Error ? err.message : t(K + "errFile"));
     } finally {
       setBusy("");
       if (importRef.current) importRef.current.value = "";
@@ -905,7 +879,7 @@ export default function CoverLetterBuilder() {
         },
       );
       if (!response.ok)
-        throw new Error(await errorFrom(response, "Could not save the letter"));
+        throw new Error(await errorFrom(response, t(K + "errSave1")));
       const saved: SavedSummary = await response.json();
       setSavedId(saved.id);
       setSavedTitle(saved.title);
@@ -913,10 +887,10 @@ export default function CoverLetterBuilder() {
         { id: saved.id, title: saved.title, updatedAt: saved.updatedAt },
         ...current.filter((entry) => entry.id !== saved.id),
       ]);
-      setSuccess(`Saved "${saved.title}" to your account.`);
+      setSuccess(t(K + "saved", { title: saved.title }));
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not save the letter.",
+        err instanceof Error ? err.message : t(K + "errSave"),
       );
     } finally {
       setBusy("");
@@ -928,7 +902,7 @@ export default function CoverLetterBuilder() {
     try {
       const response = await apiFetch(`/api/cover-letters/${id}/`);
       if (!response.ok)
-        throw new Error(await errorFrom(response, "Could not open the letter"));
+        throw new Error(await errorFrom(response, t(K + "errOpen1")));
       const data = await response.json();
       const state = (data.state ?? {}) as Record<string, unknown>;
       const id_ =
@@ -955,22 +929,22 @@ export default function CoverLetterBuilder() {
       setView(savedTailored && state.view !== "letter" ? "tailored" : "letter");
       setSavedId(data.id);
       setSavedTitle(data.title);
-      setSuccess(`Opened "${data.title}".`);
+      setSuccess(t(K + "opened", { title: data.title }));
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not open the letter.",
+        err instanceof Error ? err.message : t(K + "errOpen"),
       );
     }
   };
 
   const deleteSaved = async (entry: SavedSummary) => {
-    if (!window.confirm(`Delete "${entry.title}" from your account?`)) return;
+    if (!window.confirm(t(K + "confirmDelete", { title: entry.title }))) return;
     clear();
     const response = await apiFetch(`/api/cover-letters/${entry.id}/`, {
       method: "DELETE",
     }).catch(() => null);
     if (!response?.ok) {
-      setError("Could not delete the letter.");
+      setError(t(K + "errDelete"));
       return;
     }
     setSavedLetters((current) =>
@@ -1002,12 +976,12 @@ export default function CoverLetterBuilder() {
       });
       if (!response.ok)
         throw new Error(
-          await errorFrom(response, "Could not create the Word file"),
+          await errorFrom(response, t(K + "errWord1")),
         );
       downloadBlob(await response.blob(), `${fileStem()}.docx`);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not create the Word file.",
+        err instanceof Error ? err.message : t(K + "errWord"),
       );
     } finally {
       setBusy("");
@@ -1025,10 +999,10 @@ export default function CoverLetterBuilder() {
     clear();
     try {
       await navigator.clipboard.writeText(output);
-      setSuccess("Cover letter copied to the clipboard.");
+      setSuccess(t(K + "copied"));
     } catch {
       setError(
-        "Could not copy. Select the text in the preview and copy it instead.",
+        t(K + "errCopy"),
       );
     }
   };
@@ -1065,12 +1039,11 @@ export default function CoverLetterBuilder() {
   const savedPanel = user ? (
     <Box sx={panelSx}>
       <Typography variant="subtitle2" fontWeight={700} mb={1}>
-        My saved letters
+        {t(K + "savedTitle")}
       </Typography>
       {savedLetters.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
-          Nothing saved yet. Use "Save" next to the preview to keep a letter in
-          your account.
+          {t(K + "savedEmpty")}
         </Typography>
       ) : (
         <Stack spacing={0.5}>
@@ -1090,7 +1063,7 @@ export default function CoverLetterBuilder() {
                   justifyContent: "flex-start",
                   minWidth: 0,
                 }}
-                aria-label={`Open ${entry.title}`}
+                aria-label={t(K + "openAria", { title: entry.title })}
               >
                 <Typography
                   noWrap
@@ -1109,11 +1082,11 @@ export default function CoverLetterBuilder() {
               >
                 {new Date(entry.updatedAt).toLocaleDateString()}
               </Typography>
-              <Tooltip title="Delete">
+              <Tooltip title={t(K + "delete")}>
                 <IconButton
                   size="small"
                   onClick={() => void deleteSaved(entry)}
-                  aria-label={`Delete ${entry.title}`}
+                  aria-label={t(K + "deleteAria", { title: entry.title })}
                 >
                   <DeleteOutlineIcon fontSize="small" />
                 </IconButton>
@@ -1129,9 +1102,9 @@ export default function CoverLetterBuilder() {
         href="/login?redirect=/cover-letter-builder"
         style={{ color: "inherit" }}
       >
-        Log in
+        {t(K + "login")}
       </a>{" "}
-      to save cover letters to your account and open them later.
+      {t(K + "loginRest")}
     </Typography>
   );
 
@@ -1144,7 +1117,7 @@ export default function CoverLetterBuilder() {
     if (!template) return;
     clear();
     if (!body.trim()) {
-      setError("The template is empty.");
+      setError(t(K + "errTplEmpty"));
       return;
     }
     const target = update ? myTemplate : null;
@@ -1154,7 +1127,7 @@ export default function CoverLetterBuilder() {
     const name =
       templateName.trim() ||
       target?.name ||
-      (myTemplate ? `${template.name} (copy)` : `My ${template.name} template`);
+      (myTemplate ? t(K + "tplCopy", { name: template.name }) : t(K + "tplMy", { name: template.name }));
     setBusy("template");
     try {
       let saved: MyTemplate;
@@ -1184,7 +1157,7 @@ export default function CoverLetterBuilder() {
         );
         if (!response.ok)
           throw new Error(
-            await errorFrom(response, "Could not save the template"),
+            await errorFrom(response, t(K + "errTplSave1")),
           );
         saved = fromServer(await response.json());
         setAccountTemplates((current) =>
@@ -1205,13 +1178,13 @@ export default function CoverLetterBuilder() {
       setTemplateId(saved.id);
       setTemplateName("");
       setSuccess(
-        `${update ? "Updated" : "Saved"} the template "${saved.name}"${
-          saved.source === "browser" ? " in this browser" : " to your account"
-        }.`,
+        saved.source === "browser"
+          ? t(K + "tplSavedBrowser", { name: saved.name })
+          : t(K + "tplSavedAccount", { name: saved.name }),
       );
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not save the template.",
+        err instanceof Error ? err.message : t(K + "errTplSave"),
       );
     } finally {
       setBusy("");
@@ -1219,7 +1192,7 @@ export default function CoverLetterBuilder() {
   };
 
   const deleteTemplate = async (entry: MyTemplate) => {
-    if (!window.confirm(`Delete the template "${entry.name}"?`)) return;
+    if (!window.confirm(t(K + "confirmTplDelete", { name: entry.name }))) return;
     clear();
     if (entry.source === "account") {
       const response = await apiFetch(
@@ -1227,7 +1200,7 @@ export default function CoverLetterBuilder() {
         { method: "DELETE" },
       ).catch(() => null);
       if (!response?.ok) {
-        setError("Could not delete the template.");
+        setError(t(K + "errTplDelete"));
         return;
       }
       setAccountTemplates((current) =>
@@ -1250,7 +1223,7 @@ export default function CoverLetterBuilder() {
       key={entry.id}
       role="button"
       tabIndex={0}
-      aria-label={`Use the ${entry.name} template`}
+      aria-label={t(K + "useTpl", { name: entry.name })}
       onClick={() => setTemplateId(entry.id)}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget) return;
@@ -1271,10 +1244,10 @@ export default function CoverLetterBuilder() {
       }}
     >
       {mine && (
-        <Tooltip title="Delete template">
+        <Tooltip title={t(K + "deleteTpl")}>
           <IconButton
             size="small"
-            aria-label={`Delete the ${entry.name} template`}
+            aria-label={t(K + "deleteTplAria", { name: entry.name })}
             onClick={(event) => {
               event.stopPropagation();
               void deleteTemplate(mine);
@@ -1305,7 +1278,7 @@ export default function CoverLetterBuilder() {
         }}
       >
         {entry.body ||
-          "Import a .docx cover letter or paste your text, then tailor it to a job with AI."}
+          t(K + "ownHint")}
       </Typography>
     </Box>
   );
@@ -1329,7 +1302,7 @@ export default function CoverLetterBuilder() {
           {myTemplates.length > 0 && (
             <>
               <Typography variant="subtitle1" fontWeight={700}>
-                My templates
+                {t(K + "myTemplates")}
               </Typography>
               <Box sx={gridSx}>
                 {myTemplates.map((mine) =>
@@ -1343,10 +1316,10 @@ export default function CoverLetterBuilder() {
           )}
           <Typography variant="subtitle1" fontWeight={700}>
             {myTemplates.length > 0
-              ? "Built-in templates"
-              : "Choose a template"}
+              ? t(K + "builtIn")
+              : t(K + "choose")}
           </Typography>
-          <Box sx={gridSx}>{TEMPLATES.map((entry) => templateCard(entry))}</Box>
+          <Box sx={gridSx}>{builtInTemplates().map((entry) => templateCard(entry))}</Box>
         </Stack>
       </PageContainer>
     );
@@ -1369,7 +1342,7 @@ export default function CoverLetterBuilder() {
             onClick={startNew}
             sx={{ textTransform: "none" }}
           >
-            New letter
+            {t(K + "newLetter")}
           </Button>
           <Typography fontWeight={700} sx={{ flex: 1 }}>
             {template.name}
@@ -1393,7 +1366,7 @@ export default function CoverLetterBuilder() {
           <Stack spacing={2}>
             <Box sx={panelSx}>
               <Typography variant="subtitle2" fontWeight={700} mb={1.5}>
-                This job
+                {t(K + "thisJob")}
               </Typography>
               <Box
                 sx={{
@@ -1419,7 +1392,7 @@ export default function CoverLetterBuilder() {
                     error={field.required && !values[field.key]?.trim()}
                     helperText={
                       field.required && !values[field.key]?.trim()
-                        ? "Required for this job"
+                        ? t(K + "required")
                         : undefined
                     }
                     sx={
@@ -1434,7 +1407,7 @@ export default function CoverLetterBuilder() {
                   color="text.secondary"
                   sx={{ gridColumn: "1 / -1", mt: 0.5 }}
                 >
-                  About you (remembered for your next letters)
+                  {t(K + "about")}
                 </Typography>
                 {DETAIL_FIELDS.map((field) => (
                   <TextField
@@ -1455,7 +1428,7 @@ export default function CoverLetterBuilder() {
 
             <Box sx={panelSx}>
               <Typography variant="subtitle2" fontWeight={700}>
-                Include in the letter
+                {t(K + "include")}
               </Typography>
               <Typography
                 variant="caption"
@@ -1463,8 +1436,7 @@ export default function CoverLetterBuilder() {
                 component="p"
                 mb={1}
               >
-                Ticking an option puts its sentence where its placeholder is in
-                the template. You can edit each sentence.
+                {t(K + "includeHint")}
               </Typography>
               <Stack spacing={1}>
                 {options.map((option) => {
@@ -1489,7 +1461,7 @@ export default function CoverLetterBuilder() {
                           }
                           label={option.label}
                         />
-                        <Tooltip title="Insert this placeholder at the cursor in the template">
+                        <Tooltip title={t(K + "insert")}>
                           <Chip
                             size="small"
                             variant="outlined"
@@ -1503,11 +1475,11 @@ export default function CoverLetterBuilder() {
                           />
                         </Tooltip>
                         {option.custom && (
-                          <Tooltip title="Remove option">
+                          <Tooltip title={t(K + "removeOpt")}>
                             <IconButton
                               size="small"
                               onClick={() => removeCustomOption(option.key)}
-                              aria-label={`Remove ${option.label}`}
+                              aria-label={t(K + "removeAria", { label: option.label })}
                             >
                               <DeleteOutlineIcon fontSize="small" />
                             </IconButton>
@@ -1532,8 +1504,8 @@ export default function CoverLetterBuilder() {
                             size="small"
                             multiline
                             minRows={2}
-                            label="Sentence"
-                            placeholder="Write the sentence to add"
+                            label={t(K + "sentence")}
+                            placeholder={t(K + "sentencePh")}
                             value={option.text}
                             onChange={(event) =>
                               setOptionText(option, event.target.value)
@@ -1549,7 +1521,7 @@ export default function CoverLetterBuilder() {
                                 textTransform: "none",
                               }}
                             >
-                              Restore original sentence
+                              {t(K + "restore")}
                             </Button>
                           )}
                         </Stack>
@@ -1562,8 +1534,8 @@ export default function CoverLetterBuilder() {
                 <TextField
                   size="small"
                   fullWidth
-                  label="Add your own option"
-                  placeholder="e.g. Security clearance"
+                  label={t(K + "addOwn")}
+                  placeholder={t(K + "addOwnPh")}
                   value={newOptionLabel}
                   onChange={(event) => setNewOptionLabel(event.target.value)}
                   onKeyDown={(event) =>
@@ -1573,7 +1545,7 @@ export default function CoverLetterBuilder() {
                 <IconButton
                   color="primary"
                   onClick={addCustomOption}
-                  aria-label="Add option"
+                  aria-label={t(K + "addOpt")}
                   disabled={!newOptionLabel.trim()}
                 >
                   <AddIcon />
@@ -1595,7 +1567,7 @@ export default function CoverLetterBuilder() {
                   fontWeight={700}
                   sx={{ flex: 1, minWidth: 120 }}
                 >
-                  Template text
+                  {t(K + "tplText")}
                 </Typography>
                 <input
                   ref={importRef}
@@ -1611,7 +1583,7 @@ export default function CoverLetterBuilder() {
                   onClick={() => importRef.current?.click()}
                   sx={{ textTransform: "none" }}
                 >
-                  Import .docx
+                  {t(K + "import")}
                 </Button>
                 <Button
                   size="small"
@@ -1627,7 +1599,7 @@ export default function CoverLetterBuilder() {
                   }}
                   sx={{ textTransform: "none" }}
                 >
-                  Reset template
+                  {t(K + "resetTpl")}
                 </Button>
               </Stack>
               <TextField
@@ -1638,7 +1610,7 @@ export default function CoverLetterBuilder() {
                 onChange={(event) => setBody(event.target.value)}
                 onSelect={rememberCursor}
                 inputRef={bodyRef}
-                inputProps={{ "aria-label": "Template text", spellCheck: true }}
+                inputProps={{ "aria-label": t(K + "tplText"), spellCheck: true }}
                 sx={{ "& textarea": { fontSize: 14, lineHeight: 1.5 } }}
               />
               <Typography
@@ -1647,9 +1619,9 @@ export default function CoverLetterBuilder() {
                 component="p"
                 mt={1}
               >
-                Edit freely. Text in {"{{double braces}}"} is replaced: your
-                details, or the sentence of a ticked option. Your changes are
-                saved in this browser.
+                {letterText(
+                  t(K + "editHint"),
+                )}
               </Typography>
               {unknownPlaceholders.length > 0 && (
                 <Typography
@@ -1658,10 +1630,7 @@ export default function CoverLetterBuilder() {
                   component="p"
                   mt={0.5}
                 >
-                  Left out of the letter because nothing fills them:{" "}
-                  {unknownPlaceholders.map((key) => `{{${key}}}`).join(", ")}.
-                  Add an option with that placeholder below, or delete it from
-                  the template.
+                  {t(K + "unknown", { keys: unknownPlaceholders.map((key) => `{{${key}}}`).join(", ") })}
                 </Typography>
               )}
               {missingPlaceholders.length > 0 && (
@@ -1671,9 +1640,7 @@ export default function CoverLetterBuilder() {
                   component="p"
                   mt={0.5}
                 >
-                  Not in the template, so not shown:{" "}
-                  {missingPlaceholders.map((option) => option.label).join(", ")}
-                  . Click its placeholder chip to insert it.
+                  {t(K + "missing", { labels: missingPlaceholders.map((option) => option.label).join(", ") })}
                 </Typography>
               )}
               <Stack
@@ -1685,9 +1652,9 @@ export default function CoverLetterBuilder() {
                 <TextField
                   size="small"
                   fullWidth
-                  label="Template name"
+                  label={t(K + "tplName")}
                   placeholder={
-                    myTemplate?.name ?? `My ${template.name} template`
+                    myTemplate?.name ?? t(K + "tplMy", { name: template.name })
                   }
                   value={templateName}
                   onChange={(event) => setTemplateName(event.target.value)}
@@ -1702,12 +1669,12 @@ export default function CoverLetterBuilder() {
                     onClick={() => void saveTemplate(true)}
                     sx={{ whiteSpace: "nowrap" }}
                   >
-                    Update template
+                    {t(K + "updateTpl")}
                   </ActionButton>
                 )}
                 <TransparentButton
                   size="small"
-                  label={myTemplate ? "Save as new" : "Save as template"}
+                  label={myTemplate ? t(K + "saveNew") : t(K + "saveTpl")}
                   startIcon={<BookmarkAddOutlinedIcon />}
                   disabled={busy !== ""}
                   onClick={() => void saveTemplate(false)}
@@ -1721,8 +1688,8 @@ export default function CoverLetterBuilder() {
                 mt={0.5}
               >
                 {user
-                  ? "Saved templates are kept in your account and listed under My templates."
-                  : "Saved templates are kept in this browser. Log in to keep them in your account."}
+                  ? t(K + "tplAccountHint")
+                  : t(K + "tplBrowserHint")}
               </Typography>
             </Box>
 
@@ -1734,7 +1701,7 @@ export default function CoverLetterBuilder() {
                   fontWeight={700}
                   sx={{ flex: 1 }}
                 >
-                  Tailor to a job description (AI)
+                  {t(K + "aiTitle")}
                 </Typography>
                 <Typography
                   variant="caption"
@@ -1752,10 +1719,10 @@ export default function CoverLetterBuilder() {
                 multiline
                 minRows={5}
                 maxRows={14}
-                placeholder="Paste the job description. AI rewrites your letter to highlight your most relevant skills, without inventing experience."
+                placeholder={t(K + "aiHint")}
                 value={jobDescription}
                 onChange={(event) => setJobDescription(event.target.value)}
-                inputProps={{ "aria-label": "Job description" }}
+                inputProps={{ "aria-label": t(K + "jobDesc") }}
               />
               <ActionButton
                 sx={{ mt: 1.5 }}
@@ -1769,12 +1736,12 @@ export default function CoverLetterBuilder() {
                 }
                 onClick={() => void tailorWithAi()}
               >
-                {tailored ? "Tailor again" : "Tailor with AI"}
+                {tailored ? t(K + "tailorAgain") : t(K + "tailor")}
               </ActionButton>
               {busy === "tailor" && (
                 <LinearProgress
                   sx={{ mt: 1.5 }}
-                  aria-label="Tailoring the letter"
+                  aria-label={t(K + "tailoring")}
                 />
               )}
             </Box>
@@ -1791,7 +1758,7 @@ export default function CoverLetterBuilder() {
               useFlexGap
             >
               <Typography variant="subtitle2" fontWeight={700} sx={{ flex: 1 }}>
-                Preview
+                {t(K + "preview")}
               </Typography>
               {tailored && (
                 <ToggleButtonGroup
@@ -1799,13 +1766,13 @@ export default function CoverLetterBuilder() {
                   exclusive
                   value={showingTailored ? "tailored" : "letter"}
                   onChange={(_event, value) => value && setView(value)}
-                  aria-label="Letter version"
+                  aria-label={t(K + "version")}
                 >
                   <ToggleButton value="letter" sx={{ textTransform: "none" }}>
-                    Your letter
+                    {t(K + "yourLetter")}
                   </ToggleButton>
                   <ToggleButton value="tailored" sx={{ textTransform: "none" }}>
-                    AI tailored
+                    {t(K + "aiVersion")}
                   </ToggleButton>
                 </ToggleButtonGroup>
               )}
@@ -1823,25 +1790,25 @@ export default function CoverLetterBuilder() {
                 disabled={!jobReady}
                 onClick={() => void copyLetter()}
               >
-                Copy
+                {t(K + "copy")}
               </ActionButton>
               <TransparentButton
                 size="small"
-                label="Download .txt"
+                label={t(K + "txt")}
                 startIcon={<DownloadIcon />}
                 disabled={!jobReady}
                 onClick={downloadLetter}
               />
               <TransparentButton
                 size="small"
-                label="Download .docx"
+                label={t(K + "docx")}
                 startIcon={<DownloadIcon />}
                 disabled={busy !== "" || !jobReady}
                 onClick={() => void downloadDocx()}
               />
               <TransparentButton
                 size="small"
-                label="Print / PDF"
+                label={t(K + "print")}
                 startIcon={<PrintIcon />}
                 disabled={!jobReady}
                 onClick={printLetter}
@@ -1854,11 +1821,9 @@ export default function CoverLetterBuilder() {
                 mb={1.5}
                 role="status"
               >
-                Fill in{" "}
-                {missingJobFields
-                  .map((field) => field.label.toLowerCase())
-                  .join(" and ")}{" "}
-                for this job to copy, download, save or tailor the letter.
+                {t(K + "fillIn", { fields: missingJobFields
+                  .map((field) => field.label)
+                  .join(", ") })}
               </Typography>
             )}
             {user ? (
@@ -1866,7 +1831,7 @@ export default function CoverLetterBuilder() {
                 <TextField
                   size="small"
                   fullWidth
-                  label={savedId ? "Saved as" : "Save as"}
+                  label={savedId ? t(K + "savedAs") : t(K + "saveAs")}
                   placeholder={defaultTitle()}
                   value={savedTitle}
                   onChange={(event) => setSavedTitle(event.target.value)}
@@ -1879,7 +1844,7 @@ export default function CoverLetterBuilder() {
                   onClick={() => void saveLetter()}
                   sx={{ whiteSpace: "nowrap" }}
                 >
-                  {savedId ? "Update" : "Save"}
+                  {savedId ? t(K + "update") : t(K + "save")}
                 </ActionButton>
               </Stack>
             ) : (
@@ -1892,7 +1857,7 @@ export default function CoverLetterBuilder() {
                 minRows={18}
                 value={tailored}
                 onChange={(event) => setTailored(event.target.value)}
-                inputProps={{ "aria-label": "AI tailored letter" }}
+                inputProps={{ "aria-label": t(K + "aiAria") }}
                 sx={{
                   "& .MuiInputBase-root": {
                     bgcolor: "#fff",
@@ -1905,7 +1870,7 @@ export default function CoverLetterBuilder() {
               />
             ) : (
               <Box
-                aria-label="Cover letter preview"
+                aria-label={t(K + "previewAria")}
                 sx={{
                   p: { xs: 2, sm: 3 },
                   borderRadius: 1,
@@ -1946,8 +1911,8 @@ export default function CoverLetterBuilder() {
               mt={1}
             >
               {showingTailored
-                ? "The AI version is editable. Changes to your details or options update 'Your letter'; tailor again to refresh this version."
-                : "Highlighted [labels] are details you have not filled in yet."}
+                ? t(K + "aiEditHint")
+                : t(K + "labelsHint")}
             </Typography>
             {user && <Box mt={2}>{savedPanel}</Box>}
           </Box>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -15,6 +16,8 @@ import { formatApiError } from "../../utils/apiError";
 import FilePickerButton from "../../components/inputs/FilePickerButton";
 import ToolStatusAlerts from "../../components/alerts/ToolStatusAlerts";
 import { TransparentButton } from "../../components/buttons/TransparentButton";
+
+const K = "tools.sendEmailAccordion.";
 
 type SMTPConfig = {
   id: number;
@@ -45,6 +48,7 @@ export default function SendEmailAccordion({
   selectedConfigId,
   setSelectedConfigId,
 }: Props) {
+  const { t } = useTranslation();
   const [emails, setEmails] = useState("");
   const [selectedGroupId, setSelectedGroupId] = useState<number | "">("");
   const [subject, setSubject] = useState("");
@@ -60,13 +64,13 @@ export default function SendEmailAccordion({
     setSuccess("");
 
     if (!selectedGroupId) {
-      setError("Please select a contact group first");
+      setError(t(K + "errGroup"));
       return;
     }
 
     const selectedGroup = contactGroups.find((g) => g.id === selectedGroupId);
     if (!selectedGroup) {
-      setError("Selected contact group was not found");
+      setError(t(K + "errGroupMissing"));
       return;
     }
 
@@ -75,7 +79,7 @@ export default function SendEmailAccordion({
       .filter(Boolean);
 
     if (groupEmails.length === 0) {
-      setError("Selected group has no valid email addresses");
+      setError(t(K + "errGroupEmpty"));
       return;
     }
 
@@ -92,7 +96,7 @@ export default function SendEmailAccordion({
 
     setEmails(mergedEmails.join(", "));
     setSuccess(
-      `${groupEmails.length} recipient(s) added from "${selectedGroup.group_name}"`,
+      t(K + "added", { n: groupEmails.length, group: selectedGroup.group_name }),
     );
   }
 
@@ -102,7 +106,7 @@ export default function SendEmailAccordion({
     setSuccess("");
 
     if (!selectedConfigId) {
-      setError("Please select an SMTP configuration");
+      setError(t(K + "errSmtp"));
       return;
     }
 
@@ -112,17 +116,17 @@ export default function SendEmailAccordion({
       .filter(Boolean);
 
     if (emailList.length === 0) {
-      setError("Please enter at least one recipient email");
+      setError(t(K + "errRecipient"));
       return;
     }
 
     if (subject.trim().length < 3) {
-      setError("Subject must be at least 3 characters long");
+      setError(t(K + "errSubject"));
       return;
     }
 
     if (body.trim().length < 10) {
-      setError("Message must be at least 10 characters long");
+      setError(t(K + "errMessage"));
       return;
     }
 
@@ -146,17 +150,17 @@ export default function SendEmailAccordion({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(formatApiError(data, "Failed to send email"));
+        setError(formatApiError(data, t(K + "errSend1")));
         return;
       }
 
-      setSuccess(`Email sent to ${emailList.length} recipients`);
+      setSuccess(t(K + "sent", { n: emailList.length }));
       setEmails("");
       setSubject("");
       setBody("");
       setFiles(null);
     } catch {
-      setError("Email sending failed");
+      setError(t(K + "errSend2"));
     } finally {
       setSending(false);
     }
@@ -167,17 +171,17 @@ export default function SendEmailAccordion({
       {/* SMTP selector */}
       <FormControl fullWidth sx={{ mb: 2 }}>
         <InputLabel id="smtp-select-label">
-          Select SMTP Configuration
+          {t(K + "smtp")}
         </InputLabel>
         <Select
           labelId="smtp-select-label"
           value={selectedConfigId}
-          label="Select SMTP Configuration"
+          label={t(K + "smtp")}
           onChange={(e) => setSelectedConfigId(e.target.value as number)}
           required
         >
           <MenuItem value="">
-            <em>Choose Gmail account</em>
+            <em>{t(K + "account")}</em>
           </MenuItem>
           {smtpConfigs.map((cfg) => (
             <MenuItem key={cfg.id} value={cfg.id}>
@@ -190,16 +194,16 @@ export default function SendEmailAccordion({
       {/* Recipients */}
       <FormControl fullWidth sx={{ mb: 1 }}>
         <InputLabel id="contact-group-select-label">
-          Select Contact Group (optional)
+          {t(K + "group")}
         </InputLabel>
         <Select
           labelId="contact-group-select-label"
           value={selectedGroupId}
-          label="Select Contact Group (optional)"
+          label={t(K + "group")}
           onChange={(e) => setSelectedGroupId(e.target.value as number)}
         >
           <MenuItem value="">
-            <em>None</em>
+            <em>{t(K + "none")}</em>
           </MenuItem>
           {contactGroups.map((group) => (
             <MenuItem key={group.id} value={group.id}>
@@ -208,12 +212,12 @@ export default function SendEmailAccordion({
           ))}
         </Select>
         <FormHelperText>
-          Choose a saved group and add its recipients to the list below.
+          {t(K + "groupHint")}
         </FormHelperText>
       </FormControl>
 
       <TransparentButton
-        label="Add Group Recipients"
+        label={t(K + "addGroup")}
         type="button"
         disabled={!contactGroups.length}
         onClick={addGroupRecipients}
@@ -222,25 +226,25 @@ export default function SendEmailAccordion({
 
       {!contactGroups.length && (
         <Alert severity="info" sx={{ mb: 2 }}>
-          No contact groups available yet. Create one in the Contact Groups section.
+          {t(K + "noGroups")}
         </Alert>
       )}
 
       <TextField
-        label="Recipients"
+        label={t(K + "recipients")}
         placeholder="email1@gmail.com, email2@gmail.com; email3@gmail.com"
         multiline
         rows={4}
         value={emails}
         onChange={(e) => setEmails(e.target.value)}
-        helperText="Separate multiple emails with commas, semicolons, or new lines"
+        helperText={t(K + "recipientsHint")}
         fullWidth
         margin="normal"
       />
 
       {/* Subject */}
       <TextField
-        label="Subject"
+        label={t(K + "subject")}
         value={subject}
         onChange={(e) => setSubject(e.target.value)}
         fullWidth
@@ -249,7 +253,7 @@ export default function SendEmailAccordion({
 
       {/* Message body */}
       <TextField
-        label="Message"
+        label={t(K + "message")}
         multiline
         rows={6}
         value={body}
@@ -261,17 +265,17 @@ export default function SendEmailAccordion({
       {/* Attachments */}
       <Box sx={{ mt: 2 }}>
         <Typography variant="body2" sx={{ mb: 1 }}>
-          Attachments (optional)
+          {t(K + "attachments")}
         </Typography>
         <FilePickerButton
           variant="outlined"
-          label="Choose files"
+          label={t(K + "choose")}
           multiple
           onFilesSelected={setFiles}
         />
         {files && (
           <Typography variant="caption" sx={{ ml: 2 }}>
-            {files.length} file(s) selected
+            {t(K + "selected", { n: files.length })}
           </Typography>
         )}
       </Box>
@@ -295,10 +299,10 @@ export default function SendEmailAccordion({
         {sending ? (
           <>
             <CircularProgress size={20} sx={{ color: "inherit", mr: 1 }} />
-            Sending…
+            {t(K + "sending")}
           </>
         ) : (
-          "Send Email"
+          t(K + "send")
         )}
       </Button>
     </Box>
