@@ -9,6 +9,14 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from ..youtube_captions import (
+    CaptionsError,
+    api_key,
+    fetch_captions,
+    is_youtube_url,
+    segments_to_srt,
+)
+
 logger = logging.getLogger(__name__)
 
 ERROR_URL_REQUIRED = "Video URL is required."
@@ -175,6 +183,33 @@ def _download_subtitles(url: str, tmpdir: str, language: str, auto: bool, log):
         return ydl.extract_info(url, download=True)
 
 
+def _srt_response(srt: str, title: str | None, language: str) -> HttpResponse:
+    subtitle_bytes = srt.encode("utf-8")
+    output_name = _safe_filename(f"{title or 'subtitles'}.{language or 'sub'}.srt")
+    response = HttpResponse(subtitle_bytes, content_type="application/x-subrip")
+    response["Content-Disposition"] = f'attachment; filename="{output_name}"'
+    response["Content-Length"] = str(len(subtitle_bytes))
+    return response
+
+
+def _youtube_subtitle_response(url: str, language: str):
+    """Answer for a YouTube link, from the API instead of yt-dlp."""
+    try:
+        data = fetch_captions(url, language)
+    except CaptionsError as exc:
+        logger.warning("YouTube captions failed (%s) for %s: %s", exc.reason, url, exc)
+        if exc.reason == "no_captions":
+            return Response({"error": ERROR_SUBTITLES_NOT_FOUND}, status=404)
+        if exc.reason == "invalid_url":
+            return Response({"error": ERROR_INVALID_URL}, status=400)
+        status, message = FAILURES[exc.reason]
+        return Response({"error": message, "reason": exc.reason}, status=status)
+    srt = segments_to_srt(data.get("segments") or [])
+    if not srt:
+        return Response({"error": ERROR_SUBTITLES_NOT_FOUND}, status=404)
+    return _srt_response(srt, data.get("title"), language)
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def subtitle_download_view(request):
@@ -185,6 +220,9 @@ def subtitle_download_view(request):
         return Response({"error": ERROR_URL_REQUIRED}, status=400)
     if not (url.startswith("http://") or url.startswith("https://")):
         return Response({"error": ERROR_INVALID_URL}, status=400)
+
+    if api_key() and is_youtube_url(url):
+        return _youtube_subtitle_response(url, language)
 
     try:
         import yt_dlp  # noqa: F401
@@ -229,16 +267,7 @@ def subtitle_download_view(request):
 
             with open(subtitle_path, "r", encoding="utf-8-sig") as fh:
                 subtitle_text = fh.read()
-            subtitle_bytes = _vtt_to_srt(subtitle_text).encode("utf-8")
-
-            title = _safe_filename((info or {}).get("title") or "subtitles")
-            lang_suffix = language or "sub"
-            output_name = f"{title}.{lang_suffix}.srt"
-
-            response = HttpResponse(subtitle_bytes, content_type="application/x-subrip")
-            response["Content-Disposition"] = f'attachment; filename="{output_name}"'
-            response["Content-Length"] = str(len(subtitle_bytes))
-            return response
+            return _srt_response(_vtt_to_srt(subtitle_text), (info or {}).get("title"), language)
         except Exception as exc:
             reason = _failure_reason(exc)
             logger.warning(
